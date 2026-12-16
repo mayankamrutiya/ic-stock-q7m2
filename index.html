@@ -335,6 +335,15 @@
   .pc { padding:6px 0; border-bottom:1px dotted var(--line); font-size:12.5px; color:var(--ink); }
   .pc:last-child { border-bottom:0; }
   .dl { font-size:12.5px; line-height:1.5; white-space:nowrap; }
+  /* dates column in the scan table: ordered → made → last scan as a small timeline */
+  .tls { border-left:2px solid #EFE6D3; padding-left:12px; display:flex; flex-direction:column; gap:5px; min-width:190px; }
+  .tl { position:relative; display:grid; grid-template-columns:66px auto; column-gap:8px; align-items:baseline; font-size:12.5px; line-height:1.35; }
+  .tl::before { content:''; position:absolute; left:-17px; top:5px; width:8px; height:8px; border-radius:50%; background:#fff; border:2px solid #D9C9A3; }
+  .tl.on::before { background:var(--gold); border-color:var(--gold); }
+  .tl span { color:var(--grey); font-size:11.5px; }
+  .tl em { font-style:normal; white-space:nowrap; }
+  .tl b { font-weight:600; color:var(--ink); white-space:nowrap; }
+  .tl small { color:var(--grey); font-size:11.5px; white-space:nowrap; }
   .dl > span:first-child { display:inline-block; min-width:80px; margin-right:4px; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--grey); }
   .dl .sub { display:inline !important; margin:0 !important; }
   .dk { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--grey); }
@@ -493,14 +502,16 @@ function isoDay(s) {
 }
 // one line per date a piece has: order (always), made (after factory QC), last scan + by whom
 function datesHtml(i) {
-  const L = (k, v) => '<div class="dl"><span>' + k + '</span>' + v + '</div>';
-  return L('Ordered', i.ordered ? esc(fmtDay(i.ordered)) + (i.orderNo ? ' <span class="sub">· order ' + esc(i.orderNo) + '</span>' : '') : '–') +
-    (i.made ? L('Made', esc(fmtDay(i.made))) : '') +
-    L('Last scan', i.lastScan ? esc(fmtWhen(i.lastScan)) + (i.lastBy ? ' <span class="sub">· ' + esc(i.lastBy) + '</span>' : '') : '<span class="sub">not scanned yet</span>');
+  // a small timeline: ordered → made → last scan (one tidy line each)
+  const L = (k, v, sub, on) => '<div class="tl' + (on ? ' on' : '') + '"><span>' + k + '</span><em><b>' + v + '</b>' + (sub ? ' <small>· ' + sub + '</small>' : '') + '</em></div>';
+  return '<div class="tls">' +
+    L('Ordered', i.ordered ? esc(fmtDay(i.ordered)) : '–', i.orderNo ? '#' + esc(i.orderNo) : '', !!i.ordered) +
+    (i.made ? L('Made', esc(fmtDay(i.made)), '', true) : '') +
+    L('Last scan', i.lastScan ? esc(fmtWhen(i.lastScan)) : 'not yet', i.lastBy ? esc(i.lastBy) : '', !!i.lastScan) + '</div>';
 }
 function chip(colour) { const s = /silver/i.test(colour); return '<span class="chip ' + (s ? 's' : 'g') + '">' + (s ? 'Silver' : 'Gold') + '</span>'; }
 function pill(st) {
-  const k = /in stock/i.test(st) ? 'ok' : /transit|shipped/i.test(st) ? 'go' : /return|repair|missing|hold|needs/i.test(st) ? 'bad' : '';
+  const k = /in stock/i.test(st) ? 'ok' : /transit|shipped|qc pending/i.test(st) ? 'go' : /return|repair|missing|hold|needs/i.test(st) ? 'bad' : '';
   return '<span class="pill ' + k + '">' + esc(st || '–') + '</span>';
 }
 
@@ -1045,7 +1056,7 @@ function rowHtml(i, n) {
 }
 function render() {
   const arr = [...items.values()].sort((a, b) => a.seq - b.seq);
-  $('tbl').innerHTML = arr.length ? '<table class="scan"><thead><tr><th class="n">#</th><th>Item</th><th>SKU</th><th>Current status</th><th>Order · made · last scan</th><th>Step</th><th></th></tr></thead><tbody>' +
+  $('tbl').innerHTML = arr.length ? '<table class="scan"><thead><tr><th class="n">#</th><th>Item</th><th>SKU</th><th>Current status</th><th>Dates</th><th>Step</th><th></th></tr></thead><tbody>' +
     arr.map((i, k) => rowHtml(i, k + 1)).reverse().join('') + '</tbody></table>' : '<div class="empty">No pieces yet. Tap <b>Start scanning</b> or type a number.</div>';
   store('indah_pending2', JSON.stringify(arr.map(i => ({ id: i.id, choice: i.choice || '', dest: i.dest || '', reason: i.reason || '', detail: i.detail || '' }))));
   $('count').textContent = arr.length + (arr.length === 1 ? ' piece' : ' pieces');
@@ -1183,7 +1194,7 @@ function prepDash(d) {
     const m = { at: r[0], day: String(r[0]).slice(0, 10), id: r[1], sku: r[2], colour: r[3], design: r[4], name: String(r[4] || '').replace(/^the\s+/i, ''),
       action: r[5], from: r[6], to: r[7], st: r[8], by: by[1], role: by[2], note: r[10], reason: r[11], type: r[12] };
     const a = m.action, x = (re) => { const k = a.match(re); return k ? k[1] : ''; };
-    m.qcPass = /^(QC passed|Received \/ QC passed)/.test(a);
+    m.qcPass = /^(QC passed|Received \/ QC passed|Received \+ QC passed)/.test(a);
     m.qcFail = /^QC failed/.test(a);
     m.skip = x(/\[not scanned by (\w+)\]/);
     m.wrong = x(/\[was sent to (\w+)\]/);
@@ -1337,9 +1348,9 @@ function renderDash() {
   // ---- 2. where everything is
   const stage = p => p.st === 'Order placed' ? 'Order placed' : p.st === 'In production' ? 'In production' :
     p.loc === FACT && p.st === 'In stock' ? 'Factory stock' : ['Repair (factory)', 'Returned – needs QC', 'Returning to factory', 'Shop return – needs check'].indexOf(p.st) >= 0 ? 'Repair / returns' :
-    p.st === 'In transit' ? 'In transit' : hubs.indexOf(p.loc) >= 0 && p.st === 'In stock' ? 'Team stock' : p.ptype === 'Boutique' && p.st === 'In stock' ? 'In shops' :
+    p.st === 'In transit' ? 'In transit' : p.st === 'Received – QC pending' ? 'Waiting for QC' : hubs.indexOf(p.loc) >= 0 && p.st === 'In stock' ? 'Team stock' : p.ptype === 'Boutique' && p.st === 'In stock' ? 'In shops' :
     p.st === 'Sold' || p.st === 'Shipped to customer' ? 'Sold / shipped' : p.st === 'Missing' ? 'Missing' : 'Other';
-  const ST = ['Order placed', 'In production', 'Factory stock', 'In transit', 'Team stock', 'In shops', 'Sold / shipped', 'Repair / returns', 'Missing', 'Other'];
+  const ST = ['Order placed', 'In production', 'Factory stock', 'In transit', 'Waiting for QC', 'Team stock', 'In shops', 'Sold / shipped', 'Repair / returns', 'Missing', 'Other'];
   const sc = count(P, stage);
   const pipe = '<div class="flow">' + ST.filter(s => sc[s]).map(s => '<div class="fs' + (/Repair|Missing/.test(s) ? ' bad' : s === 'Sold / shipped' ? ' ok' : '') + '"><b>' + sc[s] +
     '</b><span>' + esc(s) + '</span><i style="width:' + (sc[s] / (P.length || 1) * 100).toFixed(1) + '%"></i></div>').join('') + '</div>';
@@ -1363,7 +1374,7 @@ function renderDash() {
   const repeat = Object.keys(allFailCount).filter(id => allFailCount[id] > 1);
   const repair = P.filter(p => p.st === 'Repair (factory)').map(p => [esc(p.id), esc(p.name) + ' ' + chip(p.colour), esc(p.reason || '–'), Math.floor(days(p.last || now, now))]);
   h += sec('qc', 'QC fails', fails.length + ' fails out of ' + checks.length + ' QC checks (' + pct(fails.length, checks.length) + ') in the period. ' +
-    'A check = a factory QC scan or a team\'s "Received / QC passed" or "QC failed" scan.',
+    'A check = any "QC passed" or "QC failed" scan (factory or team, incl. "Received + QC passed").',
     '<div class="qcrow">' + ring(checks.length ? Math.round(fails.length / checks.length * 100) : 0, 'fail rate') + '<div class="tiles">' +
       tile('QC fails', fails.length, 'out of ' + checks.length + ' checks', fails.length ? 'wrn' : '', 'alert') +
       tile('Failed 2+ times', repeat.length, repeat.map(esc).join(', ') || 'none', '', 'clock') + tile('In repair now', repair.length, 'Repair (factory)', '', 'factory') +
@@ -1430,6 +1441,7 @@ function renderDash() {
     if ((p.st === 'In transit' || p.st === 'Returning to factory') && age > 14) alerts.push([esc(p.id), esc(p.name), esc(p.st) + ' to ' + esc(p.loc), Math.floor(age)]);
     if (p.st === 'Repair (factory)' && age > 14) alerts.push([esc(p.id), esc(p.name), 'In repair', Math.floor(age)]);
     if (p.st === 'Shop return – needs check') alerts.push([esc(p.id), esc(p.name), 'Shop return waiting for a check at ' + esc(p.loc), Math.floor(age)]);
+    if (p.st === 'Received – QC pending' && age > 3) alerts.push([esc(p.id), esc(p.name), 'Received, waiting for QC at ' + esc(p.loc), Math.floor(age)]);
     if (p.st === 'Returned – needs QC' && age > 7) alerts.push([esc(p.id), esc(p.name), 'Returned, waiting for factory QC', Math.floor(age)]);
   });
   h += sec('speed', 'Speed', 'Production = order date → factory QC passed. Transit = sent → received.',
