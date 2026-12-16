@@ -171,6 +171,11 @@
   .dl .sub { display:inline !important; margin:0 !important; }
   .dk { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--grey); }
   table.stk td.md div { white-space:nowrap; }
+  .shops { margin-top:22px; }
+  .shh { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:8px; }
+  .shh h2 { margin:0; font-family:var(--serif); font-weight:400; font-size:15px; letter-spacing:2px; text-transform:uppercase; }
+  .shh span { color:var(--grey); font-size:12px; }
+  .tile.zero { color:#b5b5b5; } .tile.zero b { color:#c8c8c8; }
   .loc.sent h3 { background:#EEF3F8; color:#1F4F80; }
   .loc.miss { border-color:#F0D9A8; } .loc.miss h3 { background:#FFF4DC; color:#8A5A00; }
 </style>
@@ -416,11 +421,34 @@ function renderStock(d) {
   if (admin && STOCK_VIEW === 'combined') { $('stock').innerHTML = head + combinedHtml(d); return; }
   const shown = d.locations.map((L, li) => [L, li]).filter(x => !admin || STOCK_VIEW === 'all' || x[0].missedBox ||
     (STOCK_VIEW === 'other' ? !x[0].team : x[0].team === STOCK_VIEW));
-  if (!shown.length) { $('stock').innerHTML = head + '<div class="msg ok">No stock here yet.</div>'; return; }
-  $('stock').innerHTML = head + shown.map(([L, li]) => '<div class="loc' + (L.missedBox ? ' miss' : L.sentBox ? ' sent' : '') + '"><h3><span>' + esc(L.location) +
+  const box = ([L, li]) => '<div class="loc' + (L.missedBox ? ' miss' : L.sentBox ? ' sent' : '') + '"><h3><span>' + esc(L.location) +
     '</span><span>' + L.total + ' pcs</span></h3>' +
     L.statuses.map((S, si) => '<button class="tile' + (S.problem ? ' prob' : '') + '" onclick="openStock(' + li + ',' + si + ')"><span>' +
-      esc(S.label || S.status) + '</span><span><b>' + S.count + '</b><span class="arr">›</span></span></button>').join('') + '</div>').join('');
+      esc(S.label || S.status) + '</span><span><b>' + S.count + '</b><span class="arr">›</span></span></button>').join('') + '</div>';
+  // Bali / USA / Canada teams: their shops go in one "Shops" section where one shop is picked at a time
+  const shops = admin ? [] : (d.shops || []).slice().sort((a, b) => a.localeCompare(b));
+  if (!shops.length) {
+    if (!shown.length) { $('stock').innerHTML = head + '<div class="msg ok">No stock here yet.</div>'; return; }
+    $('stock').innerHTML = head + shown.map(box).join(''); return;
+  }
+  const at = {}; shown.forEach(x => at[x[0].location] = x);
+  const cnt = s => at[s] ? at[s][0].total : 0;
+  if (SHOP && shops.indexOf(SHOP) < 0) SHOP = '';
+  const first = shown.filter(x => shops.indexOf(x[0].location) < 0 && !x[0].sentBox), last = shown.filter(x => x[0].sentBox);
+  const inShops = shops.reduce((n, s) => n + cnt(s), 0);
+  let sec = '<div class="shops"><div class="shh"><h2>Shops</h2><span>' + inShops + ' pcs in ' + shops.filter(cnt).length + ' of ' + shops.length + ' shops</span></div>' +
+    '<select onchange="pickShop(this.value)"><option value="">All shops</option>' +
+    shops.map((s, i) => '<option value="' + i + '"' + (s === SHOP ? ' selected' : '') + '>' + esc(s) + ' \u2013 ' + cnt(s) + ' pcs</option>').join('') + '</select>';
+  if (!SHOP) sec += '<div class="loc">' + shops.map((s, i) => '<button class="tile' + (cnt(s) ? '' : ' zero') + '" onclick="pickShop(' + i + ')"><span>' + esc(s) +
+    '</span><span><b>' + cnt(s) + '</b><span class="arr">\u203a</span></span></button>').join('') + '</div>';
+  else sec += at[SHOP] ? box(at[SHOP]) : '<div class="msg ok">No stock at ' + esc(SHOP) + ' right now.</div>';
+  $('stock').innerHTML = head + first.map(box).join('') + sec + '</div>' + last.map(box).join('');
+}
+// Shops section: pick one shop (index into the team's shop list), or '' for all shops
+let SHOP = load('indah_shop');
+function pickShop(i) {
+  const shops = (STOCK.shops || []).slice().sort((a, b) => a.localeCompare(b));
+  SHOP = i === '' ? '' : shops[+i] || ''; store('indah_shop', SHOP); renderStock(STOCK);
 }
 // Made dates of a group of pieces: "11 Dec", "11–14 Dec" or "28 Nov – 3 Dec"
 function dayRange(list) {
