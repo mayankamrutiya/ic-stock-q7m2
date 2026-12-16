@@ -171,6 +171,7 @@
   .dl .sub { display:inline !important; margin:0 !important; }
   .dk { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--grey); }
   table.stk td.md div { white-space:nowrap; }
+  .loc.sent h3 { background:#EEF3F8; color:#1F4F80; }
   .loc.miss { border-color:#F0D9A8; } .loc.miss h3 { background:#FFF4DC; color:#8A5A00; }
 </style>
 </head>
@@ -243,7 +244,7 @@
 </div>
 
 <script>
-let PIN = '', NAME = '', ROLE = '', LINK_ID = '', ACTIONS = [], AMAP = {}, MISSED_WORDS = ' did not scan';
+let PIN = '', NAME = '', ROLE = '', LINK_ID = '', ACTIONS = [], AMAP = {}, MISSED_WORDS = ' did not scan', HUBWHO = {};
 let scanner = null, camOn = false;
 const API = "https://script.google.com/macros/s/AKfycbxf4vNZ6ZL0qNaudZ2Pjogu1qY3UgPd2PoJp3Vx_5kaU-vnF5-pfcUykoaUPdTALZmG/exec";
 // Calls the INDAH Scan Apps Script (same sheet, same PINs)
@@ -306,7 +307,7 @@ function signIn() {
   show($('loginMsg'), 'Checking…', 'ok');
   call('setup').then(setup => {
     NAME = setup.name; ROLE = setup.role; store('indah_pin', PIN);
-    ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS;
+    ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS; HUBWHO = setup.hubWho || {};
     AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
     $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
@@ -363,7 +364,7 @@ function stockPicker() {
 function combinedHtml(d) {
   const cols = TEAMS_LIST.map(t => [t.key, t.col || t.name]);
   const rows = {}; let other = 0;
-  d.locations.forEach(L => { if (L.missedBox) return; L.statuses.forEach(S => {
+  d.locations.forEach(L => { if (L.missedBox || L.sentBox) return; L.statuses.forEach(S => {
     if (COMBO_ST === 'all' ? false : S.status !== COMBO_ST) return;
     S.items.forEach(i => {
       const k = i.type + '|' + i.name + '|' + i.sku + '|' + i.colour;
@@ -416,7 +417,7 @@ function renderStock(d) {
   const shown = d.locations.map((L, li) => [L, li]).filter(x => !admin || STOCK_VIEW === 'all' || x[0].missedBox ||
     (STOCK_VIEW === 'other' ? !x[0].team : x[0].team === STOCK_VIEW));
   if (!shown.length) { $('stock').innerHTML = head + '<div class="msg ok">No stock here yet.</div>'; return; }
-  $('stock').innerHTML = head + shown.map(([L, li]) => '<div class="loc' + (L.missedBox ? ' miss' : '') + '"><h3><span>' + esc(L.location) +
+  $('stock').innerHTML = head + shown.map(([L, li]) => '<div class="loc' + (L.missedBox ? ' miss' : L.sentBox ? ' sent' : '') + '"><h3><span>' + esc(L.location) +
     '</span><span>' + L.total + ' pcs</span></h3>' +
     L.statuses.map((S, si) => '<button class="tile' + (S.problem ? ' prob' : '') + '" onclick="openStock(' + li + ',' + si + ')"><span>' +
       esc(S.label || S.status) + '</span><span><b>' + S.count + '</b><span class="arr">›</span></span></button>').join('') + '</div>').join('');
@@ -431,6 +432,7 @@ function dayRange(list) {
 }
 // Date column: "Made 11 Dec" once the factory QC passed; before that "Ordered 2 Dec" (with the step it is in)
 function dateCell(pcs) {
+  if (pcs[0] && pcs[0].sentTo) return '<div><span class="dk">Sent</span> ' + esc(dayRange(pcs.map(p => p.sentAt))) + '</div>';
   const made = pcs.filter(p => p.made), notMade = pcs.filter(p => !p.made);
   let html = made.length ? '<div><span class="dk">Made</span> ' + esc(dayRange(made.map(p => p.made))) + '</div>' : '';
   if (notMade.length) {
@@ -439,7 +441,16 @@ function dateCell(pcs) {
   }
   return html;
 }
+// pieces this team sent: where to, when, and where they are now
+function sentInfo(p) {
+  return 'to <b>' + esc(p.sentTo) + '</b> · ' + (p.notScanned ? '<span class="why">not scanned when sent</span> · received ' + esc(fmtWhen(p.sentAt)) +
+    (p.sentBy ? ' by ' + esc(p.sentBy) : '') : 'sent ' + esc(fmtWhen(p.sentAt)) + (p.sentBy ? ' by ' + esc(p.sentBy) : '')) + '<br>' +
+    (/transit|returning/i.test(p.nowSt) ? 'not received yet' : 'now with ' + esc(p.nowWho) + ' · ' + esc(p.nowSt) +
+      (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : ''));
+}
 function pieceLine(p, S) {
+  if (p.sentTo) return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<div class="when">' + sentInfo(p) + '</div>' +
+    (p.flag ? '<div class="why">⚠ ' + esc(p.flag.split('\n').join(' · ')) + '</div>' : '') + '</div>';
   return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) +
     '<span class="when"> · ' + (p.made ? 'made ' + esc(fmtDay(p.made)) : 'not made yet') + ' · ordered ' + (esc(fmtDay(p.ordered)) || '–') +
     (p.orderNo ? ' (order ' + esc(p.orderNo) + ')' : '') +
@@ -460,7 +471,7 @@ function openStock(li, si, fromHistory, swap) {
   const tnames = Object.keys(types).sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b));
   let html = '<div class="dh"><div><b>' + esc(S.label || S.status) + '</b><small>' + esc(L.location) + '</small></div><b>' + S.count + ' pcs</b></div>';
   const fixKey = L.missedBox && ROLE !== 'admin' ? (ACTIONS.find(a => a.fix && a.fix !== '*') || {}).key : '';
-  if (fixKey) html += '<div class="card">Somebody received these pieces although your team did not scan them out. Check them, then confirm each one with a late scan. ' +
+  if (fixKey) html += '<div class="card">Another team received these pieces without your scan, or at a different place than you sent them. Check each one, then confirm it. ' +
     '<button class="primary" style="width:100%;margin-top:10px" onclick="lateScan(' + li + ',' + si + ')">Add all ' + S.count + ' to the scan list</button></div>';
   html += '<table class="st stk"><tr><th class="n">#</th><th>Name</th><th>SKU</th><th>Date</th><th class="n">Qty</th></tr>';
   let all = 0, rid = 0;
@@ -472,7 +483,9 @@ function openStock(li, si, fromHistory, swap) {
     rows.forEach((r, n) => {
       rid++;
       const pcs = r.pcs.slice().sort((a, b) => a.id < b.id ? -1 : 1), many = pcs.length > 1;
-      const one = many ? '' : '<div class="when">' + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
+      const one = many ? '' : pcs[0].sentTo ? '<div class="when">' + esc(pcs[0].id) + ' · ' + sentInfo(pcs[0]) + '</div>' +
+        (pcs[0].flag ? '<div class="why">⚠ ' + esc(pcs[0].flag.split('\n').join(' · ')) + '</div>' : '') :
+        '<div class="when">' + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
         ((S.problem && pcs[0].reason) || pcs[0].flag ? '<div class="why">' + esc(S.problem && pcs[0].reason ? pcs[0].reason : '⚠ ' + pcs[0].flag) + '</div>' : '');
       html += '<tr class="r' + (many ? ' many' : '') + '"' + (many ? ' onclick="togglePcs(' + rid + ')"' : '') + '><td class="n">' + (n + 1) + '</td><td>' +
         esc(r.name) + ' ' + chip(r.colour) + one + '</td><td>' + esc(r.sku) + '</td><td class="md">' + dateCell(pcs) + '</td><td class="n q">' +
@@ -482,7 +495,7 @@ function openStock(li, si, fromHistory, swap) {
     all += tq;
   });
   html += '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td class="n">' + all + '</td></tr></table>' +
-    '<div class="hint">Made = date the factory QC passed. Pieces not finished yet show their order date. ' + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line with ▾ to see each piece.') + '</div>';
+    '<div class="hint">' + (L.sentBox ? 'Pieces your team sent and where they are now. ' : 'Made = date the factory QC passed. Pieces not finished yet show their order date. ') + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line with ▾ to see each piece.') + '</div>';
   $('stockBody').innerHTML = html;
   $('stockList').classList.add('hidden'); $('stockDetail').classList.remove('hidden');
   window.scrollTo(0, 0);
@@ -505,7 +518,7 @@ function lateScan(li, si) {
   if (USE_HISTORY && history.state && history.state.stock) try { history.replaceState(null, ''); } catch (e) {}
   tab('scan');
   S.items.forEach(i => { if (!items.has(i.id)) addId(i.id, { quiet: true, preset: { choice: key } }); else { items.get(i.id).choice = key; } });
-  render(); show($('msg'), S.items.length + ' piece(s) added with "Late scan". Check them and tap Save.', 'ok');
+  render(); show($('msg'), S.items.length + ' piece(s) added with "Confirm flagged piece". Check them and tap Save.', 'ok');
 }
 
 // ----- Scanning -----
@@ -548,7 +561,8 @@ function fillCache(d) {
   recheck();
 }
 // Same step-order rules as the server (the server checks again when saving)
-function hasFlag(flag, who) { return String(flag || '').split('\n').map(x => x.trim()).some(x => x && (who === '*' || x.indexOf(who + MISSED_WORDS) === 0)); }
+// a flag line belongs to the team whose name starts it ("Factory did not scan …", "Factory sent this piece to …")
+function hasFlag(flag, who) { return String(flag || '').split('\n').map(x => x.trim()).some(x => x && (who === '*' || x.indexOf(who + ' ') === 0)); }
 function checkA(a, P, to) {
   if (a.fix) return hasFlag(P.flag, a.fix) ? { missed: '' } : null;
   let ok = true;
@@ -556,14 +570,16 @@ function checkA(a, P, to) {
   if (a.fromDest) ok = P.loc === to && a.fromDest.indexOf(P.st) >= 0;
   if (ok) return { missed: '' };
   const m = (a.missed || []).find(x => x[0].indexOf(P.loc) >= 0 && x[1].indexOf(P.st) >= 0);
-  return m ? { missed: m[2] } : null;
+  if (m) return { missed: m[2] };
+  const w = (a.wrong || []).find(x => x[0].indexOf(P.loc) >= 0 && x[1].indexOf(P.st) >= 0);
+  return w ? { missed: '', wrong: HUBWHO[P.loc] || P.loc } : null;
 }
 function optionsFor(c) {
   const P = { loc: c.location, st: c.status, flag: c.flag || '' }, out = [];
   ACTIONS.forEach(a => {
     if (a.fromDest && a.dest.indexOf(P.loc) < 0) return;
     const r = checkA(a, P, a.fromDest ? P.loc : a.to);
-    if (r) out.push({ key: a.key, missed: r.missed });
+    if (r) out.push({ key: a.key, missed: r.missed, wrong: r.wrong || '' });
   });
   return out;
 }
@@ -624,8 +640,8 @@ function stepSelect(i) {
   (i.opts || []).forEach(o => {
     const a = AMAP[o.key]; if (!a) return;
     if (a.group && a.group !== grp) { if (grp) html += '</optgroup>'; grp = a.group; html += '<optgroup label="' + esc(grp) + '">'; }
-    const lab = a.fromDest ? a.label + ' at ' + (i.location || '') : a.label;
-    html += '<option value="' + a.key + '"' + (a.key === i.choice ? ' selected' : '') + '>' + esc(lab) + (o.missed ? ' ⚠' : '') + '</option>';
+    const lab = o.wrong ? 'Received (sent to ' + o.wrong + ') → my stock' : a.fromDest ? a.label + ' at ' + (i.location || '') : a.label;
+    html += '<option value="' + a.key + '"' + (a.key === i.choice ? ' selected' : '') + '>' + esc(lab) + (o.missed || o.wrong ? ' ⚠' : '') + '</option>';
   });
   return html + (grp ? '</optgroup>' : '') + '</select>';
 }
@@ -642,7 +658,8 @@ function rowHtml(i, n) {
     a.reasons.map(r => '<option' + (r === i.reason ? ' selected' : '') + '>' + esc(r) + '</option>').join('') + '</select>' +
     '<input type="text" data-id="' + esc(i.id) + '" data-f="detail" value="' + esc(i.detail) + '" placeholder="Details (optional)">';
   if (opt && opt.missed) ac += '<div class="warn">⚠ ' + esc(opt.missed) + ' did not scan this piece out. It will be flagged so ' + esc(opt.missed) + ' can confirm it later.</div>';
-  if (a && a.fix) ac += '<div class="sub">Confirms the missed scan. The piece stays where it is.</div>';
+  if (opt && opt.wrong) ac += '<div class="warn">⚠ This piece is on its way to <b>' + esc(opt.wrong) + '</b>, not to you. If you take it, it is flagged so the sender knows it is with you.</div>';
+  if (a && a.fix) ac += '<div class="sub">Confirms the flag (late scan / OK). The piece stays where it is.</div>';
   if (i.blocked) ac += '<div class="why">' + esc(i.blocked) + '</div>';
   if (want) ac += '<div class="why">' + esc(want) + '</div>';
   const flag = i.flag ? '<div class="warn">⚠ ' + esc(i.flag.split('\n').join(' · ')) + '</div>' : '';
@@ -764,8 +781,8 @@ function save() {
   call('save', { data: { note: $('note').value, rows: rows } }).then(r => {
     if (r.blocked && r.blocked.length) { markBlocked(r.blocked); return; }
     let t = 'Saved ' + r.saved + ' piece(s) at ' + r.when + ':\n' + (r.summary || []).map(s => '• ' + s.n + ' → ' + s.to + ' (' + s.status + ')').join('\n');
-    if (r.flagged) t += '\n' + r.flagged + ' piece(s) flagged: the sender did not scan them out.';
-    if (r.fixed) t += '\n' + r.fixed + ' missed scan(s) confirmed.';
+    if (r.flagged) t += '\n' + r.flagged + ' piece(s) flagged for the sender to confirm (not scanned out, or sent to another place).';
+    if (r.fixed) t += '\n' + r.fixed + ' flag(s) confirmed.';
     if (r.notScanned && r.notScanned.length) t += '\n\nExpected here but NOT scanned (' + r.notScanned.length + '):\n' + r.notScanned.join('\n');
     items.clear(); render(); $('note').value = ''; loadPieces();
     show($('msg'), t, 'ok');
