@@ -103,9 +103,18 @@
   .count { font-family:var(--serif); color:var(--gold-d); min-width:92px; font-size:14px; }
   .hidden { display:none; }
   .req { color:var(--red); text-transform:none; letter-spacing:0; }
-  #reader { width:100%; margin-top:10px; border-radius:2px; overflow:hidden; border:1px solid var(--line); }
-  #reader:empty { border:0; }
-  #reader video { border-radius:2px; }
+  /* Camera: a small square view with a white scan box, instead of the full camera picture */
+  .cambox { position:relative; width:min(100%, 300px); aspect-ratio:1/1; margin:12px auto 0; overflow:hidden; border-radius:4px; background:#111; }
+  #reader { position:absolute !important; inset:0; width:100%; height:100%; border:0 !important; }
+  #reader video { width:100% !important; height:100% !important; object-fit:cover; display:block; }
+  #reader #qr-shaded-region { display:none !important; }
+  .cambox .frame { position:absolute; inset:10%; pointer-events:none; box-shadow:0 0 0 999px rgba(0,0,0,.28); border-radius:3px;
+    background:linear-gradient(#fff,#fff) left top/26px 3px, linear-gradient(#fff,#fff) left top/3px 26px,
+               linear-gradient(#fff,#fff) right top/26px 3px, linear-gradient(#fff,#fff) right top/3px 26px,
+               linear-gradient(#fff,#fff) left bottom/26px 3px, linear-gradient(#fff,#fff) left bottom/3px 26px,
+               linear-gradient(#fff,#fff) right bottom/26px 3px, linear-gradient(#fff,#fff) right bottom/3px 26px;
+    background-repeat:no-repeat; }
+  .camhint { text-align:center; font-size:12px; color:var(--grey); margin-top:8px; }
   .big { width:100%; padding:16px; font-size:13px; letter-spacing:2.5px; }
   .signed { font-size:12px; color:var(--grey); text-align:center; margin-top:2px; }
   .tabs { display:flex; margin:10px 0 6px; border-bottom:1px solid var(--line); }
@@ -295,7 +304,8 @@
 
     <div id="scanView">
       <button id="camBtn" class="primary big" onclick="toggleCamera()">Start scanning</button>
-      <div id="reader"></div>
+      <div id="camBox" class="cambox hidden"><div id="reader"></div><div class="frame"></div></div>
+      <div id="camHint" class="camhint hidden">Hold the sticker inside the white box</div>
       <div class="row add">
         <input id="manual" type="text" inputmode="text" placeholder="Type number: 31 or IND-000031" onkeydown="if(event.key==='Enter'){addManual();}">
         <button onclick="addManual()">Add</button>
@@ -426,14 +436,17 @@ function signOut() { store('indah_pin'); location.href = location.pathname; }
 // Live camera: keeps scanning until stopped
 function onScan(text) { addId(text, { fromCam: true }); }
 function toggleCamera() {
-  if (camOn) { scanner.stop().then(() => { camOn = false; $('camBtn').textContent = 'Start scanning'; }).catch(() => {}); return; }
+  const box = on => { $('camBox').classList.toggle('hidden', !on); $('camHint').classList.toggle('hidden', !on); };
+  if (camOn) { scanner.stop().then(() => { camOn = false; box(false); $('camBtn').textContent = 'Start scanning'; }).catch(() => {}); return; }
+  box(true);   // the square view must be visible before the camera starts (it measures it)
   scanner = scanner || new Html5Qrcode('reader', { formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
                                                    experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
-  const box = (w, h) => { const s = Math.floor(Math.min(w, h) * 0.8); return { width: s, height: s }; };
-  scanner.start({ facingMode: 'environment' }, { fps: 12, qrbox: box,
+  // scan area = the white box (80% of the square view)
+  const qrbox = (w, h) => { const s = Math.floor(Math.min(w, h) * 0.8); return { width: s, height: s }; };
+  scanner.start({ facingMode: 'environment' }, { fps: 12, qrbox: qrbox,
       videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } }, onScan, () => {})
     .then(() => { camOn = true; $('camBtn').textContent = 'Stop scanning'; })
-    .catch(e => show($('msg'), 'Camera could not start (' + e + '). Allow camera access for this page in the browser settings.', 'err'));
+    .catch(e => box(false) || show($('msg'), 'Camera could not start (' + e + '). Allow camera access for this page in the browser settings.', 'err'));
 }
 function stopCamera() { if (camOn) toggleCamera(); }
 
