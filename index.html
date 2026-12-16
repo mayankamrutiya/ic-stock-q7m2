@@ -148,9 +148,9 @@
     table.scan td.x { grid-column:3; grid-row:1; width:auto; }
     table.scan td.sku { display:none; }
     table.scan td.st2, table.scan td.ls, table.scan td.ac { grid-column:2 / 4; }
-    table.scan td.st2::before { content:'Status  '; } table.scan td.ls::before { content:'Last scan  '; }
-    table.scan td.st2::before, table.scan td.ls::before { font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--grey); }
-    table.scan td.st2 .sub, table.scan td.ls .sub { display:inline; margin-left:6px; }
+    table.scan td.st2::before { content:'Status  '; }
+    table.scan td.st2::before { font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--grey); }
+    table.scan td.st2 .sub { display:inline; margin-left:6px; }
     table.scan td.ac { padding-top:6px; min-width:0; }
     table.scan tr.bad td, table.scan tr.want td { background:none; }
     table.scan tr.bad { background:#FDF3F2; border-color:#F2C6C1; } table.scan tr.want { background:#FFF7E8; border-color:#F0D9A8; }
@@ -166,6 +166,11 @@
   table.stk tr.pcs td { padding-top:0; }
   .pc { padding:6px 0; border-bottom:1px dotted var(--line); font-size:12.5px; color:var(--ink); }
   .pc:last-child { border-bottom:0; }
+  .dl { font-size:12.5px; line-height:1.5; white-space:nowrap; }
+  .dl > span:first-child { display:inline-block; min-width:80px; margin-right:4px; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--grey); }
+  .dl .sub { display:inline !important; margin:0 !important; }
+  .dk { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--grey); }
+  table.stk td.md div { white-space:nowrap; }
   .loc.miss { border-color:#F0D9A8; } .loc.miss h3 { background:#FFF4DC; color:#8A5A00; }
 </style>
 </head>
@@ -261,6 +266,24 @@ function fmtWhen(s, noTime) {
   if (!m) return String(s || '');
   const y = +m[1] !== new Date().getFullYear() ? ' ' + m[1].slice(2) : '';
   return +m[3] + ' ' + MON[+m[2] - 1] + y + (m[4] && !noTime ? ' ' + m[4] : '');
+}
+// day only: "2026-12-11" or "02/12/2026" (day/month/year, as in the order sheets) -> "2 Dec" (year added when not this year)
+function fmtDay(s) {
+  const d = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return d ? fmtWhen(d[3] + '-' + ('0' + d[2]).slice(-2) + '-' + ('0' + d[1]).slice(-2), true) : fmtWhen(s, true);
+}
+// sortable yyyy-mm-dd of either form
+function isoDay(s) {
+  const d = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (d) return d[3] + '-' + ('0' + d[2]).slice(-2) + '-' + ('0' + d[1]).slice(-2);
+  const m = String(s || '').match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : '';
+}
+// one line per date a piece has: order (always), made (after factory QC), last scan + by whom
+function datesHtml(i) {
+  const L = (k, v) => '<div class="dl"><span>' + k + '</span>' + v + '</div>';
+  return L('Ordered', i.ordered ? esc(fmtDay(i.ordered)) + (i.orderNo ? ' <span class="sub">· order ' + esc(i.orderNo) + '</span>' : '') : '–') +
+    (i.made ? L('Made', esc(fmtDay(i.made))) : '') +
+    L('Last scan', i.lastScan ? esc(fmtWhen(i.lastScan)) + (i.lastBy ? ' <span class="sub">· ' + esc(i.lastBy) + '</span>' : '') : '<span class="sub">not scanned yet</span>');
 }
 function chip(colour) { const s = /silver/i.test(colour); return '<span class="chip ' + (s ? 's' : 'g') + '">' + (s ? 'Silver' : 'Gold') + '</span>'; }
 function pill(st) {
@@ -399,16 +422,27 @@ function renderStock(d) {
       esc(S.label || S.status) + '</span><span><b>' + S.count + '</b><span class="arr">›</span></span></button>').join('') + '</div>').join('');
 }
 // Made dates of a group of pieces: "11 Dec", "11–14 Dec" or "28 Nov – 3 Dec"
-function madeRange(pcs) {
-  const d = [...new Set(pcs.map(p => p.made).filter(x => /^\d{4}-\d{2}-\d{2}/.test(x)).map(x => x.slice(0, 10)))].sort();
-  if (!d.length) return '–';
+function dayRange(list) {
+  const d = [...new Set(list.map(isoDay).filter(String))].sort();
+  if (!d.length) return '';
   if (d.length === 1) return fmtWhen(d[0], true);
   const a = d[0], b = d[d.length - 1];
   return a.slice(0, 7) === b.slice(0, 7) ? (+a.slice(8)) + '–' + fmtWhen(b, true) : fmtWhen(a, true) + ' – ' + fmtWhen(b, true);
 }
+// Date column: "Made 11 Dec" once the factory QC passed; before that "Ordered 2 Dec" (with the step it is in)
+function dateCell(pcs) {
+  const made = pcs.filter(p => p.made), notMade = pcs.filter(p => !p.made);
+  let html = made.length ? '<div><span class="dk">Made</span> ' + esc(dayRange(made.map(p => p.made))) + '</div>' : '';
+  if (notMade.length) {
+    const st = [...new Set(notMade.map(p => p.status))], w = st.length === 1 && st[0] === 'In production' ? 'In production · ordered' : 'Ordered';
+    html += '<div><span class="dk">' + (made.length ? 'Not made yet · ordered' : w) + '</span> ' + (esc(dayRange(notMade.map(p => p.ordered))) || '–') + '</div>';
+  }
+  return html;
+}
 function pieceLine(p, S) {
   return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) +
-    '<span class="when"> · made ' + (p.made ? esc(fmtWhen(p.made, true)) : '–') +
+    '<span class="when"> · ' + (p.made ? 'made ' + esc(fmtDay(p.made)) : 'not made yet') + ' · ordered ' + (esc(fmtDay(p.ordered)) || '–') +
+    (p.orderNo ? ' (order ' + esc(p.orderNo) + ')' : '') +
     (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : '') + '</span>' +
     ((S.problem && p.reason) || p.flag ? '<div class="why">' + esc(S.problem && p.reason ? p.reason : '⚠ ' + p.flag) + '</div>' : '') + '</div>';
 }
@@ -428,7 +462,7 @@ function openStock(li, si, fromHistory, swap) {
   const fixKey = L.missedBox && ROLE !== 'admin' ? (ACTIONS.find(a => a.fix && a.fix !== '*') || {}).key : '';
   if (fixKey) html += '<div class="card">Somebody received these pieces although your team did not scan them out. Check them, then confirm each one with a late scan. ' +
     '<button class="primary" style="width:100%;margin-top:10px" onclick="lateScan(' + li + ',' + si + ')">Add all ' + S.count + ' to the scan list</button></div>';
-  html += '<table class="st stk"><tr><th class="n">#</th><th>Name</th><th>SKU</th><th>Made</th><th class="n">Qty</th></tr>';
+  html += '<table class="st stk"><tr><th class="n">#</th><th>Name</th><th>SKU</th><th>Date</th><th class="n">Qty</th></tr>';
   let all = 0, rid = 0;
   tnames.forEach(t => {
     const rows = Object.values(types[t]).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
@@ -441,14 +475,14 @@ function openStock(li, si, fromHistory, swap) {
       const one = many ? '' : '<div class="when">' + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
         ((S.problem && pcs[0].reason) || pcs[0].flag ? '<div class="why">' + esc(S.problem && pcs[0].reason ? pcs[0].reason : '⚠ ' + pcs[0].flag) + '</div>' : '');
       html += '<tr class="r' + (many ? ' many' : '') + '"' + (many ? ' onclick="togglePcs(' + rid + ')"' : '') + '><td class="n">' + (n + 1) + '</td><td>' +
-        esc(r.name) + ' ' + chip(r.colour) + one + '</td><td>' + esc(r.sku) + '</td><td class="md">' + esc(madeRange(pcs)) + '</td><td class="n q">' +
+        esc(r.name) + ' ' + chip(r.colour) + one + '</td><td>' + esc(r.sku) + '</td><td class="md">' + dateCell(pcs) + '</td><td class="n q">' +
         pcs.length + (many ? '<span class="car" id="car' + rid + '">' + (S.problem ? '▴' : '▾') + '</span>' : '') + '</td></tr>';
       if (many) html += '<tr id="pcs' + rid + '" class="pcs' + (S.problem ? '' : ' hidden') + '"><td></td><td colspan="4">' + pcs.map(p => pieceLine(p, S)).join('') + '</td></tr>';
     });
     all += tq;
   });
   html += '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td class="n">' + all + '</td></tr></table>' +
-    '<div class="hint">Made = date the factory QC passed. ' + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line with ▾ to see each piece.') + '</div>';
+    '<div class="hint">Made = date the factory QC passed. Pieces not finished yet show their order date. ' + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line with ▾ to see each piece.') + '</div>';
   $('stockBody').innerHTML = html;
   $('stockList').classList.add('hidden'); $('stockDetail').classList.remove('hidden');
   window.scrollTo(0, 0);
@@ -509,7 +543,7 @@ function loadPieces() {
 function fillCache(d) {
   CACHE.clear();
   (d.pieces || []).forEach(p => CACHE.set(p[0], { id: p[0], found: true, sku: p[1], colour: p[2], design: p[3], location: p[4], status: p[5],
-    lastScan: p[6], lastBy: p[7], flag: p[8] || '', made: p[9] || '' }));
+    lastScan: p[6], lastBy: p[7], flag: p[8] || '', made: p[9] || '', ordered: p[10] || '', orderNo: p[11] || '' }));
   CACHE_READY = true;
   recheck();
 }
@@ -617,13 +651,13 @@ function rowHtml(i, n) {
       '<div class="sub">' + esc(i.id) + '<span class="skuM"> · ' + esc(i.sku) + '</span></div></td>' +
     '<td class="sku">' + esc(i.sku) + '</td>' +
     '<td class="st2">' + pill(i.status) + '<div class="sub">' + esc(i.hidden ? 'not at your place' : (i.location || '')) + '</div>' + flag + '</td>' +
-    '<td class="ls">' + (i.lastScan ? esc(fmtWhen(i.lastScan)) + '<div class="sub">' + esc(i.lastBy || '') + '</div>' : '<span class="sub">never scanned</span>') + '</td>' +
+    '<td class="ls">' + datesHtml(i) + '</td>' +
     '<td class="ac">' + ac + '</td>' +
     '<td class="x"><button onclick="removeId(\'' + esc(i.id) + '\')" aria-label="Remove">✕</button></td></tr>';
 }
 function render() {
   const arr = [...items.values()].sort((a, b) => a.seq - b.seq);
-  $('tbl').innerHTML = arr.length ? '<table class="scan"><thead><tr><th class="n">#</th><th>Item</th><th>SKU</th><th>Current status</th><th>Last scan</th><th>Step</th><th></th></tr></thead><tbody>' +
+  $('tbl').innerHTML = arr.length ? '<table class="scan"><thead><tr><th class="n">#</th><th>Item</th><th>SKU</th><th>Current status</th><th>Order · made · last scan</th><th>Step</th><th></th></tr></thead><tbody>' +
     arr.map((i, k) => rowHtml(i, k + 1)).reverse().join('') + '</tbody></table>' : '<div class="empty">No pieces yet. Tap <b>Start scanning</b> or type a number.</div>';
   store('indah_pending2', JSON.stringify(arr.map(i => ({ id: i.id, choice: i.choice || '', dest: i.dest || '', reason: i.reason || '', detail: i.detail || '' }))));
   $('count').textContent = arr.length + (arr.length === 1 ? ' piece' : ' pieces');
