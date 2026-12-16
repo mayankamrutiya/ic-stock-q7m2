@@ -171,6 +171,13 @@
   .dl .sub { display:inline !important; margin:0 !important; }
   .dk { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--grey); }
   table.stk td.md div { white-space:nowrap; }
+  .card.sell { background:#fff; border-color:var(--gold); }
+  .card.sell > b:first-child { display:block; margin-bottom:4px; }
+  label.chk { display:flex; gap:10px; align-items:flex-start; text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink);
+    margin:0; padding:10px 2px; border-bottom:1px solid var(--line); font-weight:400; cursor:pointer; }
+  label.chk input { width:20px; height:20px; margin-top:2px; accent-color:var(--gold-d); flex:0 0 20px; }
+  label.chk.all { margin-top:12px; font-weight:600; }
+  .sgrp { font-family:var(--serif); color:var(--gold-d); font-size:12px; letter-spacing:1.5px; margin:14px 0 2px; }
   .shops { margin-top:22px; }
   .shh { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:8px; }
   .shh h2 { margin:0; font-family:var(--serif); font-weight:400; font-size:15px; letter-spacing:2px; text-transform:uppercase; }
@@ -266,14 +273,14 @@ function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function show(el, text, cls) { el.innerHTML = text ? '<div class="msg ' + cls + '">' + esc(text) + '</div>' : ''; }
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-// "2026-12-11 12:38" -> "11 Dec 12:38" (year added when not this year); other formats are shown as they are
+// "2026-12-11 12:38" -> "11 Dec 26 12:38" (d mmm yy); other formats are shown as they are
 function fmtWhen(s, noTime) {
   const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}:\d{2}))?/);
   if (!m) return String(s || '');
-  const y = +m[1] !== new Date().getFullYear() ? ' ' + m[1].slice(2) : '';
+  const y = ' ' + m[1].slice(2);
   return +m[3] + ' ' + MON[+m[2] - 1] + y + (m[4] && !noTime ? ' ' + m[4] : '');
 }
-// day only: "2026-12-11" or "02/12/2026" (day/month/year, as in the order sheets) -> "2 Dec" (year added when not this year)
+// day only: "2026-12-11" or "02/12/2026" (day/month/year, as in the order sheets) -> "2 Dec 26"
 function fmtDay(s) {
   const d = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   return d ? fmtWhen(d[3] + '-' + ('0' + d[2]).slice(-2) + '-' + ('0' + d[1]).slice(-2), true) : fmtWhen(s, true);
@@ -416,8 +423,9 @@ function refreshTabs(btn) {
 function alertMsg(t) { $('stock').insertAdjacentHTML('afterbegin', '<div class="msg err">' + esc(t) + '</div>'); }
 function renderStock(d) {
   STOCK = d;
+  const note = STOCK_MSG ? '<div class="msg ok">' + esc(STOCK_MSG) + '</div>' : ''; STOCK_MSG = '';
   const admin = d.role === 'admin';
-  const head = admin ? stockPicker() : '';
+  const head = note + (admin ? stockPicker() : '');
   if (admin && STOCK_VIEW === 'combined') { $('stock').innerHTML = head + combinedHtml(d); return; }
   const shown = d.locations.map((L, li) => [L, li]).filter(x => !admin || STOCK_VIEW === 'all' || x[0].missedBox ||
     (STOCK_VIEW === 'other' ? !x[0].team : x[0].team === STOCK_VIEW));
@@ -460,6 +468,7 @@ function dayRange(list) {
 }
 // Date column: "Made 11 Dec" once the factory QC passed; before that "Ordered 2 Dec" (with the step it is in)
 function dateCell(pcs) {
+  if (pcs[0] && pcs[0].status === 'Sold') return '<div><span class="dk">Sold</span> ' + esc([...new Set(pcs.map(p => p.soldMonth).filter(String))].join(', ') || '–') + '</div>';
   if (pcs[0] && pcs[0].sentTo) return '<div><span class="dk">Sent</span> ' + esc(dayRange(pcs.map(p => p.sentAt))) + '</div>';
   const made = pcs.filter(p => p.made), notMade = pcs.filter(p => !p.made);
   let html = made.length ? '<div><span class="dk">Made</span> ' + esc(dayRange(made.map(p => p.made))) + '</div>' : '';
@@ -476,9 +485,11 @@ function sentInfo(p) {
     (/transit|returning/i.test(p.nowSt) ? 'not received yet' : 'now with ' + esc(p.nowWho) + ' · ' + esc(p.nowSt) +
       (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : ''));
 }
+function soldInfo(p) { return 'sales month ' + esc(p.soldMonth || '–') + ' · marked sold ' + esc(fmtWhen(p.when)) + (p.by ? ' by ' + esc(p.by) : ''); }
 function pieceLine(p, S) {
   if (p.sentTo) return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<div class="when">' + sentInfo(p) + '</div>' +
     (p.flag ? '<div class="why">⚠ ' + esc(p.flag.split('\n').join(' · ')) + '</div>' : '') + '</div>';
+  if (p.status === 'Sold') return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<span class="when"> · ' + soldInfo(p) + '</span></div>';
   return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) +
     '<span class="when"> · ' + (p.made ? 'made ' + esc(fmtDay(p.made)) : 'not made yet') + ' · ordered ' + (esc(fmtDay(p.ordered)) || '–') +
     (p.orderNo ? ' (order ' + esc(p.orderNo) + ')' : '') +
@@ -489,15 +500,27 @@ function openStock(li, si, fromHistory, swap) {
   const L = STOCK.locations[li], S = L.statuses[si];
   $('stockSwitch').innerHTML = L.statuses.length < 2 ? '' : L.statuses.map((T, ti) => '<button class="' + (ti === si ? 'on' : (T.problem ? 'prob' : '')) +
     '" onclick="openStock(' + li + ',' + ti + ',false,true)">' + esc(T.label || T.status) + '<span>' + T.count + '</span></button>').join('');
+  // Sold list: filter by sales month
+  let items = S.items, extra = '';
+  if (S.status === 'Sold') {
+    const months = [...new Set(S.items.map(i => i.soldMonth).filter(String))].sort((a, b) => monthKey(b) - monthKey(a));
+    if (SOLD_M && months.indexOf(SOLD_M) < 0) SOLD_M = '';
+    if (SOLD_M) items = S.items.filter(i => i.soldMonth === SOLD_M);
+    extra = '<label>Sales month</label><select onchange="SOLD_M=this.value;openStock(' + li + ',' + si + ',true)"><option value="">All months (' + S.count + ')</option>' +
+      months.map(m => '<option' + (m === SOLD_M ? ' selected' : '') + '>' + esc(m) + '</option>').join('') + '</select>';
+  }
   // one row per design + colour, grouped by jewellery type, names A–Z
   const types = {};
-  S.items.forEach(i => {
+  items.forEach(i => {
     const t = types[i.type] = types[i.type] || {};
     const k = i.name + '|' + i.sku + '|' + i.colour;
     (t[k] = t[k] || { name: i.name, sku: i.sku, colour: i.colour, pcs: [] }).pcs.push(i);
   });
   const tnames = Object.keys(types).sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b));
-  let html = '<div class="dh"><div><b>' + esc(S.label || S.status) + '</b><small>' + esc(L.location) + '</small></div><b>' + S.count + ' pcs</b></div>';
+  let html = '<div class="dh"><div><b>' + esc(S.label || S.status) + '</b><small>' + esc(L.location) + '</small></div><b>' + items.length + ' pcs</b></div>' + extra;
+  const sk = S.status === 'In stock' ? sellKey(L.location) : '';
+  if (sk && SELL === li + ':' + si) { $('stockBody').innerHTML = html + sellHtml(L, S, sk); return showDetail(li, si, fromHistory, swap); }
+  if (sk) html += '<button class="primary" style="width:100%;margin-bottom:12px" onclick="SELL=\'' + li + ':' + si + '\';openStock(' + li + ',' + si + ',true)">Mark pieces as sold</button>';
   const fixKey = L.missedBox && ROLE !== 'admin' ? (ACTIONS.find(a => a.fix && a.fix !== '*') || {}).key : '';
   if (fixKey) html += '<div class="card">Another team received these pieces without your scan, or at a different place than you sent them. Check each one, then confirm it. ' +
     '<button class="primary" style="width:100%;margin-top:10px" onclick="lateScan(' + li + ',' + si + ')">Add all ' + S.count + ' to the scan list</button></div>';
@@ -513,6 +536,7 @@ function openStock(li, si, fromHistory, swap) {
       const pcs = r.pcs.slice().sort((a, b) => a.id < b.id ? -1 : 1), many = pcs.length > 1;
       const one = many ? '' : pcs[0].sentTo ? '<div class="when">' + esc(pcs[0].id) + ' · ' + sentInfo(pcs[0]) + '</div>' +
         (pcs[0].flag ? '<div class="why">⚠ ' + esc(pcs[0].flag.split('\n').join(' · ')) + '</div>' : '') :
+        pcs[0].status === 'Sold' ? '<div class="when">' + esc(pcs[0].id) + ' · ' + soldInfo(pcs[0]) + '</div>' :
         '<div class="when">' + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
         ((S.problem && pcs[0].reason) || pcs[0].flag ? '<div class="why">' + esc(S.problem && pcs[0].reason ? pcs[0].reason : '⚠ ' + pcs[0].flag) + '</div>' : '');
       html += '<tr class="r' + (many ? ' many' : '') + '"' + (many ? ' onclick="togglePcs(' + rid + ')"' : '') + '><td class="n">' + (n + 1) + '</td><td>' +
@@ -523,17 +547,63 @@ function openStock(li, si, fromHistory, swap) {
     all += tq;
   });
   html += '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td class="n">' + all + '</td></tr></table>' +
-    '<div class="hint">' + (L.sentBox ? 'Pieces your team sent and where they are now. ' : 'Made = date the factory QC passed. Pieces not finished yet show their order date. ') + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line with ▾ to see each piece.') + '</div>';
+    '<div class="hint">' + (L.sentBox ? 'Pieces your team sent and where they are now. ' : S.status === 'Sold' ? 'Sold pieces stay listed for 12 months. ' :
+      'Made = date the factory QC passed. Pieces not finished yet show their order date. ') + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line with ▾ to see each piece.') + '</div>';
   $('stockBody').innerHTML = html;
+  showDetail(li, si, fromHistory, swap);
+}
+function showDetail(li, si, fromHistory, swap) {
   $('stockList').classList.add('hidden'); $('stockDetail').classList.remove('hidden');
-  window.scrollTo(0, 0);
+  if (!fromHistory) window.scrollTo(0, 0);
   if (USE_HISTORY && !fromHistory) try { history[swap && history.state && history.state.stock ? 'replaceState' : 'pushState']({ stock: [li, si] }, ''); } catch (e) {}
+}
+// ----- Mark as sold (shop's monthly report): tick pieces in a place's current stock, choose the sales month, save -----
+let SELL = '', SOLD_M = '', STOCK_MSG = '';
+function monthKey(m) { const p = String(m).split(' '); return +p[1] * 12 + MON.indexOf(p[0]); }
+function sellKey(place) { const a = ACTIONS.find(x => x.fromDest && x.dest.indexOf(place) >= 0 && /SOLD/.test(x.key)); return a ? a.key : ''; }
+// sales month choices: this month and the 3 before; reports usually come early in the next month
+function monthChoices() {
+  const d = new Date(), out = [];
+  for (let k = 0; k < 4; k++) { const x = new Date(d.getFullYear(), d.getMonth() - k, 1); out.push(MON[x.getMonth()] + ' ' + x.getFullYear()); }
+  return { list: out, def: d.getDate() <= 20 ? out[1] : out[0] };
+}
+function sellHtml(L, S, key) {
+  const mc = monthChoices(), types = {};
+  S.items.forEach(i => (types[i.type] = types[i.type] || []).push(i));
+  let h = '<div class="card sell"><b>Mark as sold</b><div>Tick each piece the shop sold (check the sticker number when there are two of the same), choose the sales month, then save.</div>' +
+    '<label>Sales month</label><select id="soldMonth" onchange="sellCount()">' + mc.list.map(m => '<option' + (m === mc.def ? ' selected' : '') + '>' + m + '</option>').join('') + '</select>' +
+    '<label class="chk all"><input type="checkbox" onchange="sellAll(this.checked)"> Select all (' + S.count + ')</label>';
+  Object.keys(types).sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b)).forEach(t => {
+    h += '<div class="sgrp">' + esc(t) + '</div>';
+    types[t].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.colour.localeCompare(b.colour) || (a.id < b.id ? -1 : 1))
+      .forEach(i => h += '<label class="chk"><input type="checkbox" data-sell="' + esc(i.id) + '" onchange="sellCount()"><span><b>' + esc(i.name) + '</b> ' + chip(i.colour) +
+        '<br><span class="when">' + esc(i.id) + ' · ' + esc(i.sku) + (i.when ? ' · in shop since ' + esc(fmtWhen(i.when, true)) : '') + '</span></span></label>');
+  });
+  return h + '<div class="row" style="margin-top:12px"><button class="primary" id="sellBtn" onclick="saveSold(\'' + esc(L.location).replace(/'/g, "\\'") + '\',\'' + key + '\')" disabled>Save as sold</button>' +
+    '<button onclick="SELL=\'\';openStock(' + SELL.replace(':', ',') + ',true)">Cancel</button></div><div id="sellMsg"></div></div>';
+}
+function sellIds() { return [...document.querySelectorAll('input[data-sell]:checked')].map(x => x.dataset.sell); }
+function sellAll(on) { document.querySelectorAll('input[data-sell]').forEach(x => x.checked = on); sellCount(); }
+function sellCount() {
+  const n = sellIds().length, b = $('sellBtn'); if (!b) return;
+  b.disabled = !n; b.textContent = n ? 'Save ' + n + ' as sold – ' + $('soldMonth').value : 'Save as sold';
+}
+function saveSold(place, key) {
+  const ids = sellIds(), month = $('soldMonth').value;
+  if (!ids.length) return;
+  $('sellBtn').disabled = true; show($('sellMsg'), 'Saving ' + ids.length + '…', 'ok');
+  call('save', { data: { note: 'Shop sales report ' + month, soldMonth: month, rows: ids.map(id => ({ id: id, action: key, dest: place })) } }).then(r => {
+    if (r.blocked && r.blocked.length) { $('sellBtn').disabled = false; show($('sellMsg'), 'Nothing saved:\n' + r.blocked.map(b => b.id + ' – ' + b.why).join('\n'), 'err'); return; }
+    SELL = ''; STOCK_MSG = r.saved + ' piece(s) at ' + place + ' saved as sold (sales month ' + month + ').';
+    if (USE_HISTORY && history.state && history.state.stock) try { history.replaceState(null, ''); } catch (e) {}
+    loadPieces(); loadStock();
+  }).catch(e => { $('sellBtn').disabled = false; show($('sellMsg'), e.message, 'err'); });
 }
 function togglePcs(n) {
   const r = $('pcs' + n); if (!r) return;
   r.classList.toggle('hidden'); const c = $('car' + n); if (c) c.textContent = r.classList.contains('hidden') ? '▾' : '▴';
 }
-function closeStock() { $('stockDetail').classList.add('hidden'); $('stockList').classList.remove('hidden'); }
+function closeStock() { SELL = ''; $('stockDetail').classList.add('hidden'); $('stockList').classList.remove('hidden'); }
 function stockBack() {
   if (USE_HISTORY && history.state && history.state.stock) history.back(); else closeStock();
 }
