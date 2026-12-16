@@ -1293,6 +1293,7 @@ function renderDash() {
   const FACT = D.teams.factory.hub;
   const types = Array.from(new Set(D.pieces.map(p => p.type).concat(D.moves.map(m => m.type)))).filter(Boolean).sort();
   // ---- hero: greeting, scope, filters, jump links
+  const noSales = D.role === 'factory';   // the factory never sees sales (the server sends none either)
   const hr = +now.slice(11, 13), hello = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const sel = (k, opts) => '<select onchange="setDF(\'' + k + '\',this.value)">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (DF[k] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
   let h = '<div class="hero"><div class="hero-t"><div><span class="eyebrow">' + (D.admin ? 'All teams' : esc(D.roleName)) + '</span><h2>' + hello + ', ' + esc(D.name || NAME) + '</h2>' +
@@ -1303,7 +1304,7 @@ function renderDash() {
     (D.admin ? '<label>Team' + sel('team', [['', 'All teams']].concat(Object.keys(D.teams).map(t => [t, D.teams[t].name]))) + '</label>' : '') +
     '<label>Jewellery type' + sel('type', [['', 'All types']].concat(types.map(t => [t, t]))) + '</label></div></div>' +
     '<nav class="djump">' + [['top', 'Overview'], ['where', 'Where'], ['qc', 'QC fails'], ['skips', 'Missed scans'], ['sales', 'Sales'], ['speed', 'Speed'], ['act', 'Activity']]
-      .map(x => '<a href="#" onclick="document.getElementById(\'ds-' + x[0] + '\').scrollIntoView({behavior:\'smooth\'});return false">' + x[1] + '</a>').join('') + '</nav>';
+      .filter(x => x[0] !== 'sales' || !noSales).map(x => '<a href="#" onclick="document.getElementById(\'ds-' + x[0] + '\').scrollIntoView({behavior:\'smooth\'});return false">' + x[1] + '</a>').join('') + '</nav>';
 
   // ---- 1. headline numbers
   const notReady = P.filter(p => p.loc === FACT && (p.st === 'Order placed' || p.st === 'In production'));
@@ -1331,7 +1332,7 @@ function renderDash() {
     tile('In shops', inShops.length, Array.from(new Set(inShops.map(p => p.loc))).length + ' shops', '', 'shop') +
     tile('Sold', soldMonth.length, 'this month · ' + sold12.length + ' in 12 months', 'hl', 'tag') : '') +
     tile('Needs attention', flagged.length + problems.length, flagged.length + ' flagged · ' + problems.length + ' repair / returns / missing', flagged.length + problems.length ? 'wrn' : '', 'alert') +
-    tile('Stock value', '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), 'wholesale USD, unsold pieces', '', 'coin') + '</div>', 'chart');
+    tile('Stock value', '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), noSales ? 'wholesale USD, at the factory' : 'wholesale USD, unsold pieces', '', 'coin') + '</div>', 'chart');
 
   // ---- 2. where everything is
   const stage = p => p.st === 'Order placed' ? 'Order placed' : p.st === 'In production' ? 'In production' :
@@ -1402,7 +1403,7 @@ function renderDash() {
   const sold = M.filter(m => m.sold);
   const mk = m => m.month || (MON[+m.day.slice(5, 7) - 1] + ' ' + m.day.slice(0, 4));
   const months = topN(count(sold, mk), 99).sort((a, b) => monthKey(a.l) - monthKey(b.l));
-  h += sec('sales', 'Sales', sold.length + ' pieces sold in the period (shop reports by their sales month, direct sales by date).',
+  if (!noSales) h += sec('sales', 'Sales', sold.length + ' pieces sold in the period (shop reports by their sales month, direct sales by date).',
     '<div class="tiles">' + tile('Sold', sold.length, 'in the period', 'hl', 'tag') + tile('Shops & places', Object.keys(count(sold, 'to')).length, 'with a sale', '', 'shop') +
       tile('Top design', (topN(count(sold, m => m.name), 1)[0] || { l: '–' }).l, (topN(count(sold, m => m.name), 1)[0] || { v: 0 }).v + ' sold', 'txt', 'chart') + '</div>' +
     '<h4>By sales month</h4>' + cols(months.map(r => ({ l: r.l, v: r.v }))) +
