@@ -23,7 +23,8 @@
   header .logo { width:62px; height:62px; display:block; margin:0 auto 6px; }
   header .brand { font-family:var(--serif); font-size:14px; letter-spacing:4px; text-transform:uppercase; color:var(--ink); }
   header small { display:block; margin-top:4px; font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:var(--grey); }
-  main { padding:14px 16px 120px; max-width:560px; margin:0 auto; }
+  main { padding:14px 16px 120px; max-width:980px; margin:0 auto; }
+  #login, #stockView { max-width:620px; margin:0 auto; }
   .ttl { font-family:var(--serif); font-weight:400; font-size:19px; letter-spacing:3px; text-transform:uppercase; text-align:center; margin:22px 0 6px; color:var(--ink); }
   .ttl + p { text-align:center; color:var(--grey); font-size:13px; margin:0 0 8px; }
   label { display:block; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--grey); margin:18px 0 7px; font-weight:500; }
@@ -53,7 +54,7 @@
   .msg { margin-top:12px; padding:11px 13px; border-radius:2px; font-size:13px; white-space:pre-wrap; line-height:1.5; }
   .ok { background:#EEF5EE; color:var(--green); } .err { background:#FBECEA; color:var(--red); }
   .bar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:10px 16px; box-shadow:0 -4px 14px rgba(0,0,0,.05); }
-  .bar .inner { max-width:560px; margin:0 auto; display:flex; gap:10px; align-items:center; }
+  .bar .inner { max-width:980px; margin:0 auto; display:flex; gap:10px; align-items:center; }
   .count { font-family:var(--serif); color:var(--gold-d); min-width:92px; font-size:14px; }
   .hidden { display:none; }
   .req { color:var(--red); text-transform:none; letter-spacing:0; }
@@ -98,7 +99,6 @@
   table.cmb th.n, table.cmb td.n { width:auto; min-width:30px; }
   table.cmb td.nm { white-space:normal; min-width:96px; }
   table.cmb .z { color:#cfcfcf; }
-  #rmBad { font-size:10px; letter-spacing:.8px; padding:6px 9px; }
   .back { display:inline-block; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--grey); text-decoration:none; margin:4px 0 2px; }
   .seg { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .seg:empty { display:none; }
@@ -107,6 +107,66 @@
   .seg button.prob { color:var(--red); }
   .seg button.on { background:var(--gold); border-color:var(--gold); color:#fff; }
   .card > b:first-child { font-family:var(--serif); font-weight:400; letter-spacing:1px; text-transform:uppercase; font-size:12px; }
+  /* ---- scan screen: start scanning first, then the scanned-pieces table ---- */
+  #camBtn { margin-top:12px; }
+  .row.add { margin-top:12px; }
+  .row.add button { flex:0 0 84px; }
+  .sh { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:8px; margin:22px 0 4px; }
+  .sh h2 { margin:0; font-family:var(--serif); font-weight:400; font-size:15px; letter-spacing:2px; text-transform:uppercase; }
+  #setAllBox { display:flex; flex-wrap:wrap; gap:6px; flex:1 1 260px; justify-content:flex-end; }
+  #setAllBox select { flex:1 1 200px; max-width:340px; padding:9px 30px 9px 10px; font-size:13px; }
+  .empty { border:1px dashed #D9D2C4; padding:22px 14px; text-align:center; color:var(--grey); font-size:13px; margin-top:8px; }
+  table.scan { width:100%; border-collapse:collapse; margin-top:8px; font-size:13px; }
+  table.scan th { background:var(--gold); color:#fff; padding:8px 6px; text-align:left; font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; }
+  table.scan td { padding:9px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.scan td.n { font-family:var(--serif); color:var(--gold-d); text-align:center; width:34px; }
+  table.scan td.it b { font-weight:600; }
+  table.scan .sub { color:var(--grey); font-size:12px; margin-top:2px; line-height:1.4; }
+  table.scan td.ac { min-width:210px; }
+  table.scan td.ac select, table.scan td.ac input { padding:9px 30px 9px 10px; font-size:13px; margin-bottom:6px; }
+  table.scan td.ac input { padding-right:10px; }
+  table.scan td.x { width:40px; text-align:right; }
+  table.scan td.x button { padding:6px 9px; font-size:12px; border-color:#D9D2C4; color:var(--grey); letter-spacing:0; }
+  table.scan tr.bad td { background:#FDF3F2; }
+  table.scan tr.want td { background:#FFF7E8; }
+  table.scan .why { color:var(--red); font-size:12px; font-weight:600; margin-top:2px; }
+  .warn { color:#8A5A00; background:#FFF4DC; border-radius:2px; padding:5px 7px; font-size:12px; margin-top:4px; line-height:1.4; }
+  .skuM { display:none; }
+  .chip { display:inline-block; font-size:9.5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:2px 6px; border-radius:9px; vertical-align:1px; }
+  .chip.g { background:#F3E8CC; color:#8A6A2E; } .chip.s { background:#ECECEC; color:#666; }
+  .pill { display:inline-block; white-space:nowrap; font-size:11.5px; font-weight:600; padding:3px 8px; border-radius:10px; background:#F1EEE8; color:#5c5c5c; }
+  .pill.ok { background:#E8F3E9; color:var(--green); } .pill.go { background:#E7EFF8; color:#1F5C99; } .pill.bad { background:#FBECEA; color:var(--red); }
+  #rmBad { width:100%; margin-top:10px; border-color:var(--red); color:var(--red); }
+  /* phones: each scanned piece becomes a card */
+  @media (max-width:699px) {
+    table.scan thead { display:none; }
+    table.scan, table.scan tbody { display:block; }
+    table.scan tr { display:grid; grid-template-columns:30px 1fr 40px; border:1px solid var(--line); border-radius:2px; margin-top:10px; padding:8px 0 4px; background:#fff; }
+    table.scan td { border:0; padding:3px 8px; }
+    table.scan td.n { grid-column:1; grid-row:1 / span 5; padding-top:4px; width:auto; }
+    table.scan td.it { grid-column:2; grid-row:1; }
+    table.scan td.x { grid-column:3; grid-row:1; width:auto; }
+    table.scan td.sku { display:none; }
+    table.scan td.st2, table.scan td.ls, table.scan td.ac { grid-column:2 / 4; }
+    table.scan td.st2::before { content:'Status  '; } table.scan td.ls::before { content:'Last scan  '; }
+    table.scan td.st2::before, table.scan td.ls::before { font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--grey); }
+    table.scan td.st2 .sub, table.scan td.ls .sub { display:inline; margin-left:6px; }
+    table.scan td.ac { padding-top:6px; min-width:0; }
+    table.scan tr.bad td, table.scan tr.want td { background:none; }
+    table.scan tr.bad { background:#FDF3F2; border-color:#F2C6C1; } table.scan tr.want { background:#FFF7E8; border-color:#F0D9A8; }
+    .skuM { display:inline; }
+  }
+  /* ---- My stock page: # | Name | SKU | Made | Qty, tap a line to see each piece ---- */
+  table.stk td.md { white-space:nowrap; color:#5c5c5c; font-size:12px; }
+  table.stk tr.many { cursor:pointer; }
+  table.stk td.q { white-space:nowrap; font-weight:600; }
+  table.stk .car { color:var(--gold); margin-left:4px; font-size:11px; }
+  table.stk .when { font-size:11.5px; margin-top:2px; }
+  table.stk .why { font-size:12px; margin-top:2px; }
+  table.stk tr.pcs td { padding-top:0; }
+  .pc { padding:6px 0; border-bottom:1px dotted var(--line); font-size:12.5px; color:var(--ink); }
+  .pc:last-child { border-bottom:0; }
+  .loc.miss { border-color:#F0D9A8; } .loc.miss h3 { background:#FFF4DC; color:#8A5A00; }
 </style>
 </head>
 <body>
@@ -141,44 +201,30 @@
         <div id="stockBody"></div>
       </div>
     </div>
+
     <div id="scanView">
+      <button id="camBtn" class="primary big" onclick="toggleCamera()">Start scanning</button>
+      <div id="reader"></div>
+      <div class="row add">
+        <input id="manual" type="text" inputmode="text" placeholder="Type number: 31 or IND-000031" onkeydown="if(event.key==='Enter'){addManual();}">
+        <button onclick="addManual()">Add</button>
+      </div>
+      <div class="hint">Scan or type every piece, choose the step for each one in the table (or use <b>Set all</b>), then tap <b>Save</b> once. ·
+        <a href="#" onclick="$('photo').click();return false">Take a photo instead</a></div>
+      <input id="photo" type="file" accept="image/*" capture="environment" class="hidden" onchange="scanPhoto(this)">
 
-    <label>1. What are you doing?</label>
-    <select id="action" onchange="actionChanged()"></select>
-
-    <label id="destLabel">2. Pieces go to</label>
-    <div id="destFixed" class="fixed hidden"></div>
-    <select id="dest" class="hidden"></select>
-
-    <div id="reasonBox" class="hidden">
-      <label>Reason <span id="reasonReq" class="req">(required)</span></label>
-      <select id="reason"></select>
-      <label>Details (optional)</label>
-      <input id="detail" type="text" placeholder="e.g. stone loose on left side">
-    </div>
-
-    <label>3. Scan stickers</label>
-    <button id="camBtn" class="primary big" onclick="toggleCamera()">Start scanning</button>
-    <div id="reader"></div>
-    <div class="card" style="font-size:13px">Point the camera at one sticker at a time, about 10 cm away. Each new piece beeps and is added below. Scan all pieces, then tap <b>Save</b> once.</div>
-    <label>Or type a number / use a Bluetooth scanner</label>
-    <div class="row">
-      <input id="manual" type="text" placeholder="IND-000031 or 31" onkeydown="if(event.key==='Enter'){addManual();}">
-      <button style="flex:0 0 80px" onclick="addManual()">Add</button>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button onclick="document.getElementById('photo').click()">Take photo instead</button>
-    </div>
-    <input id="photo" type="file" accept="image/*" capture="environment" class="hidden" onchange="scanPhoto(this)">
-
-    <div class="card">
-      <b>Scanned pieces</b>
-      <button id="rmBad" class="hidden" style="float:right;padding:4px 10px;font-size:13px;border-color:var(--red);color:var(--red)" onclick="removeBlocked()">Remove red pieces</button>
-      <ul id="list"></ul>
-    </div>
-    <label>Note (optional)</label>
-    <input id="note" type="text" placeholder="e.g. box 1 of 2, DHL 1234567890">
-    <div id="msg"></div>
+      <div class="sh">
+        <h2>Scanned pieces</h2>
+        <div id="setAllBox" class="hidden">
+          <select id="setAll" onchange="setAll(this.value)"></select>
+          <select id="setAllDest" class="hidden" onchange="setAllDest(this.value)"></select>
+        </div>
+      </div>
+      <div id="tbl"></div>
+      <button id="rmBad" class="hidden" onclick="removeBlocked()">Remove red pieces</button>
+      <label>Note for this save (optional)</label>
+      <input id="note" type="text" placeholder="e.g. box 1 of 2, DHL 1234567890">
+      <div id="msg"></div>
     </div>
   </section>
 </main>
@@ -192,7 +238,8 @@
 </div>
 
 <script>
-let PIN = '', NAME = '', LINK_ID = '', ACTIONS = [], scanner = null, camOn = false;
+let PIN = '', NAME = '', ROLE = '', LINK_ID = '', ACTIONS = [], AMAP = {}, MISSED_WORDS = ' did not scan';
+let scanner = null, camOn = false;
 const API = "https://script.google.com/macros/s/AKfycbxf4vNZ6ZL0qNaudZ2Pjogu1qY3UgPd2PoJp3Vx_5kaU-vnF5-pfcUykoaUPdTALZmG/exec";
 // Calls the INDAH Scan Apps Script (same sheet, same PINs)
 function call(fn, extra) {
@@ -200,14 +247,26 @@ function call(fn, extra) {
                       body: JSON.stringify(Object.assign({ fn: fn, pin: PIN }, extra || {})) })
     .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error); return j.result; });
 }
-const items = new Map();   // id -> info
+const items = new Map();   // id -> piece + chosen step
 
 function store(k, v) { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function show(el, text, cls) { el.innerHTML = text ? '<div class="msg ' + cls + '">' + esc(text) + '</div>' : ''; }
-function opts(list, blank) { return (blank ? '<option value="">' + blank + '</option>' : '') + list.map(x => '<option>' + esc(x) + '</option>').join(''); }
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// "2026-12-11 12:38" -> "11 Dec 12:38" (year added when not this year); other formats are shown as they are
+function fmtWhen(s, noTime) {
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}:\d{2}))?/);
+  if (!m) return String(s || '');
+  const y = +m[1] !== new Date().getFullYear() ? ' ' + m[1].slice(2) : '';
+  return +m[3] + ' ' + MON[+m[2] - 1] + y + (m[4] && !noTime ? ' ' + m[4] : '');
+}
+function chip(colour) { const s = /silver/i.test(colour); return '<span class="chip ' + (s ? 's' : 'g') + '">' + (s ? 'Silver' : 'Gold') + '</span>'; }
+function pill(st) {
+  const k = /in stock/i.test(st) ? 'ok' : /transit|shipped/i.test(st) ? 'go' : /return|repair|missing|hold|needs/i.test(st) ? 'bad' : '';
+  return '<span class="pill ' + k + '">' + esc(st || '–') + '</span>';
+}
 
 function beep(ok) {
   try {
@@ -223,25 +282,24 @@ function signIn() {
   if (!PIN) { show($('loginMsg'), 'Enter your PIN.', 'err'); return; }
   show($('loginMsg'), 'Checking…', 'ok');
   call('setup').then(setup => {
-    NAME = setup.name; store('indah_pin', PIN); loadPieces();
-    ACTIONS = setup.actions; TEAMS_LIST = setup.teams || [];
-    $('action').innerHTML = actionOptions(ACTIONS);
-    const la = load('indah_action');
-    if (la && ACTIONS.some(a => a.key === la)) $('action').value = la;
-    actionChanged(true);
+    NAME = setup.name; ROLE = setup.role; store('indah_pin', PIN);
+    ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS;
+    AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
     $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
     show($('loginMsg'), '', '');
-    let pend = []; try { pend = JSON.parse(load('indah_pending') || '[]'); } catch (e) {}
-    pend.forEach(id => { if (!items.has(id)) addId(id, true); });
+    let pend = []; try { pend = JSON.parse(load('indah_pending2') || '[]'); } catch (e) {}
+    pend.forEach(p => { if (p && p.id && !items.has(p.id)) addId(p.id, { quiet: true, preset: p }); });
+    loadPieces();
     if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
     LINK_ID = '';
+    render();
   }).catch(e => show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'));
 }
 function signOut() { store('indah_pin'); location.href = location.pathname; }
 
 // Live camera: keeps scanning until stopped
-function onScan(text) { addId(text, false, true); }
+function onScan(text) { addId(text, { fromCam: true }); }
 function toggleCamera() {
   if (camOn) { scanner.stop().then(() => { camOn = false; $('camBtn').textContent = 'Start scanning'; }).catch(() => {}); return; }
   scanner = scanner || new Html5Qrcode('reader', { formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE],
@@ -271,15 +329,6 @@ function loadStock() {
 // ----- My stock: one line per stock type at each place; tap opens it as its own page -----
 let STOCK = null, TEAMS_LIST = [], STOCK_VIEW = 'all', COMBO_ST = 'In stock';
 const USE_HISTORY = !(window.google && google.script);      // the Google page runs in a frame: use the Back button only
-// Admin sees the steps grouped by team
-function actionOptions(list) {
-  let html = '', grp = null;
-  list.forEach(a => {
-    if (a.group !== grp) { if (grp) html += '</optgroup>'; grp = a.group; if (grp) html += '<optgroup label="' + esc(grp) + '">'; }
-    html += '<option value="' + a.key + '">' + esc(a.label) + '</option>';
-  });
-  return html + (grp ? '</optgroup>' : '');
-}
 function stockPicker() {
   const o = [['all', 'All places']].concat(TEAMS_LIST.map(t => [t.key, t.name]),
     [['other', 'Other (POC, online customers, missing)'], ['combined', 'Combined table – all inventories']]);
@@ -291,7 +340,7 @@ function stockPicker() {
 function combinedHtml(d) {
   const cols = TEAMS_LIST.map(t => [t.key, t.col || t.name]);
   const rows = {}; let other = 0;
-  d.locations.forEach(L => L.statuses.forEach(S => {
+  d.locations.forEach(L => { if (L.missedBox) return; L.statuses.forEach(S => {
     if (COMBO_ST === 'all' ? false : S.status !== COMBO_ST) return;
     S.items.forEach(i => {
       const k = i.type + '|' + i.name + '|' + i.sku + '|' + i.colour;
@@ -299,9 +348,9 @@ function combinedHtml(d) {
       const col = L.team || 'other'; if (!L.team) other++;
       r.c[col] = (r.c[col] || 0) + 1; r.t++;
     });
-  }));
+  }); });
   if (other) cols.push(['other', 'Other']);
-  const st = [['In stock', 'Current stock'], ['In transit', 'In transit'], ['Ordered (in production)', 'Ordered (in production)'], ['all', 'Everything not sold']];
+  const st = [['In stock', 'Current stock'], ['In transit', 'In transit'], ['In production', 'In production'], ['Order placed', 'Order placed'], ['all', 'Everything not sold']];
   let html = '<label>Stock type</label><select onchange="COMBO_ST=this.value;renderStock(STOCK)">' +
     st.map(x => '<option value="' + esc(x[0]) + '"' + (x[0] === COMBO_ST ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select>';
   const list = Object.values(rows);
@@ -341,52 +390,74 @@ function renderStock(d) {
   const admin = d.role === 'admin';
   const head = admin ? stockPicker() : '';
   if (admin && STOCK_VIEW === 'combined') { $('stock').innerHTML = head + combinedHtml(d); return; }
-  const shown = d.locations.map((L, li) => [L, li]).filter(x => !admin || STOCK_VIEW === 'all' ||
+  const shown = d.locations.map((L, li) => [L, li]).filter(x => !admin || STOCK_VIEW === 'all' || x[0].missedBox ||
     (STOCK_VIEW === 'other' ? !x[0].team : x[0].team === STOCK_VIEW));
   if (!shown.length) { $('stock').innerHTML = head + '<div class="msg ok">No stock here yet.</div>'; return; }
-  $('stock').innerHTML = head + shown.map(([L, li]) => '<div class="loc"><h3><span>' + esc(L.location) + '</span><span>' + L.total + ' pcs</span></h3>' +
+  $('stock').innerHTML = head + shown.map(([L, li]) => '<div class="loc' + (L.missedBox ? ' miss' : '') + '"><h3><span>' + esc(L.location) +
+    '</span><span>' + L.total + ' pcs</span></h3>' +
     L.statuses.map((S, si) => '<button class="tile' + (S.problem ? ' prob' : '') + '" onclick="openStock(' + li + ',' + si + ')"><span>' +
       esc(S.label || S.status) + '</span><span><b>' + S.count + '</b><span class="arr">›</span></span></button>').join('') + '</div>').join('');
+}
+// Made dates of a group of pieces: "11 Dec", "11–14 Dec" or "28 Nov – 3 Dec"
+function madeRange(pcs) {
+  const d = [...new Set(pcs.map(p => p.made).filter(x => /^\d{4}-\d{2}-\d{2}/.test(x)).map(x => x.slice(0, 10)))].sort();
+  if (!d.length) return '–';
+  if (d.length === 1) return fmtWhen(d[0], true);
+  const a = d[0], b = d[d.length - 1];
+  return a.slice(0, 7) === b.slice(0, 7) ? (+a.slice(8)) + '–' + fmtWhen(b, true) : fmtWhen(a, true) + ' – ' + fmtWhen(b, true);
+}
+function pieceLine(p, S) {
+  return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) +
+    '<span class="when"> · made ' + (p.made ? esc(fmtWhen(p.made, true)) : '–') +
+    (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : '') + '</span>' +
+    ((S.problem && p.reason) || p.flag ? '<div class="why">' + esc(S.problem && p.reason ? p.reason : '⚠ ' + p.flag) + '</div>' : '') + '</div>';
 }
 function openStock(li, si, fromHistory, swap) {
   const L = STOCK.locations[li], S = L.statuses[si];
   $('stockSwitch').innerHTML = L.statuses.length < 2 ? '' : L.statuses.map((T, ti) => '<button class="' + (ti === si ? 'on' : (T.problem ? 'prob' : '')) +
     '" onclick="openStock(' + li + ',' + ti + ',false,true)">' + esc(T.label || T.status) + '<span>' + T.count + '</span></button>').join('');
+  // one row per design + colour, grouped by jewellery type, names A–Z
   const types = {};
   S.items.forEach(i => {
     const t = types[i.type] = types[i.type] || {};
-    const k = i.name + '|' + i.sku;
-    const r = t[k] = t[k] || { name: i.name, sku: i.sku, g: 0, s: 0, pcs: [] };
-    if (/silver/i.test(i.colour)) r.s++; else r.g++;
-    r.pcs.push(i);
+    const k = i.name + '|' + i.sku + '|' + i.colour;
+    (t[k] = t[k] || { name: i.name, sku: i.sku, colour: i.colour, pcs: [] }).pcs.push(i);
   });
   const tnames = Object.keys(types).sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b));
-  let html = '<div class="dh"><div><b>' + esc(S.label || S.status) + '</b><small>' + esc(L.location) + '</small></div><b>' + S.count + ' pcs</b></div>' +
-    '<table class="st"><tr><th class="n">#</th><th>Name</th><th>Code</th><th class="n">Gold</th><th class="n">Silver</th></tr>';
-  let G = 0, SV = 0, rid = 0;
+  let html = '<div class="dh"><div><b>' + esc(S.label || S.status) + '</b><small>' + esc(L.location) + '</small></div><b>' + S.count + ' pcs</b></div>';
+  const fixKey = L.missedBox && ROLE !== 'admin' ? (ACTIONS.find(a => a.fix && a.fix !== '*') || {}).key : '';
+  if (fixKey) html += '<div class="card">Somebody received these pieces although your team did not scan them out. Check them, then confirm each one with a late scan. ' +
+    '<button class="primary" style="width:100%;margin-top:10px" onclick="lateScan(' + li + ',' + si + ')">Add all ' + S.count + ' to the scan list</button></div>';
+  html += '<table class="st stk"><tr><th class="n">#</th><th>Name</th><th>SKU</th><th>Made</th><th class="n">Qty</th></tr>';
+  let all = 0, rid = 0;
   tnames.forEach(t => {
-    const rows = Object.values(types[t]).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.sku.localeCompare(b.sku));
-    const tg = rows.reduce((x, r) => x + r.g, 0), ts = rows.reduce((x, r) => x + r.s, 0);
-    html += '<tr class="th"><td></td><td colspan="2">' + esc(t) + '</td><td class="n">' + tg + '</td><td class="n">' + ts + '</td></tr>';
+    const rows = Object.values(types[t]).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
+      a.sku.localeCompare(b.sku) || a.colour.localeCompare(b.colour));
+    const tq = rows.reduce((x, r) => x + r.pcs.length, 0);
+    html += '<tr class="th"><td></td><td colspan="3">' + esc(t) + '</td><td class="n">' + tq + '</td></tr>';
     rows.forEach((r, n) => {
       rid++;
-      const pcs = r.pcs.slice().sort((a, b) => a.id < b.id ? -1 : 1).map(p => esc(p.id) + ' ' + esc(p.colour) +
-        (S.problem && p.reason ? ' – <span class="why">' + esc(p.reason) + '</span>' : '') +
-        (S.problem && p.when ? ' <span class="when">· ' + esc(p.when) + '</span>' : '')).join('<br>');
-      html += '<tr class="r" onclick="togglePcs(' + rid + ')"><td class="n">' + (n + 1) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.sku) +
-        '</td><td class="n">' + (r.g || '–') + '</td><td class="n">' + (r.s || '–') + '</td></tr>' +
-        '<tr id="pcs' + rid + '" class="pcs' + (S.problem ? '' : ' hidden') + '"><td></td><td colspan="4">' + pcs + '</td></tr>';
+      const pcs = r.pcs.slice().sort((a, b) => a.id < b.id ? -1 : 1), many = pcs.length > 1;
+      const one = many ? '' : '<div class="when">' + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
+        ((S.problem && pcs[0].reason) || pcs[0].flag ? '<div class="why">' + esc(S.problem && pcs[0].reason ? pcs[0].reason : '⚠ ' + pcs[0].flag) + '</div>' : '');
+      html += '<tr class="r' + (many ? ' many' : '') + '"' + (many ? ' onclick="togglePcs(' + rid + ')"' : '') + '><td class="n">' + (n + 1) + '</td><td>' +
+        esc(r.name) + ' ' + chip(r.colour) + one + '</td><td>' + esc(r.sku) + '</td><td class="md">' + esc(madeRange(pcs)) + '</td><td class="n q">' +
+        pcs.length + (many ? '<span class="car" id="car' + rid + '">' + (S.problem ? '▴' : '▾') + '</span>' : '') + '</td></tr>';
+      if (many) html += '<tr id="pcs' + rid + '" class="pcs' + (S.problem ? '' : ' hidden') + '"><td></td><td colspan="4">' + pcs.map(p => pieceLine(p, S)).join('') + '</td></tr>';
     });
-    G += tg; SV += ts;
+    all += tq;
   });
-  html += '<tr class="tot"><td></td><td colspan="2">TOTAL</td><td class="n">' + G + '</td><td class="n">' + SV + '</td></tr></table>' +
-    '<div class="hint">' + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line to see its piece numbers.') + '</div>';
+  html += '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td class="n">' + all + '</td></tr></table>' +
+    '<div class="hint">Made = date the factory QC passed. ' + (S.problem ? 'Each piece is listed with its reason.' : 'Tap a line with ▾ to see each piece.') + '</div>';
   $('stockBody').innerHTML = html;
   $('stockList').classList.add('hidden'); $('stockDetail').classList.remove('hidden');
   window.scrollTo(0, 0);
   if (USE_HISTORY && !fromHistory) try { history[swap && history.state && history.state.stock ? 'replaceState' : 'pushState']({ stock: [li, si] }, ''); } catch (e) {}
 }
-function togglePcs(n) { const r = $('pcs' + n); if (r) r.classList.toggle('hidden'); }
+function togglePcs(n) {
+  const r = $('pcs' + n); if (!r) return;
+  r.classList.toggle('hidden'); const c = $('car' + n); if (c) c.textContent = r.classList.contains('hidden') ? '▾' : '▴';
+}
 function closeStock() { $('stockDetail').classList.add('hidden'); $('stockList').classList.remove('hidden'); }
 function stockBack() {
   if (USE_HISTORY && history.state && history.state.stock) history.back(); else closeStock();
@@ -394,29 +465,16 @@ function stockBack() {
 window.addEventListener('popstate', e => {
   if (e.state && e.state.stock && STOCK) openStock(e.state.stock[0], e.state.stock[1], true); else closeStock();
 });
-
-function current() { return ACTIONS.find(a => a.key === $('action').value) || ACTIONS[0]; }
-
-function actionChanged(restoring) {
-  const a = current(); if (!a) return;
-  store('indah_action', a.key);
-  if (a.dest.length) {
-    $('destFixed').classList.add('hidden'); $('dest').classList.remove('hidden');
-    $('dest').innerHTML = opts(a.dest, '— choose —');
-    const ld = load('indah_dest_' + a.key); if (ld && a.dest.indexOf(ld) >= 0) $('dest').value = ld;
-  } else {
-    $('dest').classList.add('hidden'); $('destFixed').classList.remove('hidden');
-    $('destFixed').textContent = a.to;
-  }
-  if (a.reasons.length) {
-    $('reasonBox').classList.remove('hidden');
-    $('reason').innerHTML = opts(a.reasons, a.reasonRequired ? '— choose a reason —' : '— no reason —');
-    $('reasonReq').classList.toggle('hidden', !a.reasonRequired);
-  } else { $('reasonBox').classList.add('hidden'); $('reason').innerHTML = ''; }
-  if (!restoring) { show($('msg'), '', ''); recheck(); }
+// Missed scans box: put every piece in the scan list with the late-scan step chosen
+function lateScan(li, si) {
+  const S = STOCK.locations[li].statuses[si], key = (ACTIONS.find(a => a.fix && a.fix !== '*') || {}).key;
+  if (USE_HISTORY && history.state && history.state.stock) try { history.replaceState(null, ''); } catch (e) {}
+  tab('scan');
+  S.items.forEach(i => { if (!items.has(i.id)) addId(i.id, { quiet: true, preset: { choice: key } }); else { items.get(i.id).choice = key; } });
+  render(); show($('msg'), S.items.length + ' piece(s) added with "Late scan". Check them and tap Save.', 'ok');
 }
-document.addEventListener('change', e => { if (e.target.id === 'dest') { store('indah_dest_' + $('action').value, e.target.value); recheck(); } });
 
+// ----- Scanning -----
 function normId(s) {
   s = String(s || '').trim();
   const q = s.match(/[?&]id=([^&#\s]+)/i);   // a scanned link: ...exec?id=IND-000031
@@ -425,73 +483,197 @@ function normId(s) {
   const m = s.match(/^(?:IND-?\s*)?(\d{1,6})$/);
   return m ? 'IND-' + ('000000' + m[1]).slice(-6) : s;
 }
-
-function addId(raw, quiet, fromCam) {
+let SEQ = 0;
+function addId(raw, o) {
+  o = o || {};
   const id = normId(raw);
   if (!id) return;
-  if (items.has(id)) { if (!fromCam) { beep(false); show($('msg'), id + ' is already in the list.', 'err'); } return; }
-  items.set(id, { id: id, loading: true });
+  if (items.has(id)) { if (!o.fromCam && !o.quiet) { beep(false); show($('msg'), id + ' is already in the list.', 'err'); } return; }
+  items.set(id, { id: id, loading: true, seq: ++SEQ, preset: o.preset || null });
   render();
-  lookupOne(id, quiet);
+  lookupOne(id, o.quiet);
 }
 function lookupOne(id, quiet) {
   const c = CACHE.get(id);
-  if (c) { gotInfo(id, localInfo(c), quiet); return; }
-  call('lookup', { id: id, action: $('action').value, dest: curDest() }).then(info => gotInfo(id, info, quiet))
-    .catch(e => { items.set(id, { id: id, found: false, error: e.message }); beep(false); render(); });
+  if (c) { gotInfo(id, Object.assign({}, c, { opts: optionsFor(c) }), quiet); return; }
+  if (!CACHE_READY) return;                          // checked again when this team's pieces have loaded
+  call('lookup', { id: id }).then(info => gotInfo(id, info, quiet))
+    .catch(e => { const i = items.get(id); if (i) Object.assign(i, { loading: false, found: false, error: e.message }); beep(false); render(); });
 }
 
 // Pieces this team may see, loaded at sign-in and after each save: scans are checked here without waiting for the internet
-const CACHE = new Map();
+const CACHE = new Map(); let CACHE_READY = false;
 function loadPieces() {
-  call('pieces').then(fillCache).catch(() => {});
+  call('pieces').then(fillCache).catch(() => { CACHE_READY = true; recheck(); });
 }
 function fillCache(d) {
   CACHE.clear();
-  (d.pieces || []).forEach(p => CACHE.set(p[0], { id: p[0], found: true, sku: p[1], colour: p[2], design: p[3], location: p[4], status: p[5] }));
+  (d.pieces || []).forEach(p => CACHE.set(p[0], { id: p[0], found: true, sku: p[1], colour: p[2], design: p[3], location: p[4], status: p[5],
+    lastScan: p[6], lastBy: p[7], flag: p[8] || '', made: p[9] || '' }));
+  CACHE_READY = true;
   recheck();
 }
-// Same step-order check as the server (the server checks again when saving)
-function localInfo(c) {
-  const a = current(), info = Object.assign({}, c), to = a ? (a.to || curDest()) : '';
-  if (a && (a.from || a.fromDest)) {
-    let ok = true;
-    if (a.from) ok = a.from.some(x => x[0].indexOf(c.location) >= 0 && x[1].indexOf(c.status) >= 0);
-    if (a.fromDest) ok = c.location === to && a.fromDest.indexOf(c.status) >= 0;
-    if (!ok) info.blocked = 'Not allowed: now "' + c.status + '" at ' + c.location + ' – ' + a.need;
-  }
-  return info;
+// Same step-order rules as the server (the server checks again when saving)
+function hasFlag(flag, who) { return String(flag || '').split('\n').map(x => x.trim()).some(x => x && (who === '*' || x.indexOf(who + MISSED_WORDS) === 0)); }
+function checkA(a, P, to) {
+  if (a.fix) return hasFlag(P.flag, a.fix) ? { missed: '' } : null;
+  let ok = true;
+  if (a.from) ok = a.from.some(x => x[0].indexOf(P.loc) >= 0 && x[1].indexOf(P.st) >= 0);
+  if (a.fromDest) ok = P.loc === to && a.fromDest.indexOf(P.st) >= 0;
+  if (ok) return { missed: '' };
+  const m = (a.missed || []).find(x => x[0].indexOf(P.loc) >= 0 && x[1].indexOf(P.st) >= 0);
+  return m ? { missed: m[2] } : null;
 }
-function curDest() { const a = current(); return a && a.dest.length ? $('dest').value : (a ? a.to : ''); }
+function optionsFor(c) {
+  const P = { loc: c.location, st: c.status, flag: c.flag || '' }, out = [];
+  ACTIONS.forEach(a => {
+    if (a.fromDest && a.dest.indexOf(P.loc) < 0) return;
+    const r = checkA(a, P, a.fromDest ? P.loc : a.to);
+    if (r) out.push({ key: a.key, missed: r.missed });
+  });
+  return out;
+}
 function gotInfo(id, info, quiet) {
-  if (!items.has(id)) return;                       // removed while looking up
-  items.set(id, info);
-  const ok = info.found && !info.blocked;
+  const old = items.get(id);
+  if (!old) return;                                  // removed while looking up
+  const it = Object.assign({ id: id, seq: old.seq }, info, { loading: false,
+    choice: old.choice || '', dest: old.dest || '', reason: old.reason || '', detail: old.detail || '' });
+  const pre = old.preset;
+  if (pre) Object.assign(it, { choice: pre.choice || '', dest: pre.dest || '', reason: pre.reason || '', detail: pre.detail || '' });
+  const keys = (it.opts || []).map(o => o.key);
+  if (it.choice && keys.indexOf(it.choice) < 0) it.choice = '';
+  if (!it.choice) {
+    const last = load('indah_last');
+    if (last && keys.indexOf(last) >= 0) it.choice = last;
+    else if (keys.length === 1) it.choice = keys[0];
+  }
+  fillDefaults(it);
+  items.set(id, it);
+  const ok = it.found && keys.length > 0;
   if (!quiet) beep(ok);
   render();
-  if (!quiet) show($('msg'), !info.found ? id + ' is not in the Register. Check the sticker.' : info.blocked ? id + ': ' + info.blocked : '', ok ? '' : 'err');
+  if (!quiet) show($('msg'), !it.found ? id + ' is not in the Register. Check the sticker.' :
+    !keys.length ? id + ': no step is possible for this piece now (' + (it.status || '?') + (it.location ? ' at ' + it.location : '') + ').' : '', ok ? '' : 'err');
 }
-// The order rules depend on the step (and destination), so re-check the list when either changes
+// place list of a step for this piece (never the place where it already is)
+function destList(a, it) { return a.dest.filter(d => d !== it.location || a.count); }
+function fillDefaults(it) {
+  const a = AMAP[it.choice];
+  if (!a) return;
+  if (a.dest.length && !a.fromDest) {
+    const l = destList(a, it);
+    if (it.dest && l.indexOf(it.dest) < 0) it.dest = '';
+    if (!it.dest) {
+      const ld = load('indah_dest_' + a.key);
+      if (ld && l.indexOf(ld) >= 0) it.dest = ld;
+      else if ((a.count || a.key === 'A_MISSING') && l.indexOf(it.location) >= 0) it.dest = it.location;
+      else if (l.length === 1) it.dest = l[0];
+    }
+  }
+  if (it.reason && a.reasons.indexOf(it.reason) < 0) it.reason = '';
+}
+// The step rules depend on where each piece is, so re-check the list when the team's pieces reload
 function recheck() { [...items.keys()].forEach(id => lookupOne(id, true)); }
-function removeBlocked() { [...items.values()].filter(i => !i.loading && (!i.found || i.blocked)).forEach(i => items.delete(i.id)); render(); show($('msg'), '', ''); }
-
+function removeBlocked() { [...items.values()].filter(i => !i.loading && isBad(i)).forEach(i => items.delete(i.id)); render(); show($('msg'), '', ''); }
 function addManual() { const v = $('manual').value; $('manual').value = ''; addId(v); $('manual').focus(); }
+function isBad(i) { return !i.loading && (!i.found || !(i.opts || []).length || i.blocked); }
+function needsMore(i) {
+  const a = AMAP[i.choice];
+  if (!a) return 'Choose a step';
+  if (a.dest.length && !a.fromDest && !i.dest) return 'Choose where it goes';
+  if (a.reasonRequired && !i.reason) return 'Choose a reason';
+  return '';
+}
 
+function stepSelect(i) {
+  let html = '<select data-id="' + esc(i.id) + '" data-f="choice"><option value="">— choose step —</option>', grp = null;
+  (i.opts || []).forEach(o => {
+    const a = AMAP[o.key]; if (!a) return;
+    if (a.group && a.group !== grp) { if (grp) html += '</optgroup>'; grp = a.group; html += '<optgroup label="' + esc(grp) + '">'; }
+    const lab = a.fromDest ? a.label + ' at ' + (i.location || '') : a.label;
+    html += '<option value="' + a.key + '"' + (a.key === i.choice ? ' selected' : '') + '>' + esc(lab) + (o.missed ? ' ⚠' : '') + '</option>';
+  });
+  return html + (grp ? '</optgroup>' : '') + '</select>';
+}
+function rowHtml(i, n) {
+  if (i.loading) return '<tr><td class="n">' + n + '</td><td class="it" colspan="5"><b>' + esc(i.id) + '</b><div class="sub">looking up…</div></td>' +
+    '<td class="x"><button onclick="removeId(\'' + esc(i.id) + '\')" aria-label="Remove">✕</button></td></tr>';
+  if (!i.found) return '<tr class="bad"><td class="n">' + n + '</td><td class="it" colspan="5"><b>' + esc(i.id) + '</b><div class="why">' +
+    esc(i.error || 'Not in the Register – check the sticker') + '</div></td><td class="x"><button onclick="removeId(\'' + esc(i.id) + '\')" aria-label="Remove">✕</button></td></tr>';
+  const a = AMAP[i.choice], opt = (i.opts || []).find(o => o.key === i.choice), want = i.want && needsMore(i);
+  let ac = (i.opts || []).length ? stepSelect(i) : '<div class="why">No step possible for this piece now.</div>';
+  if (a && a.dest.length && !a.fromDest) ac += '<select data-id="' + esc(i.id) + '" data-f="dest"><option value="">— where to? —</option>' +
+    destList(a, i).map(d => '<option' + (d === i.dest ? ' selected' : '') + '>' + esc(d) + '</option>').join('') + '</select>';
+  if (a && a.reasons.length) ac += '<select data-id="' + esc(i.id) + '" data-f="reason"><option value="">' + (a.reasonRequired ? '— reason (required) —' : '— reason —') + '</option>' +
+    a.reasons.map(r => '<option' + (r === i.reason ? ' selected' : '') + '>' + esc(r) + '</option>').join('') + '</select>' +
+    '<input type="text" data-id="' + esc(i.id) + '" data-f="detail" value="' + esc(i.detail) + '" placeholder="Details (optional)">';
+  if (opt && opt.missed) ac += '<div class="warn">⚠ ' + esc(opt.missed) + ' did not scan this piece out. It will be flagged so ' + esc(opt.missed) + ' can confirm it later.</div>';
+  if (a && a.fix) ac += '<div class="sub">Confirms the missed scan. The piece stays where it is.</div>';
+  if (i.blocked) ac += '<div class="why">' + esc(i.blocked) + '</div>';
+  if (want) ac += '<div class="why">' + esc(want) + '</div>';
+  const flag = i.flag ? '<div class="warn">⚠ ' + esc(i.flag.split('\n').join(' · ')) + '</div>' : '';
+  return '<tr class="' + (isBad(i) ? 'bad' : want ? 'want' : '') + '"><td class="n">' + n + '</td>' +
+    '<td class="it"><b>' + esc(String(i.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(i.colour) +
+      '<div class="sub">' + esc(i.id) + '<span class="skuM"> · ' + esc(i.sku) + '</span></div></td>' +
+    '<td class="sku">' + esc(i.sku) + '</td>' +
+    '<td class="st2">' + pill(i.status) + '<div class="sub">' + esc(i.hidden ? 'not at your place' : (i.location || '')) + '</div>' + flag + '</td>' +
+    '<td class="ls">' + (i.lastScan ? esc(fmtWhen(i.lastScan)) + '<div class="sub">' + esc(i.lastBy || '') + '</div>' : '<span class="sub">never scanned</span>') + '</td>' +
+    '<td class="ac">' + ac + '</td>' +
+    '<td class="x"><button onclick="removeId(\'' + esc(i.id) + '\')" aria-label="Remove">✕</button></td></tr>';
+}
 function render() {
-  const arr = [...items.values()];
-  $('list').innerHTML = arr.slice().reverse().map(i => {
-    let sub = i.loading ? 'looking up…' : !i.found ? (i.error || 'Not in Register')
-      : esc(i.sku + ' ' + i.colour + ' · ' + i.design) + '<br>' +
-        (i.hidden ? 'not at your location' : 'now: ' + esc(i.location + ' (' + i.status + ')')) +
-        (i.blocked ? '<br><span class="why">' + esc(i.blocked) + '</span>' : '');
-    return '<li class="' + (i.loading || (i.found && !i.blocked) ? '' : 'bad') + '"><div><b>' + esc(i.id) + '</b><div class="sub">' + sub +
-      '</div></div><button onclick="removeId(\'' + esc(i.id) + '\')">✕</button></li>';
-  }).join('');
-  store('indah_pending', JSON.stringify(arr.map(i => i.id)));
+  const arr = [...items.values()].sort((a, b) => a.seq - b.seq);
+  $('tbl').innerHTML = arr.length ? '<table class="scan"><thead><tr><th class="n">#</th><th>Item</th><th>SKU</th><th>Current status</th><th>Last scan</th><th>Step</th><th></th></tr></thead><tbody>' +
+    arr.map((i, k) => rowHtml(i, k + 1)).reverse().join('') + '</tbody></table>' : '<div class="empty">No pieces yet. Tap <b>Start scanning</b> or type a number.</div>';
+  store('indah_pending2', JSON.stringify(arr.map(i => ({ id: i.id, choice: i.choice || '', dest: i.dest || '', reason: i.reason || '', detail: i.detail || '' }))));
   $('count').textContent = arr.length + (arr.length === 1 ? ' piece' : ' pieces');
   $('saveBtn').disabled = !arr.length;
-  $('rmBad').classList.toggle('hidden', !arr.some(i => !i.loading && (!i.found || i.blocked)));
+  $('rmBad').classList.toggle('hidden', !arr.some(isBad));
+  renderSetAll(arr);
 }
+// "Set all": every step that fits at least one piece; applied to each piece it fits
+function renderSetAll(arr) {
+  const keys = new Set(); arr.forEach(i => (i.opts || []).forEach(o => keys.add(o.key)));
+  const list = ACTIONS.filter(a => keys.has(a.key));
+  $('setAllBox').classList.toggle('hidden', arr.length < 2 || !list.length);
+  let html = '<option value="">Set all to…</option>', grp = null;
+  list.forEach(a => {
+    if (a.group && a.group !== grp) { if (grp) html += '</optgroup>'; grp = a.group; html += '<optgroup label="' + esc(grp) + '">'; }
+    html += '<option value="' + a.key + '">' + esc(a.label) + '</option>';
+  });
+  $('setAll').innerHTML = html + (grp ? '</optgroup>' : '');
+}
+let SETALL = '';
+function setAll(key) {
+  SETALL = key; const a = AMAP[key];
+  if (!a) return;
+  let n = 0;
+  items.forEach(i => { if ((i.opts || []).some(o => o.key === key)) { i.choice = key; i.want = false; fillDefaults(i); n++; } });
+  store('indah_last', key);
+  const dests = a.dest.length && !a.fromDest ? a.dest : [];
+  $('setAllDest').innerHTML = '<option value="">…and send all to</option>' + dests.map(d => '<option>' + esc(d) + '</option>').join('');
+  $('setAllDest').classList.toggle('hidden', !dests.length);
+  render(); $('setAll').value = '';
+  show($('msg'), 'Step set for ' + n + ' of ' + items.size + ' piece(s)' + (n < items.size ? ' (it does not fit the others).' : '.'), n < items.size ? 'err' : 'ok');
+}
+function setAllDest(d) {
+  if (!d) return;
+  items.forEach(i => { const a = AMAP[i.choice]; if (i.choice === SETALL && a && destList(a, i).indexOf(d) >= 0) i.dest = d; });
+  store('indah_dest_' + SETALL, d);
+  $('setAllDest').classList.add('hidden'); render();
+}
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.id, f = e.target.dataset && e.target.dataset.f;
+  if (!id || !f || !items.has(id)) return;
+  const i = items.get(id); i[f] = e.target.value; i.blocked = ''; i.want = false;
+  if (f === 'choice') { i.dest = ''; i.reason = ''; fillDefaults(i); if (i.choice) store('indah_last', i.choice); }
+  if (f === 'dest' && i.dest) store('indah_dest_' + i.choice, i.dest);
+  render();
+});
+document.addEventListener('input', e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (id && e.target.dataset.f === 'detail' && items.has(id)) { items.get(id).detail = e.target.value; }
+});
 function removeId(id) { items.delete(id); render(); }
 function clearList() { items.clear(); render(); show($('msg'), '', ''); }
 
@@ -516,7 +698,6 @@ async function decodePhoto(file) {
   }
   return [];
 }
-
 function scanPhoto(input) {
   const f = input.files && input.files[0]; input.value = '';
   if (!f) return;
@@ -529,33 +710,32 @@ function scanPhoto(input) {
 }
 
 function markBlocked(list) {
-  list.forEach(b => { const i = items.get(b.id); items.set(b.id, Object.assign({ id: b.id, found: true }, i || {}, { blocked: b.why, loading: false })); });
+  list.forEach(b => { const i = items.get(b.id); if (i) i.blocked = b.why; });
   render(); beep(false); $('saveBtn').disabled = false;
-  show($('msg'), 'Nothing saved. ' + list.length + ' piece(s) are out of order:\n' + list.map(b => b.id + ' – ' + b.why).join('\n'), 'err');
+  show($('msg'), 'Nothing saved. ' + list.length + ' piece(s) need attention:\n' + list.map(b => b.id + ' – ' + b.why).join('\n'), 'err');
 }
-
 function save() {
-  const a = current();
-  const dest = a.dest.length ? $('dest').value : a.to;
-  if (!dest) { show($('msg'), 'Choose where the pieces go first.', 'err'); return; }
-  const reason = a.reasons.length ? $('reason').value : '';
-  if (a.reasonRequired && !reason) { show($('msg'), 'Choose a reason first.', 'err'); return; }
-  const bad = [...items.values()].filter(i => !i.loading && (!i.found || i.blocked));
-  if (bad.length) { beep(false); show($('msg'), 'Nothing saved. ' + bad.length + ' piece(s) in red cannot go through this step. Tap "Remove red pieces" (or ✕) and save again.', 'err'); return; }
-  if ([...items.values()].some(i => i.loading)) { show($('msg'), 'Still checking pieces – wait a second and tap Save again.', 'err'); return; }
-  const hidden = [...items.values()].filter(i => i.hidden).length;
-  const ids = [...items.values()].filter(i => !i.loading).map(i => i.id);
-  $('saveBtn').disabled = true; show($('msg'), 'Saving ' + ids.length + '…', 'ok');
-  call('save', { data: { action: a.key, dest: dest, reason: reason, detail: $('detail').value.trim(),
-                         by: NAME, note: $('note').value, ids: ids } }).then(r => {
+  const arr = [...items.values()];
+  if (arr.some(i => i.loading)) { show($('msg'), 'Still checking pieces – wait a second and tap Save again.', 'err'); return; }
+  const bad = arr.filter(isBad);
+  if (bad.length) { beep(false); show($('msg'), 'Nothing saved. ' + bad.length + ' piece(s) in red cannot be saved. Tap "Remove red pieces" (or ✕) and save again.', 'err'); return; }
+  const open = arr.filter(i => needsMore(i));
+  if (open.length) { open.forEach(i => i.want = true); render(); beep(false);
+    show($('msg'), 'Choose the step' + (open.some(i => AMAP[i.choice]) ? ' / place / reason' : '') + ' for ' + open.length + ' piece(s) marked in orange.', 'err'); return; }
+  const rows = arr.map(i => {
+    const a = AMAP[i.choice];
+    return { id: i.id, action: i.choice, dest: a.fromDest ? i.location : (a.dest.length ? i.dest : ''), reason: i.reason || '', detail: (i.detail || '').trim() };
+  });
+  $('saveBtn').disabled = true; show($('msg'), 'Saving ' + rows.length + '…', 'ok');
+  call('save', { data: { note: $('note').value, rows: rows } }).then(r => {
     if (r.blocked && r.blocked.length) { markBlocked(r.blocked); return; }
-    let t = 'Saved ' + r.saved + ' piece(s) → ' + r.to + ' (' + r.status + ') at ' + r.when + '.';
-    if (hidden) t += '\n' + hidden + ' of them were not at your location before.';
-    if (r.unknown.length) t += '\nNot saved (unknown): ' + r.unknown.join(', ');
+    let t = 'Saved ' + r.saved + ' piece(s) at ' + r.when + ':\n' + (r.summary || []).map(s => '• ' + s.n + ' → ' + s.to + ' (' + s.status + ')').join('\n');
+    if (r.flagged) t += '\n' + r.flagged + ' piece(s) flagged: the sender did not scan them out.';
+    if (r.fixed) t += '\n' + r.fixed + ' missed scan(s) confirmed.';
     if (r.notScanned && r.notScanned.length) t += '\n\nExpected here but NOT scanned (' + r.notScanned.length + '):\n' + r.notScanned.join('\n');
-    items.clear(); render(); $('note').value = ''; $('detail').value = ''; loadPieces();
-    show($('msg'), t, r.unknown.length ? 'err' : 'ok');
-  }).catch(e => { $('saveBtn').disabled = false; show($('msg'), e.message, 'err'); });
+    items.clear(); render(); $('note').value = ''; loadPieces();
+    show($('msg'), t, 'ok');
+  }).catch(e => { $('saveBtn').disabled = false; show($('msg'), e.message === 'Failed to fetch' ? 'No internet connection – nothing saved. Try again.' : e.message, 'err'); });
 }
 
 // read ?id= from the link, then auto sign-in on this phone
