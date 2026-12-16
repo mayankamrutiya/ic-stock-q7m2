@@ -58,6 +58,7 @@
   #pinStep .big { width:100%; }
   #pinStep input { font-size:18px; letter-spacing:4px; text-align:center; padding:14px; }
   #pinStep input::placeholder { letter-spacing:0; font-size:14px; }
+  .kbd { display:block; text-align:right; font-size:11px; letter-spacing:1px; color:var(--gold-d); margin-top:8px; text-decoration:none; }
   @media (max-width:760px) {
     .split { grid-template-columns:1fr; box-shadow:none; }
     .intro { padding:22px 20px 18px; border-right:0; border-bottom:1px solid var(--line); }
@@ -279,7 +280,8 @@
           <a href="#" class="back" onclick="pickTeam('');return false">‹ Choose another team</a>
           <div class="chosen"><span class="ico" id="pickIco"></span><div><b id="pickName"></b><small id="pickSub"></small></div></div>
           <label for="pin">Password (PIN)</label>
-          <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter your PIN" onkeydown="if(event.key==='Enter'){signIn();}">
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Enter your PIN" onkeydown="if(event.key==='Enter'){signIn();}">
+          <a href="#" id="kbdLink" class="kbd" onclick="toggleKbd();return false">Use letter keyboard (ABC)</a>
           <button class="primary big" style="margin-top:14px" onclick="signIn()">Sign in</button>
         </div>
         <div id="loginMsg"></div>
@@ -434,7 +436,16 @@ function pickTeam(k) {
   const t = document.querySelector('.team[onclick*="\'' + k + '\'"] .ico');
   $('pickIco').innerHTML = t ? t.innerHTML : '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>';
   $('pickName').textContent = TEAM_NAME[k][0]; $('pickSub').textContent = TEAM_NAME[k][1];
-  $('pin').value = ''; setTimeout(() => $('pin').focus(), 50);
+  $('pin').value = ''; setKbd(k === 'admin' ? 'text' : 'numeric'); setTimeout(() => $('pin').focus(), 50);
+}
+// PIN keyboard: numbers by default, letters for Admin; the link switches (for PINs with letters)
+function setKbd(m) {
+  const p = $('pin'); p.inputMode = m; p.setAttribute('inputmode', m);
+  $('kbdLink').textContent = m === 'numeric' ? 'Use letter keyboard (ABC)' : 'Use number keyboard (123)';
+}
+function toggleKbd() {
+  const p = $('pin'); setKbd(p.getAttribute('inputmode') === 'numeric' ? 'text' : 'numeric');
+  p.blur(); p.focus();                               // the phone opens the new keyboard
 }
 function signIn() {
   PIN = $('pin').value.trim();
