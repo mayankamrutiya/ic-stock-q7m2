@@ -631,6 +631,8 @@ function sentInfo(p) {
       (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : ''));
 }
 function soldInfo(p) { return 'sales month ' + esc(p.soldMonth || '–') + ' · marked sold ' + esc(fmtWhen(p.when)) + (p.by ? ' by ' + esc(p.by) : ''); }
+// a new piece that failed factory QC stays "In production"; show its last QC reason
+function qcNote(p) { return p.status === 'In production' && p.reason ? '<div class="why">QC failed – back in production: ' + esc(p.reason) + '</div>' : ''; }
 function pieceLine(p, S) {
   if (p.sentTo) return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<div class="when">' + sentInfo(p) + '</div>' +
     (p.flag ? '<div class="why">⚠ ' + esc(p.flag.split('\n').join(' · ')) + '</div>' : '') + '</div>';
@@ -639,7 +641,7 @@ function pieceLine(p, S) {
     '<span class="when"> · ' + (p.made ? 'made ' + esc(fmtDay(p.made)) : 'not made yet') + ' · ordered ' + (esc(fmtDay(p.ordered)) || '–') +
     (p.orderNo ? ' (order ' + esc(p.orderNo) + ')' : '') +
     (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : '') + '</span>' +
-    ((S.problem && p.reason) || p.flag ? '<div class="why">' + esc(S.problem && p.reason ? p.reason : '⚠ ' + p.flag) + '</div>' : '') + '</div>';
+    ((S.problem && p.reason) || p.flag ? '<div class="why">' + esc(S.problem && p.reason ? p.reason : '⚠ ' + p.flag) + '</div>' : '') + qcNote(p) + '</div>';
 }
 function openStock(li, si, fromHistory, swap) {
   const L = STOCK.locations[li], S = L.statuses[si];
@@ -683,7 +685,7 @@ function openStock(li, si, fromHistory, swap) {
         (pcs[0].flag ? '<div class="why">⚠ ' + esc(pcs[0].flag.split('\n').join(' · ')) + '</div>' : '') :
         pcs[0].status === 'Sold' ? '<div class="when">' + esc(pcs[0].id) + ' · ' + soldInfo(pcs[0]) + '</div>' :
         '<div class="when">' + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
-        ((S.problem && pcs[0].reason) || pcs[0].flag ? '<div class="why">' + esc(S.problem && pcs[0].reason ? pcs[0].reason : '⚠ ' + pcs[0].flag) + '</div>' : '');
+        ((S.problem && pcs[0].reason) || pcs[0].flag ? '<div class="why">' + esc(S.problem && pcs[0].reason ? pcs[0].reason : '⚠ ' + pcs[0].flag) + '</div>' : '') + qcNote(pcs[0]);
       html += '<tr class="r' + (many ? ' many' : '') + '"' + (many ? ' onclick="togglePcs(' + rid + ')"' : '') + '><td class="n">' + (n + 1) + '</td><td>' +
         esc(r.name) + ' ' + chip(r.colour) + one + '</td><td>' + esc(r.sku) + '</td><td class="md">' + dateCell(pcs) + '</td><td class="n q">' +
         pcs.length + (many ? '<span class="car" id="car' + rid + '">' + (S.problem ? '▴' : '▾') + '</span>' : '') + '</td></tr>';
