@@ -116,6 +116,8 @@
     background-repeat:no-repeat; }
   /* sticker read: corners flash green (as the camera library did) */
   .cambox .frame.hit { --fc:rgb(90,193,56); outline:2px solid rgb(90,193,56); outline-offset:-2px; }
+  .cambox .frame.dup { --fc:var(--gold); outline:2px solid var(--gold); outline-offset:-2px; }
+  .cambox .frame.bad { --fc:#E5484D; outline:2px solid #E5484D; outline-offset:-2px; }
   .camhint { text-align:center; font-size:12px; color:var(--grey); margin-top:8px; }
   .big { width:100%; padding:16px; font-size:13px; letter-spacing:2.5px; }
   .signed { font-size:12px; color:var(--grey); text-align:center; margin-top:2px; }
@@ -389,13 +391,36 @@ function pill(st) {
   return '<span class="pill ' + k + '">' + esc(st || '–') + '</span>';
 }
 
-function beep(ok) {
+// Sounds: one audio player, switched on by the first tap (phones block sound until the user taps)
+//   ok   = bright two-note "ding"   (piece added)
+//   err  = low double buzz           (not an INDAH sticker, not in the Register, no step possible, nothing saved)
+//   dup  = two short soft blips      (already in the list)
+let AC = null;
+function audio() {
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { try { audio(); } catch (e) {} }, { passive: true }));
+function tone(a, t, f, d, type, vol) {
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = f; o.connect(g); g.connect(a.destination);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  g.gain.setValueAtTime(vol, t + d - 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.start(t); o.stop(t + d + 0.02);
+}
+function beep(kind) {
+  kind = kind === true ? 'ok' : kind === false ? 'err' : kind;
   try {
-    const a = new (window.AudioContext || window.webkitAudioContext)();
-    const o = a.createOscillator(); o.frequency.value = ok ? 880 : 220;
-    o.connect(a.destination); o.start(); setTimeout(() => { o.stop(); a.close(); }, ok ? 120 : 350);
+    const a = audio();
+    if (a) {
+      const t = a.currentTime + 0.01;
+      if (kind === 'ok') { tone(a, t, 1318.5, 0.09, 'triangle', 0.5); tone(a, t + 0.09, 1975.5, 0.16, 'triangle', 0.5); }
+      else if (kind === 'dup') { tone(a, t, 880, 0.07, 'sine', 0.35); tone(a, t + 0.12, 880, 0.07, 'sine', 0.35); }
+      else { tone(a, t, 196, 0.18, 'square', 0.22); tone(a, t + 0.24, 147, 0.26, 'square', 0.22); }
+    }
   } catch (e) {}
-  if (navigator.vibrate) navigator.vibrate(ok ? 60 : [80, 60, 80]);
+  if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 60 : kind === 'dup' ? [30, 60, 30] : [150, 80, 150]);
 }
 
 // Sign-in: choose a team, then the PIN. The PIN decides the person; it must belong to the chosen team.
@@ -436,11 +461,22 @@ function signIn() {
 function signOut() { store('indah_pin'); location.href = location.pathname; }
 
 // Live camera: keeps scanning until stopped
-let hitTimer = 0;
+// corners flash: green = INDAH sticker read, gold = already in the list, red = not an INDAH sticker
+let hitTimer = 0, lastCam = '', lastCamAt = 0;
+function flash(cls) {
+  const f = document.querySelector('#camBox .frame'); if (!f) return;
+  f.classList.remove('hit', 'dup', 'bad'); f.classList.add(cls);
+  clearTimeout(hitTimer); hitTimer = setTimeout(() => f.classList.remove(cls), 500);
+}
 function onScan(text) {
-  const f = document.querySelector('#camBox .frame');   // green flash = sticker read
-  if (f) { f.classList.add('hit'); clearTimeout(hitTimer); hitTimer = setTimeout(() => f.classList.remove('hit'), 500); }
-  addId(text, { fromCam: true });
+  const id = normId(text), now = Date.now(), good = /^IND-\d{6}$/.test(id);
+  const held = id === lastCam && now - lastCamAt < 2500;    // the camera reads the same sticker many times a second
+  lastCam = id; lastCamAt = now;
+  if (held) { flash(!good ? 'bad' : 'hit'); return; }     // same sticker still in front of the camera: no new sound
+  if (!good) { flash('bad'); beep('err'); show($('msg'), 'This QR code is not an INDAH sticker.', 'err'); return; }
+  if (items.has(id)) { flash('dup'); beep('dup'); show($('msg'), id + ' is already in the list.', 'ok'); return; }
+  flash('hit');
+  addId(id, { fromCam: true });                           // the ding (or buzz) plays once the piece is checked
 }
 function toggleCamera() {
   const box = on => { $('camBox').classList.toggle('hidden', !on); $('camHint').classList.toggle('hidden', !on); };
@@ -742,7 +778,7 @@ function addId(raw, o) {
   o = o || {};
   const id = normId(raw);
   if (!id) return;
-  if (items.has(id)) { if (!o.fromCam && !o.quiet) { beep(false); show($('msg'), id + ' is already in the list.', 'err'); } return; }
+  if (items.has(id)) { if (!o.fromCam && !o.quiet) { beep('dup'); show($('msg'), id + ' is already in the list.', 'err'); } return; }
   items.set(id, { id: id, loading: true, seq: ++SEQ, preset: o.preset || null });
   render();
   lookupOne(id, o.quiet);
