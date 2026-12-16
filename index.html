@@ -19,12 +19,57 @@
   * { box-sizing:border-box; }
   body { margin:0; font-family:var(--sans); color:var(--ink); background:#fff; font-size:15px; -webkit-font-smoothing:antialiased; }
   .topbar { background:var(--gold); color:#fff; text-align:center; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; padding:8px 10px; }
-  header { background:#fff; text-align:center; padding:14px 16px 12px; border-bottom:1px solid var(--line); }
-  header .logo { width:62px; height:62px; display:block; margin:0 auto 6px; }
-  header .brand { font-family:var(--serif); font-size:14px; letter-spacing:4px; text-transform:uppercase; color:var(--ink); }
+  header { background:#fff; text-align:center; padding:16px 16px 14px; border-bottom:1px solid var(--line); }
+  header .logo { width:92px; height:92px; display:block; margin:0 auto 8px; }
+  header .brand { font-family:var(--serif); font-size:16px; letter-spacing:5px; text-transform:uppercase; color:var(--ink); }
+  header .brand::after { content:''; display:block; width:36px; height:1px; background:var(--gold); margin:8px auto 0; }
   header small { display:block; margin-top:4px; font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:var(--grey); }
   main { padding:14px 16px 120px; max-width:980px; margin:0 auto; }
-  #login, #stockView { max-width:620px; margin:0 auto; }
+  #stockView { max-width:620px; margin:0 auto; }
+  /* Sign-in: short intro left, team choice + PIN right (stacked on phones) */
+  #login { max-width:940px; margin:6px auto 0; }
+  .split { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); background:#fff; box-shadow:0 10px 30px rgba(156,123,63,.08); }
+  .intro { background:var(--cream); padding:40px 38px; border-right:1px solid var(--line); position:relative; }
+  .intro::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); }
+  .eyebrow { font-size:10.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold-d); font-weight:600; }
+  .intro h2 { font-family:var(--serif); font-weight:400; font-size:27px; line-height:1.35; margin:14px 0 10px; color:var(--ink); }
+  .intro p { color:#5c5c5c; font-size:14px; line-height:1.6; margin:0 0 22px; }
+  .steps { list-style:none; padding:0; margin:0 0 26px; counter-reset:none; }
+  .steps li { display:flex; align-items:center; gap:12px; padding:9px 0; border:0; font-size:14px; justify-content:flex-start; color:var(--ink); }
+  .steps span { flex:0 0 28px; height:28px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center;
+          font-family:var(--serif); font-size:12px; color:var(--gold-d); background:#fff; }
+  .fine { font-size:12px; color:var(--grey); line-height:1.55; border-top:1px solid var(--line); padding-top:14px; }
+  .signin { padding:32px 34px 34px; }
+  .signin .ttl { margin-top:4px; }
+  .teams { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .team { display:flex; flex-direction:column; align-items:center; gap:4px; padding:20px 8px 16px; border:1px solid var(--line); background:#fff;
+          text-transform:none; letter-spacing:0; transition:border-color .15s, box-shadow .15s, transform .15s; }
+  .team:hover, .team:focus { border-color:var(--gold); box-shadow:0 6px 16px rgba(156,123,63,.12); transform:translateY(-1px); outline:none; }
+  .team b { font-family:var(--serif); font-weight:400; font-size:14px; letter-spacing:2px; text-transform:uppercase; margin-top:6px; }
+  .team small { font-size:11.5px; color:var(--grey); font-weight:400; }
+  .ico { width:44px; height:44px; border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center; flex:0 0 44px; }
+  .ico svg { width:22px; height:22px; fill:none; stroke:var(--gold-d); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+  .adminlink { display:block; text-align:center; margin-top:20px; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--grey); text-decoration:none; }
+  .adminlink:hover { color:var(--gold-d); }
+  .chosen { display:flex; align-items:center; gap:14px; padding:14px 16px; border:1px solid var(--gold); background:var(--cream); margin-top:16px; }
+  .chosen b { display:block; font-family:var(--serif); font-weight:400; font-size:15px; letter-spacing:2px; text-transform:uppercase; }
+  .chosen small { color:var(--grey); font-size:12px; }
+  .chosen .ico { background:#fff; }
+  #pinStep .big { width:100%; }
+  #pinStep input { font-size:18px; letter-spacing:4px; text-align:center; padding:14px; }
+  #pinStep input::placeholder { letter-spacing:0; font-size:14px; }
+  @media (max-width:760px) {
+    .split { grid-template-columns:1fr; box-shadow:none; }
+    .intro { padding:22px 20px 18px; border-right:0; border-bottom:1px solid var(--line); }
+    .intro::before { width:100%; height:3px; bottom:auto; }
+    .intro h2 { font-size:21px; margin:10px 0 6px; }
+    .intro p { display:none; }
+    .intro h2 { margin-bottom:12px; }
+    .steps { margin-bottom:12px; } .steps li { padding:5px 0; font-size:13px; } .steps span { flex-basis:24px; height:24px; font-size:11px; }
+    .fine { display:none; }
+    .signin { padding:20px 18px 24px; }
+    header .logo { width:76px; height:76px; }
+  }
   .ttl { font-family:var(--serif); font-weight:400; font-size:19px; letter-spacing:3px; text-transform:uppercase; text-align:center; margin:22px 0 6px; color:var(--ink); }
   .ttl + p { text-align:center; color:var(--grey); font-size:13px; margin:0 0 8px; }
   label { display:block; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--grey); margin:18px 0 7px; font-weight:500; }
@@ -193,12 +238,40 @@
 <main>
   <!-- Sign in -->
   <section id="login">
-    <h2 class="ttl">Sign in</h2>
-    <p>Use your personal PIN</p>
-    <label>Your personal PIN</label>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" onkeydown="if(event.key==='Enter'){signIn();}">
-    <div style="margin-top:14px"><button class="primary" style="width:100%" onclick="signIn()">Start</button></div>
-    <div id="loginMsg"></div>
+    <div class="split">
+      <div class="intro">
+        <div class="eyebrow">Piece-by-piece tracking</div>
+        <h2>Every piece,<br>from factory to shop.</h2>
+        <p>One sticker on each handmade piece. One scan at every step.</p>
+        <ol class="steps">
+          <li><span>1</span>Made &amp; checked at the factory</li>
+          <li><span>2</span>Sent to Bali, USA or Canada</li>
+          <li><span>3</span>Placed in shops, sold or returned</li>
+        </ol>
+        <div class="fine">Each team sees only its own stock. Every scan is saved with who and when.</div>
+      </div>
+      <div class="signin">
+        <div id="pickStep">
+          <h2 class="ttl">Sign in</h2>
+          <p>Choose your team</p>
+          <div class="teams">
+        <button class="team" onclick="pickTeam('factory')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/></svg></span><b>Factory</b><small>Java</small></button>
+        <button class="team" onclick="pickTeam('bali')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c-1-4-4-6-8-6 1 3 3 5 8 6zM12 11c1-4 4-6 8-6-1 3-3 5-8 6zM12 11c0-3 0-5 0-8"/><path d="M6 21h12"/></svg></span><b>Bali</b><small>Nyoman · Anne</small></button>
+        <button class="team" onclick="pickTeam('usa')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>USA</b><small>Coco · Miami</small></button>
+        <button class="team" onclick="pickTeam('canada')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 3.6 2.4-1-1 4.4 3-1.5-.6 2.5 3.1.9-3.5 3 .7 2.1-4.7-.9.4 4.9h-2.8l.4-4.9-4.7.9.7-2.1-3.5-3 3.1-.9-.6-2.5 3 1.5-1-4.4 2.4 1z"/></svg></span><b>Canada</b><small>Christa</small></button>
+          </div>
+          <a href="#" class="adminlink" onclick="pickTeam('admin');return false">Admin sign-in</a>
+        </div>
+        <div id="pinStep" class="hidden">
+          <a href="#" class="back" onclick="pickTeam('');return false">‹ Choose another team</a>
+          <div class="chosen"><span class="ico" id="pickIco"></span><div><b id="pickName"></b><small id="pickSub"></small></div></div>
+          <label for="pin">Password (PIN)</label>
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter your PIN" onkeydown="if(event.key==='Enter'){signIn();}">
+          <button class="primary big" style="margin-top:14px" onclick="signIn()">Sign in</button>
+        </div>
+        <div id="loginMsg"></div>
+      </div>
+    </div>
   </section>
 
   <!-- Scanner -->
@@ -313,11 +386,27 @@ function beep(ok) {
   if (navigator.vibrate) navigator.vibrate(ok ? 60 : [80, 60, 80]);
 }
 
+// Sign-in: choose a team, then the PIN. The PIN decides the person; it must belong to the chosen team.
+const TEAM_PICK = { factory: ['factory'], bali: ['nyoman', 'anne'], usa: ['usa'], canada: ['canada'], admin: ['admin'] };
+const TEAM_NAME = { factory: ['Factory', 'Java'], bali: ['Bali', 'Nyoman · Anne'], usa: ['USA', 'Coco · Miami'], canada: ['Canada', 'Christa'], admin: ['Admin', 'Full access'] };
+let PICK = '';
+function pickTeam(k) {
+  PICK = k; show($('loginMsg'), '', '');
+  $('pickStep').classList.toggle('hidden', !!k); $('pinStep').classList.toggle('hidden', !k);
+  if (!k) return;
+  const t = document.querySelector('.team[onclick*="\'' + k + '\'"] .ico');
+  $('pickIco').innerHTML = t ? t.innerHTML : '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>';
+  $('pickName').textContent = TEAM_NAME[k][0]; $('pickSub').textContent = TEAM_NAME[k][1];
+  $('pin').value = ''; setTimeout(() => $('pin').focus(), 50);
+}
 function signIn() {
   PIN = $('pin').value.trim();
   if (!PIN) { show($('loginMsg'), 'Enter your PIN.', 'err'); return; }
   show($('loginMsg'), 'Checking…', 'ok');
   call('setup').then(setup => {
+    if (PICK && TEAM_PICK[PICK].indexOf(setup.role) < 0) {
+      PIN = ''; show($('loginMsg'), 'This PIN is not for ' + TEAM_NAME[PICK][0] + '. Choose your own team, or check the PIN.', 'err'); return;
+    }
     NAME = setup.name; ROLE = setup.role; store('indah_pin', PIN);
     ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS; HUBWHO = setup.hubWho || {};
     AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
@@ -330,7 +419,7 @@ function signIn() {
     if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
     LINK_ID = '';
     render();
-  }).catch(e => show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'));
+  }).catch(e => { if (!PICK) pickTeam(''); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); });
 }
 function signOut() { store('indah_pin'); location.href = location.pathname; }
 
