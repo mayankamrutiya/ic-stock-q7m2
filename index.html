@@ -119,6 +119,115 @@
   .cambox .frame.hit { --fc:rgb(90,193,56); outline:2px solid rgb(90,193,56); outline-offset:-2px; }
   .cambox .frame.dup { --fc:var(--gold); outline:2px solid var(--gold); outline-offset:-2px; }
   .cambox .frame.bad { --fc:#E5484D; outline:2px solid #E5484D; outline-offset:-2px; }
+  /* Dashboard. Charts: single gold hue for amounts; Gold #B08A3E / Silver #3D74B8 pair (validated: CVD, contrast, normal vision) */
+  #dashView { max-width:1040px; margin:0 auto; }
+  .hero { margin-top:14px; padding:22px 22px 18px; color:#fff; border-radius:10px; position:relative; overflow:hidden;
+    background:radial-gradient(120% 140% at 100% 0%, #5A4520 0%, #2B2418 55%, #1E1A14 100%); box-shadow:0 12px 30px rgba(43,36,24,.18); }
+  .hero::after { content:''; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; border:1px solid rgba(200,168,104,.35); }
+  .hero::before { content:''; position:absolute; right:-10px; top:40px; width:120px; height:120px; border-radius:50%; border:1px solid rgba(200,168,104,.22); }
+  .hero-t { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; position:relative; z-index:1; }
+  .hero .eyebrow { font-size:10.5px; letter-spacing:2.5px; text-transform:uppercase; color:#E3C98E; font-weight:600; }
+  .hero h2 { font-family:var(--serif); font-weight:400; font-size:26px; margin:6px 0 4px; color:#fff; }
+  .hero p { margin:0; font-size:13px; color:rgba(255,255,255,.72); }
+  .hero .refresh { display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.28);
+    border-radius:20px; padding:8px 14px; font-size:10.5px; white-space:nowrap; }
+  .hero .refresh svg { width:15px; height:15px; fill:none; stroke:#E3C98E; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .demo { display:inline-block; margin-top:12px; background:rgba(227,201,142,.16); border:1px solid rgba(227,201,142,.45); color:#F2DDB0;
+    padding:5px 11px; font-size:11.5px; border-radius:20px; position:relative; z-index:1; }
+  .dfil { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; position:relative; z-index:1; }
+  .dfil label { margin:0; flex:1 1 170px; color:rgba(255,255,255,.65); font-size:10px; }
+  .dfil select { margin-top:5px; background-color:rgba(255,255,255,.96); border-color:transparent; border-radius:6px; padding:10px 32px 10px 12px; font-size:14px; }
+  .dsub { color:var(--grey); font-size:12.5px; line-height:1.5; margin:3px 0 0; }
+  .djump { display:flex; gap:6px; overflow-x:auto; padding:12px 0 8px; position:sticky; top:0; background:#fff; z-index:3; scrollbar-width:none; }
+  .djump::-webkit-scrollbar { display:none; }
+  .djump a { flex:0 0 auto; font-size:11px; letter-spacing:1.3px; text-transform:uppercase; text-decoration:none; color:var(--ink);
+    border:1px solid var(--line); padding:8px 13px; border-radius:20px; background:#fff; transition:all .15s; }
+  .djump a:hover { border-color:var(--gold); color:var(--gold-d); background:var(--cream); }
+  .dsec { background:#fff; border:1px solid var(--line); border-radius:10px; margin-top:16px; padding:18px 18px 20px; scroll-margin-top:60px;
+    box-shadow:0 2px 10px rgba(43,36,24,.04); }
+  .dhd { display:flex; gap:12px; align-items:center; margin-bottom:4px; text-align:left; }
+  .si { flex:0 0 38px; height:38px; border-radius:50%; background:var(--cream); border:1px solid #EFE4CC; display:flex; align-items:center; justify-content:center; }
+  .si svg, .ti svg { width:19px; height:19px; fill:none; stroke:var(--gold-d); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .dsec h3 { margin:0; font-family:var(--serif); font-weight:400; font-size:16px; letter-spacing:1.8px; text-transform:uppercase; }
+  .dsec h4 { margin:22px 0 10px; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase; color:var(--grey); font-weight:600;
+    display:flex; align-items:center; gap:10px; }
+  .dsec h4::after { content:''; flex:1; height:1px; background:var(--line); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(178px, 1fr)); gap:12px; margin-top:14px; flex:1; }
+  .dt { background:#fff; border:1px solid var(--line); border-top:3px solid #E9DDC3; border-radius:8px; padding:14px 14px 13px; display:flex; flex-direction:column;
+    gap:3px; min-width:0; position:relative; transition:transform .15s, box-shadow .15s; }
+  .dt:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(43,36,24,.08); }
+  .dt .ti { position:absolute; right:12px; top:12px; width:30px; height:30px; border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center; }
+  .dt .ti svg { width:16px; height:16px; }
+  .dt span { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--grey); padding-right:34px; }
+  .dt b { font-family:var(--serif); font-weight:400; font-size:30px; color:var(--ink); line-height:1.15; margin-top:4px; }
+  .dt.txt b { font-size:17px; line-height:1.35; margin-top:8px; }
+  .dt small { font-size:11.5px; color:#6b6b6b; line-height:1.45; }
+  .dt.hl { border-top-color:var(--gold); background:linear-gradient(180deg, #FFFCF5 0%, #fff 60%); }
+  .dt.wrn { border-top-color:#D9822B; background:linear-gradient(180deg, #FFF7EE 0%, #fff 60%); }
+  .dt.wrn .ti { background:#FDEBD8; } .dt.wrn .ti svg { stroke:#B5621A; }
+  .dt.ok { border-top-color:#5E9E6E; } .dt.ok .ti { background:#E7F2EA; } .dt.ok .ti svg { stroke:#2E7D32; }
+  .tiles.t3 { grid-template-columns:repeat(3, 1fr); }
+  .dt em, .dtab em { font-style:normal; color:#A4501B; font-weight:600; }
+  /* pipeline: one box per stage, left to right */
+  .flow { display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:8px; }
+  .fs { position:relative; border:1px solid var(--line); border-radius:8px; padding:12px 12px 16px; background:var(--cream); overflow:hidden; }
+  .fs b { display:block; font-family:var(--serif); font-weight:400; font-size:24px; }
+  .fs span { font-size:11px; color:#5c5c5c; line-height:1.3; display:block; }
+  .fs i { position:absolute; left:0; bottom:0; height:4px; background:#B08A3E; border-radius:0 4px 0 0; }
+  .fs.ok { background:#F1F7F2; } .fs.ok i { background:#5E9E6E; }
+  .fs.bad { background:#FFF5EC; } .fs.bad i { background:#D9822B; }
+  .qcrow { display:flex; gap:18px; align-items:center; margin-top:14px; }
+  .qcrow .tiles { margin-top:0; }
+  .ring { flex:0 0 132px; height:132px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(#B5621A calc(var(--p) * 1%), #F1EBDF 0); }
+  .ring > div { width:100px; height:100px; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring b { font-family:var(--serif); font-weight:400; font-size:26px; } .ring small { font-size:10px; letter-spacing:1.3px; text-transform:uppercase; color:var(--grey); }
+  .hb { display:flex; flex-direction:column; gap:9px; }
+  .hbr { display:grid; grid-template-columns:minmax(110px, 36%) 1fr 64px; align-items:center; gap:12px; font-size:13px; padding:2px 0; }
+  .hbl { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hbl small { display:block; color:var(--grey); font-size:11px; }
+  .hbt { height:12px; background:#F4F0E8; border-radius:6px; overflow:hidden; display:flex; gap:2px; }
+  .hbt i { display:block; height:100%; background:#B08A3E; border-radius:6px; min-width:3px; transition:width .5s ease; }
+  .hbt.gs i.g { background:#B08A3E; border-radius:6px 0 0 6px; } .hbt.gs i.s { background:#3D74B8; border-radius:0 6px 6px 0; }
+  .hbt.gs i[style^="width:0.0"] { display:none; }
+  .hbr b { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+  .hbr b small { display:block; font-weight:400; color:var(--grey); font-size:10.5px; }
+  .leg { display:flex; gap:8px; align-items:center; font-size:12px; color:var(--grey); margin-bottom:10px; }
+  .lg { width:10px; height:10px; border-radius:3px; display:inline-block; } .lg.g { background:#B08A3E; } .lg.s { background:#3D74B8; margin-left:6px; }
+  .cb { display:flex; align-items:flex-end; gap:4px; height:170px; padding-top:4px; }
+  .cbc { flex:1; display:flex; flex-direction:column; align-items:center; height:100%; min-width:0; }
+  .cbv { font-size:10.5px; color:var(--ink); height:15px; font-variant-numeric:tabular-nums; font-weight:600; }
+  .cbt { flex:1; width:100%; max-width:46px; display:flex; align-items:flex-end; border-bottom:1px solid #D9D2C4; }
+  .cbt i { display:block; width:100%; background:#B08A3E; border-radius:5px 5px 0 0; }
+  .cbc:hover .cbt i { background:#9C7B3F; }
+  .cbl { font-size:10px; color:var(--grey); height:26px; white-space:nowrap; padding-top:5px; }
+  .dtab { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+  .dtab table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  .dtab th { text-align:left; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--grey); font-weight:600; background:var(--cream);
+    padding:9px 11px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .dtab td { padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .dtab tr:nth-child(odd) td { background:#FDFBF7; }
+  .dtab tr:hover td { background:#F8F2E6; }
+  .dtab tr:last-child td { border-bottom:0; }
+  .dtab .chip { margin-left:4px; }
+  .dtab .pill { white-space:nowrap; }
+  .csvr { display:flex; justify-content:flex-end; margin:-36px 0 10px; }
+  .csv { padding:6px 12px; font-size:10.5px; border-color:#D9D2C4; color:var(--gold-d); border-radius:20px; background:#fff; }
+  .dtab td:first-child, .dtab td:nth-child(2) { white-space:nowrap; }
+  .dnone { color:var(--grey); font-size:13px; padding:10px 12px; background:var(--cream); border-radius:8px; }
+  @media (max-width:760px) {
+    .hero { padding:18px 16px 16px; border-radius:8px; } .hero h2 { font-size:21px; }
+    .hero .refresh { padding:7px 10px; } .hero .refresh { font-size:0; gap:0; } .hero .refresh svg { width:17px; height:17px; }
+    .dfil label { flex:1 1 140px; }
+    .tiles, .tiles.t3 { grid-template-columns:1fr 1fr; gap:8px; }
+    .dt { padding:12px 11px; } .dt b { font-size:24px; } .dt .ti { width:26px; height:26px; right:9px; top:9px; } .dt span { padding-right:28px; }
+    .hbr { grid-template-columns:minmax(90px, 40%) 1fr 54px; font-size:12px; gap:8px; }
+    .dsec { padding:14px 12px 16px; border-radius:8px; }
+    .qcrow { flex-direction:column; align-items:stretch; } .ring { align-self:center; }
+    .flow { grid-template-columns:repeat(3, 1fr); }
+    .tiles .dt:last-child:nth-child(odd) { grid-column:1 / -1; }
+    .csvr { margin:0 0 8px; }
+  }
   .camhint { text-align:center; font-size:12px; color:var(--grey); margin-top:8px; }
   .big { width:100%; padding:16px; font-size:13px; letter-spacing:2.5px; }
   .signed { font-size:12px; color:var(--grey); text-align:center; margin-top:2px; }
@@ -293,9 +402,11 @@
   <section id="app" class="hidden">
     <div class="signed">Signed in as <b id="who"></b> · <span id="team"></span> · <a href="#" onclick="signOut();return false">change</a></div>
     <div class="tabs" style="margin-top:10px">
+      <button id="tabDash" onclick="tab('dash')">Dashboard</button>
       <button id="tabScan" class="on" onclick="tab('scan')">Scan</button>
       <button id="tabStock" onclick="tab('stock')">My stock</button>
     </div>
+    <div id="dashView" class="hidden"><div id="dash"></div></div>
     <div id="stockView" class="hidden">
       <div id="stockList">
         <button style="width:100%" onclick="loadStock()">Refresh</button>
@@ -465,8 +576,10 @@ function signIn() {
     pend.forEach(p => { if (p && p.id && !items.has(p.id)) addId(p.id, { quiet: true, preset: p }); });
     loadPieces();
     if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
+    const toScan = !!LINK_ID || items.size > 0;
     LINK_ID = '';
     render();
+    tab(toScan ? 'scan' : 'dash');
   }).catch(e => { if (!PICK) pickTeam(''); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); });
 }
 function signOut() { store('indah_pin'); location.href = location.pathname; }
@@ -505,11 +618,13 @@ function toggleCamera() {
 function stopCamera() { if (camOn) toggleCamera(); }
 
 function tab(t) {
-  const s = t === 'stock';
-  $('stockView').classList.toggle('hidden', !s); $('scanView').classList.toggle('hidden', s);
-  $('bar').classList.toggle('hidden', s);
-  $('tabStock').classList.toggle('on', s); $('tabScan').classList.toggle('on', !s);
-  if (s) { stopCamera(); loadStock(); }
+  const s = t === 'stock', d = t === 'dash', c = !s && !d;
+  $('stockView').classList.toggle('hidden', !s); $('dashView').classList.toggle('hidden', !d); $('scanView').classList.toggle('hidden', !c);
+  $('bar').classList.toggle('hidden', !c);
+  $('tabStock').classList.toggle('on', s); $('tabDash').classList.toggle('on', d); $('tabScan').classList.toggle('on', c);
+  if (!c) stopCamera();
+  if (s) loadStock();
+  if (d) loadDash();
 }
 
 function loadStock() {
@@ -1043,6 +1158,299 @@ function save() {
     items.clear(); render(); $('note').value = ''; loadPieces();
     show($('msg'), t, 'ok');
   }).catch(e => { $('saveBtn').disabled = false; show($('msg'), e.message === 'Failed to fetch' ? 'No internet connection – nothing saved. Try again.' : e.message, 'err'); });
+}
+
+// ===================== Dashboard =====================
+// Admin: everything (with a team filter). A team: only its own places and its own scans (the server sends nothing else).
+// Current-state figures use the pieces as they are now; activity figures (QC, missed scans, sales, speed) use the date range.
+let DASH = null;
+const DF = { range: '90', team: '', type: '' };
+const DAY = 864e5;
+const dms = s => Date.parse(String(s).replace(' ', 'T').replace(/T(\d):/, 'T0$1:'));   // also old "9:10" times
+const days = (a, b) => (dms(b) - dms(a)) / DAY;
+function loadDash() {
+  $('dash').innerHTML = '<div class="msg ok">Loading…</div>';
+  call('dash').then(d => { DASH = prepDash(d); renderDash(); })
+    .catch(e => { $('dash').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function prepDash(d) {
+  const place = l => d.places[l] || ['', ''];
+  const pieces = d.pieces.map(p => ({ id: p[0], sku: p[1], colour: p[2], design: p[3], type: p[4], name: String(p[3] || '').replace(/^the\s+/i, ''),
+    loc: p[5], st: p[6], last: p[7], by: p[8], reason: p[9], made: p[10], ordered: isoDay(p[11]), orderNo: p[12], flag: p[13],
+    soldMonth: p[14], ws: +p[15] || 0, team: place(p[5])[0], ptype: place(p[5])[1] }));
+  const moves = d.moves.map(r => {
+    const by = String(r[9]).match(/^(.*?)\s*\((\w+)\)\s*$/) || [0, r[9], ''];
+    const m = { at: r[0], day: String(r[0]).slice(0, 10), id: r[1], sku: r[2], colour: r[3], design: r[4], name: String(r[4] || '').replace(/^the\s+/i, ''),
+      action: r[5], from: r[6], to: r[7], st: r[8], by: by[1], role: by[2], note: r[10], reason: r[11], type: r[12] };
+    const a = m.action, x = (re) => { const k = a.match(re); return k ? k[1] : ''; };
+    m.qcPass = /^(QC passed|Received \/ QC passed)/.test(a);
+    m.qcFail = /^QC failed/.test(a);
+    m.skip = x(/\[not scanned by (\w+)\]/);
+    m.wrong = x(/\[was sent to (\w+)\]/);
+    m.confirm = x(/^Confirmed by (\w+)/) || (/^Flag cleared/.test(a) ? '*' : '');
+    m.send = /^Send to/.test(a) || m.st === 'Returning to factory';
+    m.recv = /^Received/.test(a);                 // "Received / QC passed", "Received from … (handover)", "Received back"
+    m.sold = m.st === 'Sold';
+    m.month = x(/\(sales month ([A-Za-z]{3} \d{4})\)/);
+    m.missing = m.st === 'Missing';
+    return m;
+  });
+  const demo = moves.some(m => /DEMO data/.test(m.note));
+  return Object.assign({}, d, { pieces: pieces, moves: moves, demo: demo, byId: pieces.reduce((o, p) => (o[p.id] = p, o), {}) });
+}
+// filters
+function dashSince() {
+  const now = dms(DASH.now), r = DF.range;
+  if (r === 'all') return '0000';
+  if (r === 'year') return DASH.now.slice(0, 4) + '-01-01';
+  return new Date(now - (+r) * DAY).toISOString().slice(0, 10);
+}
+function teamPlaces(t) { return Object.keys(DASH.places).filter(l => DASH.places[l][0] === t); }
+function pieceIn(p) { return (!DF.team || p.team === DF.team) && (!DF.type || p.type === DF.type); }
+function moveIn(m, since) {
+  if (m.day < since || (DF.type && m.type !== DF.type)) return false;
+  if (!DF.team) return true;
+  const tp = DASH.places;
+  return m.role === DF.team || (tp[m.from] && tp[m.from][0] === DF.team) || (tp[m.to] && tp[m.to][0] === DF.team);
+}
+function setDF(k, v) { DF[k] = v; renderDash(); }
+// small chart helpers (bars are plain HTML; each value is printed, the bar shows its size)
+function hbars(rows, unit) {
+  if (!rows.length) return '<div class="dnone">Nothing in this period.</div>';
+  const max = Math.max.apply(null, rows.map(r => r.v)) || 1;
+  return '<div class="hb">' + rows.map(r => '<div class="hbr" title="' + esc(r.l + ': ' + r.v + (unit || '')) + '"><span class="hbl">' + esc(r.l) +
+    (r.s ? '<small>' + esc(r.s) + '</small>' : '') + '</span><span class="hbt"><i style="width:' + (r.v / max * 100).toFixed(1) + '%"></i></span><b>' +
+    esc(r.t != null ? r.t : r.v) + '</b></div>').join('') + '</div>';
+}
+function gsbars(rows) {
+  if (!rows.length) return '<div class="dnone">No pieces here.</div>';
+  const max = Math.max.apply(null, rows.map(r => r.g + r.s)) || 1;
+  return '<div class="leg"><span class="lg g"></span>Gold <span class="lg s"></span>Silver</div><div class="hb">' + rows.map(r =>
+    '<div class="hbr" title="' + esc(r.l + ': ' + r.g + ' gold, ' + r.s + ' silver') + '"><span class="hbl">' + esc(r.l) + (r.sub ? '<small>' + esc(r.sub) + '</small>' : '') +
+    '</span><span class="hbt gs"><i class="g" style="width:' + (r.g / max * 100).toFixed(1) + '%"></i><i class="s" style="width:' + (r.s / max * 100).toFixed(1) +
+    '%"></i></span><b>' + (r.g + r.s) + '<small> ' + r.g + 'G · ' + r.s + 'S</small></b></div>').join('') + '</div>';
+}
+function cols(rows) {
+  if (!rows.some(r => r.v)) return '<div class="dnone">Nothing in this period.</div>';
+  const max = Math.max.apply(null, rows.map(r => r.v)) || 1, every = Math.ceil(rows.length / 10);
+  return '<div class="cb">' + rows.map((r, i) => '<div class="cbc" title="' + esc(r.l + ': ' + r.v) + '"><span class="cbv">' + (r.v || '') +
+    '</span><span class="cbt"><i style="height:' + (r.v / max * 100).toFixed(1) + '%"></i></span><span class="cbl">' + (i % every ? '' : esc(r.l)) + '</span></div>').join('') + '</div>';
+}
+const IC = {   // small line icons (24 × 24)
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  factory: '<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/>',
+  truck: '<path d="M2 6h11v10H2zM13 10h4l4 4v2h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  home: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+  shop: '<path d="M4 9l1-5h14l1 5M4 9h16v11H4zM4 9c0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0 0 2 4 2 4 0"/>',
+  tag: '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M15 9c-1-1.5-6-1.5-6 1s6 1.5 6 4-5 2.5-6 1M12 6v12"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  scan: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+};
+function ico(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || '') + '</svg>'; }
+function tile(k, v, sub, cls, icon) {
+  return '<div class="dt' + (cls ? ' ' + cls : '') + '">' + (icon ? '<i class="ti">' + ico(icon) + '</i>' : '') + '<span>' + esc(k) + '</span><b>' + v + '</b>' +
+    (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+}
+// QC fail rate as a ring (one value: share of checks that failed)
+function ring(p, label) { return '<div class="ring" style="--p:' + Math.min(100, Math.max(0, p)) + '"><div><b>' + p + '%</b><small>' + esc(label) + '</small></div></div>'; }
+function count(arr, key) { const o = {}; arr.forEach(x => { const k = typeof key === 'function' ? key(x) : x[key]; if (k) o[k] = (o[k] || 0) + 1; }); return o; }
+function topN(o, n) { return Object.keys(o).map(k => ({ l: k, v: o[k] })).sort((a, b) => b.v - a.v || a.l.localeCompare(b.l)).slice(0, n || 99); }
+function pct(a, b) { return b ? Math.round(a / b * 100) + '%' : '–'; }
+function dday(s) { return s ? esc(fmtDay(String(s).slice(0, 10))) : '–'; }
+function sec(id, title, sub, body, icon) {
+  return '<section class="dsec" id="ds-' + id + '"><div class="dhd">' + (icon ? '<i class="si">' + ico(icon) + '</i>' : '') + '<div><h3>' + esc(title) + '</h3>' +
+    (sub ? '<p class="dsub">' + sub + '</p>' : '') + '</div></div>' + body + '</section>';
+}
+function table(head, rows, csvName) {
+  if (!rows.length) return '<div class="dnone">Nothing in this period.</div>';
+  DASH.csv = DASH.csv || {}; if (csvName) DASH.csv[csvName] = [head].concat(rows.map(r => r.map(c => String(c == null ? '' : c).replace(/<[^>]+>/g, ''))));
+  return (csvName ? '<div class="csvr"><button class="csv" onclick="dlCsv(\'' + csvName + '\')">Download CSV</button></div>' : '') +
+    '<div class="dtab"><table><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' +
+    rows.map(r => '<tr>' + r.map(c => '<td>' + (c == null ? '' : c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+}
+function dlCsv(name) {
+  const rows = DASH.csv[name], text = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' }));
+  a.download = 'INDAH ' + name + ' ' + DASH.now.slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+const TEAM_OF_WHO = () => { const o = {}; Object.keys(DASH.teams).forEach(t => o[DASH.teams[t].who] = t); return o; };
+function teamName(t) { return DASH.teams[t] ? DASH.teams[t].who : t === 'admin' ? 'Admin' : t || '–'; }
+function where(p) { return p ? esc(p.st) + ' · ' + esc(p.loc) : '<span class="sub">not in your places</span>'; }
+
+function renderDash() {
+  const D = DASH, since = dashSince(), now = D.now, P = D.pieces.filter(pieceIn), M = D.moves.filter(m => moveIn(m, since));
+  D.csv = {};
+  const live = p => ['Sold', 'Shipped to customer', 'Missing'].indexOf(p.st) < 0;
+  const G = a => a.filter(p => !/silver/i.test(p.colour)).length, S = a => a.filter(p => /silver/i.test(p.colour)).length;
+  const hubs = Object.keys(D.teams).filter(t => t !== 'factory').map(t => D.teams[t].hub);
+  const FACT = D.teams.factory.hub;
+  const types = Array.from(new Set(D.pieces.map(p => p.type).concat(D.moves.map(m => m.type)))).filter(Boolean).sort();
+  // ---- hero: greeting, scope, filters, jump links
+  const hr = +now.slice(11, 13), hello = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  const sel = (k, opts) => '<select onchange="setDF(\'' + k + '\',this.value)">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (DF[k] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
+  let h = '<div class="hero"><div class="hero-t"><div><span class="eyebrow">' + (D.admin ? 'All teams' : esc(D.roleName)) + '</span><h2>' + hello + ', ' + esc(D.name || NAME) + '</h2>' +
+    '<p>' + (D.admin ? 'Every piece, every team.' : 'Your places and your scans.') + ' Updated ' + esc(fmtWhen(now)) + '</p></div>' +
+    '<button class="refresh" onclick="loadDash()" title="Refresh">' + ico('scan') + ' Refresh</button></div>' +
+    (D.demo ? '<div class="demo">Demo data for pieces IND-000001 – 000051</div>' : '') +
+    '<div class="dfil"><label>Period' + sel('range', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['year', 'This year'], ['all', 'All time']]) + '</label>' +
+    (D.admin ? '<label>Team' + sel('team', [['', 'All teams']].concat(Object.keys(D.teams).map(t => [t, D.teams[t].name]))) + '</label>' : '') +
+    '<label>Jewellery type' + sel('type', [['', 'All types']].concat(types.map(t => [t, t]))) + '</label></div></div>' +
+    '<nav class="djump">' + [['top', 'Overview'], ['where', 'Where'], ['qc', 'QC fails'], ['skips', 'Missed scans'], ['sales', 'Sales'], ['speed', 'Speed'], ['act', 'Activity']]
+      .map(x => '<a href="#" onclick="document.getElementById(\'ds-' + x[0] + '\').scrollIntoView({behavior:\'smooth\'});return false">' + x[1] + '</a>').join('') + '</nav>';
+
+  // ---- 1. headline numbers
+  const notReady = P.filter(p => p.loc === FACT && (p.st === 'Order placed' || p.st === 'In production'));
+  const fstock = P.filter(p => p.loc === FACT && p.st === 'In stock');
+  const transit = P.filter(p => p.st === 'In transit' || p.st === 'Returning to factory');
+  const late = transit.filter(p => days(p.last || now, now) > 14);
+  const hubStock = P.filter(p => hubs.indexOf(p.loc) >= 0 && p.st === 'In stock');
+  const inShops = P.filter(p => p.ptype === 'Boutique' && p.st === 'In stock');
+  const allSold = D.moves.filter(m => m.sold && (!DF.type || m.type === DF.type) && (!DF.team || moveIn(m, '0000')));
+  const monthNow = MON[+now.slice(5, 7) - 1] + ' ' + now.slice(0, 4);
+  const soldMonth = allSold.filter(m => (m.month || '') === monthNow || (!m.month && m.day.slice(0, 7) === now.slice(0, 7)));
+  const sold12 = allSold.filter(m => days(m.day, now) <= 366);
+  const flagged = P.filter(p => p.flag);
+  const problems = P.filter(p => ['Repair (factory)', 'Returned – needs QC', 'Shop return – needs check', 'Missing'].indexOf(p.st) >= 0);
+  const value = P.filter(live).reduce((s, p) => s + p.ws, 0);
+  // a team sees only the boxes that apply to it (factory: production; stock teams: their stock, shops, sales); admin sees all
+  const showF = D.admin || D.role === 'factory', showT = D.admin || D.role !== 'factory';
+  h += sec('top', 'Overview', 'As of now. Everything else follows the period.', '<div class="tiles t3">' +
+    tile('Pieces tagged', P.length, G(P) + ' gold · ' + S(P) + ' silver', 'hl', 'box') +
+    (showF ? tile('Not ready yet', notReady.length, P.filter(p => p.st === 'Order placed').length + ' order placed · ' + P.filter(p => p.st === 'In production').length + ' in production', '', 'clock') +
+    tile('Factory stock', fstock.length, 'QC passed, at the factory', '', 'factory') : '') +
+    tile('In transit', transit.length, (() => { const back = transit.filter(p => p.st === 'Returning to factory').length; return (back ? (transit.length - back) + ' to teams · ' + back + ' back to factory · ' : '') +
+      (late.length ? '<em>' + late.length + ' over 14 days</em>' : 'none over 14 days'); })(), late.length ? 'wrn' : '', 'truck') +
+    (showT ? tile('Team stock', hubStock.length, hubs.map(hb => { const n = hubStock.filter(p => p.loc === hb).length; return n ? esc(teamName(D.places[hb][0])) + ' ' + n : ''; }).filter(String).join(' · ') || 'Bali, USA, Canada', '', 'home') +
+    tile('In shops', inShops.length, Array.from(new Set(inShops.map(p => p.loc))).length + ' shops', '', 'shop') +
+    tile('Sold', soldMonth.length, 'this month · ' + sold12.length + ' in 12 months', 'hl', 'tag') : '') +
+    tile('Needs attention', flagged.length + problems.length, flagged.length + ' flagged · ' + problems.length + ' repair / returns / missing', flagged.length + problems.length ? 'wrn' : '', 'alert') +
+    tile('Stock value', '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), 'wholesale USD, unsold pieces', '', 'coin') + '</div>', 'chart');
+
+  // ---- 2. where everything is
+  const stage = p => p.st === 'Order placed' ? 'Order placed' : p.st === 'In production' ? 'In production' :
+    p.loc === FACT && p.st === 'In stock' ? 'Factory stock' : ['Repair (factory)', 'Returned – needs QC', 'Returning to factory', 'Shop return – needs check'].indexOf(p.st) >= 0 ? 'Repair / returns' :
+    p.st === 'In transit' ? 'In transit' : hubs.indexOf(p.loc) >= 0 && p.st === 'In stock' ? 'Team stock' : p.ptype === 'Boutique' && p.st === 'In stock' ? 'In shops' :
+    p.st === 'Sold' || p.st === 'Shipped to customer' ? 'Sold / shipped' : p.st === 'Missing' ? 'Missing' : 'Other';
+  const ST = ['Order placed', 'In production', 'Factory stock', 'In transit', 'Team stock', 'In shops', 'Sold / shipped', 'Repair / returns', 'Missing', 'Other'];
+  const sc = count(P, stage);
+  const pipe = '<div class="flow">' + ST.filter(s => sc[s]).map(s => '<div class="fs' + (/Repair|Missing/.test(s) ? ' bad' : s === 'Sold / shipped' ? ' ok' : '') + '"><b>' + sc[s] +
+    '</b><span>' + esc(s) + '</span><i style="width:' + (sc[s] / (P.length || 1) * 100).toFixed(1) + '%"></i></div>').join('') + '</div>';
+  const byPlace = {}; P.filter(live).forEach(p => { const b = byPlace[p.loc] = byPlace[p.loc] || { l: p.loc, g: 0, s: 0, sub: teamName(p.team) }; /silver/i.test(p.colour) ? b.s++ : b.g++; });
+  const places = Object.keys(byPlace).map(k => byPlace[k]).sort((a, b) => (b.g + b.s) - (a.g + a.s) || a.l.localeCompare(b.l));
+  const shops = Object.keys(D.places).filter(l => D.places[l][1] === 'Boutique' && (!DF.team || D.places[l][0] === DF.team) && (D.admin || D.places[l][0] === D.role));
+  const shopRows = shops.map(s => {
+    const here = P.filter(p => p.loc === s && p.st === 'In stock'), sold = M.filter(m => m.sold && m.to === s).length;
+    const ages = here.map(p => days(p.last || now, now)), oldest = ages.length ? Math.floor(Math.max.apply(null, ages)) : null;
+    return { s: s, n: here.length, sold: sold, oldest: oldest, slow: ages.filter(a => a > 90).length };
+  }).filter(r => r.n || r.sold).sort((a, b) => b.n - a.n || b.sold - a.sold);
+  h += sec('where', 'Where everything is', 'Every piece by stage, then unsold pieces by place (Gold / Silver).',
+    '<h4>Pipeline</h4>' + pipe + '<h4>Stock by place</h4>' + gsbars(places) +
+    (shops.length ? '<h4>Shops</h4>' + table(['Shop', 'In stock', 'Sold (period)', 'Oldest piece (days in shop)', 'Slow movers (90+ days)'],
+      shopRows.map(r => [esc(r.s), r.n, r.sold, r.oldest == null ? '–' : r.oldest, r.slow ? '<em>' + r.slow + '</em>' : 0]), 'shops') : ''), 'pin');
+
+  // ---- 3. QC fails
+  const fails = M.filter(m => m.qcFail), checks = M.filter(m => m.qcPass || m.qcFail);
+  const teamRows = topN(count(checks, 'role'), 9).map(r => { const f = fails.filter(m => m.role === r.l).length; return [esc(teamName(r.l)), r.v, f, pct(f, r.v)]; });
+  const allFailCount = count(D.moves.filter(m => m.qcFail && m.day >= since), 'id');
+  const repeat = Object.keys(allFailCount).filter(id => allFailCount[id] > 1);
+  const repair = P.filter(p => p.st === 'Repair (factory)').map(p => [esc(p.id), esc(p.name) + ' ' + chip(p.colour), esc(p.reason || '–'), Math.floor(days(p.last || now, now))]);
+  h += sec('qc', 'QC fails', fails.length + ' fails out of ' + checks.length + ' QC checks (' + pct(fails.length, checks.length) + ') in the period. ' +
+    'A check = a factory QC scan or a team\'s "Received / QC passed" or "QC failed" scan.',
+    '<div class="qcrow">' + ring(checks.length ? Math.round(fails.length / checks.length * 100) : 0, 'fail rate') + '<div class="tiles">' +
+      tile('QC fails', fails.length, 'out of ' + checks.length + ' checks', fails.length ? 'wrn' : '', 'alert') +
+      tile('Failed 2+ times', repeat.length, repeat.map(esc).join(', ') || 'none', '', 'clock') + tile('In repair now', repair.length, 'Repair (factory)', '', 'factory') +
+      tile('Back to production', fails.filter(m => m.st === 'In production').length, 'new pieces that failed QC', '', 'box') + '</div></div>' +
+    '<h4>Fail rate by team</h4>' + table(['Team', 'QC checks', 'Fails', 'Fail rate'], teamRows) +
+    '<h4>By reason</h4>' + hbars(topN(count(fails, 'reason'), 10)) +
+    '<h4>By design</h4>' + hbars(topN(count(fails, m => m.name + (/silver/i.test(m.colour) ? ' · Silver' : ' · Gold')), 8)) +
+    (repair.length ? '<h4>Repair queue</h4>' + table(['Piece', 'Design', 'Reason', 'Days waiting'], repair) : '') +
+    '<h4>All QC fails</h4>' + table(['Date', 'Piece', 'Design', 'Team', 'Scanned by', 'Reason', 'Result', 'Now'],
+      fails.slice().reverse().map(m => [esc(fmtWhen(m.at)), esc(m.id), esc(m.name) + ' ' + chip(m.colour), esc(teamName(m.role)), esc(m.by), esc(m.reason || '–'),
+        pill(m.st === 'In production' ? 'Back to production' : m.st), where(D.byId[m.id])]), 'QC fails'), 'shield');
+
+  // ---- 4. missed scans / wrong place
+  const WHO = TEAM_OF_WHO();
+  const ev = M.filter(m => m.skip || m.wrong || m.missing).map(m => {
+    const who = m.skip || (m.wrong ? (D.moves.filter(x => x.id === m.id && x.send && x.at <= m.at).pop() || {}).role : '') || '';
+    const skipper = m.skip ? m.skip : m.wrong ? teamName(who) : '';
+    const conf = m.missing ? null : D.moves.find(x => x.id === m.id && x.at >= m.at && x.confirm && (x.confirm === '*' || x.confirm === skipper));
+    const p = D.byId[m.id], fl = (p && p.flag) || (D.flags || {})[m.id] || '', open = !m.missing && !conf && fl.indexOf(skipper + ' ') >= 0;
+    return { m: m, kind: m.skip ? 'Not scanned out' : m.wrong ? 'Received at wrong place (meant for ' + m.wrong + ')' : 'Marked missing',
+      skipper: skipper, conf: conf, open: open, p: p };
+  });
+  const skips = ev.filter(e => e.kind === 'Not scanned out'), wrongs = ev.filter(e => /^Received at wrong/.test(e.kind)), miss = ev.filter(e => e.kind === 'Marked missing');
+  const confd = ev.filter(e => e.conf), openN = ev.filter(e => e.open).length;
+  const avgConf = confd.length ? (confd.reduce((s, e) => s + days(e.m.at, e.conf.at), 0) / confd.length).toFixed(1) : '–';
+  h += sec('skips', 'Missed scans & wrong places', 'Found when the next person scans the piece (the sender did not scan it out, or it arrived at another team). ' +
+    'Pieces nobody has scanned since only show up in a stock count (marked missing).',
+    '<div class="tiles">' + tile('Not scanned out', skips.length, 'sender skipped the scan', skips.length ? 'wrn' : '', 'scan') +
+      tile('Wrong place', wrongs.length, 'arrived at another team', '', 'pin') + tile('Still open', openN, 'waiting for the sender to confirm', openN ? 'wrn' : '', 'alert') +
+      tile('Confirmed', confd.length, 'avg ' + avgConf + ' days to confirm', 'ok', 'shield') + tile('Marked missing', miss.length, 'in stock counts', '', 'box') + '</div>' +
+    '<h4>By team that skipped</h4>' + hbars(topN(count(skips.concat(wrongs), 'skipper'), 9)) +
+    '<h4>All missed scans</h4>' + table(['Date', 'Piece', 'Design', 'What happened', 'Skipped by', 'Found by', 'At', 'Confirmed'],
+      ev.slice().reverse().map(e => [esc(fmtWhen(e.m.at)), esc(e.m.id), esc(e.m.name) + ' ' + chip(e.m.colour), esc(e.kind), esc(e.skipper || '–'), esc(e.m.by), esc(e.m.to),
+        e.m.missing ? '–' : e.conf ? '<span class="pill ok">Confirmed</span> ' + esc(fmtWhen(e.conf.at)) + ' by ' + esc(e.conf.by) : e.open ? '<span class="pill bad">Open</span>' : '–']), 'missed scans'), 'scan');
+
+  // ---- 5. sales
+  const sold = M.filter(m => m.sold);
+  const mk = m => m.month || (MON[+m.day.slice(5, 7) - 1] + ' ' + m.day.slice(0, 4));
+  const months = topN(count(sold, mk), 99).sort((a, b) => monthKey(a.l) - monthKey(b.l));
+  h += sec('sales', 'Sales', sold.length + ' pieces sold in the period (shop reports by their sales month, direct sales by date).',
+    '<div class="tiles">' + tile('Sold', sold.length, 'in the period', 'hl', 'tag') + tile('Shops & places', Object.keys(count(sold, 'to')).length, 'with a sale', '', 'shop') +
+      tile('Top design', (topN(count(sold, m => m.name), 1)[0] || { l: '–' }).l, (topN(count(sold, m => m.name), 1)[0] || { v: 0 }).v + ' sold', 'txt', 'chart') + '</div>' +
+    '<h4>By sales month</h4>' + cols(months.map(r => ({ l: r.l, v: r.v }))) +
+    '<h4>By shop / place</h4>' + hbars(topN(count(sold, 'to'), 12).map(r => Object.assign(r, { s: teamName((D.places[r.l] || [])[0]) }))) +
+    '<h4>Top designs</h4>' + hbars(topN(count(sold, m => m.name + (/silver/i.test(m.colour) ? ' · Silver' : ' · Gold')), 8)) +
+    '<h4>All sales</h4>' + table(['Date marked', 'Sales month', 'Piece', 'Design', 'Where', 'By'],
+      sold.slice().reverse().map(m => [esc(fmtWhen(m.at)), esc(mk(m)), esc(m.id), esc(m.name) + ' ' + chip(m.colour), esc(m.to), esc(m.by)]), 'sales'), 'tag');
+
+  // ---- 6. speed
+  const made = P.filter(p => p.made && p.ordered && p.made.slice(0, 10) >= since);
+  const prodDays = made.map(p => Math.max(0, days(p.ordered, p.made.slice(0, 10))));
+  const byOrder = {}; made.forEach((p, i) => { const o = byOrder[p.orderNo || '–'] = byOrder[p.orderNo || '–'] || []; o.push(prodDays[i]); });
+  const trips = [];
+  M.filter(m => m.send).forEach(s => {
+    // the trip ends at the piece's next scan if that is a receipt (or a QC fail on arrival) by the team it went to
+    const r = D.moves.find(x => x.id === s.id && x.at > s.at && x !== s);
+    if (r && (r.recv || r.qcFail) && r.role !== s.role) trips.push({ route: teamName((D.places[s.from] || [])[0] || s.role) + ' → ' + teamName(r.role), d: days(s.at, r.at) });
+  });
+  const routes = {}; trips.forEach(t => (routes[t.route] = routes[t.route] || []).push(t.d));
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  const alerts = [];
+  P.forEach(p => {
+    const age = days(p.last || now, now);
+    if ((p.st === 'In transit' || p.st === 'Returning to factory') && age > 14) alerts.push([esc(p.id), esc(p.name), esc(p.st) + ' to ' + esc(p.loc), Math.floor(age)]);
+    if (p.st === 'Repair (factory)' && age > 14) alerts.push([esc(p.id), esc(p.name), 'In repair', Math.floor(age)]);
+    if (p.st === 'Shop return – needs check') alerts.push([esc(p.id), esc(p.name), 'Shop return waiting for a check at ' + esc(p.loc), Math.floor(age)]);
+    if (p.st === 'Returned – needs QC' && age > 7) alerts.push([esc(p.id), esc(p.name), 'Returned, waiting for factory QC', Math.floor(age)]);
+  });
+  h += sec('speed', 'Speed', 'Production = order date → factory QC passed. Transit = sent → received.',
+    '<div class="tiles">' + tile('Production time', made.length ? avg(prodDays).toFixed(1) + ' days' : '–', made.length ? 'average of ' + made.length + ' pieces · fastest ' +
+      Math.min.apply(null, prodDays).toFixed(0) + ', slowest ' + Math.max.apply(null, prodDays).toFixed(0) : 'no pieces made in the period', '', 'factory') +
+      tile('Transit time', trips.length ? avg(trips.map(t => t.d)).toFixed(1) + ' days' : '–', trips.length ? trips.length + ' deliveries' : 'no deliveries in the period', '', 'truck') +
+      tile('Alerts', alerts.length, 'late transit, long repair, returns waiting', alerts.length ? 'wrn' : '', 'alert') + '</div>' +
+    '<h4>Transit time by route (average days)</h4>' + hbars(Object.keys(routes).map(r => ({ l: r, v: +avg(routes[r]).toFixed(1), s: routes[r].length + ' deliveries', t: avg(routes[r]).toFixed(1) + ' d' })).sort((a, b) => b.v - a.v)) +
+    (Object.keys(byOrder).length ? '<h4>Production time by order</h4>' + table(['Order', 'Pieces made', 'Average days', 'Fastest', 'Slowest'],
+      Object.keys(byOrder).map(o => [esc(o), byOrder[o].length, avg(byOrder[o]).toFixed(1), Math.min.apply(null, byOrder[o]).toFixed(0), Math.max.apply(null, byOrder[o]).toFixed(0)])) : '') +
+    '<h4>Alerts</h4>' + table(['Piece', 'Design', 'What', 'Days'], alerts), 'bolt');
+
+  // ---- 7. activity
+  const span = DF.range === 'all' || DF.range === 'year' ? 30 : Math.min(+DF.range, 30);
+  const perDay = []; for (let i = span - 1; i >= 0; i--) { const d = new Date(dms(now.slice(0, 10) + ' 12:00') - i * DAY).toISOString().slice(0, 10); perDay.push({ l: fmtDay(d), d: d, v: 0 }); }
+  const sessions = {}; M.forEach(m => { const k = m.by + '|' + m.at; sessions[k] = 1; const x = perDay.find(p => p.d === m.day); if (x) x.v++; });
+  const people = {}; M.forEach(m => { const o = people[m.by] = people[m.by] || { n: 0, days: {}, last: '', role: m.role }; o.n++; o.days[m.day] = 1; if (m.at > o.last) o.last = m.at; });
+  h += sec('act', 'Activity', 'Pieces scanned per day (last ' + span + ' days) and per person in the period.',
+    cols(perDay) + '<h4>By person</h4>' + table(['Person', 'Team', 'Pieces scanned', 'Saves', 'Days active', 'Last scan'],
+      Object.keys(people).sort((a, b) => people[b].n - people[a].n).map(n => [esc(n), esc(teamName(people[n].role)), people[n].n,
+        Object.keys(sessions).filter(k => k.indexOf(n + '|') === 0).length, Object.keys(people[n].days).length, esc(fmtWhen(people[n].last))])), 'user');
+  $('dash').innerHTML = h;
 }
 
 // read ?id= from the link, then auto sign-in on this phone
