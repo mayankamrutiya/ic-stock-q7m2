@@ -121,44 +121,102 @@
   .cambox .frame.bad { --fc:#E5484D; outline:2px solid #E5484D; outline-offset:-2px; }
   /* Dashboard. Charts: single gold hue for amounts; Gold #B08A3E / Silver #3D74B8 pair (validated: CVD, contrast, normal vision) */
   #dashView { max-width:1040px; margin:0 auto; }
-  .hero { margin-top:14px; padding:22px 22px 18px; color:#fff; border-radius:10px; position:relative; overflow:hidden;
-    background:radial-gradient(120% 140% at 100% 0%, #5A4520 0%, #2B2418 55%, #1E1A14 100%); box-shadow:0 12px 30px rgba(43,36,24,.18); }
-  .hero::after { content:''; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; border:1px solid rgba(200,168,104,.35); }
-  .hero::before { content:''; position:absolute; right:-10px; top:40px; width:120px; height:120px; border-radius:50%; border:1px solid rgba(200,168,104,.22); }
-  .hero-t { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; position:relative; z-index:1; }
-  .hero .eyebrow { font-size:10.5px; letter-spacing:2.5px; text-transform:uppercase; color:#E3C98E; font-weight:600; }
-  .hero h2 { font-family:var(--serif); font-weight:400; font-size:26px; margin:6px 0 4px; color:#fff; }
-  .hero p { margin:0; font-size:13px; color:rgba(255,255,255,.72); }
-  .hero .refresh { display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.28);
-    border-radius:20px; padding:8px 14px; font-size:10.5px; white-space:nowrap; }
-  .hero .refresh svg { width:15px; height:15px; fill:none; stroke:#E3C98E; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .demo { display:inline-block; margin-top:12px; background:rgba(227,201,142,.16); border:1px solid rgba(227,201,142,.45); color:#F2DDB0;
-    padding:5px 11px; font-size:11.5px; border-radius:20px; position:relative; z-index:1; }
-  .dfil { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; position:relative; z-index:1; }
-  .dfil label { margin:0; flex:1 1 170px; color:rgba(255,255,255,.65); font-size:10px; }
-  .dfil select { margin-top:5px; background-color:rgba(255,255,255,.96); border-color:transparent; border-radius:6px; padding:10px 32px 10px 12px; font-size:14px; }
+  /* header: light, one line of filters */
+  .dhead { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-top:18px; text-align:left; }
+  .dhead h2 { font-family:var(--serif); font-weight:400; font-size:24px; margin:0 0 4px; color:var(--ink); letter-spacing:.2px; }
+  .dhead p { margin:0; font-size:13px; color:#6b6458; }
+  .dhead .demo { display:inline-block; margin-top:8px; font-size:12px; color:#7A5E28; background:#FBF3E2; border-radius:999px; padding:3px 10px; }
+  .dref { display:flex; align-items:center; gap:7px; flex:none; background:#fff; color:var(--gold-d); border:1px solid #E6DAC0; border-radius:999px;
+    padding:8px 14px; font-size:12.5px; letter-spacing:.3px; text-transform:none; }
+  .dref svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .dfil { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .dfil label { margin:0; flex:1 1 160px; display:flex; align-items:center; gap:8px; font-size:12.5px; color:#6b6458; letter-spacing:0; text-transform:none; }
+  .dfil label span { flex:none; }
+  .dfil select { margin:0; padding:9px 30px 9px 11px; font-size:14px; border-radius:8px; }
+  /* section tabs: one section at a time */
+  .dsecs { display:flex; gap:4px; overflow-x:auto; margin-top:16px; padding:6px 0; position:sticky; top:0; background:#fff; z-index:3; scrollbar-width:none;
+    border-bottom:1px solid var(--line); }
+  .dsecs::-webkit-scrollbar { display:none; }
+  .dsecs button { flex:0 0 auto; border:0; background:none; color:#6b6458; font-size:13.5px; letter-spacing:.2px; text-transform:none; padding:9px 13px; border-radius:999px; }
+  .dsecs button:hover { background:#F7F1E4; color:var(--ink); }
+  .dsecs button.on { background:#2E2A24; color:#F6E7C4; }
+  .dsecs button:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
+  .dsecs .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#A33A44; margin-left:4px; vertical-align:2px; }
+  /* at a glance */
+  .glance { margin-top:18px; }
+  .glance h3 { font-family:var(--serif); font-weight:400; font-size:18px; margin:0 0 4px; color:var(--ink); text-align:left; }
+  .strand-wrap { padding:20px 20px 16px; border-radius:14px; background:linear-gradient(180deg, #FFFDF8, #FBF6EC); border:1px solid #EFE5D1; }
+  .strand { display:flex; justify-content:space-between; position:relative; margin-top:14px; }
+  .strand::before { content:''; position:absolute; left:calc(50% / var(--n)); right:calc(50% / var(--n)); top:27px; height:6px; z-index:0;
+    background:radial-gradient(ellipse 4.2px 2.6px at 50% 50%, transparent 55%, #B8954F 62%, #D9BC7C 78%, transparent 88%) 0 0 / 9px 6px repeat-x; }
+  .bead { position:relative; z-index:1; flex:1 1 0; display:flex; flex-direction:column; align-items:center; text-align:center; min-width:0; }
+  .bead .setting { height:60px; display:flex; align-items:center; justify-content:center; }
+  .bead b { font-family:var(--serif); font-weight:400; font-size:22px; color:var(--ink); line-height:1.1; margin-top:4px; font-variant-numeric:lining-nums; }
+  .bead > span:last-child { font-size:12px; color:#6b6458; line-height:1.3; padding:0 2px; }
+  .bead.zero b { color:#BDB4A3; }
+  .gem { display:block; width:var(--s); height:var(--s); border-radius:50%;
+    background:radial-gradient(circle at 33% 28%, rgba(255,255,255,.9) 0 7%, rgba(255,255,255,0) 28%),
+      conic-gradient(from 25deg, var(--a), var(--b), var(--a), var(--b), var(--a), var(--b), var(--a), var(--b), var(--a));
+    box-shadow:0 0 0 2px #fff, 0 0 0 3.5px #C8A868, 0 3px 8px rgba(80,60,20,.22); }
+  .gem.pearl { --a:#F6F2EA; --b:#D9CFBB; } .gem.champ { --a:#EED9A8; --b:#C29E58; } .gem.citrine { --a:#F5D77F; --b:#CF9423; }
+  .gem.gold { --a:#DDBB72; --b:#97712F; } .gem.jade { --a:#A6CBAE; --b:#4A7A57; } .gem.garnet { --a:#D47F88; --b:#7C2633; }
+  .bead.zero .gem { background:#fff; box-shadow:0 0 0 1.5px #DCCFB4; }
+  .drops { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:12px; }
+  .drops button, .todo { display:flex; align-items:center; gap:9px; background:#fff; border:1px solid #EADFCB; border-radius:999px; padding:6px 12px;
+    font-size:12.5px; font-weight:400; color:var(--ink); letter-spacing:0; text-transform:none; }
+  .drops button:hover, .todo:hover { border-color:var(--gold); }
+  .glance-row { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; margin-top:16px; }
+  .needs { padding:18px 18px 14px; border-radius:14px; border:1px solid var(--line); background:#fff; }
+  .todo { width:100%; border-radius:10px; padding:10px 12px; margin-top:8px; text-align:left; }
+  .todo span { flex:1; line-height:1.4; } .todo b { font-family:var(--serif); font-weight:400; font-size:17px; margin-right:3px; }
+  .todo em { font-style:normal; color:var(--gold-d); font-size:12px; }
+  .calm { margin:8px 0 0; color:#6b6458; font-size:13.5px; }
+  .facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:start; }
+  .fact { padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:#fff; display:flex; flex-direction:column; gap:2px; text-align:left; min-width:0; }
+  .fact b { font-family:var(--serif); font-weight:400; font-size:28px; line-height:1.15; color:var(--ink); overflow-wrap:anywhere; }
+  .fact span { font-size:13px; color:var(--ink); }
+  .fact small { font-size:12px; color:#6b6458; }
+  .metal { display:flex; gap:2px; height:8px; border-radius:4px; overflow:hidden; margin:7px 0 3px; }
+  .metal .au { background:linear-gradient(90deg, #E8D29C, #B8954F 45%, #E3C887 70%, #A9853F); }
+  .metal .ag { background:linear-gradient(90deg, #EEF0F2, #A7B0B9 45%, #E2E6E9 70%, #98A2AC); }
+  /* long lists fold */
+  .more { margin-top:18px; border-top:1px solid var(--line); padding-top:4px; }
+  .more summary { cursor:pointer; padding:10px 0; font-size:13.5px; color:var(--gold-d); list-style:none; display:flex; align-items:center; gap:8px; }
+  .more summary::-webkit-details-marker { display:none; }
+  .more summary::before { content:'+'; width:20px; height:20px; border-radius:50%; border:1px solid #E1D3B5; display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+  .more[open] summary::before { content:'–'; }
+  .more summary span { color:#6b6458; }
+  .more .csvr { margin:0 0 10px; }
+  @media (max-width: 720px) {
+    .glance-row { grid-template-columns:1fr; }
+    .strand { flex-direction:column; gap:2px; margin-top:8px; }
+    .strand::before { left:29px; right:auto; top:30px; bottom:30px; width:6px; height:auto;
+      background:radial-gradient(ellipse 2.6px 4.2px at 50% 50%, transparent 55%, #B8954F 62%, #D9BC7C 78%, transparent 88%) 0 0 / 6px 9px repeat-y; }
+    .bead { flex-direction:row; text-align:left; gap:12px; }
+    .bead .setting { width:64px; flex:none; height:52px; }
+    .bead b { order:3; margin:0 0 0 auto; font-size:20px; }
+    .bead > span:last-child { font-size:13.5px; }
+    .dhead h2 { font-size:21px; }
+    .bead .gem { width:min(var(--s), 40px); height:min(var(--s), 40px); }
+    .dfil label { flex:1 1 calc(50% - 5px); flex-direction:column; align-items:stretch; gap:4px; font-size:12px; }
+    .dfil label:last-child:nth-child(odd) { flex-basis:100%; }
+  }
   .dsub { color:var(--grey); font-size:12.5px; line-height:1.5; margin:3px 0 0; }
-  .djump { display:flex; gap:6px; overflow-x:auto; padding:12px 0 8px; position:sticky; top:0; background:#fff; z-index:3; scrollbar-width:none; }
-  .djump::-webkit-scrollbar { display:none; }
-  .djump a { flex:0 0 auto; font-size:11px; letter-spacing:1.3px; text-transform:uppercase; text-decoration:none; color:var(--ink);
-    border:1px solid var(--line); padding:8px 13px; border-radius:20px; background:#fff; transition:all .15s; }
-  .djump a:hover { border-color:var(--gold); color:var(--gold-d); background:var(--cream); }
-  .dsec { background:#fff; border:1px solid var(--line); border-radius:10px; margin-top:16px; padding:18px 18px 20px; scroll-margin-top:60px;
+  .dsec { background:#fff; border:1px solid var(--line); border-radius:14px; margin-top:18px; padding:20px 20px 20px; scroll-margin-top:60px;
     box-shadow:0 2px 10px rgba(43,36,24,.04); }
   .dhd { display:flex; gap:12px; align-items:center; margin-bottom:4px; text-align:left; }
   .si { flex:0 0 38px; height:38px; border-radius:50%; background:var(--cream); border:1px solid #EFE4CC; display:flex; align-items:center; justify-content:center; }
   .si svg, .ti svg { width:19px; height:19px; fill:none; stroke:var(--gold-d); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .dsec h3 { margin:0; font-family:var(--serif); font-weight:400; font-size:16px; letter-spacing:1.8px; text-transform:uppercase; }
-  .dsec h4 { margin:22px 0 10px; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase; color:var(--grey); font-weight:600;
+  .dsec h3 { margin:0; font-family:var(--serif); font-weight:400; font-size:19px; letter-spacing:.2px; }
+  .dsec h4 { margin:24px 0 10px; font-size:13px; letter-spacing:.2px; color:#6b6458; font-weight:600;
     display:flex; align-items:center; gap:10px; }
   .dsec h4::after { content:''; flex:1; height:1px; background:var(--line); }
   .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(178px, 1fr)); gap:12px; margin-top:14px; flex:1; }
   .dt { background:#fff; border:1px solid var(--line); border-top:3px solid #E9DDC3; border-radius:8px; padding:14px 14px 13px; display:flex; flex-direction:column;
     gap:3px; min-width:0; position:relative; transition:transform .15s, box-shadow .15s; }
-  .dt:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(43,36,24,.08); }
   .dt .ti { position:absolute; right:12px; top:12px; width:30px; height:30px; border-radius:50%; background:var(--cream); display:flex; align-items:center; justify-content:center; }
   .dt .ti svg { width:16px; height:16px; }
-  .dt span { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--grey); padding-right:34px; }
+  .dt span { font-size:12.5px; color:#6b6458; padding-right:34px; }
   .dt b { font-family:var(--serif); font-weight:400; font-size:30px; color:var(--ink); line-height:1.15; margin-top:4px; }
   .dt.txt b { font-size:17px; line-height:1.35; margin-top:8px; }
   .dt small { font-size:11.5px; color:#6b6b6b; line-height:1.45; }
@@ -203,7 +261,7 @@
   .cbl { font-size:10px; color:var(--grey); height:26px; white-space:nowrap; padding-top:5px; }
   .dtab { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
   .dtab table { border-collapse:collapse; width:100%; font-size:12.5px; }
-  .dtab th { text-align:left; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--grey); font-weight:600; background:var(--cream);
+  .dtab th { text-align:left; font-size:12px; color:#6b6458; font-weight:600; background:var(--cream);
     padding:9px 11px; border-bottom:1px solid var(--line); white-space:nowrap; }
   .dtab td { padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
   .dtab tr:nth-child(odd) td { background:#FDFBF7; }
@@ -1264,7 +1322,8 @@ function save() {
 // Admin: everything (with a team filter). A team: only its own places and its own scans (the server sends nothing else).
 // Current-state figures use the pieces as they are now; activity figures (QC, missed scans, sales, speed) use the date range.
 let DASH = null;
-const DF = { range: '90', team: '', type: '' };
+const DF = { range: '90', team: '', type: '', sec: 'glance' };
+function setSec(k) { DF.sec = k; renderDash(); const t = $('dsecs'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView(); }
 const DAY = 864e5;
 const dms = s => Date.parse(String(s).replace(' ', 'T').replace(/T(\d):/, 'T0$1:'));   // also old "9:10" times
 const days = (a, b) => (dms(b) - dms(a)) / DAY;
@@ -1396,15 +1455,13 @@ function renderDash() {
   const noSales = D.role === 'factory';   // the factory never sees sales (the server sends none either)
   const hr = +now.slice(11, 13), hello = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const sel = (k, opts) => '<select onchange="setDF(\'' + k + '\',this.value)">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (DF[k] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
-  let h = '<div class="hero"><div class="hero-t"><div><span class="eyebrow">' + (D.admin ? 'All teams' : esc(D.roleName)) + '</span><h2>' + hello + ', ' + esc(D.name || NAME) + '</h2>' +
-    '<p>' + (D.admin ? 'Every piece, every team.' : 'Your places and your scans.') + ' Updated ' + esc(fmtWhen(now)) + '</p></div>' +
-    '<button class="refresh" onclick="loadDash()" title="Refresh">' + ico('scan') + ' Refresh</button></div>' +
-    (D.demo ? '<div class="demo">Demo data for pieces IND-000001 – 000051</div>' : '') +
-    '<div class="dfil"><label>Period' + sel('range', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['year', 'This year'], ['all', 'All time']]) + '</label>' +
-    (D.admin ? '<label>Team' + sel('team', [['', 'All teams']].concat(Object.keys(D.teams).map(t => [t, D.teams[t].name]))) + '</label>' : '') +
-    '<label>Jewellery type' + sel('type', [['', 'All types']].concat(types.map(t => [t, t]))) + '</label></div></div>' +
-    '<nav class="djump">' + [['top', 'Overview'], ['where', 'Where'], ['qc', 'QC fails'], ['skips', 'Missed scans'], ['sales', 'Sales'], ['speed', 'Speed'], ['act', 'Activity']]
-      .filter(x => x[0] !== 'sales' || !noSales).map(x => '<a href="#" onclick="document.getElementById(\'ds-' + x[0] + '\').scrollIntoView({behavior:\'smooth\'});return false">' + x[1] + '</a>').join('') + '</nav>';
+  const SX = {};
+  let h = '<div class="dhead"><div><h2>' + hello + ', ' + esc(D.name || NAME) + '</h2><p>' + (D.admin ? 'All teams' : esc(D.roleName)) + ', updated ' + esc(fmtWhen(now)) + '</p>' +
+    (D.demo ? '<p class="demo">Demo data for pieces IND-000001 – 000051</p>' : '') + '</div>' +
+    '<button class="dref" onclick="loadDash()" title="Refresh">' + ico('scan') + 'Refresh</button></div>' +
+    '<div class="dfil"><label><span>Period</span>' + sel('range', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['year', 'This year'], ['all', 'All time']]) + '</label>' +
+    (D.admin ? '<label><span>Team</span>' + sel('team', [['', 'All teams']].concat(Object.keys(D.teams).map(t => [t, D.teams[t].name]))) + '</label>' : '') +
+    '<label><span>Jewellery</span>' + sel('type', [['', 'All types']].concat(types.map(t => [t, t.charAt(0) + t.slice(1).toLowerCase()]))) + '</label></div>';
 
   // ---- 1. headline numbers
   const notReady = P.filter(p => p.loc === FACT && (p.st === 'Order placed' || p.st === 'In production'));
@@ -1422,17 +1479,7 @@ function renderDash() {
   const value = P.filter(live).reduce((s, p) => s + p.ws, 0);
   // a team sees only the boxes that apply to it (factory: production; stock teams: their stock, shops, sales); admin sees all
   const showF = D.admin || D.role === 'factory', showT = D.admin || D.role !== 'factory';
-  h += sec('top', 'Overview', 'As of now. Everything else follows the period.', '<div class="tiles t3">' +
-    tile('Pieces tagged', P.length, G(P) + ' gold · ' + S(P) + ' silver', 'hl', 'box') +
-    (showF ? tile('Not ready yet', notReady.length, P.filter(p => p.st === 'Order placed').length + ' order placed · ' + P.filter(p => p.st === 'In production').length + ' in production', '', 'clock') +
-    tile('Factory stock', fstock.length, 'QC passed, at the factory', '', 'factory') : '') +
-    tile('In transit', transit.length, (() => { const back = transit.filter(p => p.st === 'Returning to factory').length; return (back ? (transit.length - back) + ' to teams · ' + back + ' back to factory · ' : '') +
-      (late.length ? '<em>' + late.length + ' over 14 days</em>' : 'none over 14 days'); })(), late.length ? 'wrn' : '', 'truck') +
-    (showT ? tile('Team stock', hubStock.length, hubs.map(hb => { const n = hubStock.filter(p => p.loc === hb).length; return n ? esc(teamName(D.places[hb][0])) + ' ' + n : ''; }).filter(String).join(' · ') || 'Bali, USA, Canada', '', 'home') +
-    tile('In shops', inShops.length, Array.from(new Set(inShops.map(p => p.loc))).length + ' shops', '', 'shop') +
-    tile('Sold', soldMonth.length, 'this month · ' + sold12.length + ' in 12 months', 'hl', 'tag') : '') +
-    tile('Needs attention', flagged.length + problems.length, flagged.length + ' flagged · ' + problems.length + ' repair / returns / missing', flagged.length + problems.length ? 'wrn' : '', 'alert') +
-    tile('Stock value', '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), noSales ? 'wholesale USD, at the factory' : 'wholesale USD, unsold pieces', '', 'coin') + '</div>', 'chart');
+
 
   // ---- 2. where everything is
   const stage = p => p.st === 'Order placed' ? 'Order placed' : p.st === 'In production' ? 'In production' :
@@ -1440,9 +1487,6 @@ function renderDash() {
     p.st === 'In transit' ? 'In transit' : p.st === 'Received – QC pending' ? 'Waiting for QC' : hubs.indexOf(p.loc) >= 0 && p.st === 'In stock' ? 'Team stock' : p.ptype === 'Boutique' && p.st === 'In stock' ? 'In shops' :
     p.st === 'Sold' || p.st === 'Shipped to customer' ? 'Sold / shipped' : p.st === 'Missing' ? 'Missing' : 'Other';
   const ST = ['Order placed', 'In production', 'Factory stock', 'In transit', 'Waiting for QC', 'Team stock', 'In shops', 'Sold / shipped', 'Repair / returns', 'Missing', 'Other'];
-  const sc = count(P, stage);
-  const pipe = '<div class="flow">' + ST.filter(s => sc[s]).map(s => '<div class="fs' + (/Repair|Missing/.test(s) ? ' bad' : s === 'Sold / shipped' ? ' ok' : '') + '"><b>' + sc[s] +
-    '</b><span>' + esc(s) + '</span><i style="width:' + (sc[s] / (P.length || 1) * 100).toFixed(1) + '%"></i></div>').join('') + '</div>';
   const byPlace = {}; P.filter(live).forEach(p => { const b = byPlace[p.loc] = byPlace[p.loc] || { l: p.loc, g: 0, s: 0, sub: teamName(p.team) }; /silver/i.test(p.colour) ? b.s++ : b.g++; });
   const places = Object.keys(byPlace).map(k => byPlace[k]).sort((a, b) => (b.g + b.s) - (a.g + a.s) || a.l.localeCompare(b.l));
   const shops = Object.keys(D.places).filter(l => D.places[l][1] === 'Boutique' && (!DF.team || D.places[l][0] === DF.team) && (D.admin || D.places[l][0] === D.role));
@@ -1451,8 +1495,11 @@ function renderDash() {
     const ages = here.map(p => days(p.last || now, now)), oldest = ages.length ? Math.floor(Math.max.apply(null, ages)) : null;
     return { s: s, n: here.length, sold: sold, oldest: oldest, slow: ages.filter(a => a > 90).length };
   }).filter(r => r.n || r.sold).sort((a, b) => b.n - a.n || b.sold - a.sold);
-  h += sec('where', 'Where everything is', 'Every piece by stage, then unsold pieces by place (Gold / Silver).',
-    '<h4>Pipeline</h4>' + pipe + '<h4>Stock by place</h4>' + gsbars(places) +
+  SX.stock = sec('where', 'Where the stock is', 'Unsold pieces by place, gold and silver, then each shop.',
+    '<div class="tiles">' + (showF ? tile('Being made', notReady.length, P.filter(p => p.st === 'Order placed').length + ' ordered, ' + P.filter(p => p.st === 'In production').length + ' in production', '', 'clock') + tile('Factory stock', fstock.length, 'QC passed, at the factory', '', 'factory') : '') +
+      tile('Travelling', transit.length, late.length ? '<em>' + late.length + ' over 14 days</em>' : 'none over 14 days', late.length ? 'wrn' : '', 'truck') +
+      (showT ? tile('Team stock', hubStock.length, hubs.map(hb => { const n = hubStock.filter(p => p.loc === hb).length; return n ? esc(teamName(D.places[hb][0])) + ' ' + n : ''; }).filter(String).join(', ') || 'none', '', 'home') + tile('In shops', inShops.length, Array.from(new Set(inShops.map(p => p.loc))).length + ' shops', '', 'shop') : '') + '</div>' +
+    '<h4>Stock by place</h4>' + gsbars(places) +
     (shops.length ? '<h4>Shops</h4>' + table(['Shop', 'In stock', 'Sold (period)', 'Oldest piece (days in shop)', 'Slow movers (90+ days)'],
       shopRows.map(r => [esc(r.s), r.n, r.sold, r.oldest == null ? '–' : r.oldest, r.slow ? '<em>' + r.slow + '</em>' : 0]), 'shops') : ''), 'pin');
 
@@ -1462,7 +1509,7 @@ function renderDash() {
   const allFailCount = count(D.moves.filter(m => m.qcFail && m.day >= since), 'id');
   const repeat = Object.keys(allFailCount).filter(id => allFailCount[id] > 1);
   const repair = P.filter(p => p.st === 'Repair (factory)').map(p => [esc(p.id), esc(p.name) + ' ' + chip(p.colour), esc(p.reason || '–'), Math.floor(days(p.last || now, now))]);
-  h += sec('qc', 'QC fails', fails.length + ' fails out of ' + checks.length + ' QC checks (' + pct(fails.length, checks.length) + ') in the period. ' +
+  SX.qc = sec('qc', 'QC fails', fails.length + ' fails out of ' + checks.length + ' QC checks (' + pct(fails.length, checks.length) + ') in the period. ' +
     'A check = any "QC passed" or "QC failed" scan (factory or team, incl. "Received + QC passed").',
     '<div class="qcrow">' + ring(checks.length ? Math.round(fails.length / checks.length * 100) : 0, 'fail rate') + '<div class="tiles">' +
       tile('QC fails', fails.length, 'out of ' + checks.length + ' checks', fails.length ? 'wrn' : '', 'alert') +
@@ -1472,9 +1519,9 @@ function renderDash() {
     '<h4>By reason</h4>' + hbars(topN(count(fails, 'reason'), 10)) +
     '<h4>By design</h4>' + hbars(topN(count(fails, m => m.name + (/silver/i.test(m.colour) ? ' · Silver' : ' · Gold')), 8)) +
     (repair.length ? '<h4>Repair queue</h4>' + table(['Piece', 'Design', 'Reason', 'Days waiting'], repair) : '') +
-    '<h4>All QC fails</h4>' + table(['Date', 'Piece', 'Design', 'Team', 'Scanned by', 'Reason', 'Result', 'Now'],
+    more('All QC fails', fails.length, table(['Date', 'Piece', 'Design', 'Team', 'Scanned by', 'Reason', 'Result', 'Now'],
       fails.slice().reverse().map(m => [esc(fmtWhen(m.at)), esc(m.id), esc(m.name) + ' ' + chip(m.colour), esc(teamName(m.role)), esc(m.by), esc(m.reason || '–'),
-        pill(m.st === 'In production' ? 'Back to production' : m.st), where(D.byId[m.id])]), 'QC fails'), 'shield');
+        pill(m.st === 'In production' ? 'Back to production' : m.st), where(D.byId[m.id])]), 'QC fails')), 'shield');
 
   // ---- 4. missed scans / wrong place
   const WHO = TEAM_OF_WHO();
@@ -1489,28 +1536,28 @@ function renderDash() {
   const skips = ev.filter(e => e.kind === 'Not scanned out'), wrongs = ev.filter(e => /^Received at wrong/.test(e.kind)), miss = ev.filter(e => e.kind === 'Marked missing');
   const confd = ev.filter(e => e.conf), openN = ev.filter(e => e.open).length;
   const avgConf = confd.length ? (confd.reduce((s, e) => s + days(e.m.at, e.conf.at), 0) / confd.length).toFixed(1) : '–';
-  h += sec('skips', 'Missed scans & wrong places', 'Found when the next person scans the piece (the sender did not scan it out, or it arrived at another team). ' +
+  SX.skips = sec('skips', 'Missed scans and wrong places', 'Found when the next person scans the piece (the sender did not scan it out, or it arrived at another team). ' +
     'Pieces nobody has scanned since only show up in a stock count (marked missing).',
     '<div class="tiles">' + tile('Not scanned out', skips.length, 'sender skipped the scan', skips.length ? 'wrn' : '', 'scan') +
       tile('Wrong place', wrongs.length, 'arrived at another team', '', 'pin') + tile('Still open', openN, 'waiting for the sender to confirm', openN ? 'wrn' : '', 'alert') +
       tile('Confirmed', confd.length, 'avg ' + avgConf + ' days to confirm', 'ok', 'shield') + tile('Marked missing', miss.length, 'in stock counts', '', 'box') + '</div>' +
     '<h4>By team that skipped</h4>' + hbars(topN(count(skips.concat(wrongs), 'skipper'), 9)) +
-    '<h4>All missed scans</h4>' + table(['Date', 'Piece', 'Design', 'What happened', 'Skipped by', 'Found by', 'At', 'Confirmed'],
+    more('All missed scans', ev.length, table(['Date', 'Piece', 'Design', 'What happened', 'Skipped by', 'Found by', 'At', 'Confirmed'],
       ev.slice().reverse().map(e => [esc(fmtWhen(e.m.at)), esc(e.m.id), esc(e.m.name) + ' ' + chip(e.m.colour), esc(e.kind), esc(e.skipper || '–'), esc(e.m.by), esc(e.m.to),
-        e.m.missing ? '–' : e.conf ? '<span class="pill ok">Confirmed</span> ' + esc(fmtWhen(e.conf.at)) + ' by ' + esc(e.conf.by) : e.open ? '<span class="pill bad">Open</span>' : '–']), 'missed scans'), 'scan');
+        e.m.missing ? '–' : e.conf ? '<span class="pill ok">Confirmed</span> ' + esc(fmtWhen(e.conf.at)) + ' by ' + esc(e.conf.by) : e.open ? '<span class="pill bad">Open</span>' : '–']), 'missed scans')), 'scan');
 
   // ---- 5. sales
   const sold = M.filter(m => m.sold);
   const mk = m => m.month || (MON[+m.day.slice(5, 7) - 1] + ' ' + m.day.slice(0, 4));
   const months = topN(count(sold, mk), 99).sort((a, b) => monthKey(a.l) - monthKey(b.l));
-  if (!noSales) h += sec('sales', 'Sales', sold.length + ' pieces sold in the period (shop reports by their sales month, direct sales by date).',
+  if (!noSales) SX.sales = sec('sales', 'Sales', sold.length + ' pieces sold in the period (shop reports by their sales month, direct sales by date).',
     '<div class="tiles">' + tile('Sold', sold.length, 'in the period', 'hl', 'tag') + tile('Shops & places', Object.keys(count(sold, 'to')).length, 'with a sale', '', 'shop') +
       tile('Top design', (topN(count(sold, m => m.name), 1)[0] || { l: '–' }).l, (topN(count(sold, m => m.name), 1)[0] || { v: 0 }).v + ' sold', 'txt', 'chart') + '</div>' +
     '<h4>By sales month</h4>' + cols(months.map(r => ({ l: r.l, v: r.v }))) +
     '<h4>By shop / place</h4>' + hbars(topN(count(sold, 'to'), 12).map(r => Object.assign(r, { s: teamName((D.places[r.l] || [])[0]) }))) +
     '<h4>Top designs</h4>' + hbars(topN(count(sold, m => m.name + (/silver/i.test(m.colour) ? ' · Silver' : ' · Gold')), 8)) +
-    '<h4>All sales</h4>' + table(['Date marked', 'Sales month', 'Piece', 'Design', 'Where', 'By'],
-      sold.slice().reverse().map(m => [esc(fmtWhen(m.at)), esc(mk(m)), esc(m.id), esc(m.name) + ' ' + chip(m.colour), esc(m.to), esc(m.by)]), 'sales'), 'tag');
+    more('All sales', sold.length, table(['Date marked', 'Sales month', 'Piece', 'Design', 'Where', 'By'],
+      sold.slice().reverse().map(m => [esc(fmtWhen(m.at)), esc(mk(m)), esc(m.id), esc(m.name) + ' ' + chip(m.colour), esc(m.to), esc(m.by)]), 'sales')), 'tag');
 
   // ---- 6. speed
   const made = P.filter(p => p.made && p.ordered && p.made.slice(0, 10) >= since);
@@ -1534,7 +1581,7 @@ function renderDash() {
     if (p.st === 'QC failed – held for factory' && age > 30) alerts.push([esc(p.id), esc(p.name), 'QC failed, held at ' + esc(p.loc) + ' – send back with the next batch', Math.floor(age)]);
     if (p.st === 'Returned – needs QC' && age > 7) alerts.push([esc(p.id), esc(p.name), 'Returned, waiting for factory QC', Math.floor(age)]);
   });
-  h += sec('speed', 'Speed', 'Production = order date → factory QC passed. Transit = sent → received.',
+  SX.speed = sec('speed', 'Speed', 'Production = order date → factory QC passed. Transit = sent → received.',
     '<div class="tiles">' + tile('Production time', made.length ? avg(prodDays).toFixed(1) + ' days' : '–', made.length ? 'average of ' + made.length + ' pieces · fastest ' +
       Math.min.apply(null, prodDays).toFixed(0) + ', slowest ' + Math.max.apply(null, prodDays).toFixed(0) : 'no pieces made in the period', '', 'factory') +
       tile('Transit time', trips.length ? avg(trips.map(t => t.d)).toFixed(1) + ' days' : '–', trips.length ? trips.length + ' deliveries' : 'no deliveries in the period', '', 'truck') +
@@ -1549,12 +1596,55 @@ function renderDash() {
   const perDay = []; for (let i = span - 1; i >= 0; i--) { const d = new Date(dms(now.slice(0, 10) + ' 12:00') - i * DAY).toISOString().slice(0, 10); perDay.push({ l: fmtDay(d), d: d, v: 0 }); }
   const sessions = {}; M.forEach(m => { const k = m.by + '|' + m.at; sessions[k] = 1; const x = perDay.find(p => p.d === m.day); if (x) x.v++; });
   const people = {}; M.forEach(m => { const o = people[m.by] = people[m.by] || { n: 0, days: {}, last: '', role: m.role }; o.n++; o.days[m.day] = 1; if (m.at > o.last) o.last = m.at; });
-  h += sec('act', 'Activity', 'Pieces scanned per day (last ' + span + ' days) and per person in the period.',
+  SX.act = sec('act', 'Activity', 'Pieces scanned per day (last ' + span + ' days) and per person in the period.',
     cols(perDay) + '<h4>By person</h4>' + table(['Person', 'Team', 'Pieces scanned', 'Saves', 'Days active', 'Last scan'],
       Object.keys(people).sort((a, b) => people[b].n - people[a].n).map(n => [esc(n), esc(teamName(people[n].role)), people[n].n,
         Object.keys(sessions).filter(k => k.indexOf(n + '|') === 0).length, Object.keys(people[n].days).length, esc(fmtWhen(people[n].last))])), 'user');
-  $('dash').innerHTML = h;
+
+  // ---- at a glance: the strand (pieces by stage), what needs you, four facts
+  const sc = count(P, stage);
+  const STR = [['Order placed', 'Ordered', 'pearl', 'f'], ['In production', 'Being made', 'pearl', 'f'], ['Factory stock', 'At the factory', 'champ', 'f'],
+    ['In transit', 'Travelling', 'citrine', 'ft'], ['Waiting for QC', 'Waiting for QC', 'citrine', 't'], ['Team stock', 'Team stock', 'gold', 't'],
+    ['In shops', 'In shops', 'gold', 't'], ['Sold / shipped', 'Sold', 'jade', 't']]
+    .filter(x => D.admin || (showF && x[3].indexOf('f') >= 0) || (showT && D.role !== 'factory' && x[3].indexOf('t') >= 0))
+    .map(x => ({ l: x[1], n: sc[x[0]] || 0, c: x[2] }));
+  const drops = [['Repair / returns', sc['Repair / returns'] || 0, 'qc'], ['Missing', sc['Missing'] || 0, 'skips']].filter(x => x[1]);
+  const age = p => days(p.last || now, now), nOf = f => P.filter(f).length;
+  const todo = [
+    [flagged.length, 'flagged piece' + (flagged.length === 1 ? '' : 's') + ' to confirm (missed scan or wrong place)', 'skips', 'garnet'],
+    [nOf(p => p.st === 'Received – QC pending' && age(p) > 3), 'received, waiting for QC more than 3 days', 'speed', 'citrine'],
+    [late.length, 'travelling more than 14 days', 'speed', 'citrine'],
+    [nOf(p => p.st === 'Shop return – needs check'), (nOf(p => p.st === 'Shop return – needs check') === 1 ? 'shop return' : 'shop returns') + ' waiting for a check', 'speed', 'citrine'],
+    [nOf(p => p.st === 'QC failed – held for factory'), 'QC failed, held to send back with the next batch', 'qc', 'garnet'],
+    [nOf(p => p.st === 'Repair (factory)' && age(p) > 14), 'in repair more than 14 days', 'qc', 'garnet'],
+    [nOf(p => p.st === 'Returned – needs QC' && age(p) > 7), 'returned, waiting for factory QC more than 7 days', 'speed', 'garnet']
+  ].filter(x => x[0]);
+  const money = '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fact = (n, l, sub) => '<div class="fact"><b>' + n + '</b><span>' + l + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+  const g = G(P.filter(live)), sv = S(P.filter(live));
+  SX.glance = '<section class="glance">' +
+    '<div class="strand-wrap"><h3>Where your jewellery is</h3><div class="strand" role="list" style="--n:' + STR.length + '">' + STR.map(x => {
+      const max = Math.max.apply(null, STR.map(y => y.n).concat([1]));
+      return '<div class="bead' + (x.n ? '' : ' zero') + '" role="listitem"><span class="setting"><i class="gem ' + x.c + '" style="--s:' + (x.n ? Math.round(20 + 30 * Math.sqrt(x.n / max)) : 14) + 'px"></i></span>' +
+        '<b>' + x.n + '</b><span>' + esc(x.l) + '</span></div>'; }).join('') + '</div>' +
+      (drops.length ? '<div class="drops">' + drops.map(x => '<button onclick="setSec(\'' + x[2] + '\')"><i class="gem garnet" style="--s:12px"></i>' + x[1] + ' ' + esc(x[0].toLowerCase()) + '</button>').join('') + '</div>' : '') + '</div>' +
+    '<div class="glance-row"><div class="needs"><h3>' + (todo.length ? 'Needs you' : 'All clear') + '</h3>' +
+      (todo.length ? todo.map(x => '<button class="todo" onclick="setSec(\'' + x[2] + '\')"><i class="gem ' + x[3] + '" style="--s:12px"></i><span><b>' + x[0] + '</b> ' + esc(x[1]) + '</span><em>View</em></button>').join('')
+        : '<p class="calm">Nothing is late, flagged or waiting for a check.</p>') + '</div>' +
+      '<div class="facts">' +
+        '<div class="fact"><b>' + P.filter(live).length + '</b><span>Pieces in hand</span><div class="metal" aria-hidden="true">' + (g ? '<i class="au" style="flex:' + g + '"></i>' : '') + (sv ? '<i class="ag" style="flex:' + sv + '"></i>' : '') + '</div><small>' + g + ' gold, ' + sv + ' silver</small></div>' +
+        (noSales ? fact(fstock.length, 'Factory stock', 'QC passed, ready to send') + fact(notReady.length, 'Being made', P.filter(p => p.st === 'Order placed').length + ' not started yet')
+          : fact(inShops.length, 'In shops', Array.from(new Set(inShops.map(p => p.loc))).length + ' shops') + fact(soldMonth.length, 'Sold this month', sold12.length + ' in the last 12 months')) +
+        fact(money, 'Stock value', 'wholesale USD, unsold') + '</div></div></section>';
+
+  const SECS = [['glance', 'At a glance'], ['stock', 'Stock'], ['qc', 'QC'], ['skips', 'Missed scans'], ['sales', 'Sales'], ['speed', 'Speed'], ['act', 'Activity']].filter(x => SX[x[0]]);
+  if (!SX[DF.sec]) DF.sec = 'glance';
+  h += '<nav class="dsecs" id="dsecs" role="tablist">' + SECS.map(x => '<button role="tab" aria-selected="' + (DF.sec === x[0]) + '" class="' + (DF.sec === x[0] ? 'on' : '') + '" onclick="setSec(\'' + x[0] + '\')">' + x[1] +
+    (x[0] === 'glance' && todo.length ? ' <i class="dot" aria-label="' + todo.length + ' items need you"></i>' : '') + '</button>').join('') + '</nav>';
+  $('dash').innerHTML = h + SX[DF.sec];
 }
+// a long list stays folded until asked for
+function more(title, n, html) { return n ? '<details class="more"><summary>' + esc(title) + ' <span>' + n + '</span></summary>' + html + '</details>' : '<h4>' + esc(title) + '</h4>' + html; }
 
 // read ?id= from the link, then auto sign-in on this phone
 function start() {
