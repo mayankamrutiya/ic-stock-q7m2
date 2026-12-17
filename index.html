@@ -234,6 +234,7 @@
   .tabs { display:flex; margin:10px 0 6px; border-bottom:1px solid var(--line); }
   .tabs button { flex:1; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:var(--grey); padding:13px 4px 11px; }
   .tabs button.on { color:var(--ink); border-bottom-color:var(--gold); background:none; }
+  @media (max-width: 480px) { .tabs button { letter-spacing:1px; font-size:11px; white-space:nowrap; } }
   .loc { border:1px solid var(--line); border-radius:2px; margin-top:14px; overflow:hidden; }
   .loc h3 { margin:0; padding:12px 14px; background:var(--cream); font-family:var(--serif); font-weight:400; font-size:13px; letter-spacing:1.5px;
           text-transform:uppercase; display:flex; justify-content:space-between; gap:8px; color:var(--ink); }
@@ -362,6 +363,33 @@
   .tile.zero { color:#b5b5b5; } .tile.zero b { color:#c8c8c8; }
   .loc.sent h3 { background:#EEF3F8; color:#1F4F80; }
   .loc.miss { border-color:#F0D9A8; } .loc.miss h3 { background:#FFF4DC; color:#8A5A00; }
+
+  /* Order status (factory + admin) */
+  .ohead { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-top:16px; }
+  .ohead h3 { margin:0; font-family:var(--serif); font-weight:400; font-size:18px; letter-spacing:2px; text-transform:uppercase; }
+  .ohead p { margin:4px 0 0; font-size:12px; color:var(--grey); }
+  .ohead .seg { margin:0; flex-wrap:nowrap; }
+  .ohead .seg button { flex:none; min-width:0; padding:9px 14px; }
+  .olegend { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:12px; font-size:11.5px; color:#5c5c5c; }
+  .olegend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .ob-placed { background:#E4DED2; } .ob-prod { background:#DDBB72; } .ob-stock { background:#6F9C6B; }
+  .ob-repair { background:#C26A5C; } .ob-sent { background:#8C6D35; }
+  .ord .otop { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .ord h3 small { font-family:var(--sans, inherit); font-size:11.5px; letter-spacing:.5px; text-transform:none; color:var(--grey); margin-left:6px; }
+  .ord .dsub { margin:4px 0 0; }
+  .ostate { flex:none; font-size:10.5px; letter-spacing:1.2px; text-transform:uppercase; font-weight:600; padding:5px 10px; border-radius:999px;
+            background:#F1EEE7; color:#6b6b6b; white-space:nowrap; }
+  .ostate.go { background:#FBF1DC; color:#8a6420; } .ostate.ok { background:#E6F1E4; color:#3E6B3A; } .ostate.done { background:#EFE7D6; color:#6E5426; }
+  .obar { display:flex; gap:2px; height:12px; margin:14px 0 12px; border-radius:6px; overflow:hidden; background:var(--line); }
+  .obar i { display:block; min-width:4px; }
+  .onums { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; }
+  .onums div { border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#fff; }
+  .onums b { display:block; font-family:var(--serif); font-size:20px; font-weight:400; color:var(--ink); }
+  .onums span { font-size:10.5px; letter-spacing:.8px; text-transform:uppercase; color:var(--grey); }
+  .onums .z b { color:#c4bfb5; } .onums .pct { background:var(--cream); border-color:#E9DDC3; } .onums .pct b { color:var(--gold-d); }
+  .ord details { margin-top:12px; } .ord summary { cursor:pointer; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--gold-d); }
+  .ord .dtab td.z { color:#c4bfb5; } .ord .wr { color:#B0523F; } .ord .warn { margin-top:10px; }
+  @media (max-width: 640px) { .onums { grid-template-columns:repeat(3, 1fr); } .onums b { font-size:17px; } }
 </style>
 </head>
 <body>
@@ -414,8 +442,10 @@
       <button id="tabDash" onclick="tab('dash')">Dashboard</button>
       <button id="tabScan" class="on" onclick="tab('scan')">Scan</button>
       <button id="tabStock" onclick="tab('stock')">My stock</button>
+      <button id="tabOrders" class="hidden" onclick="tab('orders')">Orders</button>
     </div>
     <div id="dashView" class="hidden"><div id="dash"></div></div>
+    <div id="ordersView" class="hidden"><div id="orders"></div></div>
     <div id="stockView" class="hidden">
       <div id="stockList">
         <button style="width:100%" onclick="loadStock()">Refresh</button>
@@ -445,6 +475,7 @@
         <div id="setAllBox" class="hidden">
           <select id="setAll" onchange="setAll(this.value)"></select>
           <select id="setAllDest" class="hidden" onchange="setAllDest(this.value)"></select>
+          <input id="setAllDetail" type="text" class="hidden" onchange="setAllDetail(this.value)">
         </div>
       </div>
       <div id="tbl"></div>
@@ -511,7 +542,7 @@ function datesHtml(i) {
 }
 function chip(colour) { const s = /silver/i.test(colour); return '<span class="chip ' + (s ? 's' : 'g') + '">' + (s ? 'Silver' : 'Gold') + '</span>'; }
 function pill(st) {
-  const k = /in stock/i.test(st) ? 'ok' : /transit|shipped|qc pending/i.test(st) ? 'go' : /return|repair|missing|hold|needs/i.test(st) ? 'bad' : '';
+  const k = /in stock/i.test(st) ? 'ok' : /transit|shipped|qc pending/i.test(st) ? 'go' : /return|repair|missing|hold|held|fail|needs/i.test(st) ? 'bad' : '';
   return '<span class="pill ' + k + '">' + esc(st || '–') + '</span>';
 }
 
@@ -581,6 +612,7 @@ function signIn() {
     ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS; HUBWHO = setup.hubWho || {};
     AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
     $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
+    $('tabOrders').classList.toggle('hidden', !(ROLE === 'factory' || ROLE === 'admin'));
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
     show($('loginMsg'), '', '');
     let pend = []; try { pend = JSON.parse(load('indah_pending2') || '[]'); } catch (e) {}
@@ -629,13 +661,61 @@ function toggleCamera() {
 function stopCamera() { if (camOn) toggleCamera(); }
 
 function tab(t) {
-  const s = t === 'stock', d = t === 'dash', c = !s && !d;
+  const s = t === 'stock', d = t === 'dash', o = t === 'orders', c = !s && !d && !o;
   $('stockView').classList.toggle('hidden', !s); $('dashView').classList.toggle('hidden', !d); $('scanView').classList.toggle('hidden', !c);
+  $('ordersView').classList.toggle('hidden', !o);
   $('bar').classList.toggle('hidden', !c);
-  $('tabStock').classList.toggle('on', s); $('tabDash').classList.toggle('on', d); $('tabScan').classList.toggle('on', c);
+  $('tabStock').classList.toggle('on', s); $('tabDash').classList.toggle('on', d); $('tabScan').classList.toggle('on', c); $('tabOrders').classList.toggle('on', o);
   if (!c) stopCamera();
   if (s) loadStock();
   if (d) loadDash();
+  if (o) loadOrders();
+}
+
+// ---------- Order status (factory + admin): one card per order #, a bar by stage, one line per design + colour ----------
+let ORD = null, ORD_ALL = false;
+function loadOrders() {
+  $('orders').innerHTML = '<div class="msg ok">Loading…</div>';
+  call('orders').then(d => { ORD = d; renderOrders(); })
+    .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+const OSTAGE = [['placed', 'Not started', 'Order placed – production not started'], ['prod', 'In production', 'Being made (incl. pieces that failed QC)'],
+  ['stock', 'Factory stock', 'QC passed, waiting at the factory'], ['repair', 'Repair / returned', 'Coming back or back at the factory for repair or QC'],
+  ['sent', 'Sent', 'Left the factory']];
+function orderState(o) {
+  if (o.placed === o.n) return ['Not started', ''];
+  if (o.placed + o.prod > 0) return ['In production', 'go'];
+  if (o.stock + o.repair > 0) return ['Ready at factory', 'ok'];
+  return ['Complete – all sent', 'done'];
+}
+function renderOrders() {
+  const all = ORD.orders, open = all.filter(o => o.sent < o.n), list = ORD_ALL ? all : open;
+  const fac = ORD.role === 'factory';
+  let h = '<div class="ohead"><div><h3>Order status</h3><p>' + all.length + ' order' + (all.length === 1 ? '' : 's') + ' · ' + open.length + ' still open</p></div>' +
+    '<div class="seg"><button class="' + (ORD_ALL ? '' : 'on') + '" onclick="ORD_ALL=false;renderOrders()">Open</button>' +
+    '<button class="' + (ORD_ALL ? 'on' : '') + '" onclick="ORD_ALL=true;renderOrders()">All</button>' +
+    '<button onclick="loadOrders()">Refresh</button></div></div>' +
+    '<div class="olegend">' + OSTAGE.map(x => '<span><i class="ob-' + x[0] + '"></i>' + x[1] + '</span>').join('') + '</div>';
+  if (!list.length) h += '<div class="dnone">No open orders. Tap <b>All</b> to see finished ones.</div>';
+  list.forEach(o => {
+    const s = orderState(o), done = o.n - o.placed - o.prod;
+    h += '<section class="dsec ord"><div class="otop"><div><h3>#' + esc(o.no) + (o.name ? ' <small>' + esc(o.name) + '</small>' : '') + '</h3>' +
+      '<p class="dsub">Ordered ' + esc(o.date ? fmtDay(o.date) : '–') + ' · ' + o.n + ' piece' + (o.n === 1 ? '' : 's') +
+      (o.firstMade ? ' · QC passed ' + esc(fmtDay(o.firstMade)) + (o.lastMade !== o.firstMade ? ' – ' + esc(fmtDay(o.lastMade)) : '') : '') + '</p></div>' +
+      '<span class="ostate ' + s[1] + '">' + esc(s[0]) + '</span></div>' +
+      '<div class="obar" role="img" aria-label="' + OSTAGE.map(x => x[1] + ' ' + o[x[0]]).join(', ') + '">' +
+        OSTAGE.filter(x => o[x[0]]).map(x => '<i class="ob-' + x[0] + '" style="flex:' + o[x[0]] + '" title="' + x[1] + ': ' + o[x[0]] + '"></i>').join('') + '</div>' +
+      '<div class="onums">' + OSTAGE.map(x => '<div' + (o[x[0]] ? '' : ' class="z"') + '><b>' + o[x[0]] + '</b><span>' + x[1] + '</span></div>').join('') +
+        '<div class="pct"><b>' + Math.round(done / o.n * 100) + '%</b><span>QC passed</span></div></div>' +
+      (o.redo ? '<div class="warn">⚠ ' + o.redo + ' piece' + (o.redo === 1 ? '' : 's') + ' failed QC and ' + (o.redo === 1 ? 'is' : 'are') + ' back in production.</div>' : '') +
+      '<details' + (list.length === 1 ? ' open' : '') + '><summary>' + o.lines.length + ' design' + (o.lines.length === 1 ? '' : 's') + '</summary><div class="dtab"><table><tr><th>Design</th><th>Ordered</th>' +
+        OSTAGE.map(x => '<th>' + x[1] + '</th>').join('') + '</tr>' +
+        o.lines.map(l => '<tr><td><b>' + esc(String(l.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(l.colour) + '<div class="sub">' + esc(l.sku) + '</div></td><td>' + l.n + '</td>' +
+          OSTAGE.map(x => '<td' + (l[x[0]] ? '' : ' class="z"') + '>' + (l[x[0]] || '–') + (x[0] === 'prod' && l.redo ? ' <small class="wr">(' + l.redo + ' QC fail)</small>' : '') + '</td>').join('') + '</tr>').join('') +
+      '</table></div></details></section>';
+  });
+  if (fac) h += '<p class="dsub" style="margin-top:14px">"Sent" counts every piece that has left the factory after QC.</p>';
+  $('orders').innerHTML = h;
 }
 
 function loadStock() {
@@ -1014,6 +1094,7 @@ function needsMore(i) {
   if (!a) return 'Choose a step';
   if (a.dest.length && !a.fromDest && !i.dest) return 'Choose where it goes';
   if (a.reasonRequired && !i.reason) return 'Choose a reason';
+  if (a.detailRequired && !String(i.detail || '').trim()) return 'Write the ' + a.detailRequired.toLowerCase();
   return '';
 }
 
@@ -1039,6 +1120,7 @@ function rowHtml(i, n) {
   if (a && a.reasons.length) ac += '<select data-id="' + esc(i.id) + '" data-f="reason"><option value="">' + (a.reasonRequired ? '— reason (required) —' : '— reason —') + '</option>' +
     a.reasons.map(r => '<option' + (r === i.reason ? ' selected' : '') + '>' + esc(r) + '</option>').join('') + '</select>' +
     '<input type="text" data-id="' + esc(i.id) + '" data-f="detail" value="' + esc(i.detail) + '" placeholder="Details (optional)">';
+  if (a && a.detailRequired && !a.reasons.length) ac += '<input type="text" data-id="' + esc(i.id) + '" data-f="detail" value="' + esc(i.detail) + '" placeholder="' + esc(a.detailRequired) + ' (required)">';
   if (opt && opt.missed) ac += '<div class="warn">⚠ ' + esc(opt.missed) + ' did not scan this piece out. It will be flagged so ' + esc(opt.missed) + ' can confirm it later.</div>';
   if (opt && opt.wrong) ac += '<div class="warn">⚠ This piece is on its way to <b>' + esc(opt.wrong) + '</b>, not to you. If you take it, it is flagged so the sender knows it is with you.</div>';
   if (a && a.fix) ac += '<div class="sub">Confirms the flag (late scan / OK). The piece stays where it is.</div>';
@@ -1086,8 +1168,15 @@ function setAll(key) {
   const dests = a.dest.length && !a.fromDest ? a.dest : [];
   $('setAllDest').innerHTML = '<option value="">…and send all to</option>' + dests.map(d => '<option>' + esc(d) + '</option>').join('');
   $('setAllDest').classList.toggle('hidden', !dests.length);
+  $('setAllDetail').value = ''; $('setAllDetail').placeholder = a.detailRequired ? '…' + a.detailRequired + ' for all' : '';
+  $('setAllDetail').classList.toggle('hidden', !a.detailRequired);
   render(); $('setAll').value = '';
   show($('msg'), 'Step set for ' + n + ' of ' + items.size + ' piece(s)' + (n < items.size ? ' (it does not fit the others).' : '.'), n < items.size ? 'err' : 'ok');
+}
+function setAllDetail(v) {
+  v = String(v || '').trim(); if (!v) return;
+  items.forEach(i => { if (i.choice === SETALL) { i.detail = v; i.want = false; } });
+  $('setAllDetail').classList.add('hidden'); render();
 }
 function setAllDest(d) {
   if (!d) return;
@@ -1347,7 +1436,7 @@ function renderDash() {
 
   // ---- 2. where everything is
   const stage = p => p.st === 'Order placed' ? 'Order placed' : p.st === 'In production' ? 'In production' :
-    p.loc === FACT && p.st === 'In stock' ? 'Factory stock' : ['Repair (factory)', 'Returned – needs QC', 'Returning to factory', 'Shop return – needs check'].indexOf(p.st) >= 0 ? 'Repair / returns' :
+    p.loc === FACT && p.st === 'In stock' ? 'Factory stock' : ['Repair (factory)', 'Returned – needs QC', 'Returning to factory', 'Shop return – needs check', 'QC failed – held for factory'].indexOf(p.st) >= 0 ? 'Repair / returns' :
     p.st === 'In transit' ? 'In transit' : p.st === 'Received – QC pending' ? 'Waiting for QC' : hubs.indexOf(p.loc) >= 0 && p.st === 'In stock' ? 'Team stock' : p.ptype === 'Boutique' && p.st === 'In stock' ? 'In shops' :
     p.st === 'Sold' || p.st === 'Shipped to customer' ? 'Sold / shipped' : p.st === 'Missing' ? 'Missing' : 'Other';
   const ST = ['Order placed', 'In production', 'Factory stock', 'In transit', 'Waiting for QC', 'Team stock', 'In shops', 'Sold / shipped', 'Repair / returns', 'Missing', 'Other'];
@@ -1442,6 +1531,7 @@ function renderDash() {
     if (p.st === 'Repair (factory)' && age > 14) alerts.push([esc(p.id), esc(p.name), 'In repair', Math.floor(age)]);
     if (p.st === 'Shop return – needs check') alerts.push([esc(p.id), esc(p.name), 'Shop return waiting for a check at ' + esc(p.loc), Math.floor(age)]);
     if (p.st === 'Received – QC pending' && age > 3) alerts.push([esc(p.id), esc(p.name), 'Received, waiting for QC at ' + esc(p.loc), Math.floor(age)]);
+    if (p.st === 'QC failed – held for factory' && age > 30) alerts.push([esc(p.id), esc(p.name), 'QC failed, held at ' + esc(p.loc) + ' – send back with the next batch', Math.floor(age)]);
     if (p.st === 'Returned – needs QC' && age > 7) alerts.push([esc(p.id), esc(p.name), 'Returned, waiting for factory QC', Math.floor(age)]);
   });
   h += sec('speed', 'Speed', 'Production = order date → factory QC passed. Transit = sent → received.',
