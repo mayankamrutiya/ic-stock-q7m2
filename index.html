@@ -292,7 +292,8 @@
   .tabs { display:flex; margin:10px 0 6px; border-bottom:1px solid var(--line); }
   .tabs button { flex:1; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:var(--grey); padding:13px 4px 11px; }
   .tabs button.on { color:var(--ink); border-bottom-color:var(--gold); background:none; }
-  @media (max-width: 480px) { .tabs button { letter-spacing:1px; font-size:11px; white-space:nowrap; } }
+  .tabs { overflow-x:auto; scrollbar-width:none; } .tabs::-webkit-scrollbar { display:none; }
+  @media (max-width: 480px) { .tabs button { flex:1 0 auto; letter-spacing:.6px; font-size:11px; white-space:nowrap; padding:13px 9px 11px; } }
   .loc { border:1px solid var(--line); border-radius:2px; margin-top:14px; overflow:hidden; }
   .loc h3 { margin:0; padding:12px 14px; background:var(--cream); font-family:var(--serif); font-weight:400; font-size:13px; letter-spacing:1.5px;
           text-transform:uppercase; display:flex; justify-content:space-between; gap:8px; color:var(--ink); }
@@ -468,6 +469,65 @@
   .lbl .l2 { top:4.9mm; font-weight:700; font-size:5.8pt; }
   .lbl .l3 { top:7.6mm; font-size:4.3pt; white-space:normal; line-height:1.25; max-height:3.6mm; }
   .lbl .l4 { bottom:1.2mm; font-weight:700; font-size:3.6pt; color:#B88F33; }
+
+  /* stock as a sheet */
+  .ghead { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-top:16px; text-align:left; }
+  .ghead h2 { font-family:var(--serif); font-weight:400; font-size:21px; margin:0; color:var(--ink); }
+  .ghead p { margin:4px 0 0; font-size:13px; color:#6b6458; }
+  .ghead .seg { margin:0; flex-wrap:nowrap; } .ghead .seg button { flex:none; min-width:0; padding:8px 12px; text-transform:none; letter-spacing:0; }
+  .gtot { display:flex; gap:8px; }
+  .gtot span { min-width:64px; border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:12px; color:#6b6458; text-align:center; background:#fff; }
+  .gtot b { display:block; font-family:var(--serif); font-weight:400; font-size:22px; color:var(--ink); }
+  .gfind { margin:12px 0 4px; }
+  .gfind input { width:100%; margin:0; padding:12px 14px; font-size:15px; border-radius:10px; }
+  .gfind small { display:block; margin-top:6px; font-size:12px; color:#6b6458; text-align:left; }
+  .gtab { margin-top:10px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .grow { display:grid; grid-template-columns:1fr 64px 64px 64px; align-items:center; width:100%; text-align:left; padding:10px 14px; border:0;
+          border-top:1px solid var(--line); background:#fff; color:var(--ink); font-size:14px; letter-spacing:0; text-transform:none; border-radius:0; margin:0; }
+  .grow > span:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
+  .grow.gh { border-top:0; background:#FBF8F1; font-size:12px; color:#6b6458; font-weight:600; position:sticky; top:0; z-index:1; }
+  .grow.gt { background:#FBF6EC; font-size:12.5px; font-weight:600; color:#7A5E28; padding:7px 14px; }
+  .grow.gr { cursor:pointer; } .grow.gr:hover, .grow.gr.open { background:#FFFCF5; }
+  .grow.gr:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+  .gn b { display:block; font-weight:500; line-height:1.3; } .gn small { color:#8a8275; font-size:12px; }
+  .grow .z { color:#c9c2b4; }
+  .gpcs { display:flex; flex-wrap:wrap; gap:6px; padding:4px 14px 14px; background:#FFFCF5; }
+  .gsub { font-family:var(--serif); font-weight:400; font-size:17px; margin:26px 0 4px; color:var(--ink); text-align:left; }
+  button.pid { display:inline-flex; align-items:center; gap:6px; margin:0; padding:5px 9px; border:1px solid #E6DAC0; border-radius:8px; background:#fff;
+               color:var(--ink); font-size:12.5px; font-weight:600; letter-spacing:.2px; text-transform:none; cursor:pointer; font-variant-numeric:tabular-nums; }
+  button.pid:hover { border-color:var(--gold); background:#FFFBF2; }
+  .pc button.pid { padding:2px 7px; }
+  .dtab button.pid { padding:2px 7px; font-size:12px; }
+  @media (max-width: 480px) { .grow { grid-template-columns:1fr 46px 46px 50px; padding:10px 10px; font-size:13.5px; } .gtot span { min-width:56px; } }
+  /* piece history */
+  .hist.hidden { display:none; }
+  .hist { position:fixed; inset:0; background:rgba(30,26,20,.45); z-index:50; display:flex; align-items:flex-end; justify-content:center; }
+  .histIn { position:relative; width:100%; max-width:560px; max-height:88vh; overflow:auto; background:#fff; border-radius:16px 16px 0 0; padding:22px 20px 28px; text-align:left; }
+  @media (min-width: 700px) { .hist { align-items:center; } .histIn { border-radius:16px; } }
+  .histX { position:absolute; right:12px; top:10px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:22px; line-height:1; padding:0; color:#6b6458; }
+  .histIn h2 { font-family:var(--serif); font-weight:400; font-size:22px; margin:0 40px 4px 0; }
+  .histIn .hd { margin:0 0 12px; color:#6b6458; font-size:13.5px; line-height:1.5; } .histIn .hd b { color:var(--ink); font-weight:600; }
+  .hnow { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; padding:10px 12px; border-radius:10px; background:#FBF6EC; font-size:13px; color:#6b6458; }
+  .hnow b { color:var(--ink); font-size:15px; }
+  .hline { list-style:none; margin:16px 0 0; padding:0 0 0 18px; border-left:2px solid #EADFC6; }
+  .hline li { position:relative; padding:0 0 14px 6px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; font-size:13.5px; text-align:left; border:0; margin:0; }
+  .hline li::before { content:''; position:absolute; left:-25px; top:4px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--gold); }
+  .hline li:first-child::before { background:var(--gold); }
+  .hw { font-size:12px; color:#8a8275; } .hp { color:#6b6458; font-size:12.5px; }
+  body.noscroll { overflow:hidden; }
+  /* movements */
+  .mday { font-family:var(--serif); font-weight:400; font-size:16px; margin:22px 0 6px; text-align:left; color:var(--ink); }
+  .mday span { font-family:inherit; font-size:12px; color:#8a8275; margin-left:6px; }
+  .mlist { border:1px solid var(--line); border-radius:12px; background:#fff; }
+  .mrow { display:grid; grid-template-columns:46px 1fr; gap:8px; padding:10px 12px; border-top:1px solid var(--line); text-align:left; font-size:13.5px; }
+  .mrow:first-child { border-top:0; }
+  .mt { color:#8a8275; font-size:12.5px; padding-top:5px; font-variant-numeric:tabular-nums; }
+  .ma { margin-top:4px; } .mp { color:#6b6458; font-size:12.5px; }
+  /* dashboard facts that open a tab */
+  button.fact { cursor:pointer; font:inherit; letter-spacing:0; text-transform:none; margin:0; }
+  button.fact:hover { border-color:var(--gold); }
+  button.fact.go::after { content:'›'; position:absolute; right:14px; top:12px; color:#C8A868; font-size:18px; }
+  .fact { position:relative; }
 </style>
 </head>
 <body>
@@ -520,8 +580,13 @@
       <button id="tabDash" onclick="tab('dash')">Dashboard</button>
       <button id="tabScan" class="on" onclick="tab('scan')">Scan</button>
       <button id="tabStock" onclick="tab('stock')">My stock</button>
+      <button id="tabShops" class="hidden" onclick="tab('shops')">Shops</button>
+      <button id="tabMoves" class="hidden" onclick="tab('moves')">Movements</button>
       <button id="tabOrders" class="hidden" onclick="tab('orders')">Orders</button>
     </div>
+    <div id="movesView" class="hidden"><div id="moves"></div></div>
+    <div id="histBox" class="hist hidden" role="dialog" aria-modal="true" aria-labelledby="histTitle" onclick="if(event.target===this)closeHist()">
+      <div class="histIn"><button class="histX" onclick="closeHist()" aria-label="Close">×</button><div id="hist"></div></div></div>
     <div id="dashView" class="hidden"><div id="dash"></div></div>
     <div id="ordersView" class="hidden"><div id="orders"></div></div>
     <div id="stockView" class="hidden">
@@ -698,7 +763,7 @@ function signIn() {
     ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS; HUBWHO = setup.hubWho || {};
     AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
     $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
-    $('tabOrders').classList.toggle('hidden', !(ROLE === 'factory' || ROLE === 'admin'));
+    setTabs();
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
     show($('loginMsg'), '', '');
     let pend = []; try { pend = JSON.parse(load('indah_pending2') || '[]'); } catch (e) {}
@@ -708,7 +773,7 @@ function signIn() {
     const toScan = !!LINK_ID || items.size > 0;
     LINK_ID = '';
     render();
-    tab(toScan ? 'scan' : 'dash');
+    tab(toScan ? 'scan' : ROLE === 'admin' ? 'dash' : 'stock');
   }).catch(e => { if (!PICK) pickTeam(''); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); });
 }
 function signOut() { store('indah_pin'); location.href = location.pathname; }
@@ -746,16 +811,34 @@ function toggleCamera() {
 }
 function stopCamera() { if (camOn) toggleCamera(); }
 
+// Each person sees the tabs for their own work, in the order they use them (Jay, 18 Dec): stock teams start on their stock,
+// the factory on factory stock; the dashboard is last for everyone except admin.
+const TAB_SET = {
+  admin:   [['dash', 'Dashboard'], ['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders']],
+  factory: [['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders'], ['dash', 'Dashboard']],
+  team:    [['scan', 'Scan'], ['stock', 'My stock'], ['shops', 'Shops'], ['moves', 'Movements'], ['dash', 'Dashboard']]
+};
+const TAB_ID = { dash: 'tabDash', scan: 'tabScan', stock: 'tabStock', shops: 'tabShops', moves: 'tabMoves', orders: 'tabOrders' };
+let TAB = 'scan';
+function setTabs() {
+  const set = TAB_SET[ROLE] || TAB_SET.team, bar = $('tabDash').parentNode;
+  Object.values(TAB_ID).forEach(id => $(id).classList.add('hidden'));
+  set.forEach(x => { const b = $(TAB_ID[x[0]]); b.textContent = x[1]; b.classList.remove('hidden'); bar.appendChild(b); });
+}
 function tab(t) {
-  const s = t === 'stock', d = t === 'dash', o = t === 'orders', c = !s && !d && !o;
-  $('stockView').classList.toggle('hidden', !s); $('dashView').classList.toggle('hidden', !d); $('scanView').classList.toggle('hidden', !c);
-  $('ordersView').classList.toggle('hidden', !o);
+  if (t !== TAB) { FIND = ''; OPEN_ROW = ''; }
+  TAB = t;
+  const v = { stock: 'stockView', dash: 'dashView', orders: 'ordersView', moves: 'movesView', shops: 'stockView' };
+  const c = !v[t];
+  ['stockView', 'dashView', 'ordersView', 'movesView'].forEach(id => $(id).classList.toggle('hidden', v[t] !== id));
+  $('scanView').classList.toggle('hidden', !c);
   $('bar').classList.toggle('hidden', !c);
-  $('tabStock').classList.toggle('on', s); $('tabDash').classList.toggle('on', d); $('tabScan').classList.toggle('on', c); $('tabOrders').classList.toggle('on', o);
+  Object.keys(TAB_ID).forEach(k => $(TAB_ID[k]).classList.toggle('on', k === t || (c && k === 'scan')));
   if (!c) stopCamera();
-  if (s) loadStock();
-  if (d) loadDash();
-  if (o) loadOrders();
+  if (t === 'stock' || t === 'shops') { if (STOCK && STOCK_FRESH > Date.now() - 60000) { closeStock(); renderStock(STOCK); } else loadStock(); }
+  if (t === 'dash') loadDash();
+  if (t === 'orders') loadOrders();
+  if (t === 'moves') loadMoves();
 }
 
 // ---------- Order status (factory + admin): one card per order #, a bar by stage, one line per design + colour ----------
@@ -807,11 +890,11 @@ function renderOrders() {
 function loadStock() {
   closeStock();
   $('stock').innerHTML = '<div class="msg ok">Loading…</div>';
-  call('stock').then(renderStock).catch(e => { $('stock').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+  call('stock').then(d => { STOCK_FRESH = Date.now(); renderStock(d); }).catch(e => { $('stock').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
 }
 
 // ----- My stock: one line per stock type at each place; tap opens it as its own page -----
-let STOCK = null, TEAMS_LIST = [], STOCK_VIEW = 'all', COMBO_ST = 'In stock';
+let STOCK = null, STOCK_FRESH = 0, TEAMS_LIST = [], STOCK_VIEW = 'all', COMBO_ST = 'In stock', FIND = '', OPEN_ROW = '';
 const USE_HISTORY = !(window.google && google.script);      // the Google page runs in a frame: use the Back button only
 function stockPicker() {
   const o = [['all', 'All places']].concat(TEAMS_LIST.map(t => [t.key, t.name]),
@@ -883,6 +966,14 @@ function renderStock(d) {
       esc(S.label || S.status) + '</span><span><b>' + S.count + '</b><span class="arr">›</span></span></button>').join('') + '</div>';
   // Bali / USA / Canada teams: their shops go in one "Shops" section where one shop is picked at a time
   const shops = admin ? [] : (d.shops || []).slice().sort((a, b) => a.localeCompare(b));
+  // My stock / Factory stock: the home place as a table like the Google Sheet (design × Gold / Silver), then the status boxes
+  if (!admin && TAB !== 'shops') {
+    const homeL = shown.find(x => !x[0].missedBox && !x[0].sentBox && shops.indexOf(x[0].location) < 0);
+    const rest = shown.filter(x => shops.indexOf(x[0].location) < 0);
+    $('stock').innerHTML = head + (homeL ? gridHtml(homeL[0], d.role === 'factory') : '<div class="msg ok">No stock here yet.</div>') +
+      (rest.length ? '<h3 class="gsub">By status</h3>' + rest.map(box).join('') : '');
+    return;
+  }
   if (!shops.length) {
     if (!shown.length) { $('stock').innerHTML = head + '<div class="msg ok">No stock here yet.</div>'; return; }
     $('stock').innerHTML = head + shown.map(box).join(''); return;
@@ -897,14 +988,14 @@ function renderStock(d) {
     shops.map((s, i) => '<option value="' + i + '"' + (s === SHOP ? ' selected' : '') + '>' + esc(s) + ' \u2013 ' + cnt(s) + ' pcs</option>').join('') + '</select>';
   if (!SHOP) sec += '<div class="loc">' + shops.map((s, i) => '<button class="tile' + (cnt(s) ? '' : ' zero') + '" onclick="pickShop(' + i + ')"><span>' + esc(s) +
     '</span><span><b>' + cnt(s) + '</b><span class="arr">\u203a</span></span></button>').join('') + '</div>';
-  else sec += at[SHOP] ? box(at[SHOP]) : '<div class="msg ok">No stock at ' + esc(SHOP) + ' right now.</div>';
-  $('stock').innerHTML = head + first.map(box).join('') + sec + '</div>' + last.map(box).join('');
+  else sec += at[SHOP] ? gridHtml(at[SHOP][0]) + '<h3 class="gsub">By status</h3>' + box(at[SHOP]) : '<div class="msg ok">No stock at ' + esc(SHOP) + ' right now.</div>';
+  $('stock').innerHTML = head + (TAB === 'shops' ? sec + '</div>' : first.map(box).join('') + sec + '</div>' + last.map(box).join(''));
 }
 // Shops section: pick one shop (index into the team's shop list), or '' for all shops
 let SHOP = load('indah_shop');
 function pickShop(i) {
   const shops = (STOCK.shops || []).slice().sort((a, b) => a.localeCompare(b));
-  SHOP = i === '' ? '' : shops[+i] || ''; store('indah_shop', SHOP); renderStock(STOCK);
+  SHOP = i === '' ? '' : shops[+i] || ''; store('indah_shop', SHOP); FIND = ''; OPEN_ROW = ''; renderStock(STOCK);
 }
 // Made dates of a group of pieces: "11 Dec", "11–14 Dec" or "28 Nov – 3 Dec"
 function dayRange(list) {
@@ -940,7 +1031,7 @@ function pieceLine(p, S) {
   if (p.sentTo) return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<div class="when">' + sentInfo(p) + '</div>' +
     (p.flag ? '<div class="why">⚠ ' + esc(p.flag.split('\n').join(' · ')) + '</div>' : '') + '</div>';
   if (p.status === 'Sold') return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<span class="when"> · ' + soldInfo(p) + '</span></div>';
-  return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) +
+  return '<div class="pc"><button class="pid" data-pid="' + esc(p.id) + '">' + esc(p.id) + '</button> ' + chip(p.colour) +
     '<span class="when"> · ' + (p.made ? 'made ' + esc(fmtDay(p.made)) : 'not made yet') + ' · ordered ' + (esc(fmtDay(p.ordered)) || '–') +
     (p.orderNo ? ' (order ' + esc(p.orderNo) + ')' : '') +
     (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : '') + '</span>' +
@@ -1347,6 +1438,100 @@ function save() {
   }).catch(e => { $('saveBtn').disabled = false; show($('msg'), e.message === 'Failed to fetch' ? 'No internet connection – nothing saved. Try again.' : e.message, 'err'); });
 }
 
+// ===================== Stock as a sheet: one row per design, Gold | Silver | Total =====================
+// Counts the pieces that are at the place and on sale ("In stock"; at the factory also "being made" and "repair").
+// Search by design name, code or piece ID. Tap a row to see its pieces; tap a piece ID for its history.
+function gridHtml(L, fac) {
+  const on = S => S.status === 'In stock';
+  const pcs = []; L.statuses.forEach(S => { if (on(S)) S.items.forEach(i => pcs.push(i)); });
+  const other = L.statuses.filter(S => !on(S) && S.status !== 'Sold').reduce((n, S) => n + S.count, 0);
+  const q = FIND.trim().toLowerCase();
+  const hit = i => !q || (i.name + ' ' + i.sku + ' ' + i.id + ' ' + i.design).toLowerCase().indexOf(q) >= 0;
+  const rows = {}; pcs.filter(hit).forEach(i => {
+    const k = i.type + '|' + i.name + '|' + i.sku;
+    const r = rows[k] = rows[k] || { k: k, type: i.type, name: i.name, sku: i.sku, g: [], s: [] };
+    (/silver/i.test(i.colour) ? r.s : r.g).push(i);
+  });
+  const list = Object.values(rows), G = pcs.filter(i => !/silver/i.test(i.colour)).length, Sv = pcs.length - G;
+  const shown = list.reduce((n, r) => n + r.g.length + r.s.length, 0);
+  const types = [...new Set(list.map(r => r.type))].sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b));
+  let h = '<div class="ghead"><div><h2>' + esc(fac ? 'Ready stock – ' + L.location : L.location) + '</h2><p>' +
+    (fac ? 'QC passed, at the factory' : 'On sale here') + (other ? ' · ' + other + ' more in other statuses below' : '') + '</p></div>' +
+    '<div class="gtot"><span><b>' + G + '</b>Gold</span><span><b>' + Sv + '</b>Silver</span><span><b>' + (G + Sv) + '</b>Total</span></div></div>' +
+    '<div class="gfind"><input id="gfind" type="search" placeholder="Search design, code or piece ID" value="' + esc(FIND) + '" oninput="findStock(this.value)" aria-label="Search stock">' +
+    (q && list.length ? '<small>' + shown + ' of ' + (G + Sv) + ' pieces match</small>' : '') + '</div>';
+  if (!list.length) return h + '<div class="msg ok">' + (q ? 'Nothing matches “' + esc(FIND) + '”.' : 'No pieces on sale here right now.') + '</div>';
+  h += '<div class="gtab" role="table"><div class="grow gh" role="row"><span role="columnheader">Design</span><span role="columnheader">Gold</span><span role="columnheader">Silver</span><span role="columnheader">Total</span></div>';
+  types.forEach(t => {
+    const rs = list.filter(r => r.type === t).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.sku.localeCompare(b.sku));
+    const tg = rs.reduce((n, r) => n + r.g.length, 0), ts = rs.reduce((n, r) => n + r.s.length, 0);
+    h += '<div class="grow gt" role="row"><span>' + esc(t.charAt(0) + t.slice(1).toLowerCase()) + '</span><span>' + tg + '</span><span>' + ts + '</span><span>' + (tg + ts) + '</span></div>';
+    rs.forEach(r => {
+      const open = OPEN_ROW === r.k || (q && list.length <= 3);
+      h += '<button class="grow gr' + (open ? ' open' : '') + '" role="row" aria-expanded="' + open + '" onclick="openRow(\'' + esc(r.k).replace(/'/g, "\\'") + '\')">' +
+        '<span class="gn"><b>' + esc(r.name) + '</b><small>' + esc(r.sku) + '</small></span><span class="' + (r.g.length ? '' : 'z') + '">' + (r.g.length || '–') +
+        '</span><span class="' + (r.s.length ? '' : 'z') + '">' + (r.s.length || '–') + '</span><span><b>' + (r.g.length + r.s.length) + '</b></span></button>';
+      if (open) h += '<div class="gpcs">' + r.g.concat(r.s).map(i => '<button class="pid" data-pid="' + esc(i.id) + '">' + esc(i.id) + ' ' + chip(i.colour) +
+        (/no sticker/i.test(i.note || '') ? '' : '') + '</button>').join('') + '</div>';
+    });
+  });
+  return h + '</div><p class="hint">Tap a design to see its pieces, then a piece for its full history.</p>';
+}
+let FIND_T = 0;
+function findStock(v) {
+  FIND = v; clearTimeout(FIND_T);
+  FIND_T = setTimeout(() => { renderStock(STOCK); const f = $('gfind'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 200);
+}
+function openRow(k) { OPEN_ROW = OPEN_ROW === k ? '' : k; renderStock(STOCK); }
+
+// ----- piece history (opens from any piece ID on any screen) -----
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pid]');
+  if (b) { e.preventDefault(); openHist(b.getAttribute('data-pid')); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('histBox').classList.contains('hidden')) closeHist(); });
+function openHist(id) {
+  $('histBox').classList.remove('hidden'); document.body.classList.add('noscroll');
+  $('hist').innerHTML = '<div class="msg ok">Loading ' + esc(id) + '…</div>';
+  call('history', { id: id }).then(h => {
+    $('hist').innerHTML = '<h2 id="histTitle">' + esc(h.id) + '</h2><p class="hd"><b>' + esc(h.design) + '</b> ' + chip(h.colour) + '<br>' + esc(h.sku) +
+      (h.orderNo ? ' · order ' + esc(h.orderNo) + (h.orderNo === '000' ? ' (existing stock)' : '') : '') + '</p>' +
+      '<div class="hnow"><span>Now</span><b>' + esc(h.status) + '</b><span>' + esc(h.location) + '</span></div>' +
+      (h.flag ? '<div class="why">⚠ ' + esc(h.flag.split('\n').join(' · ')) + '</div>' : '') +
+      (h.note ? '<p class="hint">' + esc(h.note) + '</p>' : '') +
+      '<ol class="hline">' + (h.moves.length ? h.moves.map(m => '<li><span class="hw">' + esc(fmtWhen(m.when)) + (m.by ? ' · ' + esc(m.by) : '') + '</span>' +
+        '<b>' + esc(m.action) + '</b><span class="hp">' + (m.from && m.from !== m.to ? esc(m.from) + ' → ' : '') + esc(m.to) + ' · ' + esc(m.status) + '</span>' +
+        (m.reason ? '<span class="why">' + esc(m.reason) + '</span>' : '') + '</li>').join('')
+        : '<li><b>No scans yet</b><span class="hp">' + (h.orderNo === '000' ? 'Registered from the inventory sheet; its first scan will show here.' : 'Not scanned yet.') + '</span></li>') + '</ol>';
+    $('histBox').querySelector('.histX').focus();
+  }).catch(e => { $('hist').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function closeHist() { $('histBox').classList.add('hidden'); document.body.classList.remove('noscroll'); }
+
+// ----- Movements: every scan in / out of my places, newest first -----
+let MV = null, MV_DAYS = 30, MV_FIND = '';
+function loadMoves() {
+  $('moves').innerHTML = '<div class="msg ok">Loading…</div>';
+  call('moves', { days: MV_DAYS }).then(d => { MV = d; renderMoves(); }).catch(e => { $('moves').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function renderMoves() {
+  const q = MV_FIND.trim().toLowerCase();
+  const list = MV.moves.filter(m => !q || (m.id + ' ' + m.design + ' ' + m.sku + ' ' + m.action + ' ' + m.from + ' ' + m.to + ' ' + m.by).toLowerCase().indexOf(q) >= 0);
+  const days = {}; list.forEach(m => (days[String(m.when).slice(0, 10)] = days[String(m.when).slice(0, 10)] || []).push(m));
+  let h = '<div class="ghead"><div><h2>Movements</h2><p>' + (MV.role === 'admin' ? 'All places' : MV.role === 'factory' ? 'In and out of the factory' : 'In and out of your places') +
+    ', last ' + MV.days + ' days</p></div><div class="seg">' + [7, 30, 90].map(n => '<button class="' + (MV_DAYS === n ? 'on' : '') + '" onclick="MV_DAYS=' + n + ';loadMoves()">' + n + ' days</button>').join('') + '</div></div>' +
+    '<div class="gfind"><input type="search" placeholder="Search piece, design, step, place or person" value="' + esc(MV_FIND) + '" oninput="MV_FIND=this.value;clearTimeout(FIND_T);FIND_T=setTimeout(()=>{renderMoves();const f=document.querySelector(\'#moves input\');f.focus();f.setSelectionRange(f.value.length,f.value.length)},200)" aria-label="Search movements"></div>';
+  if (!list.length) return $('moves').innerHTML = h + '<div class="msg ok">No movements' + (q ? ' match “' + esc(MV_FIND) + '”' : ' in this period') + '.</div>';
+  Object.keys(days).sort().reverse().forEach(d => {
+    h += '<h3 class="mday">' + esc(fmtWhen(d, true)) + ' <span>' + days[d].length + '</span></h3><div class="mlist">' + days[d].map(m =>
+      '<div class="mrow"><span class="mt">' + esc(String(m.when).slice(11, 16)) + '</span><div><button class="pid" data-pid="' + esc(m.id) + '">' + esc(m.id) + '</button> ' +
+      '<b>' + esc(String(m.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(m.colour) +
+      '<div class="ma">' + esc(m.action) + '</div><div class="mp">' + (m.from && m.from !== m.to ? esc(m.from) + ' → ' : '') + esc(m.to) + ' · ' + esc(m.status) + (m.by ? ' · ' + esc(m.by) : '') + '</div>' +
+      (m.reason ? '<div class="why">' + esc(m.reason) + '</div>' : '') + '</div></div>').join('') + '</div>';
+  });
+  $('moves').innerHTML = h;
+}
+
 // ===================== Stickers (admin) =====================
 // Same layout as the printed v2 labels: 30 × 15 mm, QR 14 mm on the left (version 6, error level L, the page link + ?id=),
 // then ID, SKU + colour, design name (2 lines) and INDAH COUTURE. Used to reprint a lost sticker with the SAME ID.
@@ -1492,7 +1677,7 @@ function table(head, rows, csvName) {
   DASH.csv = DASH.csv || {}; if (csvName) DASH.csv[csvName] = [head].concat(rows.map(r => r.map(c => String(c == null ? '' : c).replace(/<[^>]+>/g, ''))));
   return (csvName ? '<div class="csvr"><button class="csv" onclick="dlCsv(\'' + csvName + '\')">Download CSV</button></div>' : '') +
     '<div class="dtab"><table><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' +
-    rows.map(r => '<tr>' + r.map(c => '<td>' + (c == null ? '' : c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+    rows.map(r => '<tr>' + r.map(c => '<td>' + (c == null ? '' : /^IND-\d{6}$/.test(String(c)) ? '<button class="pid" data-pid="' + c + '">' + c + '</button>' : c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
 }
 function dlCsv(name) {
   const rows = DASH.csv[name], text = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
@@ -1682,7 +1867,7 @@ function renderDash() {
     [nOf(p => p.st === 'Returned – needs QC' && age(p) > 7), 'returned, waiting for factory QC more than 7 days', 'speed', 'garnet']
   ].filter(x => x[0]);
   const money = '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fact = (n, l, sub) => '<div class="fact"><b>' + n + '</b><span>' + l + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+  const fact = (n, l, sub, go) => '<' + (go ? 'button onclick="tab(\'' + go + '\')"' : 'div') + ' class="fact' + (go ? ' go' : '') + '"><b>' + n + '</b><span>' + l + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</' + (go ? 'button' : 'div') + '>';
   const g = G(P.filter(live)), sv = S(P.filter(live));
   SX.glance = '<section class="glance">' +
     '<div class="strand-wrap"><h3>Where your jewellery is</h3><div class="strand" role="list" style="--n:' + STR.length + '">' + STR.map(x => {
@@ -1694,9 +1879,9 @@ function renderDash() {
       (todo.length ? todo.map(x => '<button class="todo" onclick="setSec(\'' + x[2] + '\')"><i class="gem ' + x[3] + '" style="--s:12px"></i><span><b>' + x[0] + '</b> ' + esc(x[1]) + '</span><em>View</em></button>').join('')
         : '<p class="calm">Nothing is late, flagged or waiting for a check.</p>') + '</div>' +
       '<div class="facts">' +
-        '<div class="fact"><b>' + P.filter(live).length + '</b><span>Pieces in hand</span><div class="metal" aria-hidden="true">' + (g ? '<i class="au" style="flex:' + g + '"></i>' : '') + (sv ? '<i class="ag" style="flex:' + sv + '"></i>' : '') + '</div><small>' + g + ' gold, ' + sv + ' silver</small></div>' +
-        (noSales ? fact(fstock.length, 'Factory stock', 'QC passed, ready to send') + fact(notReady.length, 'Being made', P.filter(p => p.st === 'Order placed').length + ' not started yet')
-          : fact(inShops.length, 'In shops', Array.from(new Set(inShops.map(p => p.loc))).length + ' shops') + fact(soldMonth.length, 'Sold this month', sold12.length + ' in the last 12 months')) +
+        '<button class="fact go" onclick="tab(\'stock\')"><b>' + P.filter(live).length + '</b><span>Pieces in hand</span><div class="metal" aria-hidden="true">' + (g ? '<i class="au" style="flex:' + g + '"></i>' : '') + (sv ? '<i class="ag" style="flex:' + sv + '"></i>' : '') + '</div><small>' + g + ' gold, ' + sv + ' silver</small></button>' +
+        (noSales ? fact(fstock.length, 'Factory stock', 'QC passed, ready to send', 'stock') + fact(notReady.length, 'Being made', P.filter(p => p.st === 'Order placed').length + ' not started yet', 'orders')
+          : fact(inShops.length, 'In shops', Array.from(new Set(inShops.map(p => p.loc))).length + ' shops', D.admin ? 'stock' : 'shops') + fact(soldMonth.length, 'Sold this month', sold12.length + ' in the last 12 months', D.admin ? '' : 'stock')) +
         fact(money, 'Stock value', 'wholesale USD, unsold') + '</div></div></section>';
 
   const SECS = [['glance', 'At a glance'], ['stock', 'Stock'], ['qc', 'QC'], ['skips', 'Missed scans'], ['sales', 'Sales'], ['speed', 'Speed'], ['act', 'Activity']].filter(x => SX[x[0]]);
