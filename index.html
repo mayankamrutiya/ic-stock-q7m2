@@ -2139,7 +2139,7 @@ function renderPO() {
     h += '<div class="pototal"><span>Total</span><b id="poTot">' + usd(o.lines.reduce((n, l) => n + num2(l.price !== '' && l.price != null ? l.price : l.def) * l.qty, 0)) + '</b></div>' +
       '<p class="sub">Prices are filled in from INDAH\'s last order. Change any price if needed, then send.</p>' +
       '<label>Note for INDAH (optional)</label><input id="poFacNote" type="text" value="' + esc(o.facNote || '') + '" placeholder="e.g. ready in 3 weeks">' +
-      '<button class="primary big" style="margin-top:12px" onclick="sendQuote(\'' + esc(o.no) + '\')">Send quotation</button><div id="poMsg"></div>';
+      '<button class="primary big" style="margin-top:12px" onclick="sendQuote(\'' + esc(o.no) + '\')">Send quotation</button>';
   } else if (o.total) {
     h += '<div class="pototal"><span>Quotation total</span><b>' + usd(o.total) + '</b></div>' +
       (o.quotedBy ? '<p class="sub">Quoted by ' + esc(o.quotedBy) + ' · ' + esc(fmtWhen(o.quotedAt)) + '</p>' : '');
@@ -2147,14 +2147,15 @@ function renderPO() {
   if (admin && o.status === PO_ST.QUOTED) {
     h += '<div class="card podecide"><label>Note to the factory (required to reject)</label><input id="poWhy" type="text" placeholder="e.g. silver price too high">' +
       '<div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="decidePO(\'' + esc(o.no) + '\',\'approve\')">Approve – make labels</button>' +
-      '<button style="flex:1" onclick="decidePO(\'' + esc(o.no) + '\',\'reject\')">Reject – ask new price</button></div><div id="poMsg"></div></div>';
+      '<button style="flex:1" onclick="decidePO(\'' + esc(o.no) + '\',\'reject\')">Reject – ask new price</button></div></div>';
   }
-  if (admin && o.status === PO_ST.DRAFT) h += '<div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="editPO(\'' + esc(o.no) + '\')">Edit / send to factory</button></div><div id="poMsg"></div>';
+  if (admin && o.status === PO_ST.DRAFT) h += '<div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="editPO(\'' + esc(o.no) + '\')">Edit / send to factory</button></div>';
   if (o.status === PO_ST.APPROVED) h += '<div class="card"><b>Labels</b> – one QR sticker per piece (' + o.pieces + '). Print them, or choose “Save as PDF” in the print window.' +
     '<div class="row" style="margin-top:10px"><button class="primary" style="flex:1" onclick="printOrderLabels(\'' + esc(o.no) + '\',\'roll\')">Label printer (30 × 15 mm)</button>' +
-    '<button style="flex:1" onclick="printOrderLabels(\'' + esc(o.no) + '\',\'a4\')">A4 sticker sheet</button></div><div id="poMsg"></div></div>';
+    '<button style="flex:1" onclick="printOrderLabels(\'' + esc(o.no) + '\',\'a4\')">A4 sticker sheet</button></div></div>';
   h += '<div class="row" style="margin-top:10px"><button onclick="printOrderSheet(\'' + esc(o.no) + '\')">Order sheet for the factory (print / PDF)</button>' +
-    (admin && [PO_ST.DRAFT, PO_ST.SENT, PO_ST.QUOTED, PO_ST.REJECTED].indexOf(o.status) >= 0 ? '<button onclick="decidePO(\'' + esc(o.no) + '\',\'cancel\')">Cancel order</button>' : '') + '</div>';
+    (admin && [PO_ST.DRAFT, PO_ST.SENT, PO_ST.QUOTED, PO_ST.REJECTED].indexOf(o.status) >= 0 ? '<button onclick="decidePO(\'' + esc(o.no) + '\',\'cancel\')">Cancel order</button>' : '') + '</div>' +
+    '<div id="poMsg"></div>';      // every message about this order shows here (never over the page)
   if (admin && o.log) h += more('Order log', o.log.split('\n').length, '<pre class="polog">' + esc(o.log) + '</pre>');
   $('orders').innerHTML = h;
 }
@@ -2170,25 +2171,26 @@ function sendQuote(no) {
   if (prices.some(p => !(+p.price > 0))) { show($('poMsg'), 'Enter a price for every line.', 'err'); return; }
   show($('poMsg'), 'Sending…', 'ok');
   call('poQuote', { data: { no: no, prices: prices, note: $('poFacNote').value } }).then(r => {
-    loadPOrders(() => { renderOrders(); show($('poMsg') || $('orders'), 'Quotation sent: ' + usd(r.total) + '. INDAH will approve it here.', 'ok'); loadBadges(); });
+    loadPOrders(() => { renderOrders(); show($('poMsg') || $('ordMsg') || document.createElement('div'), 'Quotation sent: ' + usd(r.total) + '. INDAH will approve it here.', 'ok'); loadBadges(); });
   }).catch(e => show($('poMsg'), e.message, 'err'));
 }
 function decidePO(no, decision) {
   const why = ($('poWhy') || {}).value || '';
   if (decision === 'reject' && !why.trim()) { show($('poMsg'), 'Write why (the factory sees it).', 'err'); $('poWhy').focus(); return; }
   if (decision === 'cancel' && !confirmBox('cancel', no)) return;
-  show($('poMsg') || $('orders'), decision === 'approve' ? 'Approving and making the pieces…' : 'Saving…', 'ok');
+  show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? 'Approving and making the pieces…' : 'Saving…', 'ok');
   call('poDecide', { data: { no: no, decision: decision, note: why } }).then(r => {
     loadPOrders(() => { renderOrders(); loadBadges();
-      show($('poMsg') || $('orders'), decision === 'approve' ? r.pieces + ' pieces made (' + r.first + ' … ' + r.last + '). Print the labels below; the factory was told by email.'
+      show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? r.pieces + ' pieces made (' + r.first + ' … ' + r.last + '). Print the labels below; the factory was told by email.'
         : decision === 'reject' ? 'Quotation sent back to the factory.' : 'Order cancelled.', 'ok'); });
-  }).catch(e => show($('poMsg') || $('orders'), e.message, 'err'));
+  }).catch(e => show($('poMsg') || $('ordMsg') || document.createElement('div'), e.message, 'err'));
 }
 // a second tap is the confirmation (no browser pop-ups: they stop the page)
 let CONFIRM = '';
 function confirmBox(kind, no) {
   if (CONFIRM === kind + no) { CONFIRM = ''; return true; }
-  CONFIRM = kind + no; show($('poMsg') || $('orders'), 'Tap "Cancel order" again to cancel order ' + no + '.', 'err');
+  CONFIRM = kind + no; show($('poMsg'), 'Tap "Cancel order" again (within 6 seconds) to cancel order ' + no + '.', 'err');
+  if ($('poMsg')) $('poMsg').scrollIntoView({ block: 'nearest' });
   setTimeout(() => { if (CONFIRM === kind + no) CONFIRM = ''; }, 6000);
   return false;
 }
@@ -2261,7 +2263,7 @@ function savePO(send) {
   show($('poMsg'), send ? 'Sending to the factory…' : 'Saving…', 'ok');
   call('poSave', { data: { no: E.no, title: E.title, due: E.due, priority: E.priority, priv: E.priv, toFac: E.toFac, lines: lines, send: send } }).then(r => {
     PO_EDIT = null; PO_OPEN = r.no;
-    loadPOrders(() => { renderOrders(); show($('poMsg') || $('orders'), send ? 'Order ' + r.no + ' sent. The factory gets an email and sees it in Orders.' : 'Draft ' + r.no + ' saved.', 'ok'); });
+    loadPOrders(() => { renderOrders(); show($('poMsg') || $('ordMsg') || document.createElement('div'), send ? 'Order ' + r.no + ' sent. The factory gets an email and sees it in Orders.' : 'Draft ' + r.no + ' saved.', 'ok'); });
   }).catch(e => show($('poMsg'), e.message, 'err'));
 }
 // ----- printing: labels of an order, and the order sheet for the factory -----
