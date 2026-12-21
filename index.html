@@ -465,10 +465,10 @@
          -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .lbl svg { position:absolute; left:0.5mm; top:0.5mm; width:14mm; height:14mm; }
   .lbl div { position:absolute; left:15mm; right:0.7mm; white-space:nowrap; overflow:hidden; line-height:1; }
-  .lbl .l1 { top:1.7mm; font-weight:700; font-size:6.4pt; }
-  .lbl .l2 { top:4.9mm; font-weight:700; font-size:5.8pt; }
+  .lbl .l1 { top:1.3mm; font-weight:700; font-size:5.1pt; letter-spacing:-0.1pt; line-height:1.25; }
+  .lbl .l2 { top:3.9mm; font-weight:700; font-size:5.1pt; letter-spacing:-0.1pt; line-height:1.25; }
   .lbl .l3 { top:7.6mm; font-size:4.3pt; white-space:normal; line-height:1.25; max-height:3.6mm; }
-  .lbl .l4 { bottom:1.2mm; font-weight:700; font-size:3.6pt; color:#B88F33; }
+  .lbl .l4 { bottom:1.2mm; font-weight:700; font-size:3.6pt; color:#B88F33; line-height:1.25; }
 
   /* stock as a sheet */
   .ghead { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-top:16px; text-align:left; }
@@ -528,6 +528,71 @@
   button.fact:hover { border-color:var(--gold); }
   button.fact.go::after { content:'›'; position:absolute; right:14px; top:12px; color:#C8A868; font-size:18px; }
   .fact { position:relative; }
+
+  /* ===== V2: photos, production orders, problems ===== */
+  .ph { flex:none; display:inline-block; width:40px; height:40px; border-radius:8px; background:#F6F1E6; overflow:hidden; vertical-align:middle; }
+  .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ph.sm { width:40px; height:40px; } .ph.md { width:56px; height:56px; border-radius:10px; }
+  .ph.big { width:112px; height:112px; border-radius:12px; }
+  .ph.card { width:100%; height:auto; aspect-ratio:1 / 1; border-radius:10px; margin-bottom:8px; }
+  .gn { display:flex; align-items:center; gap:10px; min-width:0; }
+  .itw { display:flex; gap:10px; align-items:flex-start; }
+  .htop { display:flex; gap:14px; align-items:center; margin-bottom:8px; } .htop h2 { margin:0 0 4px; font-size:17px; word-break:break-all; }
+  .htop .hd { margin:0; }
+  .hfacts { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .hfacts div { flex:1 1 120px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .hfacts span { display:block; font-size:11px; color:#8a8275; } .hfacts b { font-size:15px; }
+  .lnk { border:0; background:none; color:var(--gold-d); text-decoration:underline; padding:6px 0; letter-spacing:0; text-transform:none; font-size:13px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .badge { display:inline-block; min-width:18px; height:18px; line-height:18px; margin-left:6px; padding:0 5px; border-radius:9px; background:var(--red); color:#fff;
+           font-size:10.5px; font-weight:700; letter-spacing:0; text-align:center; vertical-align:1px; }
+  .ostate.off { background:#F1EFEA; color:#77706a; }
+  .poSec { margin-bottom:18px; }
+  .powait { border:1px solid #E9D6A8; background:#FFFBF1; border-radius:12px; padding:10px 12px; margin:10px 0; }
+  .powait h4, .posel h4 { margin:2px 0 8px; font-size:13px; color:#7A5E28; }
+  .pocard { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px;
+            padding:12px 14px; margin:8px 0; letter-spacing:0; text-transform:none; color:var(--ink); font-weight:400; }
+  .pocard:hover { border-color:var(--gold); } .pocard.wait { border-color:#E0C27E; box-shadow:0 2px 8px rgba(184,143,51,.12); }
+  .pon { font-family:var(--serif); font-size:18px; color:var(--gold-d); flex:none; }
+  .pot { flex:1; min-width:0; } .pot b { display:block; font-weight:600; } .pot small { color:#8a8275; font-size:12px; }
+  .pot em { color:var(--red); font-style:normal; font-weight:600; }
+  .polines { border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:12px 0; }
+  .poline { display:flex; align-items:center; gap:12px; padding:10px 12px; border-top:1px solid var(--line); }
+  .poline:first-child { border-top:0; } .poline.small { padding:6px 0; border:0; }
+  .pol { flex:1; min-width:0; } .por { flex:none; text-align:right; max-width:46%; }
+  .por input { width:150px; margin:2px 0; text-align:right; } .por .poNote { text-align:left; font-size:13px; }
+  .pop { font-size:12.5px; color:#6b6458; }
+  .pototal { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; justify-content:flex-end; padding:8px 2px; font-size:14px; }
+  .pototal b { font-size:20px; font-family:var(--serif); } .pototal small { flex-basis:100%; text-align:right; color:#8a8275; }
+  .podecide label { margin-top:8px; }
+  .poform { display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; } .poform .wide { grid-column:1 / -1; }
+  .pofind { position:sticky; top:0; z-index:2; background:#fff; padding:10px 0 6px; }
+  .pofind input { width:100%; margin:0 0 8px; }
+  .pot2 { display:flex; flex-wrap:wrap; gap:6px; } .pot2 button { flex:none; padding:7px 10px; font-size:11px; }
+  .pgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; margin:8px 0 14px; }
+  .pcard { border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:4px; background:#fff; }
+  .pcard.on { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+  .pcard b { font-size:13px; font-weight:600; line-height:1.3; } .pcard small { color:#8a8275; font-size:11.5px; }
+  .qty { display:flex; align-items:center; gap:4px; margin-top:4px; }
+  .qty > span { flex:1; } .qty button { flex:none; width:32px; height:32px; padding:0; font-size:18px; line-height:1; letter-spacing:0; }
+  .qty input { width:42px; height:32px; padding:2px; margin:0; text-align:center; }
+  .posel { position:sticky; bottom:0; background:#fff; border-top:2px solid var(--gold); padding:10px 0 14px; margin-top:6px; }
+  .polog { white-space:pre-wrap; font-size:12px; background:#FBF8F1; border-radius:8px; padding:10px; max-height:260px; overflow:auto; }
+  .prob { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; } .prob.open { border-color:#E9C9C4; background:#FFFBFA; }
+  .prt { display:flex; gap:10px; justify-content:space-between; align-items:flex-start; } .prt b { word-break:break-word; }
+  .prob input { width:100%; margin:8px 0 6px; } .prob .row button { flex:1; }
+  /* order sheet (print) */
+  .osheet { font-family:Arial, Helvetica, sans-serif; color:#000; font-size:11pt; }
+  .osheet .osh { display:flex; justify-content:space-between; border-bottom:2px solid #B88F33; padding-bottom:6px; color:#9C7B3F; letter-spacing:2px; }
+  .osheet h1 { font-family:Georgia, serif; font-weight:400; margin:10px 0 2px; }
+  .osheet table { width:100%; border-collapse:collapse; margin:8px 0; } .osheet td, .osheet th { border-bottom:1px solid #ccc; padding:5px 6px; text-align:left; vertical-align:middle; }
+  .osheet th { background:#F6F1E6; font-size:9.5pt; } .osheet .r { text-align:right; } .osheet .im img { width:16mm; height:16mm; object-fit:cover; }
+  .osheet .ometa td { border:0; padding:2px 6px; } .osheet .tot td { font-weight:700; border-top:2px solid #B88F33; } .osheet .small { font-size:8.5pt; color:#666; }
+  @media (max-width: 600px) {
+    .poform { grid-template-columns:1fr; } .poline { flex-wrap:wrap; } .por { max-width:100%; flex-basis:100%; text-align:left; }
+    .por input { width:100%; text-align:left; } .pgrid { grid-template-columns:repeat(2, 1fr); gap:8px; }
+    .ph.big { width:84px; height:84px; } .pocard { flex-wrap:wrap; } .pocard .ostate { margin-left:auto; }
+  }
 </style>
 </head>
 <body>
@@ -583,7 +648,9 @@
       <button id="tabShops" class="hidden" onclick="tab('shops')">Shops</button>
       <button id="tabMoves" class="hidden" onclick="tab('moves')">Movements</button>
       <button id="tabOrders" class="hidden" onclick="tab('orders')">Orders</button>
+      <button id="tabProbs" class="hidden" onclick="tab('probs')">Problems</button>
     </div>
+    <div id="probsView" class="hidden"><div id="probs"></div></div>
     <div id="movesView" class="hidden"><div id="moves"></div></div>
     <div id="histBox" class="hist hidden" role="dialog" aria-modal="true" aria-labelledby="histTitle" onclick="if(event.target===this)closeHist()">
       <div class="histIn"><button class="histX" onclick="closeHist()" aria-label="Close">×</button><div id="hist"></div></div></div>
@@ -606,10 +673,10 @@
       <div id="camBox" class="cambox hidden"><div id="reader"></div><div class="frame"></div></div>
       <div id="camHint" class="camhint hidden">Hold the sticker inside the white box</div>
       <div class="row add">
-        <input id="manual" type="text" inputmode="text" placeholder="Type number: 31 or IND-000031" onkeydown="if(event.key==='Enter'){addManual();}">
+        <input id="manual" type="text" inputmode="text" placeholder="Type a piece number to see its details" onkeydown="if(event.key==='Enter'){addManual();}">
         <button onclick="addManual()">Add</button>
       </div>
-      <div class="hint">Scan or type every piece, choose the step for each one in the table (or use <b>Set all</b>), then tap <b>Save</b> once. ·
+      <div class="hint">Scan every piece, choose the step for each one in the table (or use <b>Set all</b>), then tap <b>Save</b> once. A typed number only shows the piece. ·
         <a href="#" onclick="$('photo').click();return false">Take a photo instead</a></div>
       <input id="photo" type="file" accept="image/*" capture="environment" class="hidden" onchange="scanPhoto(this)">
 
@@ -650,8 +717,8 @@ const LABEL_URL = 'https://script.google.com/macros/s/AKfycbxf4vNZ6ZL0qNaudZ2Pjo
 let PIN = '', NAME = '', ROLE = '', LINK_ID = '', ACTIONS = [], AMAP = {}, MISSED_WORDS = ' did not scan', HUBWHO = {};
 let scanner = null, camOn = false;
 const API = "https://script.google.com/macros/s/AKfycbxf4vNZ6ZL0qNaudZ2Pjogu1qY3UgPd2PoJp3Vx_5kaU-vnF5-pfcUykoaUPdTALZmG/exec";
-// Calls the INDAH Scan Apps Script (same sheet, same PINs)
-function call(fn, extra) {
+// Calls the INDAH Scan Apps Script (same sheet, same PINs). call() (below) adds the problem log.
+function rawCall(fn, extra) {
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                       body: JSON.stringify(Object.assign({ fn: fn, pin: PIN }, extra || {})) })
     .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error); return j.result; });
@@ -762,14 +829,16 @@ function signIn() {
     NAME = setup.name; ROLE = setup.role; store('indah_pin', PIN);
     ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS; HUBWHO = setup.hubWho || {};
     AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
+    PH = setup.photos || {}; TYPE_NAMES = setup.typeNames || {};
+    $('manual').placeholder = viewOnlyHint();
     $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
     setTabs();
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
     show($('loginMsg'), '', '');
     let pend = []; try { pend = JSON.parse(load('indah_pending2') || '[]'); } catch (e) {}
-    pend.forEach(p => { if (p && p.id && !items.has(p.id)) addId(p.id, { quiet: true, preset: p }); });
-    loadPieces();
-    if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
+    pend.forEach(p => { if (p && p.id && !items.has(p.id)) addId(p.id, { quiet: true, preset: p, via: p.via }); });
+    loadPieces(); loadBadges(); sendErrs();
+    if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID, { via: 'scan' }); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
     const toScan = !!LINK_ID || items.size > 0;
     LINK_ID = '';
     render();
@@ -787,14 +856,14 @@ function flash(cls) {
   clearTimeout(hitTimer); hitTimer = setTimeout(() => f.classList.remove(cls), 500);
 }
 function onScan(text) {
-  const id = normId(text), now = Date.now(), good = /^IND-\d{6}$/.test(id);
+  const id = normId(text), now = Date.now(), good = isPieceNo(id);
   const held = id === lastCam && now - lastCamAt < 2500;    // the camera reads the same sticker many times a second
   lastCam = id; lastCamAt = now;
   if (held) { flash(!good ? 'bad' : 'hit'); return; }     // same sticker still in front of the camera: no new sound
   if (!good) { flash('bad'); beep('err'); show($('msg'), 'This QR code is not an INDAH sticker.', 'err'); return; }
   if (items.has(id)) { flash('dup'); beep('dup'); show($('msg'), id + ' is already in the list.', 'ok'); return; }
   flash('hit');
-  addId(id, { fromCam: true });                           // the ding (or buzz) plays once the piece is checked
+  addId(id, { fromCam: true, via: 'scan' });                           // the ding (or buzz) plays once the piece is checked
 }
 function toggleCamera() {
   const box = on => { $('camBox').classList.toggle('hidden', !on); $('camHint').classList.toggle('hidden', !on); };
@@ -814,23 +883,24 @@ function stopCamera() { if (camOn) toggleCamera(); }
 // Each person sees the tabs for their own work, in the order they use them (Jay, 18 Dec): stock teams start on their stock,
 // the factory on factory stock; the dashboard is last for everyone except admin.
 const TAB_SET = {
-  admin:   [['dash', 'Dashboard'], ['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders']],
+  admin:   [['dash', 'Dashboard'], ['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders'], ['probs', 'Problems']],
   factory: [['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders'], ['dash', 'Dashboard']],
   team:    [['scan', 'Scan'], ['stock', 'My stock'], ['shops', 'Shops'], ['moves', 'Movements'], ['dash', 'Dashboard']]
 };
-const TAB_ID = { dash: 'tabDash', scan: 'tabScan', stock: 'tabStock', shops: 'tabShops', moves: 'tabMoves', orders: 'tabOrders' };
+const TAB_ID = { dash: 'tabDash', scan: 'tabScan', stock: 'tabStock', shops: 'tabShops', moves: 'tabMoves', orders: 'tabOrders', probs: 'tabProbs' };
 let TAB = 'scan';
 function setTabs() {
   const set = TAB_SET[ROLE] || TAB_SET.team, bar = $('tabDash').parentNode;
   Object.values(TAB_ID).forEach(id => $(id).classList.add('hidden'));
   set.forEach(x => { const b = $(TAB_ID[x[0]]); b.textContent = x[1]; b.classList.remove('hidden'); bar.appendChild(b); });
+  paintBadges();
 }
 function tab(t) {
   if (t !== TAB) { FIND = ''; OPEN_ROW = ''; }
   TAB = t;
-  const v = { stock: 'stockView', dash: 'dashView', orders: 'ordersView', moves: 'movesView', shops: 'stockView' };
+  const v = { stock: 'stockView', dash: 'dashView', orders: 'ordersView', moves: 'movesView', shops: 'stockView', probs: 'probsView' };
   const c = !v[t];
-  ['stockView', 'dashView', 'ordersView', 'movesView'].forEach(id => $(id).classList.toggle('hidden', v[t] !== id));
+  ['stockView', 'dashView', 'ordersView', 'movesView', 'probsView'].forEach(id => $(id).classList.toggle('hidden', v[t] !== id));
   $('scanView').classList.toggle('hidden', !c);
   $('bar').classList.toggle('hidden', !c);
   Object.keys(TAB_ID).forEach(k => $(TAB_ID[k]).classList.toggle('on', k === t || (c && k === 'scan')));
@@ -839,15 +909,11 @@ function tab(t) {
   if (t === 'dash') loadDash();
   if (t === 'orders') loadOrders();
   if (t === 'moves') loadMoves();
+  if (t === 'probs') loadProbs();
 }
 
 // ---------- Order status (factory + admin): one card per order #, a bar by stage, one line per design + colour ----------
 let ORD = null, ORD_ALL = false;
-function loadOrders() {
-  $('orders').innerHTML = '<div class="msg ok">Loading…</div>';
-  call('orders').then(d => { ORD = d; renderOrders(); })
-    .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
-}
 const OSTAGE = [['placed', 'Not started', 'Order placed – production not started'], ['prod', 'In production', 'Being made (incl. pieces that failed QC)'],
   ['stock', 'Factory stock', 'QC passed, waiting at the factory'], ['repair', 'Repair / returned', 'Coming back or back at the factory for repair or QC'],
   ['sent', 'Sent', 'Left the factory']];
@@ -899,7 +965,7 @@ const USE_HISTORY = !(window.google && google.script);      // the Google page r
 function stockPicker() {
   const o = [['all', 'All places']].concat(TEAMS_LIST.map(t => [t.key, t.name]),
     [['other', 'Other (POC, online customers, missing)'], ['combined', 'Combined table – all inventories']]);
-  return '<button style="width:100%;margin-top:8px" onclick="refreshTabs(this)">Update Google Sheet tabs now</button>' +
+  return '<button style="width:100%;margin-top:8px" onclick="refreshProds(this)">Update products & photos from the website</button>' +
     '<label>Show</label><select onchange="STOCK_VIEW=this.value;renderStock(STOCK)">' +
     o.map(x => '<option value="' + x[0] + '"' + (x[0] === STOCK_VIEW ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select>';
 }
@@ -1133,7 +1199,7 @@ function saveSold(place, key) {
   const ids = sellIds(), month = $('soldMonth').value;
   if (!ids.length) return;
   $('sellBtn').disabled = true; show($('sellMsg'), 'Saving ' + ids.length + '…', 'ok');
-  call('save', { data: { note: 'Shop sales report ' + month, soldMonth: month, rows: ids.map(id => ({ id: id, action: key, dest: place })) } }).then(r => {
+  call('save', { data: { note: 'Shop sales report ' + month, soldMonth: month, fromList: 'shopSold', rows: ids.map(id => ({ id: id, action: key, dest: place })) } }).then(r => {
     if (r.blocked && r.blocked.length) { $('sellBtn').disabled = false; show($('sellMsg'), 'Nothing saved:\n' + r.blocked.map(b => b.id + ' – ' + b.why).join('\n'), 'err'); return; }
     SELL = ''; STOCK_MSG = r.saved + ' piece(s) at ' + place + ' saved as sold (sales month ' + month + ').';
     if (USE_HISTORY && history.state && history.state.stock) try { history.replaceState(null, ''); } catch (e) {}
@@ -1163,10 +1229,10 @@ function lateScan(li, si) {
 // ----- Scanning -----
 function normId(s) {
   s = String(s || '').trim();
-  const q = s.match(/[?&]id=([^&#\s]+)/i);   // a scanned link: ...exec?id=IND-000031
+  const q = s.match(/[?&]id=([^&#\s]+)/i);   // a scanned link: ...exec?id=IC-ER-261202-BE111-S-003
   if (q) s = decodeURIComponent(q[1]);
-  s = s.toUpperCase();
-  const m = s.match(/^(?:IND-?\s*)?(\d{1,6})$/);
+  s = s.toUpperCase().replace(/\s+/g, '');
+  const m = s.match(/^(?:IND-?)?(\d{1,6})$/);            // old sticker numbers (the server finds their new serial)
   return m ? 'IND-' + ('000000' + m[1]).slice(-6) : s;
 }
 let SEQ = 0;
@@ -1175,7 +1241,7 @@ function addId(raw, o) {
   const id = normId(raw);
   if (!id) return;
   if (items.has(id)) { if (!o.fromCam && !o.quiet) { beep('dup'); show($('msg'), id + ' is already in the list.', 'err'); } return; }
-  items.set(id, { id: id, loading: true, seq: ++SEQ, preset: o.preset || null });
+  items.set(id, { id: id, loading: true, seq: ++SEQ, preset: o.preset || null, via: o.via === 'scan' ? 'scan' : 'typed' });
   render();
   lookupOne(id, o.quiet);
 }
@@ -1225,7 +1291,12 @@ function optionsFor(c) {
 function gotInfo(id, info, quiet) {
   const old = items.get(id);
   if (!old) return;                                  // removed while looking up
-  const it = Object.assign({ id: id, seq: old.seq }, info, { loading: false,
+  if (info.id && info.id !== id) {                   // an old sticker number: the piece is listed under its serial
+    items.delete(id);
+    if (items.has(info.id)) { render(); if (!quiet) { beep('dup'); show($('msg'), info.id + ' (old number ' + id + ') is already in the list.', 'ok'); } return; }
+    id = info.id;
+  }
+  const it = Object.assign({ id: id, seq: old.seq, via: old.via }, info, { loading: false,
     choice: old.choice || '', dest: old.dest || '', reason: old.reason || '', detail: old.detail || '' });
   const pre = old.preset;
   if (pre) Object.assign(it, { choice: pre.choice || '', dest: pre.dest || '', reason: pre.reason || '', detail: pre.detail || '' });
@@ -1264,7 +1335,7 @@ function fillDefaults(it) {
 // The step rules depend on where each piece is, so re-check the list when the team's pieces reload
 function recheck() { [...items.keys()].forEach(id => lookupOne(id, true)); }
 function removeBlocked() { [...items.values()].filter(i => !i.loading && isBad(i)).forEach(i => items.delete(i.id)); render(); show($('msg'), '', ''); }
-function addManual() { const v = $('manual').value; $('manual').value = ''; addId(v); $('manual').focus(); }
+
 function isBad(i) { return !i.loading && (!i.found || !(i.opts || []).length || i.blocked); }
 function needsMore(i) {
   const a = AMAP[i.choice];
@@ -1305,8 +1376,8 @@ function rowHtml(i, n) {
   if (want) ac += '<div class="why">' + esc(want) + '</div>';
   const flag = i.flag ? '<div class="warn">⚠ ' + esc(i.flag.split('\n').join(' · ')) + '</div>' : '';
   return '<tr class="' + (isBad(i) ? 'bad' : want ? 'want' : '') + '"><td class="n">' + n + '</td>' +
-    '<td class="it"><b>' + esc(String(i.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(i.colour) +
-      '<div class="sub">' + esc(i.id) + '<span class="skuM"> · ' + esc(i.sku) + '</span></div></td>' +
+    '<td class="it"><div class="itw">' + thumb(i.sku, i.colour, 'sm') + '<div><b>' + esc(String(i.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(i.colour) +
+      '<div class="sub">' + esc(i.id) + '<span class="skuM"> · ' + esc(i.sku) + '</span></div>' + (i.via === 'typed' && ROLE === 'admin' ? '<div class="sub">typed – admin correction</div>' : '') + '</div></div></td>' +
     '<td class="sku">' + esc(i.sku) + '</td>' +
     '<td class="st2">' + pill(i.status) + '<div class="sub">' + esc(i.hidden ? 'not at your place' : (i.location || '')) + '</div>' + flag + '</td>' +
     '<td class="ls">' + datesHtml(i) + '</td>' +
@@ -1317,7 +1388,7 @@ function render() {
   const arr = [...items.values()].sort((a, b) => a.seq - b.seq);
   $('tbl').innerHTML = arr.length ? '<table class="scan"><thead><tr><th class="n">#</th><th>Item</th><th>SKU</th><th>Current status</th><th>Dates</th><th>Step</th><th></th></tr></thead><tbody>' +
     arr.map((i, k) => rowHtml(i, k + 1)).reverse().join('') + '</tbody></table>' : '<div class="empty">No pieces yet. Tap <b>Start scanning</b> or type a number.</div>';
-  store('indah_pending2', JSON.stringify(arr.map(i => ({ id: i.id, choice: i.choice || '', dest: i.dest || '', reason: i.reason || '', detail: i.detail || '' }))));
+  store('indah_pending2', JSON.stringify(arr.map(i => ({ id: i.id, choice: i.choice || '', dest: i.dest || '', reason: i.reason || '', detail: i.detail || '', via: i.via || 'typed' }))));
   $('count').textContent = arr.length + (arr.length === 1 ? ' piece' : ' pieces');
   $('saveBtn').disabled = !arr.length;
   $('rmBad').classList.toggle('hidden', !arr.some(isBad));
@@ -1405,7 +1476,7 @@ function scanPhoto(input) {
   decodePhoto(f).then(codes => {
     if (!codes.length) { beep(false); show($('msg'), 'No QR code found in the photo. Use the camera app or Google Lens instead.', 'err'); return; }
     show($('msg'), '', '');
-    codes.forEach(c => addId(c));
+    codes.forEach(c => addId(c, { via: 'scan' }));
   }).catch(e => { beep(false); show($('msg'), 'Could not read the photo (' + e + ').', 'err'); });
 }
 
@@ -1424,7 +1495,7 @@ function save() {
     show($('msg'), 'Choose the step' + (open.some(i => AMAP[i.choice]) ? ' / place / reason' : '') + ' for ' + open.length + ' piece(s) marked in orange.', 'err'); return; }
   const rows = arr.map(i => {
     const a = AMAP[i.choice];
-    return { id: i.id, action: i.choice, dest: a.fromDest ? i.location : (a.dest.length ? i.dest : ''), reason: i.reason || '', detail: (i.detail || '').trim() };
+    return { id: i.id, action: i.choice, dest: a.fromDest ? i.location : (a.dest.length ? i.dest : ''), reason: i.reason || '', detail: (i.detail || '').trim(), via: i.via || 'typed' };
   });
   $('saveBtn').disabled = true; show($('msg'), 'Saving ' + rows.length + '…', 'ok');
   call('save', { data: { note: $('note').value, rows: rows } }).then(r => {
@@ -1469,7 +1540,7 @@ function gridHtml(L, fac) {
     rs.forEach(r => {
       const open = OPEN_ROW === r.k || (q && list.length <= 3);
       h += '<button class="grow gr' + (open ? ' open' : '') + '" role="row" aria-expanded="' + open + '" onclick="openRow(\'' + esc(r.k).replace(/'/g, "\\'") + '\')">' +
-        '<span class="gn"><b>' + esc(r.name) + '</b><small>' + esc(r.sku) + '</small></span><span class="' + (r.g.length ? '' : 'z') + '">' + (r.g.length || '–') +
+        '<span class="gn">' + thumb(r.sku, r.g.length ? 'GOLD' : 'SILVER', 'sm') + '<span><b>' + esc(r.name) + '</b><small>' + esc(r.sku) + '</small></span></span><span class="' + (r.g.length ? '' : 'z') + '">' + (r.g.length || '–') +
         '</span><span class="' + (r.s.length ? '' : 'z') + '">' + (r.s.length || '–') + '</span><span><b>' + (r.g.length + r.s.length) + '</b></span></button>';
       if (open) h += '<div class="gpcs">' + r.g.concat(r.s).map(i => '<button class="pid" data-pid="' + esc(i.id) + '">' + esc(i.id) + ' ' + chip(i.colour) +
         (/no sticker/i.test(i.note || '') ? '' : '') + '</button>').join('') + '</div>';
@@ -1494,9 +1565,12 @@ function openHist(id) {
   $('histBox').classList.remove('hidden'); document.body.classList.add('noscroll');
   $('hist').innerHTML = '<div class="msg ok">Loading ' + esc(id) + '…</div>';
   call('history', { id: id }).then(h => {
-    $('hist').innerHTML = '<h2 id="histTitle">' + esc(h.id) + '</h2><p class="hd"><b>' + esc(h.design) + '</b> ' + chip(h.colour) + '<br>' + esc(h.sku) +
-      (h.orderNo ? ' · order ' + esc(h.orderNo) + (h.orderNo === '000' ? ' (existing stock)' : '') : '') + '</p>' +
+    $('hist').innerHTML = '<div class="htop">' + thumb(h.sku, h.colour, 'big') + '<div><h2 id="histTitle">' + esc(h.id) + '</h2><p class="hd"><b>' + esc(h.design) + '</b> ' + chip(h.colour) + '<br>' + esc(h.sku) +
+      (h.orderNo ? ' · order ' + esc(h.orderNo) + (h.orderNo === '000' ? ' (existing stock)' : '') : '') + (h.oldId ? '<br><span class="sub">old sticker ' + esc(h.oldId) + '</span>' : '') + '</p></div></div>' +
+      '<div class="hfacts"><div><span>Made (factory QC)</span><b>' + (h.made ? esc(fmtDay(h.made)) : h.orderNo === '000' ? 'before tracking' : 'not yet') + '</b></div>' +
+      '<div><span>Ordered</span><b>' + (h.ordered ? esc(fmtDay(h.ordered)) : '–') + '</b></div>' + (h.soldMonth ? '<div><span>Sold</span><b>' + esc(h.soldMonth) + '</b></div>' : '') + '</div>' +
       '<div class="hnow"><span>Now</span><b>' + esc(h.status) + '</b><span>' + esc(h.location) + '</span></div>' +
+      (ROLE === 'admin' ? '<button class="lnk" onclick="closeHist();tab(\'scan\');addId(\'' + esc(h.id) + '\',{via:\'typed\'})">Add to the scan list (admin correction)</button>' : '') +
       (h.flag ? '<div class="why">⚠ ' + esc(h.flag.split('\n').join(' · ')) + '</div>' : '') +
       (h.note ? '<p class="hint">' + esc(h.note) + '</p>' : '') +
       '<ol class="hline">' + (h.moves.length ? h.moves.map(m => '<li><span class="hw">' + esc(fmtWhen(m.when)) + (m.by ? ' · ' + esc(m.by) : '') + '</span>' +
@@ -1536,19 +1610,21 @@ function renderMoves() {
 // Same layout as the printed v2 labels: 30 × 15 mm, QR 14 mm on the left (version 6, error level L, the page link + ?id=),
 // then ID, SKU + colour, design name (2 lines) and INDAH COUTURE. Used to reprint a lost sticker with the SAME ID.
 function qrSvg(id) {
-  const q = qrcode(6, 'L'); q.addData(LABEL_URL + '?id=' + id); q.make();
+  const q = qrcode(0, 'L'); q.addData(LABEL_URL + '?id=' + id); q.make();      // size grows with the link (version 7 for serials)
   const n = q.getModuleCount(); let d = '';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + 2) + ' ' + (r + 2) + 'h1v1h-1z';
   return '<svg viewBox="0 0 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '"/></svg>';
 }
 function labelHtml(i) {
   const name = String(i.design || '').trim().replace(/^the\s+/i, '').toUpperCase();
-  return '<div class="lbl">' + qrSvg(i.id) + '<div class="l1">' + esc(i.id) + '</div><div class="l2">' + esc(i.sku) + ' ' + esc(String(i.colour || '').toUpperCase()) + '</div>' +
+  const p = String(i.id).split('-');                 // IC-ER-261202 | BE111-S-003
+  const a = p.length >= 6 ? p.slice(0, 3).join('-') : i.id, b = p.length >= 6 ? p.slice(3).join('-') : (i.sku + ' ' + String(i.colour || '').toUpperCase());
+  return '<div class="lbl">' + qrSvg(i.id) + '<div class="l1">' + esc(a) + '</div><div class="l2">' + esc(b) + '</div>' +
     '<div class="l3">' + esc(name) + '</div><div class="l4">INDAH COUTURE</div></div>';
 }
-function printLabels(mode) {
+function printLabels(mode, pieces) {
   $('printSel').value = '';
-  const list = [...items.values()].filter(i => i.found).sort((a, b) => a.id.localeCompare(b.id));
+  const list = (pieces || [...items.values()].filter(i => i.found)).slice().sort((a, b) => a.id.localeCompare(b.id));
   if (!mode || !list.length) return;
   let area = $('printArea'); if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   let page = $('printPage'); if (!page) { page = document.createElement('style'); page.id = 'printPage'; document.head.appendChild(page); }
@@ -1677,7 +1753,7 @@ function table(head, rows, csvName) {
   DASH.csv = DASH.csv || {}; if (csvName) DASH.csv[csvName] = [head].concat(rows.map(r => r.map(c => String(c == null ? '' : c).replace(/<[^>]+>/g, ''))));
   return (csvName ? '<div class="csvr"><button class="csv" onclick="dlCsv(\'' + csvName + '\')">Download CSV</button></div>' : '') +
     '<div class="dtab"><table><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' +
-    rows.map(r => '<tr>' + r.map(c => '<td>' + (c == null ? '' : /^IND-\d{6}$/.test(String(c)) ? '<button class="pid" data-pid="' + c + '">' + c + '</button>' : c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+    rows.map(r => '<tr>' + r.map(c => '<td>' + (c == null ? '' : isPieceNo(String(c)) ? '<button class="pid" data-pid="' + c + '">' + c + '</button>' : c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
 }
 function dlCsv(name) {
   const rows = DASH.csv[name], text = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
@@ -1894,6 +1970,349 @@ function renderDash() {
 function more(title, n, html) { return n ? '<details class="more"><summary>' + esc(title) + ' <span>' + n + '</span></summary>' + html + '</details>' : '<h4>' + esc(title) + '</h4>' + html; }
 
 // read ?id= from the link, then auto sign-in on this phone
+
+// ===================== V2 (21 Dec 2026): photos, typed = view only, production orders, technical problems =====================
+const IMG_BASE = 'https://cdn.shopify.com/s/files/1/0718/1683/9451/';
+let PH = {}, TYPE_NAMES = {};
+const SERIAL_RE = /^IC-[A-Z]{2}-\d{6}-[A-Z0-9]+-[GS]-\d{3,}$/;
+function isPieceNo(id) { return SERIAL_RE.test(id) || /^IND-\d{6}$/.test(id); }
+function photoUrl(sku, colour, w) {
+  const k = String(sku || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const p = PH[k] || (/\dS$/.test(k) ? PH[k.slice(0, -1)] : null);
+  if (!p) return '';
+  let u = (/silver/i.test(colour) ? p[1] || p[0] : p[0] || p[1]) || '';
+  if (!u) return '';
+  if (u.charAt(0) === '~') u = IMG_BASE + u.slice(1);
+  return u + (u.indexOf('?') < 0 ? '?' : '&') + 'width=' + (w || 160);
+}
+// a small photo of the design (or an empty soft square when the website has none)
+function thumb(sku, colour, cls) {
+  const u = photoUrl(sku, colour, cls === 'big' ? 600 : 200);
+  return '<span class="ph' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+}
+
+// ----- typed number = view only (changes need a scan of the QR sticker) -----
+function addManual() {
+  const v = $('manual').value.trim(); $('manual').value = '';
+  if (!v) return;
+  const id = normId(v);
+  if (ROLE === 'admin') { addId(v, { via: 'typed' }); $('manual').focus(); return; }
+  show($('msg'), 'Typed numbers only show the piece. To change it, scan its QR sticker.', 'ok');
+  openHist(id);
+}
+function viewOnlyHint() { return ROLE === 'admin' ? 'Type a piece number (admin: adds it for a correction)' : 'Type a piece number to see its details'; }
+
+// ----- technical problems: page errors and failed connections are sent to the admin's Problems list -----
+let ERRQ = []; try { ERRQ = JSON.parse(load('indah_errq') || '[]'); } catch (e) {}
+function device() { return (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 180) + ' · ' + innerWidth + '×' + innerHeight; }
+function reportErr(where, message, detail) {
+  const m = String(message || ''); if (!m || /^Technical problem/.test(m)) return;     // server problems are logged there already
+  if (ERRQ.length > 20) return;
+  ERRQ.push({ where: String(where || TAB), message: m.slice(0, 400), detail: String(detail || '').slice(0, 1200), device: device(), at: new Date().toISOString() });
+  store('indah_errq', JSON.stringify(ERRQ));
+  sendErrs();
+}
+let ERR_BUSY = false;
+function sendErrs() {
+  if (ERR_BUSY || !ERRQ.length || (typeof navigator.onLine === 'boolean' && !navigator.onLine)) return;
+  ERR_BUSY = true;
+  const e = ERRQ[0];
+  rawCall('logError', { err: { where: e.where + ' (' + e.at + ')', message: e.message, detail: e.detail, device: e.device } })
+    .then(() => { ERRQ.shift(); store('indah_errq', JSON.stringify(ERRQ)); ERR_BUSY = false; if (ERRQ.length) setTimeout(sendErrs, 500); })
+    .catch(() => { ERR_BUSY = false; });                  // try again with the next successful request
+}
+window.addEventListener('error', e => reportErr('page error (' + TAB + ')', e.message, (e.filename || '') + ':' + (e.lineno || '') + ':' + (e.colno || '') + '\n' + (e.error && e.error.stack || '')));
+window.addEventListener('unhandledrejection', e => { const r = e.reason || {}; reportErr('page promise (' + TAB + ')', r.message || String(r), r.stack || ''); });
+window.addEventListener('online', sendErrs);
+// every request goes through here: a connection or Google problem is logged (a person's own mistake is not)
+const TECH = /Failed to fetch|NetworkError|Load failed|network|timed? ?out|ScriptError|quota|Service invoked|Exceeded|We're sorry|Internal error|Unexpected token/i;
+function call(fn, extra) {
+  return rawCall(fn, extra).then(r => { if (ERRQ.length) setTimeout(sendErrs, 50); return r; }, e => {
+    if (TECH.test(e.message) && fn !== 'logError') reportErr('request ' + fn + ' (' + TAB + ')', e.message, '');
+    throw e;
+  });
+}
+
+// ----- badges (red numbers on Orders / Problems) -----
+let BADGE = { orders: 0, problems: 0 }, BADGE_T = 0;
+function loadBadges() {
+  if (ROLE !== 'admin' && ROLE !== 'factory') return;
+  call('badges').then(b => { BADGE = b; paintBadges(); }).catch(() => {});
+  clearTimeout(BADGE_T); BADGE_T = setTimeout(loadBadges, 180000);
+}
+function paintBadges() {
+  [['tabOrders', BADGE.orders], ['tabProbs', BADGE.problems]].forEach(x => {
+    const b = $(x[0]); if (!b) return;
+    let s = b.querySelector('.badge');
+    if (!x[1]) { if (s) s.remove(); return; }
+    if (!s) { s = document.createElement('span'); s.className = 'badge'; b.appendChild(s); }
+    s.textContent = x[1];
+  });
+}
+
+// ===================== Production orders: order → factory quotation → approval → labels =====================
+let PO = null, PO_OPEN = '', PO_EDIT = null, PRODS = null, PF = { q: '', t: '' };
+const PO_ST = { DRAFT: 'Draft', SENT: 'Sent to factory', QUOTED: 'Quotation sent', REJECTED: 'Quotation rejected – please re-quote',
+  APPROVED: 'Approved – in production', CANCELLED: 'Cancelled' };
+const idr = n => 'IDR ' + Math.round(+n || 0).toLocaleString('en-US');
+function poWaiting(o) { return ROLE === 'admin' ? o.status === PO_ST.QUOTED : o.status === PO_ST.SENT || o.status === PO_ST.REJECTED; }
+function poPill(o) {
+  const c = o.status === PO_ST.APPROVED ? 'ok' : o.status === PO_ST.CANCELLED ? 'off' : poWaiting(o) ? 'go' : o.status === PO_ST.DRAFT ? 'off' : '';
+  return '<span class="ostate ' + c + '">' + esc(o.status) + '</span>';
+}
+function loadPOrders(then) {
+  call('porders').then(d => { PO = d; if (then) then(); else renderOrders(); })
+    .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function loadOrders() {
+  $('orders').innerHTML = '<div class="msg ok">Loading…</div>';
+  Promise.all([call('orders'), call('porders')]).then(r => { ORD = r[0]; PO = r[1]; renderOrders(); loadBadges(); })
+    .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function poListHtml() {
+  if (!PO) return '';
+  const admin = PO.role === 'admin', list = PO.orders;
+  const wait = list.filter(poWaiting), rest = list.filter(o => !poWaiting(o) && o.status !== PO_ST.CANCELLED && o.status !== PO_ST.APPROVED);
+  const done = list.filter(o => o.status === PO_ST.APPROVED || o.status === PO_ST.CANCELLED);
+  const card = o => '<button class="pocard' + (poWaiting(o) ? ' wait' : '') + '" onclick="openPO(\'' + esc(o.no) + '\')"><span class="pon">#' + esc(o.no) + '</span>' +
+    '<span class="pot"><b>' + esc(o.title || 'Production order') + '</b><small>' + o.pieces + ' pcs · ' + o.lines.length + ' line' + (o.lines.length === 1 ? '' : 's') +
+    (o.forPlace ? ' · for ' + esc(o.forPlace) : '') + (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <em>urgent</em>' : '') +
+    (o.total ? ' · ' + idr(o.total) : '') + '</small></span>' + poPill(o) + '</button>';
+  let h = '<div class="ohead"><div><h3>Production orders</h3><p>' + (admin ? 'Make an order, the factory sends its price, you approve, labels are made.'
+    : 'New orders from INDAH: enter your price per piece and send the quotation.') + '</p></div>' +
+    (admin ? '<button class="primary" onclick="newPO()">+ New order</button>' : '') + '</div>';
+  if (wait.length) h += '<div class="powait"><h4>' + (admin ? 'Waiting for your approval' : 'Waiting for your quotation') + ' · ' + wait.length + '</h4>' + wait.map(card).join('') + '</div>';
+  if (rest.length) h += '<div class="polist">' + rest.map(card).join('') + '</div>';
+  if (!wait.length && !rest.length) h += '<div class="dnone">' + (admin ? 'No open production orders. Tap <b>+ New order</b> to make one.' : 'No new orders right now.') + '</div>';
+  if (done.length) h += more('Approved and cancelled orders', done.length, '<div class="polist">' + done.map(card).join('') + '</div>');
+  return '<section class="dsec poSec">' + h + '</section>';
+}
+// orders page = production orders (new) + order status by stage (pieces already made)
+const renderOrdersOld = renderOrders;
+renderOrders = function () {
+  if (PO_EDIT) { renderPOForm(); return; }
+  if (PO_OPEN) { renderPO(); return; }
+  renderOrdersOld();
+  $('orders').insertAdjacentHTML('afterbegin', poListHtml());
+};
+function openPO(no) { PO_OPEN = no; PO_EDIT = null; renderOrders(); window.scrollTo(0, 0); }
+function closePO() { PO_OPEN = ''; PO_EDIT = null; renderOrders(); }
+function poLineRow(o, l, i, mode) {
+  const name = String(l.name || l.sku).replace(/^the\s+/i, '');
+  let price = '';
+  if (mode === 'quote') price = '<label class="sr">Price per piece (IDR)</label><input type="text" inputmode="numeric" class="poPrice" data-line="' + l.line + '" value="' +
+    (l.price === '' || l.price == null ? '' : Math.round(l.price).toLocaleString('en-US')) + '" placeholder="Price / pc (IDR)" oninput="poTotal()">' +
+    '<input type="text" class="poNote" data-line="' + l.line + '" value="' + esc(l.facNote || '') + '" placeholder="Note (optional)">';
+  else if (l.price !== '' && l.price != null) price = '<span class="pop">' + idr(l.price) + ' / pc<br><b>' + idr(l.price * l.qty) + '</b></span>' +
+    (l.facNote ? '<div class="sub">' + esc(l.facNote) + '</div>' : '');
+  return '<div class="poline">' + thumb(l.sku, l.metal, 'md') + '<div class="pol"><b>' + esc(name) + '</b> ' + chip(l.metal) + '<div class="sub">' + esc(l.sku) + ' · qty <b>' + l.qty + '</b></div></div>' +
+    '<div class="por">' + price + '</div></div>';
+}
+function renderPO() {
+  const o = (PO.orders || []).find(x => x.no === PO_OPEN);
+  if (!o) { PO_OPEN = ''; renderOrders(); return; }
+  const admin = PO.role === 'admin', fac = PO.role === 'factory';
+  const quote = fac && (o.status === PO_ST.SENT || o.status === PO_ST.REJECTED);
+  let h = '<a href="#" class="back" onclick="closePO();return false">‹ All orders</a>' +
+    '<div class="ohead"><div><h3>Order #' + esc(o.no) + (o.title ? ' <small>' + esc(o.title) + '</small>' : '') + '</h3>' +
+    '<p>' + o.pieces + ' pieces · made ' + esc(fmtWhen(o.created)) + ' by ' + esc(o.by) + (o.forPlace ? ' · for ' + esc(o.forPlace) : '') +
+    (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <b class="wr">URGENT</b>' : '') + '</p></div>' + poPill(o) + '</div>';
+  if (admin && o.priv) h += '<div class="card"><span class="dk">Private note (admin only)</span> ' + esc(o.priv) + '</div>';
+  if (o.toFac) h += '<div class="warn">' + (o.status === PO_ST.REJECTED ? 'Quotation rejected: ' : 'Note to factory: ') + esc(o.toFac) + '</div>';
+  if (o.facNote) h += '<div class="card"><span class="dk">Factory note</span> ' + esc(o.facNote) + '</div>';
+  h += '<div class="polines">' + o.lines.map((l, i) => poLineRow(o, l, i, quote ? 'quote' : '')).join('') + '</div>';
+  if (quote) {
+    h += '<div class="pototal"><span>Total</span><b id="poTot">' + idr(o.lines.reduce((n, l) => n + (+l.price || 0) * l.qty, 0)) + '</b></div>' +
+      '<label>Note for INDAH (optional)</label><input id="poFacNote" type="text" value="' + esc(o.facNote || '') + '" placeholder="e.g. ready in 3 weeks">' +
+      '<button class="primary big" style="margin-top:12px" onclick="sendQuote(\'' + esc(o.no) + '\')">Send quotation</button><div id="poMsg"></div>';
+  } else if (o.total) {
+    const rate = +String(o.rate || PO.rate || '').replace(/[^\d.]/g, '');
+    h += '<div class="pototal"><span>Quotation total</span><b>' + idr(o.total) + '</b>' + (admin && rate ? '<small>≈ USD ' + (o.total / rate).toFixed(2) + ' at ' + rate.toLocaleString('en-US') + ' IDR/USD</small>' : '') + '</div>' +
+      (o.quotedBy ? '<p class="sub">Quoted by ' + esc(o.quotedBy) + ' · ' + esc(fmtWhen(o.quotedAt)) + '</p>' : '');
+  }
+  if (admin && o.status === PO_ST.QUOTED) {
+    h += '<div class="card podecide"><label>IDR per USD (optional, for the USD figure)</label><input id="poRate" type="text" inputmode="numeric" value="' + esc(PO.rate || '') + '" placeholder="e.g. 16500">' +
+      '<label>Note to the factory (required to reject)</label><input id="poWhy" type="text" placeholder="e.g. silver price too high">' +
+      '<div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="decidePO(\'' + esc(o.no) + '\',\'approve\')">Approve – make labels</button>' +
+      '<button style="flex:1" onclick="decidePO(\'' + esc(o.no) + '\',\'reject\')">Reject – ask new price</button></div><div id="poMsg"></div></div>';
+  }
+  if (admin && o.status === PO_ST.DRAFT) h += '<div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="editPO(\'' + esc(o.no) + '\')">Edit / send to factory</button></div><div id="poMsg"></div>';
+  if (o.status === PO_ST.APPROVED) h += '<div class="card"><b>Labels</b> – one QR sticker per piece (' + o.pieces + '). Print them, or choose “Save as PDF” in the print window.' +
+    '<div class="row" style="margin-top:10px"><button class="primary" style="flex:1" onclick="printOrderLabels(\'' + esc(o.no) + '\',\'roll\')">Label printer (30 × 15 mm)</button>' +
+    '<button style="flex:1" onclick="printOrderLabels(\'' + esc(o.no) + '\',\'a4\')">A4 sticker sheet</button></div><div id="poMsg"></div></div>';
+  h += '<div class="row" style="margin-top:10px"><button onclick="printOrderSheet(\'' + esc(o.no) + '\')">Order sheet for the factory (print / PDF)</button>' +
+    (admin && [PO_ST.DRAFT, PO_ST.SENT, PO_ST.QUOTED, PO_ST.REJECTED].indexOf(o.status) >= 0 ? '<button onclick="decidePO(\'' + esc(o.no) + '\',\'cancel\')">Cancel order</button>' : '') + '</div>';
+  if (admin && o.log) h += more('Order log', o.log.split('\n').length, '<pre class="polog">' + esc(o.log) + '</pre>');
+  $('orders').innerHTML = h;
+}
+function poTotal() {
+  const o = PO.orders.find(x => x.no === PO_OPEN); if (!o) return;
+  let t = 0;
+  document.querySelectorAll('.poPrice').forEach(x => { const l = o.lines.find(y => y.line === +x.dataset.line); t += (+x.value.replace(/[^\d.]/g, '') || 0) * (l ? l.qty : 0); });
+  $('poTot').textContent = idr(t);
+}
+function sendQuote(no) {
+  const prices = [...document.querySelectorAll('.poPrice')].map(x => ({ line: +x.dataset.line, price: x.value.replace(/[^\d.]/g, ''),
+    note: (document.querySelector('.poNote[data-line="' + x.dataset.line + '"]') || {}).value || '' }));
+  if (prices.some(p => !(+p.price > 0))) { show($('poMsg'), 'Enter a price for every line.', 'err'); return; }
+  show($('poMsg'), 'Sending…', 'ok');
+  call('poQuote', { data: { no: no, prices: prices, note: $('poFacNote').value } }).then(r => {
+    loadPOrders(() => { renderOrders(); show($('poMsg') || $('orders'), 'Quotation sent: ' + idr(r.total) + '. INDAH will approve it here.', 'ok'); loadBadges(); });
+  }).catch(e => show($('poMsg'), e.message, 'err'));
+}
+function decidePO(no, decision) {
+  const why = ($('poWhy') || {}).value || '';
+  if (decision === 'reject' && !why.trim()) { show($('poMsg'), 'Write why (the factory sees it).', 'err'); $('poWhy').focus(); return; }
+  if (decision === 'cancel' && !confirmBox('cancel', no)) return;
+  show($('poMsg') || $('orders'), decision === 'approve' ? 'Approving and making the pieces…' : 'Saving…', 'ok');
+  call('poDecide', { data: { no: no, decision: decision, note: why, rate: ($('poRate') || {}).value || '' } }).then(r => {
+    loadPOrders(() => { renderOrders(); loadBadges();
+      show($('poMsg') || $('orders'), decision === 'approve' ? r.pieces + ' pieces made (' + r.first + ' … ' + r.last + '). Print the labels below; the factory was told by email.'
+        : decision === 'reject' ? 'Quotation sent back to the factory.' : 'Order cancelled.', 'ok'); });
+  }).catch(e => show($('poMsg') || $('orders'), e.message, 'err'));
+}
+// a second tap is the confirmation (no browser pop-ups: they stop the page)
+let CONFIRM = '';
+function confirmBox(kind, no) {
+  if (CONFIRM === kind + no) { CONFIRM = ''; return true; }
+  CONFIRM = kind + no; show($('poMsg') || $('orders'), 'Tap "Cancel order" again to cancel order ' + no + '.', 'err');
+  setTimeout(() => { if (CONFIRM === kind + no) CONFIRM = ''; }, 6000);
+  return false;
+}
+// ----- new order / edit draft (admin) -----
+function newPO() { PO_EDIT = { no: '', title: '', forPlace: (PO.forPlaces || [])[0] || '', due: '', priority: 'Normal', priv: '', toFac: '', qty: {} }; loadProducts(); }
+function editPO(no) {
+  const o = PO.orders.find(x => x.no === no); if (!o) return;
+  const qty = {}; o.lines.forEach(l => { qty[l.sku + '|' + l.metal] = l.qty; });
+  PO_EDIT = { no: o.no, title: o.title, forPlace: o.forPlace, due: o.due, priority: o.priority, priv: o.priv || '', toFac: o.toFac || '', qty: qty };
+  loadProducts();
+}
+function loadProducts() {
+  if (PRODS) { renderOrders(); return; }
+  $('orders').innerHTML = '<div class="msg ok">Loading products…</div>';
+  call('products').then(d => { PRODS = d.products; renderOrders(); }).catch(e => { PO_EDIT = null; $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function poKeep() {   // keep what was typed before redrawing
+  ['title', 'forPlace', 'due', 'priority', 'priv', 'toFac'].forEach(k => { const x = $('pe_' + k); if (x) PO_EDIT[k] = x.value; });
+}
+function renderPOForm() {
+  const E = PO_EDIT, q = PF.q.trim().toLowerCase();
+  const types = [...new Set(PRODS.map(p => p.type))].sort();
+  const list = PRODS.filter(p => (!PF.t || p.type === PF.t) && (!q || (p.name + ' ' + p.sku).toLowerCase().indexOf(q) >= 0))
+    .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
+  const sel = Object.keys(E.qty).filter(k => E.qty[k] > 0);
+  const total = sel.reduce((n, k) => n + E.qty[k], 0);
+  const step = (sku, metal) => { const k = sku + '|' + metal, n = E.qty[k] || 0;
+    return '<div class="qty"><span>' + chip(metal) + '</span><button onclick="poQty(\'' + k + '\',-1)" aria-label="One less ' + metal.toLowerCase() + '">−</button>' +
+      '<input type="text" inputmode="numeric" value="' + (n || '') + '" placeholder="0" onchange="poQty(\'' + k + '\',0,this.value)" aria-label="' + metal.toLowerCase() + ' quantity">' +
+      '<button onclick="poQty(\'' + k + '\',1)" aria-label="One more ' + metal.toLowerCase() + '">+</button></div>'; };
+  let h = '<a href="#" class="back" onclick="PO_EDIT=null;renderOrders();return false">‹ All orders</a>' +
+    '<div class="ohead"><div><h3>' + (E.no ? 'Order #' + esc(E.no) + ' (draft)' : 'New production order') + '</h3><p>Pick designs and quantities. The factory sees no customer details.</p></div></div>' +
+    '<div class="poform"><div><label>Title</label><input id="pe_title" type="text" value="' + esc(E.title) + '" placeholder="e.g. Bali restock January 2027"></div>' +
+    '<div><label>Finished pieces go to</label><select id="pe_forPlace">' + (PO.forPlaces || []).map(f => '<option' + (f === E.forPlace ? ' selected' : '') + '>' + esc(f) + '</option>').join('') + '</select></div>' +
+    '<div><label>Needed by</label><input id="pe_due" type="date" value="' + esc(E.due) + '"></div>' +
+    '<div><label>Priority</label><select id="pe_priority"><option' + (E.priority !== 'Urgent' ? ' selected' : '') + '>Normal</option><option' + (E.priority === 'Urgent' ? ' selected' : '') + '>Urgent</option></select></div>' +
+    '<div class="wide"><label>Note to the factory (optional)</label><input id="pe_toFac" type="text" value="' + esc(E.toFac) + '" placeholder="e.g. same stones as order 013"></div>' +
+    '<div class="wide"><label>Private note – customer, shop (admin only)</label><input id="pe_priv" type="text" value="' + esc(E.priv) + '" placeholder="e.g. for Pyramids of Chi"></div></div>' +
+    '<div class="pofind"><input type="search" placeholder="Search design or code" value="' + esc(PF.q) + '" oninput="poFind(this.value)" id="pofind" aria-label="Search products">' +
+    '<div class="seg pot2"><button class="' + (PF.t ? '' : 'on') + '" onclick="poKeep();PF.t=\'\';renderOrders()">All</button>' +
+    types.map(t => '<button class="' + (PF.t === t ? 'on' : '') + '" onclick="poKeep();PF.t=\'' + esc(t) + '\';renderOrders()">' + esc(t) + '</button>').join('') + '</div></div>' +
+    '<div class="pgrid">' + (list.length ? list.slice(0, 120).map(p => '<div class="pcard' + ((E.qty[p.sku + '|GOLD'] || 0) + (E.qty[p.sku + '|SILVER'] || 0) ? ' on' : '') + '">' +
+      thumb(p.sku, p.gold ? 'GOLD' : 'SILVER', 'card') + '<b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b><small>' + esc(p.sku) + '</small>' +
+      (p.gold ? step(p.sku, 'GOLD') : '') + (p.silver ? step(p.sku, 'SILVER') : '') + '</div>').join('') : '<div class="dnone">No product matches.</div>') + '</div>' +
+    (list.length > 120 ? '<p class="hint">Showing 120 of ' + list.length + ' – search to narrow down.</p>' : '');
+  h += '<div class="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + '</h4>' +
+    (sel.length ? sel.map(k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || { name: sku };
+      return '<div class="poline small">' + thumb(sku, metal, 'sm') + '<div class="pol"><b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b> ' + chip(metal) + ' <span class="sub">' + esc(sku) + '</span></div>' +
+        '<div class="por"><b>× ' + E.qty[k] + '</b> <button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove">✕</button></div></div>'; }).join('')
+      : '<p class="sub">Nothing yet – use + on the designs above.</p>') +
+    '<div class="row" style="margin-top:12px"><button style="flex:1" onclick="savePO(false)"' + (total ? '' : ' disabled') + '>Save draft</button>' +
+    '<button class="primary" style="flex:1" onclick="savePO(true)"' + (total ? '' : ' disabled') + '>Send to factory</button></div><div id="poMsg"></div></div>';
+  $('orders').innerHTML = h;
+}
+let PF_T = 0;
+function poFind(v) { poKeep(); PF.q = v; clearTimeout(PF_T); PF_T = setTimeout(() => { renderOrders(); const f = $('pofind'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 200); }
+function poQty(k, d, v) {
+  poKeep();
+  let n = v === undefined ? (PO_EDIT.qty[k] || 0) + d : Math.floor(+String(v).replace(/[^\d]/g, '') || 0);
+  PO_EDIT.qty[k] = Math.max(0, Math.min(500, n));
+  const y = window.scrollY; renderOrders(); window.scrollTo(0, y);
+}
+function savePO(send) {
+  poKeep();
+  const E = PO_EDIT, lines = Object.keys(E.qty).filter(k => E.qty[k] > 0).map(k => ({ sku: k.split('|')[0], metal: k.split('|')[1], qty: E.qty[k] }));
+  show($('poMsg'), send ? 'Sending to the factory…' : 'Saving…', 'ok');
+  call('poSave', { data: { no: E.no, title: E.title, forPlace: E.forPlace, due: E.due, priority: E.priority, priv: E.priv, toFac: E.toFac, lines: lines, send: send } }).then(r => {
+    PO_EDIT = null; PO_OPEN = r.no;
+    loadPOrders(() => { renderOrders(); show($('poMsg') || $('orders'), send ? 'Order ' + r.no + ' sent. The factory gets an email and sees it in Orders.' : 'Draft ' + r.no + ' saved.', 'ok'); });
+  }).catch(e => show($('poMsg'), e.message, 'err'));
+}
+// ----- printing: labels of an order, and the order sheet for the factory -----
+function printOrderLabels(no, mode) {
+  show($('poMsg'), 'Preparing labels…', 'ok');
+  call('orderPieces', { no: no }).then(d => { show($('poMsg'), '', ''); printLabels(mode, d.pieces); })
+    .catch(e => show($('poMsg'), e.message, 'err'));
+}
+function printOrderSheet(no) {
+  const o = PO.orders.find(x => x.no === no); if (!o) return;
+  const rows = o.lines.map((l, i) => '<tr><td>' + (i + 1) + '</td><td class="im">' + (photoUrl(l.sku, l.metal, 300) ? '<img src="' + esc(photoUrl(l.sku, l.metal, 300)) + '" alt="">' : '') + '</td>' +
+    '<td><b>' + esc(String(l.name || '').replace(/^the\s+/i, '')) + '</b></td><td>' + esc(l.sku) + '</td><td>' + esc(l.metal === 'SILVER' ? 'Silver' : 'Gold') + '</td><td class="r">' + l.qty + '</td>' +
+    '<td class="r">' + (l.price ? Math.round(l.price).toLocaleString('en-US') : '') + '</td><td class="r">' + (l.price ? Math.round(l.price * l.qty).toLocaleString('en-US') : '') + '</td></tr>').join('');
+  printDoc('<div class="osheet"><div class="osh"><b>INDAH COUTURE</b><span>Production order</span></div><h1>Order #' + esc(o.no) + '</h1>' +
+    '<p>' + esc(o.title || '') + '</p><table class="ometa"><tr><td>Order date</td><td>' + esc(fmtDay(String(o.created).slice(0, 10))) + '</td><td>Needed by</td><td>' + esc(o.due ? fmtDay(o.due) : '–') + '</td></tr>' +
+    '<tr><td>Status</td><td>' + esc(o.status) + '</td><td>Priority</td><td>' + esc(o.priority || 'Normal') + '</td></tr></table>' +
+    (o.toFac ? '<p><b>Note:</b> ' + esc(o.toFac) + '</p>' : '') +
+    '<table class="olines"><tr><th>#</th><th></th><th>Design</th><th>SKU</th><th>Metal</th><th class="r">Qty</th><th class="r">IDR / pc</th><th class="r">IDR total</th></tr>' + rows +
+    '<tr class="tot"><td colspan="5">Total</td><td class="r">' + o.pieces + '</td><td></td><td class="r">' + (o.total ? Math.round(o.total).toLocaleString('en-US') : '') + '</td></tr></table>' +
+    '<p class="small">Printed ' + esc(fmtWhen(new Date().toISOString().slice(0, 16).replace('T', ' '))) + ' from INDAH Stock.</p></div>', 'A4');
+}
+function printDoc(html, size) {
+  let area = $('printArea'); if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
+  let page = $('printPage'); if (!page) { page = document.createElement('style'); page.id = 'printPage'; document.head.appendChild(page); }
+  page.textContent = '@page { size: ' + (size || 'A4') + '; margin: 12mm; }';
+  area.innerHTML = html;
+  document.body.classList.add('printing');
+  const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => { try { window.print(); } catch (e) { done(); } }, 300);    // give the photos a moment to load
+}
+
+// ===================== Technical problems (admin) =====================
+let PROBS = null, PROBS_ALL = false;
+function loadProbs() {
+  $('probs').innerHTML = '<div class="msg ok">Loading…</div>';
+  call('problems', { all: PROBS_ALL }).then(d => { PROBS = d.problems; renderProbs(); loadBadges(); })
+    .catch(e => { $('probs').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function renderProbs() {
+  const open = PROBS.filter(p => p.status === 'Open');
+  let h = '<div class="ohead"><div><h3>Technical problems</h3><p>Errors on anyone\'s screen and server problems, with who and where. Add a comment, then mark it resolved.</p></div>' +
+    '<div class="seg"><button class="' + (PROBS_ALL ? '' : 'on') + '" onclick="PROBS_ALL=false;loadProbs()">Open</button><button class="' + (PROBS_ALL ? 'on' : '') + '" onclick="PROBS_ALL=true;loadProbs()">All</button>' +
+    '<button onclick="loadProbs()">Refresh</button></div></div>';
+  if (!PROBS.length) h += '<div class="dnone">No technical problems ' + (PROBS_ALL ? 'logged.' : 'open.') + ' 🎉</div>';
+  h += PROBS.map(p => '<div class="prob' + (p.status === 'Open' ? ' open' : '') + '"><div class="prt"><b>' + esc(p.message) + '</b><span class="ostate ' + (p.status === 'Open' ? 'go' : 'ok') + '">' + esc(p.status) + '</span></div>' +
+    '<div class="sub">' + esc(fmtWhen(p.when)) + ' · ' + esc(p.who) + (p.team ? ' (' + esc(p.team) + ')' : '') + ' · ' + esc(p.where) + '</div>' +
+    (p.detail || p.device ? '<details><summary>Details</summary><pre class="polog">' + esc(p.detail + (p.device ? '\n\nDevice: ' + p.device : '')) + '</pre></details>' : '') +
+    '<label class="sr" for="pc' + p.row + '">Comment</label><input id="pc' + p.row + '" type="text" value="' + esc(p.comment) + '" placeholder="Comment (what was done)">' +
+    (p.updBy ? '<div class="sub">Updated by ' + esc(p.updBy) + ' · ' + esc(fmtWhen(p.updAt)) + '</div>' : '') +
+    '<div class="row"><button onclick="probSave(' + p.row + ',\'' + p.status + '\')">Save comment</button>' +
+    '<button class="' + (p.status === 'Open' ? 'primary' : '') + '" onclick="probSave(' + p.row + ',\'' + (p.status === 'Open' ? 'Resolved' : 'Open') + '\')">' + (p.status === 'Open' ? 'Mark resolved' : 'Reopen') + '</button></div></div>').join('');
+  $('probs').innerHTML = h;
+}
+function probSave(row, status) {
+  call('problemUpdate', { data: { row: row, status: status, comment: $('pc' + row).value } }).then(() => loadProbs())
+    .catch(e => alertBox($('probs'), e.message));
+}
+function alertBox(el, t) { el.insertAdjacentHTML('afterbegin', '<div class="msg err">' + esc(t) + '</div>'); }
+
+// ----- admin: refresh products + photos from the website -----
+function refreshProds(btn) {
+  btn.disabled = true; btn.textContent = 'Updating products & photos…';
+  call('refreshProducts').then(r => { btn.disabled = false; btn.textContent = 'Update products & photos from the website';
+    STOCK_MSG = r.products + ' products, ' + r.withPhoto + ' with a photo. Sign in again to see new photos everywhere.'; renderStock(STOCK); PRODS = null; })
+    .catch(e => { btn.disabled = false; btn.textContent = 'Update products & photos from the website'; alertMsg(e.message); });
+}
+
 function start() {
   const p = load('indah_pin');
   if (p) { $('pin').value = p; signIn(); }
