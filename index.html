@@ -566,17 +566,25 @@
   .pototal b { font-size:20px; font-family:var(--serif); } .pototal small { flex-basis:100%; text-align:right; color:#8a8275; }
   .podecide label { margin-top:8px; }
   .poform { display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; } .poform .wide { grid-column:1 / -1; }
-  .pofind { position:sticky; top:0; z-index:2; background:#fff; padding:10px 0 6px; }
-  .pofind input { width:100%; margin:0 0 8px; }
-  .pot2 { display:flex; flex-wrap:wrap; gap:6px; } .pot2 button { flex:none; padding:7px 10px; font-size:11px; }
-  .pgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; margin:8px 0 14px; }
-  .pcard { border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:4px; background:#fff; }
+  .pofind { position:sticky; top:0; z-index:2; background:#fff; padding:8px 0; display:flex; gap:8px; border-bottom:1px solid var(--line); }
+  .pofind input { flex:1 1 60%; min-width:0; margin:0; } .pofind select { flex:1 1 40%; min-width:0; margin:0; }
+  .pgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; margin:10px 0 14px; }
+  .pcard { border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:4px; background:#fff; min-width:0; }
   .pcard.on { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
   .pcard b { font-size:13px; font-weight:600; line-height:1.3; } .pcard small { color:#8a8275; font-size:11.5px; }
-  .qty { display:flex; align-items:center; gap:4px; margin-top:4px; }
-  .qty > span { flex:1; } .qty button { flex:none; width:32px; height:32px; padding:0; font-size:18px; line-height:1; letter-spacing:0; }
-  .qty input { width:42px; height:32px; padding:2px; margin:0; text-align:center; }
-  .posel { position:sticky; bottom:0; background:#fff; border-top:2px solid var(--gold); padding:10px 0 14px; margin-top:6px; }
+  .qty { margin-top:6px; } .qty .chip { font-size:9.5px; }
+  .qs { display:flex; gap:4px; margin-top:4px; }
+  .qs button { flex:none; width:34px; height:34px; padding:0; font-size:18px; line-height:1; letter-spacing:0; }
+  .qs input { flex:1; min-width:0; width:100%; height:34px; padding:2px; margin:0; text-align:center; }
+  .qty.on .qs input { border-color:var(--gold); font-weight:600; }
+  .posel { border-top:2px solid var(--gold); padding:10px 0 6px; margin-top:6px; }
+  .psrow { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .psn { flex:1; min-width:0; } .psn b { font-weight:600; } .psn small { display:block; color:#8a8275; font-size:11.5px; }
+  .psq { flex:none; font-size:14px; } .psrow .lnk { flex:none; padding:4px 6px; font-size:15px; text-decoration:none; }
+  .ph.xs { width:32px; height:32px; border-radius:6px; }
+  .pobar { position:sticky; bottom:0; z-index:3; display:flex; gap:8px; align-items:center; background:#fff; border-top:1px solid var(--line);
+           padding:8px 0 10px; margin-top:8px; box-shadow:0 -6px 12px rgba(255,255,255,.9); }
+  .pobar button { flex:1; padding:11px 6px; font-size:11px; } .pocount { flex:none; font-weight:600; color:var(--gold-d); text-decoration:none; font-size:14px; padding:0 4px; }
   .polog { white-space:pre-wrap; font-size:12px; background:#FBF8F1; border-radius:8px; padding:10px; max-height:260px; overflow:auto; }
   .prob { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; } .prob.open { border-color:#E9C9C4; background:#FFFBFA; }
   .prt { display:flex; gap:10px; justify-content:space-between; align-items:flex-start; } .prt b { word-break:break-word; }
@@ -590,7 +598,8 @@
   .osheet .ometa td { border:0; padding:2px 6px; } .osheet .tot td { font-weight:700; border-top:2px solid #B88F33; } .osheet .small { font-size:8.5pt; color:#666; }
   @media (max-width: 600px) {
     .poform { grid-template-columns:1fr; } .poline { flex-wrap:wrap; } .por { max-width:100%; flex-basis:100%; text-align:left; }
-    .por input { width:100%; text-align:left; } .pgrid { grid-template-columns:repeat(2, 1fr); gap:8px; }
+    .por input { width:100%; text-align:left; } .pgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+    .pcard { padding:8px; } .pcard b { font-size:12.5px; }
     .ph.big { width:84px; height:84px; } .pocard { flex-wrap:wrap; } .pocard .ostate { margin-left:auto; }
   }
 </style>
@@ -2076,7 +2085,7 @@ function poListHtml() {
   const done = list.filter(o => o.status === PO_ST.APPROVED || o.status === PO_ST.CANCELLED);
   const card = o => '<button class="pocard' + (poWaiting(o) ? ' wait' : '') + '" onclick="openPO(\'' + esc(o.no) + '\')"><span class="pon">#' + esc(o.no) + '</span>' +
     '<span class="pot"><b>' + esc(o.title || 'Production order') + '</b><small>' + o.pieces + ' pcs · ' + o.lines.length + ' line' + (o.lines.length === 1 ? '' : 's') +
-    (o.forPlace ? ' · for ' + esc(o.forPlace) : '') + (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <em>urgent</em>' : '') +
+    (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <em>urgent</em>' : '') +
     (o.total ? ' · ' + idr(o.total) : '') + '</small></span>' + poPill(o) + '</button>';
   let h = '<div class="ohead"><div><h3>Production orders</h3><p>' + (admin ? 'Make an order, the factory sends its price, you approve, labels are made.'
     : 'New orders from INDAH: enter your price per piece and send the quotation.') + '</p></div>' +
@@ -2115,7 +2124,7 @@ function renderPO() {
   const quote = fac && (o.status === PO_ST.SENT || o.status === PO_ST.REJECTED);
   let h = '<a href="#" class="back" onclick="closePO();return false">‹ All orders</a>' +
     '<div class="ohead"><div><h3>Order #' + esc(o.no) + (o.title ? ' <small>' + esc(o.title) + '</small>' : '') + '</h3>' +
-    '<p>' + o.pieces + ' pieces · made ' + esc(fmtWhen(o.created)) + ' by ' + esc(o.by) + (o.forPlace ? ' · for ' + esc(o.forPlace) : '') +
+    '<p>' + o.pieces + ' pieces · made ' + esc(fmtWhen(o.created)) + ' by ' + esc(o.by) +
     (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <b class="wr">URGENT</b>' : '') + '</p></div>' + poPill(o) + '</div>';
   if (admin && o.priv) h += '<div class="card"><span class="dk">Private note (admin only)</span> ' + esc(o.priv) + '</div>';
   if (o.toFac) h += '<div class="warn">' + (o.status === PO_ST.REJECTED ? 'Quotation rejected: ' : 'Note to factory: ') + esc(o.toFac) + '</div>';
@@ -2180,11 +2189,11 @@ function confirmBox(kind, no) {
   return false;
 }
 // ----- new order / edit draft (admin) -----
-function newPO() { PO_EDIT = { no: '', title: '', forPlace: (PO.forPlaces || [])[0] || '', due: '', priority: 'Normal', priv: '', toFac: '', qty: {} }; loadProducts(); }
+function newPO() { PO_EDIT = { no: '', title: '', due: '', priority: 'Normal', priv: '', toFac: '', qty: {} }; PF = { q: '', t: '' }; loadProducts(); }
 function editPO(no) {
   const o = PO.orders.find(x => x.no === no); if (!o) return;
   const qty = {}; o.lines.forEach(l => { qty[l.sku + '|' + l.metal] = l.qty; });
-  PO_EDIT = { no: o.no, title: o.title, forPlace: o.forPlace, due: o.due, priority: o.priority, priv: o.priv || '', toFac: o.toFac || '', qty: qty };
+  PO_EDIT = { no: o.no, title: o.title, due: o.due, priority: o.priority, priv: o.priv || '', toFac: o.toFac || '', qty: qty };
   loadProducts();
 }
 function loadProducts() {
@@ -2193,7 +2202,7 @@ function loadProducts() {
   call('products').then(d => { PRODS = d.products; renderOrders(); }).catch(e => { PO_EDIT = null; $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
 }
 function poKeep() {   // keep what was typed before redrawing
-  ['title', 'forPlace', 'due', 'priority', 'priv', 'toFac'].forEach(k => { const x = $('pe_' + k); if (x) PO_EDIT[k] = x.value; });
+  ['title', 'due', 'priority', 'priv', 'toFac'].forEach(k => { const x = $('pe_' + k); if (x) PO_EDIT[k] = x.value; });
 }
 function renderPOForm() {
   const E = PO_EDIT, q = PF.q.trim().toLowerCase();
@@ -2202,32 +2211,33 @@ function renderPOForm() {
     .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
   const sel = Object.keys(E.qty).filter(k => E.qty[k] > 0);
   const total = sel.reduce((n, k) => n + E.qty[k], 0);
+  const no = E.no || PO.nextNo || '';
   const step = (sku, metal) => { const k = sku + '|' + metal, n = E.qty[k] || 0;
-    return '<div class="qty"><span>' + chip(metal) + '</span><button onclick="poQty(\'' + k + '\',-1)" aria-label="One less ' + metal.toLowerCase() + '">−</button>' +
+    return '<div class="qty' + (n ? ' on' : '') + '">' + chip(metal) + '<div class="qs"><button onclick="poQty(\'' + k + '\',-1)" aria-label="One less ' + metal.toLowerCase() + '">−</button>' +
       '<input type="text" inputmode="numeric" value="' + (n || '') + '" placeholder="0" onchange="poQty(\'' + k + '\',0,this.value)" aria-label="' + metal.toLowerCase() + ' quantity">' +
-      '<button onclick="poQty(\'' + k + '\',1)" aria-label="One more ' + metal.toLowerCase() + '">+</button></div>'; };
+      '<button onclick="poQty(\'' + k + '\',1)" aria-label="One more ' + metal.toLowerCase() + '">+</button></div></div>'; };
   let h = '<a href="#" class="back" onclick="PO_EDIT=null;renderOrders();return false">‹ All orders</a>' +
-    '<div class="ohead"><div><h3>' + (E.no ? 'Order #' + esc(E.no) + ' (draft)' : 'New production order') + '</h3><p>Pick designs and quantities. The factory sees no customer details.</p></div></div>' +
-    '<div class="poform"><div><label>Title</label><input id="pe_title" type="text" value="' + esc(E.title) + '" placeholder="e.g. Bali restock January 2027"></div>' +
-    '<div><label>Finished pieces go to</label><select id="pe_forPlace">' + (PO.forPlaces || []).map(f => '<option' + (f === E.forPlace ? ' selected' : '') + '>' + esc(f) + '</option>').join('') + '</select></div>' +
+    '<div class="ohead"><div><h3>' + (no ? 'Order #' + esc(no) : 'New order') + (E.no ? ' <small>draft</small>' : no ? ' <small>new</small>' : '') + '</h3><p>Goes to the factory (Java). Pick designs and quantities; the factory sees no customer details.</p></div></div>' +
+    '<div class="poform"><div class="wide"><label>Title</label><input id="pe_title" type="text" value="' + esc(E.title) + '" placeholder="e.g. Bali restock January 2027"></div>' +
     '<div><label>Needed by</label><input id="pe_due" type="date" value="' + esc(E.due) + '"></div>' +
     '<div><label>Priority</label><select id="pe_priority"><option' + (E.priority !== 'Urgent' ? ' selected' : '') + '>Normal</option><option' + (E.priority === 'Urgent' ? ' selected' : '') + '>Urgent</option></select></div>' +
     '<div class="wide"><label>Note to the factory (optional)</label><input id="pe_toFac" type="text" value="' + esc(E.toFac) + '" placeholder="e.g. same stones as order 013"></div>' +
     '<div class="wide"><label>Private note – customer, shop (admin only)</label><input id="pe_priv" type="text" value="' + esc(E.priv) + '" placeholder="e.g. for Pyramids of Chi"></div></div>' +
     '<div class="pofind"><input type="search" placeholder="Search design or code" value="' + esc(PF.q) + '" oninput="poFind(this.value)" id="pofind" aria-label="Search products">' +
-    '<div class="seg pot2"><button class="' + (PF.t ? '' : 'on') + '" onclick="poKeep();PF.t=\'\';renderOrders()">All</button>' +
-    types.map(t => '<button class="' + (PF.t === t ? 'on' : '') + '" onclick="poKeep();PF.t=\'' + esc(t) + '\';renderOrders()">' + esc(t) + '</button>').join('') + '</div></div>' +
+    '<select aria-label="Jewellery type" onchange="poKeep();PF.t=this.value;renderOrders()"><option value="">All types</option>' +
+    types.map(t => '<option' + (PF.t === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></div>' +
     '<div class="pgrid">' + (list.length ? list.slice(0, 120).map(p => '<div class="pcard' + ((E.qty[p.sku + '|GOLD'] || 0) + (E.qty[p.sku + '|SILVER'] || 0) ? ' on' : '') + '">' +
       thumb(p.sku, p.gold ? 'GOLD' : 'SILVER', 'card') + '<b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b><small>' + esc(p.sku) + '</small>' +
       (p.gold ? step(p.sku, 'GOLD') : '') + (p.silver ? step(p.sku, 'SILVER') : '') + '</div>').join('') : '<div class="dnone">No product matches.</div>') + '</div>' +
     (list.length > 120 ? '<p class="hint">Showing 120 of ' + list.length + ' – search to narrow down.</p>' : '');
-  h += '<div class="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + '</h4>' +
+  h += '<div class="posel" id="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + '</h4>' +
     (sel.length ? sel.map(k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || { name: sku };
-      return '<div class="poline small">' + thumb(sku, metal, 'sm') + '<div class="pol"><b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b> ' + chip(metal) + ' <span class="sub">' + esc(sku) + '</span></div>' +
-        '<div class="por"><b>× ' + E.qty[k] + '</b> <button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove">✕</button></div></div>'; }).join('')
-      : '<p class="sub">Nothing yet – use + on the designs above.</p>') +
-    '<div class="row" style="margin-top:12px"><button style="flex:1" onclick="savePO(false)"' + (total ? '' : ' disabled') + '>Save draft</button>' +
-    '<button class="primary" style="flex:1" onclick="savePO(true)"' + (total ? '' : ' disabled') + '>Send to factory</button></div><div id="poMsg"></div></div>';
+      return '<div class="psrow">' + thumb(sku, metal, 'xs') + '<span class="psn"><b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b> ' + chip(metal) + '<small>' + esc(sku) + '</small></span>' +
+        '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
+      : '<p class="sub">Nothing yet – use + on the designs above.</p>') + '</div>' +
+    '<div class="pobar"><a href="#posel" class="pocount" onclick="$(\'posel\').scrollIntoView({behavior:\'smooth\'});return false">' + total + ' pc' + (total === 1 ? '' : 's') + ' ›</a>' +
+    '<button onclick="savePO(false)"' + (total ? '' : ' disabled') + '>Save draft</button>' +
+    '<button class="primary" onclick="savePO(true)"' + (total ? '' : ' disabled') + '>Send to factory</button></div><div id="poMsg"></div>';
   $('orders').innerHTML = h;
 }
 let PF_T = 0;
@@ -2242,7 +2252,7 @@ function savePO(send) {
   poKeep();
   const E = PO_EDIT, lines = Object.keys(E.qty).filter(k => E.qty[k] > 0).map(k => ({ sku: k.split('|')[0], metal: k.split('|')[1], qty: E.qty[k] }));
   show($('poMsg'), send ? 'Sending to the factory…' : 'Saving…', 'ok');
-  call('poSave', { data: { no: E.no, title: E.title, forPlace: E.forPlace, due: E.due, priority: E.priority, priv: E.priv, toFac: E.toFac, lines: lines, send: send } }).then(r => {
+  call('poSave', { data: { no: E.no, title: E.title, due: E.due, priority: E.priority, priv: E.priv, toFac: E.toFac, lines: lines, send: send } }).then(r => {
     PO_EDIT = null; PO_OPEN = r.no;
     loadPOrders(() => { renderOrders(); show($('poMsg') || $('orders'), send ? 'Order ' + r.no + ' sent. The factory gets an email and sees it in Orders.' : 'Draft ' + r.no + ' saved.', 'ok'); });
   }).catch(e => show($('poMsg'), e.message, 'err'));
