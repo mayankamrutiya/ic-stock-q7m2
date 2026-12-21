@@ -602,6 +602,9 @@
     .pcard { padding:8px; } .pcard b { font-size:12.5px; }
     .ph.big { width:84px; height:84px; } .pocard { flex-wrap:wrap; } .pocard .ostate { margin-left:auto; }
   }
+  .usdin { display:inline-flex; align-items:center; gap:4px; } .usdin span { color:#6b6458; } .usdin input { width:110px; }
+  .psp { flex:none; font-size:12px; color:#6b6458; }
+  @media (max-width: 600px) { .usdin { display:flex; } .usdin input { flex:1; width:auto; } }
 </style>
 </head>
 <body>
@@ -2063,7 +2066,8 @@ function paintBadges() {
 let PO = null, PO_OPEN = '', PO_EDIT = null, PRODS = null, PF = { q: '', t: '' };
 const PO_ST = { DRAFT: 'Draft', SENT: 'Sent to factory', QUOTED: 'Quotation sent', REJECTED: 'Quotation rejected – please re-quote',
   APPROVED: 'Approved – in production', CANCELLED: 'Cancelled' };
-const idr = n => 'IDR ' + Math.round(+n || 0).toLocaleString('en-US');
+const usd = n => '$' + (Math.round((+String(n == null ? '' : n).replace(/[^\d.]/g, '') || 0) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num2 = v => Math.round((+String(v == null ? '' : v).replace(/[^\d.]/g, '') || 0) * 100) / 100;
 function poWaiting(o) { return ROLE === 'admin' ? o.status === PO_ST.QUOTED : o.status === PO_ST.SENT || o.status === PO_ST.REJECTED; }
 function poPill(o) {
   const c = o.status === PO_ST.APPROVED ? 'ok' : o.status === PO_ST.CANCELLED ? 'off' : poWaiting(o) ? 'go' : o.status === PO_ST.DRAFT ? 'off' : '';
@@ -2086,7 +2090,7 @@ function poListHtml() {
   const card = o => '<button class="pocard' + (poWaiting(o) ? ' wait' : '') + '" onclick="openPO(\'' + esc(o.no) + '\')"><span class="pon">#' + esc(o.no) + '</span>' +
     '<span class="pot"><b>' + esc(o.title || 'Production order') + '</b><small>' + o.pieces + ' pcs · ' + o.lines.length + ' line' + (o.lines.length === 1 ? '' : 's') +
     (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <em>urgent</em>' : '') +
-    (o.total ? ' · ' + idr(o.total) : '') + '</small></span>' + poPill(o) + '</button>';
+    (o.total ? ' · ' + usd(o.total) : '') + '</small></span>' + poPill(o) + '</button>';
   let h = '<div class="ohead"><div><h3>Production orders</h3><p>' + (admin ? 'Make an order, the factory sends its price, you approve, labels are made.'
     : 'New orders from INDAH: enter your price per piece and send the quotation.') + '</p></div>' +
     (admin ? '<button class="primary" onclick="newPO()">+ New order</button>' : '') + '</div>';
@@ -2109,10 +2113,11 @@ function closePO() { PO_OPEN = ''; PO_EDIT = null; renderOrders(); }
 function poLineRow(o, l, i, mode) {
   const name = String(l.name || l.sku).replace(/^the\s+/i, '');
   let price = '';
-  if (mode === 'quote') price = '<label class="sr">Price per piece (IDR)</label><input type="text" inputmode="numeric" class="poPrice" data-line="' + l.line + '" value="' +
-    (l.price === '' || l.price == null ? '' : Math.round(l.price).toLocaleString('en-US')) + '" placeholder="Price / pc (IDR)" oninput="poTotal()">' +
-    '<input type="text" class="poNote" data-line="' + l.line + '" value="' + esc(l.facNote || '') + '" placeholder="Note (optional)">';
-  else if (l.price !== '' && l.price != null) price = '<span class="pop">' + idr(l.price) + ' / pc<br><b>' + idr(l.price * l.qty) + '</b></span>' +
+  if (mode === 'quote') { const v = l.price !== '' && l.price != null ? l.price : l.def;
+    price = '<label class="sr">Price per piece (USD)</label><span class="usdin"><span>$</span><input type="text" inputmode="decimal" class="poPrice" data-line="' + l.line + '" value="' +
+    (v ? num2(v).toFixed(2) : '') + '" placeholder="0.00" oninput="poTotal()"></span><small class="sub">per piece' + (l.def ? ' · last order ' + usd(l.def) : '') + '</small>' + 
+    '<input type="text" class="poNote" data-line="' + l.line + '" value="' + esc(l.facNote || '') + '" placeholder="Note (optional)">'; }
+  else if (l.price !== '' && l.price != null) price = '<span class="pop">' + usd(l.price) + ' / pc<br><b>' + usd(l.price * l.qty) + '</b></span>' +
     (l.facNote ? '<div class="sub">' + esc(l.facNote) + '</div>' : '');
   return '<div class="poline">' + thumb(l.sku, l.metal, 'md') + '<div class="pol"><b>' + esc(name) + '</b> ' + chip(l.metal) + '<div class="sub">' + esc(l.sku) + ' · qty <b>' + l.qty + '</b></div></div>' +
     '<div class="por">' + price + '</div></div>';
@@ -2131,17 +2136,16 @@ function renderPO() {
   if (o.facNote) h += '<div class="card"><span class="dk">Factory note</span> ' + esc(o.facNote) + '</div>';
   h += '<div class="polines">' + o.lines.map((l, i) => poLineRow(o, l, i, quote ? 'quote' : '')).join('') + '</div>';
   if (quote) {
-    h += '<div class="pototal"><span>Total</span><b id="poTot">' + idr(o.lines.reduce((n, l) => n + (+l.price || 0) * l.qty, 0)) + '</b></div>' +
+    h += '<div class="pototal"><span>Total</span><b id="poTot">' + usd(o.lines.reduce((n, l) => n + num2(l.price !== '' && l.price != null ? l.price : l.def) * l.qty, 0)) + '</b></div>' +
+      '<p class="sub">Prices are filled in from INDAH\'s last order. Change any price if needed, then send.</p>' +
       '<label>Note for INDAH (optional)</label><input id="poFacNote" type="text" value="' + esc(o.facNote || '') + '" placeholder="e.g. ready in 3 weeks">' +
       '<button class="primary big" style="margin-top:12px" onclick="sendQuote(\'' + esc(o.no) + '\')">Send quotation</button><div id="poMsg"></div>';
   } else if (o.total) {
-    const rate = +String(o.rate || PO.rate || '').replace(/[^\d.]/g, '');
-    h += '<div class="pototal"><span>Quotation total</span><b>' + idr(o.total) + '</b>' + (admin && rate ? '<small>≈ USD ' + (o.total / rate).toFixed(2) + ' at ' + rate.toLocaleString('en-US') + ' IDR/USD</small>' : '') + '</div>' +
+    h += '<div class="pototal"><span>Quotation total</span><b>' + usd(o.total) + '</b></div>' +
       (o.quotedBy ? '<p class="sub">Quoted by ' + esc(o.quotedBy) + ' · ' + esc(fmtWhen(o.quotedAt)) + '</p>' : '');
   }
   if (admin && o.status === PO_ST.QUOTED) {
-    h += '<div class="card podecide"><label>IDR per USD (optional, for the USD figure)</label><input id="poRate" type="text" inputmode="numeric" value="' + esc(PO.rate || '') + '" placeholder="e.g. 16500">' +
-      '<label>Note to the factory (required to reject)</label><input id="poWhy" type="text" placeholder="e.g. silver price too high">' +
+    h += '<div class="card podecide"><label>Note to the factory (required to reject)</label><input id="poWhy" type="text" placeholder="e.g. silver price too high">' +
       '<div class="row" style="margin-top:12px"><button class="primary" style="flex:1" onclick="decidePO(\'' + esc(o.no) + '\',\'approve\')">Approve – make labels</button>' +
       '<button style="flex:1" onclick="decidePO(\'' + esc(o.no) + '\',\'reject\')">Reject – ask new price</button></div><div id="poMsg"></div></div>';
   }
@@ -2157,8 +2161,8 @@ function renderPO() {
 function poTotal() {
   const o = PO.orders.find(x => x.no === PO_OPEN); if (!o) return;
   let t = 0;
-  document.querySelectorAll('.poPrice').forEach(x => { const l = o.lines.find(y => y.line === +x.dataset.line); t += (+x.value.replace(/[^\d.]/g, '') || 0) * (l ? l.qty : 0); });
-  $('poTot').textContent = idr(t);
+  document.querySelectorAll('.poPrice').forEach(x => { const l = o.lines.find(y => y.line === +x.dataset.line); t += num2(x.value) * (l ? l.qty : 0); });
+  $('poTot').textContent = usd(t);
 }
 function sendQuote(no) {
   const prices = [...document.querySelectorAll('.poPrice')].map(x => ({ line: +x.dataset.line, price: x.value.replace(/[^\d.]/g, ''),
@@ -2166,7 +2170,7 @@ function sendQuote(no) {
   if (prices.some(p => !(+p.price > 0))) { show($('poMsg'), 'Enter a price for every line.', 'err'); return; }
   show($('poMsg'), 'Sending…', 'ok');
   call('poQuote', { data: { no: no, prices: prices, note: $('poFacNote').value } }).then(r => {
-    loadPOrders(() => { renderOrders(); show($('poMsg') || $('orders'), 'Quotation sent: ' + idr(r.total) + '. INDAH will approve it here.', 'ok'); loadBadges(); });
+    loadPOrders(() => { renderOrders(); show($('poMsg') || $('orders'), 'Quotation sent: ' + usd(r.total) + '. INDAH will approve it here.', 'ok'); loadBadges(); });
   }).catch(e => show($('poMsg'), e.message, 'err'));
 }
 function decidePO(no, decision) {
@@ -2174,7 +2178,7 @@ function decidePO(no, decision) {
   if (decision === 'reject' && !why.trim()) { show($('poMsg'), 'Write why (the factory sees it).', 'err'); $('poWhy').focus(); return; }
   if (decision === 'cancel' && !confirmBox('cancel', no)) return;
   show($('poMsg') || $('orders'), decision === 'approve' ? 'Approving and making the pieces…' : 'Saving…', 'ok');
-  call('poDecide', { data: { no: no, decision: decision, note: why, rate: ($('poRate') || {}).value || '' } }).then(r => {
+  call('poDecide', { data: { no: no, decision: decision, note: why } }).then(r => {
     loadPOrders(() => { renderOrders(); loadBadges();
       show($('poMsg') || $('orders'), decision === 'approve' ? r.pieces + ' pieces made (' + r.first + ' … ' + r.last + '). Print the labels below; the factory was told by email.'
         : decision === 'reject' ? 'Quotation sent back to the factory.' : 'Order cancelled.', 'ok'); });
@@ -2211,6 +2215,8 @@ function renderPOForm() {
     .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
   const sel = Object.keys(E.qty).filter(k => E.qty[k] > 0);
   const total = sel.reduce((n, k) => n + E.qty[k], 0);
+  const priceOf = k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || {}; return metal === 'SILVER' ? p.defS : p.defG; };
+  const est = sel.reduce((n, k) => n + num2(priceOf(k)) * E.qty[k], 0);
   const no = E.no || PO.nextNo || '';
   const step = (sku, metal) => { const k = sku + '|' + metal, n = E.qty[k] || 0;
     return '<div class="qty' + (n ? ' on' : '') + '">' + chip(metal) + '<div class="qs"><button onclick="poQty(\'' + k + '\',-1)" aria-label="One less ' + metal.toLowerCase() + '">−</button>' +
@@ -2227,13 +2233,14 @@ function renderPOForm() {
     '<select aria-label="Jewellery type" onchange="poKeep();PF.t=this.value;renderOrders()"><option value="">All types</option>' +
     types.map(t => '<option' + (PF.t === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></div>' +
     '<div class="pgrid">' + (list.length ? list.slice(0, 120).map(p => '<div class="pcard' + ((E.qty[p.sku + '|GOLD'] || 0) + (E.qty[p.sku + '|SILVER'] || 0) ? ' on' : '') + '">' +
-      thumb(p.sku, p.gold ? 'GOLD' : 'SILVER', 'card') + '<b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b><small>' + esc(p.sku) + '</small>' +
+      thumb(p.sku, p.gold ? 'GOLD' : 'SILVER', 'card') + '<b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b><small>' + esc(p.sku) +
+      (p.defG || p.defS ? ' · ' + usd(p.defG || p.defS) : '') + '</small>' +
       (p.gold ? step(p.sku, 'GOLD') : '') + (p.silver ? step(p.sku, 'SILVER') : '') + '</div>').join('') : '<div class="dnone">No product matches.</div>') + '</div>' +
     (list.length > 120 ? '<p class="hint">Showing 120 of ' + list.length + ' – search to narrow down.</p>' : '');
-  h += '<div class="posel" id="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + '</h4>' +
+  h += '<div class="posel" id="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + (est ? ' · about ' + usd(est) + ' at last order prices' : '') + '</h4>' +
     (sel.length ? sel.map(k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || { name: sku };
       return '<div class="psrow">' + thumb(sku, metal, 'xs') + '<span class="psn"><b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b> ' + chip(metal) + '<small>' + esc(sku) + '</small></span>' +
-        '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
+        (priceOf(k) ? '<span class="psp">' + usd(priceOf(k)) + '</span>' : '') + '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
       : '<p class="sub">Nothing yet – use + on the designs above.</p>') + '</div>' +
     '<div class="pobar"><a href="#posel" class="pocount" onclick="$(\'posel\').scrollIntoView({behavior:\'smooth\'});return false">' + total + ' pc' + (total === 1 ? '' : 's') + ' ›</a>' +
     '<button onclick="savePO(false)"' + (total ? '' : ' disabled') + '>Save draft</button>' +
@@ -2265,15 +2272,16 @@ function printOrderLabels(no, mode) {
 }
 function printOrderSheet(no) {
   const o = PO.orders.find(x => x.no === no); if (!o) return;
+  const pp = l => l.price !== '' && l.price != null ? l.price : l.def;     // quoted price, else the last order price
   const rows = o.lines.map((l, i) => '<tr><td>' + (i + 1) + '</td><td class="im">' + (photoUrl(l.sku, l.metal, 300) ? '<img src="' + esc(photoUrl(l.sku, l.metal, 300)) + '" alt="">' : '') + '</td>' +
     '<td><b>' + esc(String(l.name || '').replace(/^the\s+/i, '')) + '</b></td><td>' + esc(l.sku) + '</td><td>' + esc(l.metal === 'SILVER' ? 'Silver' : 'Gold') + '</td><td class="r">' + l.qty + '</td>' +
-    '<td class="r">' + (l.price ? Math.round(l.price).toLocaleString('en-US') : '') + '</td><td class="r">' + (l.price ? Math.round(l.price * l.qty).toLocaleString('en-US') : '') + '</td></tr>').join('');
+    '<td class="r">' + (pp(l) ? usd(pp(l)) : '') + '</td><td class="r">' + (pp(l) ? usd(pp(l) * l.qty) : '') + '</td></tr>').join('');
   printDoc('<div class="osheet"><div class="osh"><b>INDAH COUTURE</b><span>Production order</span></div><h1>Order #' + esc(o.no) + '</h1>' +
     '<p>' + esc(o.title || '') + '</p><table class="ometa"><tr><td>Order date</td><td>' + esc(fmtDay(String(o.created).slice(0, 10))) + '</td><td>Needed by</td><td>' + esc(o.due ? fmtDay(o.due) : '–') + '</td></tr>' +
     '<tr><td>Status</td><td>' + esc(o.status) + '</td><td>Priority</td><td>' + esc(o.priority || 'Normal') + '</td></tr></table>' +
     (o.toFac ? '<p><b>Note:</b> ' + esc(o.toFac) + '</p>' : '') +
-    '<table class="olines"><tr><th>#</th><th></th><th>Design</th><th>SKU</th><th>Metal</th><th class="r">Qty</th><th class="r">IDR / pc</th><th class="r">IDR total</th></tr>' + rows +
-    '<tr class="tot"><td colspan="5">Total</td><td class="r">' + o.pieces + '</td><td></td><td class="r">' + (o.total ? Math.round(o.total).toLocaleString('en-US') : '') + '</td></tr></table>' +
+    '<table class="olines"><tr><th>#</th><th></th><th>Design</th><th>SKU</th><th>Metal</th><th class="r">Qty</th><th class="r">USD / pc</th><th class="r">USD total</th></tr>' + rows +
+    '<tr class="tot"><td colspan="5">Total</td><td class="r">' + o.pieces + '</td><td></td><td class="r">' + usd(o.total || o.lines.reduce((n, l) => n + num2(pp(l)) * l.qty, 0)) + '</td></tr></table>' +
     '<p class="small">Printed ' + esc(fmtWhen(new Date().toISOString().slice(0, 16).replace('T', ' '))) + ' from INDAH Stock.</p></div>', 'A4');
 }
 function printDoc(html, size) {
