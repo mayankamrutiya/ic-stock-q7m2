@@ -605,6 +605,12 @@
   .usdin { display:inline-flex; align-items:center; gap:4px; } .usdin span { color:#6b6458; } .usdin input { width:110px; }
   .psp { flex:none; font-size:12px; color:#6b6458; }
   @media (max-width: 600px) { .usdin { display:flex; } .usdin input { flex:1; width:auto; } }
+  button.pid small { display:block; font-size:10.5px; color:#8a8275; font-weight:400; }
+  button.pid.first { border-color:var(--gold); background:#FFFBF1; } button.pid em { font-style:normal; font-size:10px; font-weight:700; color:#fff; background:var(--gold-d); border-radius:4px; padding:1px 5px; margin-right:4px; }
+  .hint.fifo { margin:4px 14px 10px; }
+  .fifo1 { margin:6px 0 -2px; font-size:11.5px; color:var(--gold-d); } .fifo1 em { font-style:normal; font-size:10px; font-weight:700; color:#fff; background:var(--gold-d); border-radius:4px; padding:1px 5px; margin-right:4px; }
+  .gpcs button.pid { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; text-align:left; }
+  .gpcs button.pid small { display:inline; margin-left:auto; }
 </style>
 </head>
 <body>
@@ -1152,7 +1158,7 @@ function openStock(li, si, fromHistory, swap) {
     html += '<tr class="th"><td></td><td colspan="3">' + esc(t) + '</td><td class="n">' + tq + '</td></tr>';
     rows.forEach((r, n) => {
       rid++;
-      const pcs = r.pcs.slice().sort((a, b) => a.id < b.id ? -1 : 1), many = pcs.length > 1;
+      const pcs = r.pcs.slice().sort(byFifo), many = pcs.length > 1;
       const one = many ? '' : pcs[0].sentTo ? '<div class="when">' + esc(pcs[0].id) + ' · ' + sentInfo(pcs[0]) + '</div>' +
         (pcs[0].flag ? '<div class="why">⚠ ' + esc(pcs[0].flag.split('\n').join(' · ')) + '</div>' : '') :
         pcs[0].status === 'Sold' ? '<div class="when">' + esc(pcs[0].id) + ' · ' + soldInfo(pcs[0]) + '</div>' :
@@ -1161,7 +1167,9 @@ function openStock(li, si, fromHistory, swap) {
       html += '<tr class="r' + (many ? ' many' : '') + '"' + (many ? ' onclick="togglePcs(' + rid + ')"' : '') + '><td class="n">' + (n + 1) + '</td><td>' +
         esc(r.name) + ' ' + chip(r.colour) + one + '</td><td>' + esc(r.sku) + '</td><td class="md">' + dateCell(pcs) + '</td><td class="n q">' +
         pcs.length + (many ? '<span class="car" id="car' + rid + '">' + (S.problem ? '▴' : '▾') + '</span>' : '') + '</td></tr>';
-      if (many) html += '<tr id="pcs' + rid + '" class="pcs' + (S.problem ? '' : ' hidden') + '"><td></td><td colspan="4">' + pcs.map(p => pieceLine(p, S)).join('') + '</td></tr>';
+      const fifo = many && S.status === 'In stock';      // first made, first out: the oldest piece is marked
+      if (many) html += '<tr id="pcs' + rid + '" class="pcs' + (S.problem ? '' : ' hidden') + '"><td></td><td colspan="4">' +
+        pcs.map((p, k) => (fifo && k === 0 ? '<div class="fifo1"><em>1st out</em> send this one first</div>' : '') + pieceLine(p, S)).join('') + '</td></tr>';
     });
     all += tq;
   });
@@ -1368,6 +1376,29 @@ function stepSelect(i) {
   });
   return html + (grp ? '</optgroup>' : '') + '</select>';
 }
+// ----- first made, first out (FIFO) -----
+function fifoDay(p) {
+  const o = String(p.ordered || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return String(p.made || '').slice(0, 10) || (o ? o[3] + '-' + ('0' + o[2]).slice(-2) + '-' + ('0' + o[1]).slice(-2) : '');
+}
+function byFifo(a, b) { return (fifoDay(a) + '|' + a.id).localeCompare(fifoDay(b) + '|' + b.id); }
+function fifoLabel(p) { return p.made ? 'made ' + fmtDay(p.made) : p.orderNo === '000' || !fifoDay(p) ? 'existing stock' : 'ordered ' + fmtDay(p.ordered); }
+// a step that takes the piece out of its place (send, move, sold, given, sample)
+function goesOut(a, i) {
+  if (!a || a.fix || a.count) return false;
+  if (a.fromDest) return /sold|wholesale|given|sample/i.test(a.label) && !/back/i.test(a.label);
+  return a.to ? a.to !== i.location : a.dest.length > 0;
+}
+// an older piece of the same design + colour still in stock at the same place (and not in this list)
+function olderPiece(i) {
+  if (!CACHE_READY || i.status !== 'In stock' || !i.location) return null;
+  let best = null;
+  CACHE.forEach(c => {
+    if (c.id === i.id || items.has(c.id) || c.status !== 'In stock' || c.location !== i.location || c.sku !== i.sku || c.colour !== i.colour) return;
+    if (byFifo(c, i) < 0 && (!best || byFifo(c, best) < 0)) best = c;
+  });
+  return best;
+}
 function rowHtml(i, n) {
   if (i.loading) return '<tr><td class="n">' + n + '</td><td class="it" colspan="5"><b>' + esc(i.id) + '</b><div class="sub">looking up…</div></td>' +
     '<td class="x"><button onclick="removeId(\'' + esc(i.id) + '\')" aria-label="Remove">✕</button></td></tr>';
@@ -1384,6 +1415,9 @@ function rowHtml(i, n) {
   if (opt && opt.missed) ac += '<div class="warn">⚠ ' + esc(opt.missed) + ' did not scan this piece out. It will be flagged so ' + esc(opt.missed) + ' can confirm it later.</div>';
   if (opt && opt.wrong) ac += '<div class="warn">⚠ This piece is on its way to <b>' + esc(opt.wrong) + '</b>, not to you. If you take it, it is flagged so the sender knows it is with you.</div>';
   if (a && a.fix) ac += '<div class="sub">Confirms the flag (late scan / OK). The piece stays where it is.</div>';
+  const older = goesOut(a, i) ? olderPiece(i) : null;
+  if (older) ac += '<div class="warn">⏳ First made, first out: an older piece of this design is still at ' + esc(i.location) + ' – <b>' + esc(older.id) + '</b> (' +
+    esc(fifoLabel(older)) + '). Send that one first if you can (scan it instead).</div>';
   if (i.blocked) ac += '<div class="why">' + esc(i.blocked) + '</div>';
   if (want) ac += '<div class="why">' + esc(want) + '</div>';
   const flag = i.flag ? '<div class="warn">⚠ ' + esc(i.flag.split('\n').join(' · ')) + '</div>' : '';
@@ -1554,8 +1588,10 @@ function gridHtml(L, fac) {
       h += '<button class="grow gr' + (open ? ' open' : '') + '" role="row" aria-expanded="' + open + '" onclick="openRow(\'' + esc(r.k).replace(/'/g, "\\'") + '\')">' +
         '<span class="gn">' + thumb(r.sku, r.g.length ? 'GOLD' : 'SILVER', 'sm') + '<span><b>' + esc(r.name) + '</b><small>' + esc(r.sku) + '</small></span></span><span class="' + (r.g.length ? '' : 'z') + '">' + (r.g.length || '–') +
         '</span><span class="' + (r.s.length ? '' : 'z') + '">' + (r.s.length || '–') + '</span><span><b>' + (r.g.length + r.s.length) + '</b></span></button>';
-      if (open) h += '<div class="gpcs">' + r.g.concat(r.s).map(i => '<button class="pid" data-pid="' + esc(i.id) + '">' + esc(i.id) + ' ' + chip(i.colour) +
-        (/no sticker/i.test(i.note || '') ? '' : '') + '</button>').join('') + '</div>';
+      if (open) h += '<div class="gpcs">' + [r.g.slice().sort(byFifo), r.s.slice().sort(byFifo)].map(list => list.map((i, k) =>
+        '<button class="pid' + (k === 0 && list.length > 1 ? ' first' : '') + '" data-pid="' + esc(i.id) + '">' + (k === 0 && list.length > 1 ? '<em>1st out</em> ' : '') +
+        esc(i.id) + ' ' + chip(i.colour) + '<small>' + esc(fifoLabel(i)) + '</small></button>').join('')).join('') + '</div>' +
+        (r.g.length > 1 || r.s.length > 1 ? '<p class="hint fifo">First made, first out: send the piece marked “1st out” first.</p>' : '');
     });
   });
   return h + '</div><p class="hint">Tap a design to see its pieces, then a piece for its full history.</p>';
