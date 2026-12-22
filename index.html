@@ -6,10 +6,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#C8A868">
-<link rel="apple-touch-icon" href="https://indahcouture.com/cdn/shop/files/Untitled_design_1.png?v=1784555916&amp;width=240">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="INDAH Stock">
 <title>INDAH Couture · Stock</title>
-<link rel="icon" href="https://indahcouture.com/cdn/shop/files/Untitled_design_1.png?v=1784555916&amp;width=240">
+<link rel="icon" href="icons/icon-192.png">
 <script src="lib/html5-qrcode.min.js"></script>
 <script src="lib/jsQR.js"></script>
 <style>
@@ -611,6 +616,67 @@
   .fifo1 { margin:6px 0 -2px; font-size:11.5px; color:var(--gold-d); } .fifo1 em { font-style:normal; font-size:10px; font-weight:700; color:#fff; background:var(--gold-d); border-radius:4px; padding:1px 5px; margin-right:4px; }
   .gpcs button.pid { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; text-align:left; }
   .gpcs button.pid small { display:inline; margin-left:auto; }
+
+  /* ===== English / Indonesian switch ===== */
+  .lang { display:inline-flex; border:1px solid #E2D7BF; border-radius:999px; overflow:hidden; vertical-align:middle; background:#fff; }
+  .lang button { border:0; border-radius:0; background:none; padding:4px 10px; font-size:11px; letter-spacing:1px; color:var(--grey); min-height:0; }
+  .lang button.on { background:var(--gold); color:#fff; }
+  .langtop { display:flex; justify-content:flex-end; margin-bottom:-6px; }
+  .signed .sacts { display:inline-flex; align-items:center; gap:10px; margin-left:10px; }
+  .helpbtn { display:inline-flex; align-items:center; gap:4px; text-decoration:none; color:var(--gold-d); font-weight:500; }
+  .helpbtn svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
+  /* ===== Excel / PDF ===== */
+  .exp { display:flex; gap:6px; justify-content:flex-end; margin:6px 0 10px; }
+  .exp button { display:inline-flex; align-items:center; gap:5px; padding:6px 12px; font-size:11px; letter-spacing:.5px; border-color:#D9D2C4; color:var(--gold-d);
+    border-radius:20px; background:#fff; text-transform:none; min-height:0; }
+  .exp svg, .row button svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; vertical-align:-2px; margin-right:4px; }
+  .ghead .exp { margin:8px 0 0; width:100%; }
+  .csvr .exp { margin:0; }
+  .xsheet h2 { font-family:Georgia, serif; font-weight:400; font-size:13pt; margin:14px 0 2px; }
+  .xsheet td { font-size:9.5pt; padding:3px 5px; } .xsheet th { font-size:9pt; padding:4px 5px; }
+  /* ===== tabs: icons; on phones a bottom menu with a round Scan button ===== */
+  .tabs button i { display:none; }
+  @media (max-width: 760px) {
+    body.hasnav main { padding-bottom:calc(150px + env(safe-area-inset-bottom)); }
+    body.hasnav #app .tabs { position:fixed; left:0; right:0; bottom:0; z-index:40; margin:0; background:#fff; border-top:1px solid var(--line); border-bottom:0;
+      box-shadow:0 -6px 18px rgba(60,48,20,.08); padding:4px 4px calc(4px + env(safe-area-inset-bottom)); overflow:visible; align-items:flex-end; }
+    body.hasnav #app .tabs button { order:var(--po); flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px 5px;
+      border:0; font-size:10px; letter-spacing:.2px; text-transform:none; color:#8a8378; position:relative; white-space:nowrap; }
+    body.hasnav #app .tabs button.hidden { display:none; }
+    body.hasnav #app .tabs button i { display:block; width:23px; height:23px; }
+    body.hasnav #app .tabs button svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+    body.hasnav #app .tabs button .tlab { overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    body.hasnav #app .tabs button.on { color:var(--gold-d); border:0; }
+    body.hasnav #app .tabs button.on::after { content:''; position:absolute; top:0; left:30%; right:30%; height:2px; background:var(--gold); border-radius:2px; }
+    body.hasnav #app .tabs button.fab { flex:0 0 74px; padding-top:0; color:var(--gold-d); }
+    body.hasnav #app .tabs button.fab i { width:58px; height:58px; margin-top:-26px; border-radius:50%; background:var(--gold); color:#fff; display:flex; align-items:center;
+      justify-content:center; box-shadow:0 6px 16px rgba(156,123,63,.38), 0 0 0 5px #fff; }
+    body.hasnav #app .tabs button.fab svg { width:28px; height:28px; stroke-width:1.7; }
+    body.hasnav #app .tabs button.fab.on::after { display:none; }
+    body.hasnav #app .tabs button.fab:active i { background:var(--gold-d); transform:scale(.96); }
+    body.hasnav #app .tabs .badge { position:absolute; top:2px; left:calc(50% + 6px); margin:0; min-width:16px; height:16px; line-height:16px; font-size:9.5px; padding:0 4px; }
+    body.hasnav .bar { bottom:calc(64px + env(safe-area-inset-bottom)); box-shadow:0 -2px 8px rgba(0,0,0,.04); padding:8px 12px; }
+    body.hasnav .pobar { bottom:calc(66px + env(safe-area-inset-bottom)); }
+    .signed .sacts { display:flex; justify-content:center; margin:6px 0 0; }
+  }
+  @media print { body.hasnav #app .tabs { display:none !important; } }
+  /* ===== 1-minute tour ===== */
+  .tour { position:fixed; inset:0; z-index:70; }
+  .tspot { position:fixed; border-radius:12px; box-shadow:0 0 0 9999px rgba(30,26,20,.62); outline:2px solid var(--gold); transition:all .25s ease; pointer-events:none; }
+  .tcard { position:fixed; left:12px; right:12px; max-width:420px; margin:0 auto; background:#fff; border-radius:14px; padding:16px 16px 14px; box-shadow:0 12px 30px rgba(0,0,0,.25); }
+  .tcard h3 { font-family:var(--serif); font-weight:400; font-size:19px; margin:2px 0 6px; }
+  .tcard p { margin:0 0 12px; font-size:14px; line-height:1.5; color:#4a453d; }
+  .tcard .row { display:flex; gap:8px; } .tcard .row button { flex:1; padding:10px 6px; }
+  .tstep { font-size:11px; letter-spacing:1.5px; color:var(--gold-d); }
+  @media (prefers-reduced-motion: reduce) { .tspot { transition:none; } }
+  /* ===== Help ===== */
+  #help h2 { font-family:var(--serif); font-weight:400; font-size:22px; margin:0 40px 12px 0; }
+  #help .hrow { display:flex; align-items:center; justify-content:space-between; padding:8px 0 12px; border-bottom:1px solid var(--line); }
+  #help .hacts { display:flex; gap:8px; margin:14px 0; } #help .hacts button { flex:1; }
+  #help details { border-bottom:1px solid var(--line); padding:4px 0; }
+  #help summary { cursor:pointer; padding:10px 0; font-weight:500; }
+  #help details p { margin:0 0 10px; font-size:14px; line-height:1.55; color:#4a453d; }
+  #help .card p { margin:6px 0 0; font-size:13.5px; }
 </style>
 </head>
 <body>
@@ -632,6 +698,7 @@
         <div class="fine">Each team sees only its own stock. Every scan is saved with who and when.</div>
       </div>
       <div class="signin">
+        <div class="langtop" id="langTop"></div>
         <div id="pickStep">
           <h2 class="ttl">Sign in</h2>
           <p>Choose your team</p>
@@ -658,21 +725,23 @@
 
   <!-- Scanner -->
   <section id="app" class="hidden">
-    <div class="signed">Signed in as <b id="who"></b> · <span id="team"></span> · <a href="#" onclick="signOut();return false">change</a></div>
+    <div class="signed">Signed in as <b id="who"></b> · <span id="team"></span> · <a href="#" onclick="signOut();return false">change</a><span class="sacts"><span id="langApp"></span><a href="#" id="helpBtn" class="helpbtn" onclick="openHelp();return false" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.3"/></svg><span>Help</span></a></span></div>
     <div class="tabs" style="margin-top:10px">
-      <button id="tabDash" onclick="tab('dash')">Dashboard</button>
-      <button id="tabScan" class="on" onclick="tab('scan')">Scan</button>
-      <button id="tabStock" onclick="tab('stock')">My stock</button>
-      <button id="tabShops" class="hidden" onclick="tab('shops')">Shops</button>
-      <button id="tabMoves" class="hidden" onclick="tab('moves')">Movements</button>
-      <button id="tabOrders" class="hidden" onclick="tab('orders')">Orders</button>
-      <button id="tabProbs" class="hidden" onclick="tab('probs')">Problems</button>
+      <button id="tabDash" onclick="tabTap('dash')">Dashboard</button>
+      <button id="tabScan" class="on" onclick="tabTap('scan')">Scan</button>
+      <button id="tabStock" onclick="tabTap('stock')">My stock</button>
+      <button id="tabShops" class="hidden" onclick="tabTap('shops')">Shops</button>
+      <button id="tabMoves" class="hidden" onclick="tabTap('moves')">Movements</button>
+      <button id="tabOrders" class="hidden" onclick="tabTap('orders')">Orders</button>
+      <button id="tabProbs" class="hidden" onclick="tabTap('probs')">Problems</button>
     </div>
     <div id="probsView" class="hidden"><div id="probs"></div></div>
     <div id="movesView" class="hidden"><div id="moves"></div></div>
     <div id="histBox" class="hist hidden" role="dialog" aria-modal="true" aria-labelledby="histTitle" onclick="if(event.target===this)closeHist()">
       <div class="histIn"><button class="histX" onclick="closeHist()" aria-label="Close">×</button><div id="hist"></div></div></div>
     <div id="dashView" class="hidden"><div id="dash"></div></div>
+    <div id="helpBox" class="hist hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle" onclick="if(event.target===this)closeHelp()">
+      <div class="histIn"><button class="histX" onclick="closeHelp()" aria-label="Close">×</button><div id="help"></div></div></div>
     <div id="ordersView" class="hidden"><div id="orders"></div></div>
     <div id="stockView" class="hidden">
       <div id="stockList">
@@ -748,6 +817,667 @@ function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { ret
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function show(el, text, cls) { el.innerHTML = text ? '<div class="msg ' + cls + '">' + esc(text) + '</div>' : ''; }
+
+// ===================== English / Indonesian (21 Dec 2026) =====================
+// The pages are written in English. In Indonesian mode every text on screen (and placeholders, labels) is looked up here
+// and replaced; data (design names, places, people, numbers) stays as it is. Unknown text simply stays English.
+let LANG = (function () { try { const v = localStorage.getItem('indah_lang'); if (v) return v; } catch (e) {} return /^id/i.test(navigator.language || '') ? 'id' : 'en'; })();
+const ID_MON = { Jan: 'Jan', Feb: 'Feb', Mar: 'Mar', Apr: 'Apr', May: 'Mei', Jun: 'Jun', Jul: 'Jul', Aug: 'Agu', Sep: 'Sep', Oct: 'Okt', Nov: 'Nov', Dec: 'Des' };
+const T_ID = {
+  // sign-in
+  'Stock tracking': 'Pelacakan stok', 'Barcode stock tracking': 'Pelacakan stok dengan barcode', 'Piece-by-piece tracking': 'Pelacakan per perhiasan',
+  'Every piece,': 'Setiap perhiasan,', 'from factory to shop.': 'dari pabrik sampai toko.',
+  'One sticker on each handmade piece. One scan at every step.': 'Satu stiker di setiap perhiasan buatan tangan. Satu scan di setiap langkah.',
+  'Made & checked at the factory': 'Dibuat & dicek di pabrik', 'Sent to Bali, USA or Canada': 'Dikirim ke Bali, USA atau Kanada',
+  'Placed in shops, sold or returned': 'Ditaruh di toko, terjual atau dikembalikan',
+  'Each team sees only its own stock. Every scan is saved with who and when.': 'Setiap tim hanya melihat stoknya sendiri. Setiap scan disimpan dengan siapa dan kapan.',
+  'Choose your team': 'Pilih tim Anda', 'Factory': 'Pabrik', 'Canada': 'Kanada', 'Full access': 'Akses penuh', 'Admin sign-in': 'Masuk admin',
+  '‹ Choose another team': '‹ Pilih tim lain', 'Password (PIN)': 'Kata sandi (PIN)', 'Enter your PIN': 'Masukkan PIN Anda', 'Sign in': 'Masuk',
+  'Use letter keyboard (ABC)': 'Pakai keyboard huruf (ABC)', 'Use number keyboard (123)': 'Pakai keyboard angka (123)', 'Checking…': 'Memeriksa…',
+  'Enter your PIN.': 'Masukkan PIN Anda.', 'Wrong PIN': 'PIN salah', 'No internet connection. Try again.': 'Tidak ada internet. Coba lagi.',
+  'Too many wrong PINs. Sign-in is paused for 10 minutes.': 'Terlalu banyak PIN salah. Masuk dihentikan 10 menit.',
+  'Signed in as': 'Masuk sebagai', 'change': 'ganti', 'Factory team': 'Tim pabrik', 'Bali team (Nyoman)': 'Tim Bali (Nyoman)', 'Bali team (Anne)': 'Tim Bali (Anne)',
+  'USA team (Coco)': 'Tim USA (Coco)', 'Canada team (Christa)': 'Tim Kanada (Christa)', 'Admin (all locations)': 'Admin (semua lokasi)',
+  // tabs + common
+  'Dashboard': 'Dasbor', 'Stock': 'Stok', 'My stock': 'Stok saya', 'Shops': 'Toko', 'Movements': 'Pergerakan', 'Orders': 'Pesanan', 'Problems': 'Masalah',
+  'Help': 'Bantuan', 'More': 'Lainnya', 'Refresh': 'Muat ulang', 'Loading…': 'Memuat…', 'Save': 'Simpan', 'Clear': 'Kosongkan', 'Close': 'Tutup', 'Remove': 'Hapus',
+  'Add': 'Tambah', 'Show': 'Tampilkan', 'Open': 'Terbuka', 'All': 'Semua', 'Total': 'Total', 'TOTAL': 'TOTAL', 'Gold': 'Emas', 'Silver': 'Perak', 'GOLD': 'EMAS', 'SILVER': 'PERAK',
+  'Design': 'Desain', 'Name': 'Nama', 'Date': 'Tanggal', 'Qty': 'Jml', 'Item': 'Barang', 'Step': 'Langkah', 'Dates': 'Tanggal', 'Current status': 'Status sekarang',
+  'Ordered': 'Dipesan', 'Made': 'Dibuat', 'Last scan': 'Scan terakhir', 'Now': 'Sekarang', 'not yet': 'belum', 'none': 'tidak ada', 'new': 'baru',
+  'Excel': 'Excel', 'PDF': 'PDF', 'Download Excel': 'Unduh Excel', 'Print / PDF': 'Cetak / PDF',
+  // scan
+  'Start scanning': 'Mulai scan', 'Stop scanning': 'Berhenti scan', 'Hold the sticker inside the white box': 'Taruh stiker di dalam kotak putih',
+  'Type a piece number to see its details': 'Ketik nomor perhiasan untuk melihat detailnya',
+  'Type a piece number (admin: adds it for a correction)': 'Ketik nomor perhiasan (admin: ditambah untuk koreksi)',
+  'Scan every piece, choose the step for each one in the table (or use': 'Scan setiap perhiasan, pilih langkah untuk masing-masing di tabel (atau pakai',
+  'Set all': 'Atur semua', '), then tap': '), lalu tekan', 'once. A typed number only shows the piece. ·': 'sekali. Nomor yang diketik hanya menampilkan perhiasan. ·',
+  'Take a photo instead': 'Ambil foto saja', 'Scanned pieces': 'Perhiasan yang di-scan', 'Set all to…': 'Atur semua ke…', 'Remove red pieces': 'Hapus yang merah',
+  'Print stickers…': 'Cetak stiker…', 'Print stickers for the pieces in the list': 'Cetak stiker untuk perhiasan di daftar', 'Label printer (30 × 15 mm)': 'Printer label (30 × 15 mm)',
+  'A4 sticker sheet': 'Lembar stiker A4', 'Note for this save (optional)': 'Catatan untuk simpanan ini (opsional)', 'e.g. box 1 of 2, DHL 1234567890': 'mis. kotak 1 dari 2, DHL 1234567890',
+  '{n} pieces': '{n} pcs', '{n} piece': '{n} pcs', 'No pieces yet. Tap': 'Belum ada perhiasan. Tekan', 'or type a number.': 'atau ketik nomor.',
+  '— choose step —': '— pilih langkah —', '— where to? —': '— ke mana? —', '— reason (required) —': '— alasan (wajib) —', '— reason —': '— alasan —',
+  'Details (optional)': 'Detail (opsional)', 'looking up…': 'mencari…', 'not at your place': 'tidak di tempat Anda', 'typed – admin correction': 'diketik – koreksi admin',
+  'No step possible for this piece now.': 'Belum ada langkah yang bisa untuk perhiasan ini.',
+  'Confirms the flag (late scan / OK). The piece stays where it is.': 'Mengonfirmasi tanda (scan terlambat / OK). Perhiasan tetap di tempatnya.',
+  '⚠ This piece is on its way to': '⚠ Perhiasan ini sedang dikirim ke',
+  ', not to you. If you take it, it is flagged so the sender knows it is with you.': ', bukan ke Anda. Kalau Anda terima, akan ditandai supaya pengirim tahu ada di Anda.',
+  '⚠ {p} did not scan this piece out. It will be flagged so {p} can confirm it later.': '⚠ {p} tidak men-scan keluar perhiasan ini. Akan ditandai supaya {p} bisa konfirmasi nanti.',
+  '⏳ First made, first out: an older piece of this design is still at {p} –': '⏳ Pertama dibuat, pertama keluar: masih ada perhiasan desain ini yang lebih lama di {p} –',
+  '(made {d}). Send that one first if you can (scan it instead).': '(dibuat {d}). Kirim yang itu dulu kalau bisa (scan yang itu).',
+  '(ordered {d}). Send that one first if you can (scan it instead).': '(dipesan {d}). Kirim yang itu dulu kalau bisa (scan yang itu).',
+  '(existing stock). Send that one first if you can (scan it instead).': '(stok lama). Kirim yang itu dulu kalau bisa (scan yang itu).',
+  'Typed numbers only show the piece. To change it, scan its QR sticker.': 'Nomor yang diketik hanya menampilkan perhiasan. Untuk mengubahnya, scan stiker QR-nya.',
+  'This QR code is not an INDAH sticker.': 'Kode QR ini bukan stiker INDAH.', 'Reading photo…': 'Membaca foto…',
+  'No QR code found in the photo. Use the camera app or Google Lens instead.': 'Tidak ada kode QR di foto. Pakai aplikasi kamera atau Google Lens.',
+  'Still checking pieces – wait a second and tap Save again.': 'Masih memeriksa – tunggu sebentar lalu tekan Simpan lagi.',
+  'No internet connection – nothing saved. Try again.': 'Tidak ada internet – tidak ada yang disimpan. Coba lagi.',
+  'Saving {n}…': 'Menyimpan {n}…',
+  'Nothing saved. {n} piece(s) in red cannot be saved. Tap "Remove red pieces" (or ✕) and save again.': 'Tidak ada yang disimpan. {n} pcs merah tidak bisa disimpan. Tekan "Hapus yang merah" (atau ✕) lalu simpan lagi.',
+  'Choose the step for {n} piece(s) marked in orange.': 'Pilih langkah untuk {n} pcs yang ditandai oranye.',
+  'Choose the step / place / reason for {n} piece(s) marked in orange.': 'Pilih langkah / tempat / alasan untuk {n} pcs yang ditandai oranye.',
+  '{n} piece(s) flagged for the sender to confirm (not scanned out, or sent to another place).': '{n} pcs ditandai untuk dikonfirmasi pengirim (tidak di-scan keluar, atau dikirim ke tempat lain).',
+  '{n} flag(s) confirmed.': '{n} tanda dikonfirmasi.',
+  'Not in the Register – check the sticker': 'Tidak ada di Register – cek stikernya', 'Choose a step for this piece': 'Pilih langkah untuk perhiasan ini',
+  'Choose where it goes': 'Pilih tujuannya', 'Choose a valid place': 'Pilih tempat yang benar', 'Choose a reason': 'Pilih alasan',
+  'Listed twice (old and new sticker number)': 'Tercatat dua kali (nomor stiker lama dan baru)', 'Write the customer / order no.': 'Tulis pelanggan / no. pesanan',
+  'Scan the QR sticker to change this piece – a typed number only shows its details': 'Scan stiker QR untuk mengubah perhiasan ini – nomor yang diketik hanya menampilkan detailnya',
+  'The piece is already at {p}': 'Perhiasan sudah ada di {p}', 'Customer / order no.': 'Pelanggan / no. pesanan', 'Customer / order no. (required)': 'Pelanggan / no. pesanan (wajib)',
+  // steps
+  'Received only – QC later': 'Diterima saja – QC nanti', 'QC passed → add to {p} stock': 'Lolos QC → masuk stok {p}', 'QC passed → add to factory stock': 'Lolos QC → masuk stok pabrik',
+  'Received + QC passed → add to {p} stock': 'Diterima + lolos QC → masuk stok {p}', 'Received from {p} (handover) → add to {p} stock': 'Diterima dari {p} (serah terima) → masuk stok {p}',
+  'Received (sent to {p}) → my stock ⚠': 'Diterima (dikirim ke {p}) → stok saya ⚠',
+  'QC failed → hold for factory (send later)': 'Gagal QC → simpan untuk pabrik (kirim nanti)', 'QC failed → back to production': 'Gagal QC → kembali ke produksi',
+  'QC failed → repair (returned / stock piece)': 'Gagal QC → perbaikan (barang retur / stok)', 'QC failed → return to factory': 'Gagal QC → kembalikan ke pabrik',
+  'Send held (QC failed) pieces to factory': 'Kirim perhiasan gagal QC yang disimpan ke pabrik', 'Send to…': 'Kirim ke…', 'Send to {p}': 'Kirim ke {p}',
+  'Sold': 'Terjual', 'Sold at {p}': 'Terjual di {p}', 'Sold – wholesale order': 'Terjual – pesanan grosir', 'Sold (any place)': 'Terjual (tempat mana saja)',
+  'Out as sample / display / PR': 'Keluar sebagai sampel / display / PR', 'Out as sample / display / PR at {p}': 'Keluar sebagai sampel / display / PR di {p}',
+  'Sample / display back to stock': 'Sampel / display kembali ke stok', 'Sample / display back to stock at {p}': 'Sampel / display kembali ke stok di {p}',
+  'Given away (PR / gift)': 'Diberikan (PR / hadiah)', 'Given away (PR / gift) at {p}': 'Diberikan (PR / hadiah) di {p}',
+  'Stock count – found at…': 'Hitung stok – ditemukan di…', 'Move to another shop': 'Pindah ke toko lain',
+  'Customer return after sale → {p} stock (needs check)': 'Retur pelanggan setelah terjual → stok {p} (perlu dicek)',
+  'Shop / customer return → {p} stock (needs check)': 'Retur toko / pelanggan → stok {p} (perlu dicek)', 'Return stock to factory': 'Kembalikan stok ke pabrik',
+  'Start production': 'Mulai produksi', 'Received back (returned from Bali / USA / Canada)': 'Diterima kembali (retur dari Bali / USA / Kanada)',
+  'Confirm flagged piece (late scan / OK)': 'Konfirmasi perhiasan bertanda (scan terlambat / OK)', 'Correct location (received at…)': 'Koreksi lokasi (diterima di…)',
+  'Correct location (received at) {p}': 'Koreksi lokasi (diterima di) {p}', 'Mark missing at…': 'Tandai hilang di…', 'Clear missed-scan flag': 'Hapus tanda lupa scan',
+  'Order approved – piece and label made': 'Pesanan disetujui – perhiasan dan label dibuat', 'Flag cleared (admin)': 'Tanda dihapus (admin)',
+  // statuses
+  'In stock': 'Ada di stok', 'Current stock': 'Stok sekarang', 'In production': 'Sedang diproduksi', 'Order placed': 'Pesanan dibuat', 'In transit': 'Dalam perjalanan',
+  'Returning to factory': 'Kembali ke pabrik', 'Returned – needs QC': 'Dikembalikan – perlu QC', 'Repair (factory)': 'Perbaikan (pabrik)',
+  'Shop return – needs check': 'Retur toko – perlu dicek', 'Received – QC pending': 'Diterima – menunggu QC', 'QC failed – held for factory': 'Gagal QC – disimpan untuk pabrik',
+  'Sample / display': 'Sampel / display', 'Missing': 'Hilang', 'Shipped to customer': 'Dikirim ke pelanggan', 'QC hold': 'Ditahan QC', 'Received': 'Diterima',
+  'Needs your confirmation': 'Perlu konfirmasi Anda', 'On the way (not received yet)': 'Dalam perjalanan (belum diterima)', 'With {p} team': 'Ada di tim {p}', 'With {p}': 'Ada di {p}',
+  '{p} team': 'tim {p}', 'Flagged pieces – please confirm': 'Perhiasan bertanda – mohon konfirmasi',
+  // reasons
+  'Plating / coating defect': 'Cacat lapisan / coating', 'Loose or missing stone': 'Batu longgar atau hilang', 'Wrong size': 'Ukuran salah',
+  'Poor finishing / rough edges': 'Finishing kurang / tepi kasar', 'Broken clasp / chain': 'Kait / rantai rusak', 'Wrong design or colour': 'Desain atau warna salah',
+  'Scratched or damaged': 'Tergores atau rusak', 'Other': 'Lainnya', 'Sample': 'Sampel', 'Display': 'Display', 'PR / influencer loan': 'Pinjaman PR / influencer',
+  'Photoshoot': 'Pemotretan', 'Gift': 'Hadiah', 'Staff': 'Staf', 'Refund': 'Pengembalian uang', 'Exchange': 'Tukar', 'Repair – customer damage': 'Perbaikan – rusak oleh pelanggan',
+  'Repair – manufacturing defect': 'Perbaikan – cacat produksi', 'Not selling (slow mover)': 'Tidak laku (lambat)', 'Damaged at shop': 'Rusak di toko',
+  'Customer return': 'Retur pelanggan', 'Plating / colour faded': 'Lapisan / warna pudar', 'Shop ended consignment': 'Toko menghentikan konsinyasi',
+  'Stock rotation / exchange': 'Rotasi / tukar stok', 'Not found in stock count': 'Tidak ditemukan saat hitung stok', 'Lost in shipment': 'Hilang saat pengiriman',
+  // stock
+  'Update products & photos from the website': 'Perbarui produk & foto dari website', 'All places': 'Semua tempat',
+  'Other (POC, online customers, missing)': 'Lainnya (POC, pelanggan online, hilang)', 'Combined table – all inventories': 'Tabel gabungan – semua inventaris',
+  'On sale here': 'Dijual di sini', '{n} more in other statuses below': '{n} lagi di status lain di bawah', 'QC passed, at the factory': 'Lolos QC, di pabrik',
+  'Ready stock – {p}': 'Stok siap – {p}', 'Search design, code or piece ID': 'Cari desain, kode atau nomor perhiasan', 'Search stock': 'Cari stok',
+  '{n} of {n} pieces match': '{n} dari {n} pcs cocok', 'No pieces on sale here right now.': 'Belum ada perhiasan dijual di sini.',
+  'Tap a design to see its pieces, then a piece for its full history.': 'Tekan desain untuk melihat perhiasannya, lalu tekan perhiasan untuk riwayat lengkapnya.',
+  'First made, first out: send the piece marked “1st out” first.': 'Pertama dibuat, pertama keluar: kirim dulu perhiasan bertanda “keluar dulu”.',
+  '1st out': 'keluar dulu', 'send this one first': 'kirim yang ini dulu', 'made {d}': 'dibuat {d}', 'ordered {d}': 'dipesan {d}', 'existing stock': 'stok lama',
+  'By status': 'Per status', 'No stock here yet.': 'Belum ada stok di sini.', '{n} pcs': '{n} pcs', '{n} pcs in {n} of {n} shops': '{n} pcs di {n} dari {n} toko',
+  'All shops': 'Semua toko', 'No pieces here.': 'Tidak ada perhiasan di sini.', '‹ All stock': '‹ Semua stok',
+  'BANGLES': 'GELANG', 'BRACELETS': 'GELANG TANGAN', 'NECKLACES': 'KALUNG', 'RINGS': 'CINCIN', 'EARRINGS': 'ANTING', 'ARM BANDS': 'GELANG LENGAN', 'ANKLETS': 'GELANG KAKI', 'OTHER': 'LAINNYA',
+  'Bangles': 'Gelang', 'Bracelets': 'Gelang tangan', 'Necklaces': 'Kalung', 'Rings': 'Cincin', 'Earrings': 'Anting', 'Arm bands': 'Gelang lengan', 'Anklets': 'Gelang kaki',
+  'Bangles & bracelets': 'Gelang', 'Chokers': 'Choker', 'Hair couture': 'Aksesori rambut', 'Body chains': 'Rantai badan', 'Waist chains': 'Rantai pinggang',
+  'Sunnies chains': 'Rantai kacamata', 'Hand jewelry': 'Perhiasan tangan',
+  'Made = date the factory QC passed. Pieces not finished yet show their order date. Tap a line with ▾ to see each piece.': 'Dibuat = tanggal lolos QC pabrik. Perhiasan yang belum selesai menampilkan tanggal pesan. Tekan baris dengan ▾ untuk melihat tiap perhiasan.',
+  'Sold pieces stay listed for 12 months. Tap a line with ▾ to see each piece.': 'Perhiasan terjual tetap tampil 12 bulan. Tekan baris dengan ▾ untuk melihat tiap perhiasan.',
+  'Pieces your team sent and where they are now. Tap a line with ▾ to see each piece.': 'Perhiasan yang dikirim tim Anda dan posisinya sekarang. Tekan baris dengan ▾ untuk melihat tiap perhiasan.',
+  'Mark pieces as sold': 'Tandai terjual', 'Sales month': 'Bulan penjualan', 'Select all': 'Pilih semua', 'Save as sold': 'Simpan sebagai terjual',
+  'not made yet': 'belum dibuat', 'ordered {d} (order {n})': 'dipesan {d} (pesanan {n})', 'last scan {d} {n}:{n} {p}': 'scan terakhir {d} {n}:{n} {p}',
+  'last scan {d} {n}:{n}': 'scan terakhir {d} {n}:{n}', 'sent {d} {n}:{n} by {p}': 'dikirim {d} {n}:{n} oleh {p}', 'sales month {d}': 'bulan penjualan {d}',
+  'Add all {n} to the scan list': 'Tambah semua {n} ke daftar scan', 'Missed scans – please confirm': 'Lupa scan – mohon konfirmasi',
+  // movements + history
+  'In and out of your places, last {n} days': 'Masuk dan keluar tempat Anda, {n} hari terakhir', 'In and out of the factory, last {n} days': 'Masuk dan keluar pabrik, {n} hari terakhir',
+  'All places, last {n} days': 'Semua tempat, {n} hari terakhir', '{n} days': '{n} hari', 'Last {n} days': '{n} hari terakhir',
+  'Search piece, design, step, place or person': 'Cari perhiasan, desain, langkah, tempat atau orang', 'Search movements': 'Cari pergerakan',
+  'Nothing in this period.': 'Tidak ada di periode ini.', 'Made (factory QC)': 'Dibuat (QC pabrik)', 'before tracking': 'sebelum pelacakan',
+  '(existing stock)': '(stok lama)', 'order {n}': 'pesanan {n}', 'No scans yet': 'Belum ada scan', 'Not scanned yet.': 'Belum di-scan.',
+  'Registered from the inventory sheet; its first scan will show here.': 'Didaftarkan dari sheet inventaris; scan pertamanya akan tampil di sini.',
+  'Add to the scan list (admin correction)': 'Tambah ke daftar scan (koreksi admin)',
+  // orders
+  'Production orders': 'Pesanan produksi', 'Production order': 'Pesanan produksi', '+ New order': '+ Pesanan baru',
+  'New orders from INDAH: enter your price per piece and send the quotation.': 'Pesanan baru dari INDAH: cek harga per perhiasan lalu kirim penawaran.',
+  'Make an order, the factory sends its price, you approve, labels are made.': 'Buat pesanan, pabrik kirim harga, Anda setujui, label dibuat.',
+  'Waiting for your quotation': 'Menunggu penawaran Anda', 'Waiting for your approval': 'Menunggu persetujuan Anda', 'Approved and cancelled orders': 'Pesanan disetujui dan dibatalkan',
+  'Draft': 'Draf', 'Sent to factory': 'Dikirim ke pabrik', 'Quotation sent': 'Penawaran dikirim', 'Quotation rejected – please re-quote': 'Penawaran ditolak – mohon kirim harga baru',
+  'Approved – in production': 'Disetujui – diproduksi', 'Cancelled': 'Dibatalkan', '{n} lines': '{n} baris', '{n} line': '{n} baris', 'due {d}': 'perlu {d}',
+  'urgent': 'mendesak', 'URGENT': 'MENDESAK', 'Urgent': 'Mendesak', 'Normal': 'Normal', 'No new orders right now.': 'Belum ada pesanan baru.',
+  '‹ All orders': '‹ Semua pesanan', 'Order #{n}': 'Pesanan #{n}', 'made {d} {n}:{n} by {p}': 'dibuat {d} {n}:{n} oleh {p}', 'Factory note': 'Catatan pabrik',
+  'qty': 'jml', 'Price per piece (USD)': 'Harga per perhiasan (USD)', 'per piece': 'per perhiasan', 'last order ${n}': 'pesanan terakhir ${n}',
+  'Prices are filled in from INDAH\'s last order. Change any price if needed, then send.': 'Harga diisi dari pesanan INDAH terakhir. Ubah harga jika perlu, lalu kirim.',
+  'Note for INDAH (optional)': 'Catatan untuk INDAH (opsional)', 'e.g. ready in 3 weeks': 'mis. siap dalam 3 minggu', 'Send quotation': 'Kirim penawaran',
+  'Enter a price for every line.': 'Isi harga untuk setiap baris.', 'Sending…': 'Mengirim…', 'Quotation total': 'Total penawaran', 'Quoted by {p}': 'Penawaran oleh {p}',
+  'Labels': 'Label', 'Order sheet for the factory (print / PDF)': 'Lembar pesanan untuk pabrik (cetak / PDF)', 'Preparing labels…': 'Menyiapkan label…',
+  'Order status': 'Status pesanan', '{n} orders': '{n} pesanan', '{n} order': '{n} pesanan', '{n} still open': '{n} masih terbuka', 'Not started': 'Belum mulai',
+  'Factory stock': 'Stok pabrik', 'Repair / returned': 'Perbaikan / retur', 'Sent': 'Terkirim', 'QC passed': 'Lolos QC', 'QC failed': 'Gagal QC', 'Ordered {d}': 'Dipesan {d}',
+  'Complete – all sent': 'Selesai – semua terkirim', 'Ready at factory': 'Siap di pabrik', '{n} designs': '{n} desain', '{n} design': '{n} desain',
+  '"Sent" counts every piece that has left the factory after QC.': '"Terkirim" menghitung setiap perhiasan yang sudah keluar pabrik setelah QC.',
+  '⚠ {n} pieces failed QC and are back in production.': '⚠ {n} pcs gagal QC dan kembali diproduksi.', '⚠ {n} piece failed QC and is back in production.': '⚠ {n} pcs gagal QC dan kembali diproduksi.',
+  'Order status is for the factory and admin.': 'Status pesanan hanya untuk pabrik dan admin.', 'Production orders are for the factory and admin.': 'Pesanan produksi hanya untuk pabrik dan admin.',
+  'Labels are printed by the factory and admin.': 'Label dicetak oleh pabrik dan admin.', 'Only the factory sends quotations.': 'Hanya pabrik yang mengirim penawaran.',
+  'Order not found.': 'Pesanan tidak ditemukan.', 'Ordered': 'Dipesan', 'Order': 'Pesanan', 'Title': 'Judul', 'Needed by': 'Dibutuhkan tanggal', 'Priority': 'Prioritas',
+  'Order log': 'Catatan pesanan',
+  // dashboard (main words)
+  'At a glance': 'Sekilas', 'Where your jewellery is': 'Posisi perhiasan Anda', 'Needs you': 'Perlu tindakan Anda', 'All clear': 'Semua beres',
+  'Nothing is late, flagged or waiting for a check.': 'Tidak ada yang terlambat, bertanda atau menunggu dicek.', 'Being made': 'Sedang dibuat',
+  'At the factory': 'Di pabrik', 'Travelling': 'Dalam perjalanan', 'Waiting for QC': 'Menunggu QC', 'Team stock': 'Stok tim', 'In shops': 'Di toko',
+  'Pieces in hand': 'Perhiasan di tangan', 'Sold this month': 'Terjual bulan ini', 'Stock value': 'Nilai stok', 'Activity': 'Aktivitas', 'Sales': 'Penjualan',
+  'Speed': 'Kecepatan', 'QC fails': 'Gagal QC', 'Missed scans': 'Lupa scan', 'Period': 'Periode', 'Jewellery type': 'Jenis perhiasan', 'This year': 'Tahun ini',
+  'All time': 'Semua waktu', 'Jewellery': 'Perhiasan', 'Team': 'Tim', 'Where the stock is': 'Posisi stok', 'Stock by place': 'Stok per tempat',
+  'Good morning, {p}': 'Selamat pagi, {p}', 'Good afternoon, {p}': 'Selamat siang, {p}', 'Good evening, {p}': 'Selamat malam, {p}',
+  // help + tour
+  'Start the tour': 'Mulai tur', 'Next': 'Lanjut', 'Back': 'Kembali', 'Done': 'Selesai', 'Skip': 'Lewati', 'Language': 'Bahasa', 'Sign out': 'Keluar'
+};
+// patterns for messages with ids, names or several parts
+const P_ID = [
+  [/^This PIN is not for (.+)\. Choose your own team, or check the PIN\.$/, (m, a) => 'PIN ini bukan untuk ' + tr(a) + '. Pilih tim Anda sendiri, atau cek PIN-nya.'],
+  [/^(.+) is already in the list\.$/, (m, a) => a + ' sudah ada di daftar.'],
+  [/^(.+) is not in the Register\. Check the sticker\.$/, (m, a) => a + ' tidak ada di Register. Cek stikernya.'],
+  [/^(.+) is not in the register – check the number\.$/, (m, a) => a + ' tidak ada di register – cek nomornya.'],
+  [/^(.+): no step is possible for this piece now \((.+)\)\.$/, (m, a, b) => a + ': belum ada langkah yang bisa untuk perhiasan ini (' + tr(b) + ').'],
+  [/^Saved (\d+) piece\(s\) at (.+):$/, (m, a, b) => 'Tersimpan ' + a + ' pcs pada ' + b + ':'],
+  [/^• (\d+) → (.+) \((.+)\)$/, (m, a, b, c) => '• ' + a + ' → ' + b + ' (' + tr(c) + ')'],
+  [/^Nothing saved\. (\d+) piece\(s\) need attention:$/, (m, a) => 'Tidak ada yang disimpan. ' + a + ' pcs perlu diperhatikan:'],
+  [/^Nothing saved:$/, () => 'Tidak ada yang disimpan:'],
+  [/^(\S+) – (.+)$/, (m, a, b) => { const t = tr(b); return t === b ? null : a + ' – ' + t; }],
+  [/^Not allowed: now "(.+)" at (.+) – (.+)$/, (m, a, b, c) => 'Tidak boleh: sekarang "' + tr(a) + '" di ' + b + ' – ' + tr(c)],
+  [/^Not allowed: (.+)$/, (m, a) => 'Tidak boleh: ' + tr(a)],
+  [/^Not needed: (.+)$/, (m, a) => 'Tidak perlu: ' + tr(a)],
+  [/^(.+) \[not scanned by (.+)\]$/, (m, a, b) => tr(a) + ' [tidak di-scan oleh ' + tr(b) + ']'],
+  [/^(.+) \[was sent to (.+)\]$/, (m, a, b) => tr(a) + ' [dikirim ke ' + b + ']'],
+  [/^Sold at (.+) \(sales month (.+)\)$/, (m, a, b) => 'Terjual di ' + a + ' (bulan penjualan ' + monID(b) + ')'],
+  [/^Sent by (.+) \(last 60 days\)$/, (m, a) => 'Dikirim oleh ' + tr(a) + ' (60 hari terakhir)'],
+  [/^Loading (.+)…$/, (m, a) => 'Memuat ' + a + '…'],
+  [/^old sticker (.+)$/, (m, a) => 'stiker lama ' + a],
+  [/^Nothing matches “(.*)”\.$/, (m, a) => 'Tidak ada yang cocok dengan “' + a + '”.'],
+  [/^Note to factory: (.*)$/, (m, a) => 'Catatan untuk pabrik: ' + a],
+  [/^Quotation rejected: (.*)$/, (m, a) => 'Penawaran ditolak: ' + a],
+  [/^Quotation sent: (.+)\. INDAH will approve it here\.$/, (m, a) => 'Penawaran terkirim: ' + a + '. INDAH akan menyetujuinya di sini.'],
+  [/^Save (\d+) as sold – (.+)$/, (m, a, b) => 'Simpan ' + a + ' sebagai terjual – ' + monID(b)],
+  [/^Camera could not start \((.*)\)\. Allow camera access for this page in the browser settings\.$/, (m, a) => 'Kamera tidak bisa mulai (' + a + '). Izinkan akses kamera untuk halaman ini di pengaturan browser.'],
+  [/^Could not read the photo \((.*)\)\.$/, (m, a) => 'Foto tidak bisa dibaca (' + a + ').'],
+  [/^– one QR sticker per piece \((\d+)\)\. Print them, or choose “Save as PDF” in the print window\.$/, (m, a) => '– satu stiker QR per perhiasan (' + a + '). Cetak, atau pilih “Simpan sebagai PDF” di jendela cetak.'],
+  [/^Technical problem \(logged for the admin\): (.*)$/, (m, a) => 'Masalah teknis (dicatat untuk admin): ' + a],
+  [/^not sent to (.+) – it must be scanned as sent to you first$/, (m, a) => 'belum dikirim ke ' + a + ' – harus di-scan sebagai dikirim ke Anda dulu'],
+  [/^the piece is not with you \((.+)\)$/, (m, a) => 'perhiasan tidak ada di Anda (' + a + ')'],
+  [/^the piece must be in (.+) stock$/, (m, a) => 'perhiasan harus ada di stok ' + tr(a)],
+  [/^only pieces flagged for (.+) need a confirmation$/, (m, a) => 'hanya perhiasan bertanda untuk ' + tr(a) + ' yang perlu konfirmasi']
+];
+const P_EXTRA = {   // need texts without names
+  'the piece is not in stock': 'perhiasan tidak ada di stok', 'the piece is not in stock at one of your places': 'perhiasan tidak ada di stok tempat Anda',
+  'the piece must be in stock at one of your shops': 'perhiasan harus ada di stok salah satu toko Anda', 'the piece must be in stock at the place you choose': 'perhiasan harus ada di stok tempat yang Anda pilih',
+  'the piece must be in stock or a sample at that place': 'perhiasan harus ada di stok atau sampel di tempat itu', 'the piece has no missed-scan flag': 'perhiasan tidak punya tanda lupa scan',
+  'nobody has sent this piece back to the factory': 'belum ada yang mengirim perhiasan ini kembali ke pabrik',
+  'only pieces with status "Order placed" can start production': 'hanya perhiasan berstatus "Pesanan dibuat" yang bisa mulai produksi',
+  'only pieces in production, repaired pieces or returned pieces can pass QC': 'hanya perhiasan yang diproduksi, diperbaiki atau diretur yang bisa lolos QC',
+  'only pieces in production (new, not yet passed QC) go back to production': 'hanya perhiasan yang sedang diproduksi (baru, belum lolos QC) yang kembali ke produksi',
+  'only pieces scanned "Received only – QC later" wait for QC': 'hanya perhiasan yang di-scan "Diterima saja – QC nanti" yang menunggu QC',
+  'only pieces scanned "QC failed → hold for factory" are sent with this step': 'hanya perhiasan yang di-scan "Gagal QC → simpan untuk pabrik" yang dikirim dengan langkah ini',
+  'only a piece sold from one of your places': 'hanya perhiasan yang terjual dari tempat Anda', 'only a piece marked "Sample / display" at that place': 'hanya perhiasan bertanda "Sampel / display" di tempat itu',
+  'this piece was not placed in one of your shops or sent to an online customer': 'perhiasan ini tidak ditaruh di toko Anda atau dikirim ke pelanggan online'
+};
+Object.assign(T_ID, P_EXTRA);
+
+const T_ID2 = {
+  // dashboard
+  'Alerts': 'Peringatan', 'All QC fails': 'Semua gagal QC', 'All missed scans': 'Semua lupa scan', 'All sales': 'Semua penjualan', 'All teams': 'Semua tim',
+  'All types': 'Semua jenis', 'Average days': 'Rata-rata hari', 'Back to production': 'Kembali ke produksi', 'Boutique': 'Butik', 'By design': 'Per desain',
+  'By person': 'Per orang', 'By reason': 'Per alasan', 'By sales month': 'Per bulan penjualan', 'By shop / place': 'Per toko / tempat', 'By team that skipped': 'Per tim yang lupa scan',
+  'Confirmed': 'Dikonfirmasi', 'Date marked': 'Tanggal ditandai', 'Days': 'Hari', 'Days active': 'Hari aktif', 'Days waiting': 'Hari menunggu', 'Fail rate': 'Tingkat gagal',
+  'Fail rate by team': 'Tingkat gagal per tim', 'Failed 2+ times': 'Gagal 2+ kali', 'Fails': 'Gagal', 'Fastest': 'Tercepat', 'Slowest': 'Terlambat', 'Found by': 'Ditemukan oleh',
+  'Given away': 'Diberikan', 'In repair': 'Diperbaiki', 'In repair now': 'Sedang diperbaiki', 'Marked missing': 'Ditandai hilang',
+  'Missed scans and wrong places': 'Lupa scan dan salah tempat', 'Not scanned out': 'Tidak di-scan keluar', 'Person': 'Orang', 'Piece': 'Perhiasan',
+  'Pieces made': 'Perhiasan dibuat', 'Pieces scanned': 'Perhiasan di-scan', 'Production time': 'Waktu produksi', 'Production time by order': 'Waktu produksi per pesanan',
+  'QC checks': 'Cek QC', 'QC failed, held to send back with the next batch': 'Gagal QC, disimpan untuk dikirim kembali bersama kiriman berikutnya',
+  'QC passed, ready to send': 'Lolos QC, siap dikirim', 'Reason': 'Alasan', 'Repair / returns': 'Perbaikan / retur', 'Repair queue': 'Antrean perbaikan', 'Result': 'Hasil',
+  'Returned, waiting for factory QC': 'Dikembalikan, menunggu QC pabrik', 'Samples / display': 'Sampel / display', 'Saves': 'Simpanan', 'Scanned by': 'Di-scan oleh',
+  'Shop': 'Toko', 'Shops & places': 'Toko & tempat', 'Skipped by': 'Dilewati oleh', 'Sold / shipped': 'Terjual / dikirim', 'Still open': 'Masih terbuka',
+  'Top design': 'Desain teratas', 'Top designs': 'Desain teratas', 'Transit time': 'Waktu perjalanan', 'Transit time by route (average days)': 'Waktu perjalanan per rute (rata-rata hari)',
+  'Unsold pieces by place, gold and silver, then each shop.': 'Perhiasan belum terjual per tempat, emas dan perak, lalu tiap toko.',
+  'What': 'Apa', 'What happened': 'Yang terjadi', 'Where': 'Di mana', 'Wrong place': 'Salah tempat', 'arrived at another team': 'sampai di tim lain',
+  'days to confirm': 'hari untuk konfirmasi', 'avg – days to confirm': 'rata-rata – hari untuk konfirmasi', 'fail rate': 'tingkat gagal', 'flagged piece': 'perhiasan bertanda',
+  'in production': 'diproduksi', 'in repair more than 14 days': 'diperbaiki lebih dari 14 hari', 'in stock counts': 'di hitung stok', 'in the last 12 months': 'dalam 12 bulan terakhir',
+  'in the period': 'di periode ini', 'late transit, long repair, returns waiting': 'pengiriman terlambat, perbaikan lama, retur menunggu', 'missed scans': 'lupa scan',
+  'new pieces that failed QC': 'perhiasan baru yang gagal QC', 'no deliveries in the period': 'tidak ada kiriman di periode ini', 'no pieces made in the period': 'tidak ada perhiasan dibuat di periode ini',
+  'none over 14 days': 'tidak ada yang lebih dari 14 hari', 'not started yet': 'belum mulai', 'out of': 'dari', 'out of sale stock, still yours': 'keluar dari stok jual, masih milik Anda',
+  'over 14 days': 'lebih dari 14 hari', 'received, waiting for QC more than 3 days': 'diterima, menunggu QC lebih dari 3 hari',
+  'returned, waiting for factory QC more than 7 days': 'dikembalikan, menunggu QC pabrik lebih dari 7 hari', 'send back with the next batch': 'kirim kembali bersama kiriman berikutnya',
+  'sender skipped the scan': 'pengirim lupa scan', 'shop return': 'retur toko', 'shop returns': 'retur toko', 'travelling more than 14 days': 'dalam perjalanan lebih dari 14 hari',
+  'waiting for a check': 'menunggu dicek', 'waiting for the sender to confirm': 'menunggu konfirmasi pengirim', 'wholesale USD, unsold': 'grosir USD, belum terjual', 'with a sale': 'ada penjualan',
+  'Oldest piece (days in shop)': 'Perhiasan terlama (hari di toko)', 'Slow movers (90+ days)': 'Lambat laku (90+ hari)', 'Sold (period)': 'Terjual (periode)',
+  'Technical problems': 'Masalah teknis', 'Comment': 'Komentar', 'Comment (what was done)': 'Komentar (apa yang dilakukan)', 'Mark resolved': 'Tandai selesai',
+  'Reopen': 'Buka lagi', 'Resolved': 'Selesai', 'Save comment': 'Simpan komentar', 'Details': 'Detail', 'Admin': 'Admin',
+  'Errors on anyone\'s screen and server problems, with who and where. Add a comment, then mark it resolved.': 'Error di layar siapa pun dan masalah server, dengan siapa dan di mana. Tambah komentar, lalu tandai selesai.',
+  'Pieces scanned per day (last 30 days) and per person in the period.': 'Perhiasan di-scan per hari (30 hari terakhir) dan per orang di periode ini.',
+  'Production = order date → factory QC passed. Transit = sent → received.': 'Produksi = tanggal pesan → lolos QC pabrik. Perjalanan = dikirim → diterima.',
+  'Found when the next person scans the piece (the sender did not scan it out, or it arrived at another team). Pieces nobody has scanned since only show up in a stock count (marked missing).':
+    'Ketahuan saat orang berikutnya men-scan perhiasan (pengirim tidak men-scan keluar, atau sampai di tim lain). Perhiasan yang belum di-scan siapa pun hanya muncul saat hitung stok (ditandai hilang).',
+  // orders form
+  'Approve – make labels': 'Setujui – buat label', 'Reject – ask new price': 'Tolak – minta harga baru', 'Cancel order': 'Batalkan pesanan', 'Send to factory': 'Kirim ke pabrik',
+  'Save draft': 'Simpan draf', 'Search design or code': 'Cari desain atau kode', 'Search products': 'Cari produk', 'Note (optional)': 'Catatan (opsional)',
+  'Note to the factory (optional)': 'Catatan untuk pabrik (opsional)', 'Note to the factory (required to reject)': 'Catatan untuk pabrik (wajib untuk menolak)',
+  'Private note (admin only)': 'Catatan pribadi (hanya admin)', 'Private note – customer, shop (admin only)': 'Catatan pribadi – pelanggan, toko (hanya admin)',
+  'Nothing yet – use + on the designs above.': 'Belum ada – pakai + pada desain di atas.', 'One less gold': 'Kurangi satu emas', 'One less silver': 'Kurangi satu perak',
+  'One more gold': 'Tambah satu emas', 'One more silver': 'Tambah satu perak', 'gold quantity': 'jumlah emas', 'silver quantity': 'jumlah perak', 'new mould': 'cetakan baru',
+  'e.g. for Pyramids of Chi': 'mis. untuk Pyramids of Chi', 'e.g. silver price too high': 'mis. harga perak terlalu tinggi', 'e.g. Bali restock January 2027': 'mis. restock Bali Januari 2027',
+  'Goes to the factory (Java). Pick designs and quantities; the factory sees no customer details.': 'Dikirim ke pabrik (Jawa). Pilih desain dan jumlah; pabrik tidak melihat detail pelanggan.',
+  'Edit / send to factory': 'Ubah / kirim ke pabrik', 'In this order: {n} pieces': 'Di pesanan ini: {n} pcs', 'NEW ORDER': 'PESANAN BARU', 'Jewellery type': 'Jenis perhiasan',
+  'e.g. same stones as order {n}': 'mis. batu sama dengan pesanan {n}', 'Ready {d}': 'Siap {d}', 'Not started: {n}': 'Belum mulai: {n}', 'Sent: {n}': 'Terkirim: {n}',
+  '{n} not started yet': '{n} belum mulai', '{n} ordered, {n} in production': '{n} dipesan, {n} diproduksi', '{n} gold, {n} silver': '{n} emas, {n} perak',
+  '{n} sold': '{n} terjual', '{n} shops': '{n} toko', '{n} in the last {n} months': '{n} dalam {n} bulan terakhir', 'out of {n} checks': 'dari {n} cek',
+  'All months ({n})': 'Semua bulan ({n})', 'Updating products & photos…': 'Memperbarui produk & foto…', 'Updating…': 'Memperbarui…',
+  'Each team column = its stock place plus its shops. Swipe the table sideways if it is cut off.': 'Tiap kolom tim = tempat stoknya ditambah tokonya. Geser tabel ke samping jika terpotong.',
+  'Stock type': 'Jenis stok', 'Everything not sold': 'Semua yang belum terjual', 'Nothing in this stock type.': 'Tidak ada di jenis stok ini.',
+  'Another team received these pieces without your scan, or at a different place than you sent them. Check each one, then confirm it.': 'Tim lain menerima perhiasan ini tanpa scan Anda, atau di tempat lain dari yang Anda kirim. Cek satu per satu, lalu konfirmasi.',
+  // help + tour + downloads + app
+  'Scanning': 'Cara scan', 'Tap Scan (the round button on a phone) and hold the sticker inside the white box. You hear a ding for each piece.': 'Tekan Scan (tombol bulat di HP) dan taruh stiker di dalam kotak putih. Akan terdengar bunyi untuk setiap perhiasan.',
+  'No camera? Use your phone camera app or Google Lens on the sticker, or take a photo of it.': 'Kamera tidak jalan? Pakai aplikasi kamera HP atau Google Lens pada stiker, atau ambil foto stikernya.',
+  'Choose the step for each piece, then tap Save once. Nothing is saved until you tap Save.': 'Pilih langkah untuk setiap perhiasan, lalu tekan Simpan sekali. Belum ada yang tersimpan sebelum Anda tekan Simpan.',
+  'A typed piece number only shows the piece and its history. To change a piece, scan its sticker.': 'Nomor perhiasan yang diketik hanya menampilkan perhiasan dan riwayatnya. Untuk mengubahnya, scan stikernya.',
+  'First made, first out': 'Pertama dibuat, pertama keluar',
+  'When a design has more than one piece, the oldest one is marked “1st out”. Send or sell that one first.': 'Jika satu desain punya lebih dari satu perhiasan, yang paling lama ditandai “keluar dulu”. Kirim atau jual yang itu dulu.',
+  'Missed scans': 'Lupa scan', 'If someone receives a piece that was not scanned out, it is flagged so the sender can confirm it. Flagged pieces show under Stock.': 'Jika seseorang menerima perhiasan yang tidak di-scan keluar, perhiasan itu ditandai supaya pengirim bisa konfirmasi. Perhiasan bertanda tampil di Stok.',
+  'Downloads': 'Unduhan', 'Stock, shop, movement and order lists have Excel and PDF buttons. PDF opens the print window: choose “Save as PDF”.': 'Daftar stok, toko, pergerakan dan pesanan punya tombol Excel dan PDF. PDF membuka jendela cetak: pilih “Simpan sebagai PDF”.',
+  'Privacy': 'Privasi', 'Each team sees only its own places. Prices and customer details are for the admin only.': 'Setiap tim hanya melihat tempatnya sendiri. Harga dan detail pelanggan hanya untuk admin.',
+  'Something went wrong?': 'Ada masalah?', 'Errors are sent to the admin automatically. If a save failed, the pieces stay in your list: try Save again when you have internet.': 'Error otomatis dikirim ke admin. Jika gagal menyimpan, perhiasan tetap ada di daftar Anda: coba Simpan lagi saat ada internet.',
+  'New orders from INDAH show under Orders. Check the price per piece (filled in from the last order), change it if needed, and send the quotation.': 'Pesanan baru dari INDAH tampil di Pesanan. Cek harga per perhiasan (diisi dari pesanan terakhir), ubah jika perlu, lalu kirim penawaran.',
+  'When INDAH approves, print the labels from the order: one QR sticker per piece.': 'Setelah INDAH menyetujui, cetak label dari pesanan itu: satu stiker QR per perhiasan.',
+  'Orders → New order: pick designs and quantities, then send to the factory. Approve or reject the quotation; approval makes the pieces and labels.': 'Pesanan → Pesanan baru: pilih desain dan jumlah, lalu kirim ke pabrik. Setujui atau tolak penawaran; persetujuan membuat perhiasan dan label.',
+  'Corrections': 'Koreksi', 'Admin can type a piece number to add it to the scan list for a correction. Every correction is saved with your name.': 'Admin bisa mengetik nomor perhiasan untuk menambahkannya ke daftar scan sebagai koreksi. Setiap koreksi disimpan dengan nama Anda.',
+  'Under Shops, pick a shop to see what is on sale there. Use Mark pieces as sold with the shop\'s sales month.': 'Di Toko, pilih toko untuk melihat yang dijual di sana. Pakai Tandai terjual dengan bulan penjualan toko itu.',
+  'Install as phone app': 'Pasang sebagai aplikasi HP', 'Android (Chrome): tap ⋮ (top right) → Install app (or Add to Home screen).': 'Android (Chrome): tekan ⋮ (kanan atas) → Instal aplikasi (atau Tambahkan ke layar utama).',
+  'iPhone (Safari): tap the Share button → Add to Home Screen.': 'iPhone (Safari): tekan tombol Bagikan → Tambah ke Layar Utama.',
+  'The app opens from your home screen like any other app and always loads the newest version when you are online.': 'Aplikasi dibuka dari layar utama seperti aplikasi lain dan selalu memuat versi terbaru saat online.',
+  'Choose the step': 'Pilih langkah', 'Help and language': 'Bantuan dan bahasa',
+  'Tap Scan and hold each QR sticker inside the white box. Every piece you scan is added to the list.': 'Tekan Scan dan taruh setiap stiker QR di dalam kotak putih. Setiap perhiasan yang di-scan masuk ke daftar.',
+  'Choose what happened to each piece (or use Set all), then tap Save once. A typed piece number only shows the piece.': 'Pilih apa yang terjadi pada setiap perhiasan (atau pakai Atur semua), lalu tekan Simpan sekali. Nomor yang diketik hanya menampilkan perhiasan.',
+  'Your stock by design, gold and silver. Tap a design to see each piece and its history. “1st out” = send that piece first.': 'Stok Anda per desain, emas dan perak. Tekan desain untuk melihat tiap perhiasan dan riwayatnya. “keluar dulu” = kirim perhiasan itu dulu.',
+  'Every scan in and out of your places, newest first. Search by piece, design or person.': 'Setiap scan masuk dan keluar tempat Anda, terbaru di atas. Cari per perhiasan, desain atau orang.',
+  'Open Help any time to see this tour again. Switch between English and Bahasa Indonesia here.': 'Buka Bantuan kapan saja untuk melihat tur ini lagi. Ganti antara English dan Bahasa Indonesia di sini.',
+  'Your shops: pick one to see what is on sale there and mark pieces as sold.': 'Toko Anda: pilih satu untuk melihat yang dijual di sana dan tandai perhiasan terjual.',
+  'New production orders from INDAH come here. Check the price per piece and send the quotation. Labels are printed once INDAH approves.': 'Pesanan produksi baru dari INDAH masuk ke sini. Cek harga per perhiasan lalu kirim penawaran. Label dicetak setelah INDAH menyetujui.',
+  'Sales, stock, speed, QC fails and missed scans for every team at a glance.': 'Penjualan, stok, kecepatan, gagal QC dan lupa scan untuk semua tim sekilas.',
+  'Make a production order, approve the factory quotation, then print the labels.': 'Buat pesanan produksi, setujui penawaran pabrik, lalu cetak label.',
+  'Errors on anyone\'s screen are listed here automatically, with who and where.': 'Error di layar siapa pun tercatat di sini otomatis, dengan siapa dan di mana.',
+  'Production orders': 'Pesanan produksi', 'Download Excel': 'Unduh Excel',
+  // download headers
+  'Place': 'Tempat', 'Status': 'Status', 'Type': 'Jenis', 'Metal': 'Logam', 'Piece no.': 'No. perhiasan', 'Order no.': 'No. pesanan', 'Last scan': 'Scan terakhir',
+  'By': 'Oleh', 'Sent to': 'Dikirim ke', 'Note': 'Catatan', 'From': 'Dari', 'To': 'Ke', 'Time': 'Jam', 'USD / pc': 'USD / pcs', 'USD total': 'Total USD',
+  'By place': 'Per tempat', 'By shop': 'Per toko', 'Pieces': 'Perhiasan', 'Combined': 'Gabungan', 'Install app': 'Pasang aplikasi',
+  'Printed {d} {n}:{n} by {p} from INDAH Stock.': 'Dicetak {d} {n}:{n} oleh {p} dari INDAH Stock.', 'Printed {d} {n}:{n} from INDAH Stock.': 'Dicetak {d} {n}:{n} dari INDAH Stock.',
+  'Production order': 'Pesanan produksi', 'Order date': 'Tanggal pesan', 'USD / pc ': 'USD / pcs'
+};
+Object.assign(T_ID, T_ID2);
+P_ID.push(
+  [/^· (.+)$/, (m, a) => '· ' + tr(a)],
+  [/^made (.+)$/, (m, a) => 'dibuat ' + monID(a)], [/^ordered (.+)$/, (m, a) => 'dipesan ' + tr(a)],
+  [/^last scan (.+)$/, (m, a) => 'scan terakhir ' + monID(a)], [/^sent (.+) by (.+)$/, (m, a, b) => 'dikirim ' + monID(a) + ' oleh ' + b],
+  [/^(.+): (\d+) gold, (\d+) silver$/, (m, a, b, c) => a + ': ' + b + ' emas, ' + c + ' perak'],
+  [/^(.+), updated (.+)$/, (m, a, b) => tr(a) + ', diperbarui ' + monID(b)], [/^Updated by (.+)$/, (m, a) => 'Diperbarui oleh ' + monID(a)],
+  [/^Not started (\d+), In production (\d+), Factory stock (\d+), Repair \/ returned (\d+), Sent (\d+)$/, (m, a, b, c, d, e) => 'Belum mulai ' + a + ', Diproduksi ' + b + ', Stok pabrik ' + c + ', Perbaikan / retur ' + d + ', Terkirim ' + e],
+  [/^average of (\d+) pieces · fastest (\d+), slowest (\d+)$/, (m, a, b, c) => 'rata-rata dari ' + a + ' pcs · tercepat ' + b + ', terlama ' + c],
+  [/^(\d+) pieces sold in the period \(shop reports by their sales month, direct sales by date\)\.$/, (m, a) => a + ' pcs terjual di periode ini (laporan toko per bulan penjualan, penjualan langsung per tanggal).'],
+  [/^(\d+) fails out of (\d+) QC checks \((.*?)\) in the period\. A check = any "QC passed" or "QC failed" scan \(factory or team, incl\. "Received \+ QC passed"\)\.$/,
+    (m, a, b, c) => a + ' gagal dari ' + b + ' cek QC (' + c + ') di periode ini. Satu cek = setiap scan "Lolos QC" atau "Gagal QC" (pabrik atau tim, termasuk "Diterima + lolos QC").'],
+  [/^(.+) – (\d+) pcs$/, (m, a, b) => a + ' – ' + b + ' pcs'],
+  [/^(.+) ·$/, (m, a) => { const t = tr(a); return t === a ? null : t + ' ·'; }],
+  [/^due (.+)$/, (m, a) => 'perlu ' + monID(a)],
+  [/^(\d+) sticker\(s\) sent to the printer\. Print at 100% \(no scaling\)\. Stick each one on the piece with the same ID\.$/, (m, a) => a + ' stiker dikirim ke printer. Cetak 100% (tanpa skala). Tempel setiap stiker pada perhiasan dengan nomor yang sama.']
+);
+let NAMES_RE = null, P_KEYS = null;
+function setNames(list) {     // places and people stay as they are; they are matched as {p} in the dictionary keys
+  const uniq = [...new Set(list.filter(x => x && String(x).length > 1).map(String))].sort((a, b) => b.length - a.length);
+  NAMES_RE = uniq.length ? new RegExp('(' + uniq.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g') : null;
+}
+const DATE_RE = /\b(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{2}(?:\d{2})?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4})\b/g;
+function monID(s) { return String(s).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, m => ID_MON[m]); }
+function tr(t) {
+  if (LANG !== 'id' || !t) return t;
+  if (Object.prototype.hasOwnProperty.call(T_ID, t)) return T_ID[t];
+  if (t.indexOf('\n') >= 0) return t.split('\n').map(x => tr(x)).join('\n');
+  // template: dates {d}, names {p}, numbers {n}
+  const toks = [];
+  let k = t.replace(DATE_RE, m => { toks.push(['d', monID(m)]); return '\u0001'; });
+  if (NAMES_RE) k = k.replace(NAMES_RE, m => { toks.push(['p', m]); return '\u0002'; });
+  k = k.replace(/\d+(?:[.,]\d+)*/g, m => { toks.push(['n', m]); return '\u0003'; });
+  const key = k.replace(/\u0001/g, '{d}').replace(/\u0002/g, '{p}').replace(/\u0003/g, '{n}');
+  if (key !== t && Object.prototype.hasOwnProperty.call(T_ID, key)) {
+    // put the values back in the order they appeared
+    const pools = { '\u0001': toks.filter(x => x[0] === 'd').map(x => x[1]), '\u0002': toks.filter(x => x[0] === 'p').map(x => x[1]), '\u0003': toks.filter(x => x[0] === 'n').map(x => x[1]) };
+    let out = T_ID[key];
+    ['d', 'p', 'n'].forEach(c => { const pool = pools[c === 'd' ? '\u0001' : c === 'p' ? '\u0002' : '\u0003'].slice(); out = out.replace(new RegExp('\\{' + c + '\\}', 'g'), () => pool.length ? pool.shift() : ''); });
+    return out;
+  }
+  for (const p of P_ID) { const m = t.match(p[0]); if (m) { const r = p[1].apply(null, m); if (r != null) return r; } }
+  // keys with a place / person ({p}) that is not in the name list yet: match any text there
+  if (!P_KEYS) P_KEYS = Object.keys(T_ID).filter(k => k.indexOf('{p}') >= 0 && !/\{[nd]\}/.test(k)).map(k => [new RegExp('^' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{p\\\}/g, '(.+)') + '$'), T_ID[k]]);
+  for (const p of P_KEYS) { const m = t.match(p[0]); if (m) { let i = 1; return p[1].replace(/\{p\}/g, () => m[i++] || ''); } }
+  for (const sep of [' · ', ' → ']) if (t.indexOf(sep) > 0) { const parts = t.split(sep), out = parts.map(x => tr(x)); if (out.some((x, i) => x !== parts[i])) return out.join(sep); }
+  if (/\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{2}|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}/.test(t)) return monID(t);
+  return t;
+}
+// translate a piece of the page in place (text, placeholders, labels); option values are kept in English
+const ATTRS = ['placeholder', 'aria-label', 'title', 'label'];
+function trNode(root) {
+  if (LANG !== 'id' || !root) return;
+  if (root.nodeType === 3) { trText(root); return; }
+  if (root.nodeType !== 1 || root.closest && root.closest('.noi18n,script,style')) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const list = []; let n; while ((n = w.nextNode())) list.push(n);
+  list.forEach(trText);
+  [root].concat([...root.querySelectorAll('*')]).forEach(el => {
+    if (el.closest('.noi18n')) return;
+    ATTRS.forEach(a => trAttr(el, a));
+  });
+}
+function trAttr(el, a) {
+  const v = el.getAttribute && el.getAttribute(a); if (!v || !v.trim()) return;
+  const t = tr(v.trim()); if (t !== v.trim()) el.setAttribute(a, t);
+}
+function trText(n) {
+  const p = n.parentElement;
+  if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.closest('.noi18n')) return;
+  const v = n.nodeValue, s = v.trim();
+  if (!s || n._i18n === v) return;
+  const t = tr(s.replace(/\s+/g, ' '));
+  if (t === s.replace(/\s+/g, ' ')) return;
+  if (p.tagName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', p.textContent);   // keep what the page saves
+  const out = v.replace(s, t);
+  n._i18n = out; n.nodeValue = out;
+}
+let I18N_OBS = null;
+function startI18n() {
+  document.documentElement.lang = LANG;
+  if (LANG !== 'id') return;
+  trNode(document.body);
+  if (I18N_OBS) return;
+  I18N_OBS = new MutationObserver(ms => ms.forEach(m => {
+    if (m.type === 'characterData') { if (m.target._i18n !== m.target.nodeValue) trText(m.target); return; }
+    if (m.type === 'attributes') { if (!m.target.closest('.noi18n')) trAttr(m.target, m.attributeName); return; }
+    m.addedNodes.forEach(x => trNode(x));
+  }));
+  I18N_OBS.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+}
+function setLang(l) { store('indah_lang', l); location.reload(); }
+function langSwitch() {
+  return '<span class="lang noi18n"><button class="' + (LANG === 'en' ? 'on' : '') + '" onclick="setLang(\'en\')" aria-label="English">EN</button>' +
+    '<button class="' + (LANG === 'id' ? 'on' : '') + '" onclick="setLang(\'id\')" aria-label="Bahasa Indonesia">ID</button></span>';
+}
+
+
+// ===================== Excel / PDF downloads (21 Dec 2026) =====================
+// EXP[key] = { title, sub, sheets: [{ name, rows: [[header…], [cells…]…], pdf: true }] }. Excel = a real .xlsx made here
+// (no outside library, nothing leaves the phone); PDF = a clean print page ("Save as PDF" in the print window).
+const EXP = {};
+function expBar(key, noPdf) {
+  return '<div class="exp noprint"><button onclick="dlXlsx(\'' + key + '\')" aria-label="Download Excel">' + ICO_DL + 'Excel</button>' +
+    (noPdf ? '' : '<button onclick="dlPdf(\'' + key + '\')" aria-label="Print / PDF">' + ICO_PDF + 'PDF</button>') + '</div>';
+}
+const ICO_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>';
+const ICO_PDF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
+function stamp() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function fileName(t) { return ('INDAH ' + t + ' ' + stamp()).replace(/[\\/:*?"<>|]+/g, '-'); }
+function dlXlsx(key) {
+  const e = EXP[key]; if (!e) return;
+  // Indonesian: headers, steps, statuses, types and metals are translated; designs, places, people and numbers stay as they are
+  const keepCols = ['Design', 'SKU', 'Piece no.', 'Place', 'Shop', 'By', 'From', 'To', 'Note', 'Reason'];
+  const blob = xlsxBlob(e.sheets.map(s => ({ name: tr(s.name), rows: s.rows.map((r, i) => i === 0 ? r.map(c => tr(String(c))) :
+    r.map((c, k) => typeof c === 'string' && c && keepCols.indexOf(s.rows[0][k]) < 0 ? tr(c) : c)) })));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(e.title) + '.xlsx';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function dlPdf(key) {
+  const e = EXP[key]; if (!e) return;
+  const sheets = e.sheets.filter(s => s.pdf !== false);
+  const html = '<div class="osheet xsheet"><div class="osh"><span>INDAH COUTURE</span><span>' + esc(stamp()) + '</span></div>' +
+    '<h1>' + esc(e.title) + '</h1>' + (e.sub ? '<p>' + esc(e.sub) + '</p>' : '') +
+    sheets.map(s => (sheets.length > 1 ? '<h2>' + esc(s.name) + '</h2>' : '') + '<table class="olines"><tr>' + s.rows[0].map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' +
+      s.rows.slice(1).map(r => '<tr' + (r._cls ? ' class="' + r._cls + '"' : '') + '>' + r.map(c => '<td' + (typeof c === 'number' ? ' class="r"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('') +
+      '</table>').join('') + '<p class="small">Printed ' + esc(fmtWhen(new Date().toISOString().slice(0, 16).replace('T', ' '))) + ' by ' + esc(NAME) + ' from INDAH Stock.</p></div>';
+  printDoc(html, e.wide ? 'A4 landscape' : 'A4');
+}
+// a minimal .xlsx writer: inline strings, numbers, bold header, frozen first row, column widths
+function xlsxBlob(sheets) {
+  const x = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const col = n => { let s = ''; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const files = {};
+  const used = {};
+  const names = sheets.map((s, i) => { let n = (s.name || 'Sheet' + (i + 1)).replace(/[\\/?*\[\]:]/g, ' ').slice(0, 31).trim() || 'Sheet' + (i + 1); while (used[n]) n = n.slice(0, 28) + ' ' + i; used[n] = 1; return n; });
+  sheets.forEach((s, si) => {
+    const w = [];
+    s.rows.forEach(r => r.forEach((c, i) => { w[i] = Math.min(60, Math.max(w[i] || 6, String(c == null ? '' : c).length + 2)); }));
+    const rows = s.rows.map((r, ri) => '<row r="' + (ri + 1) + '">' + r.map((c, ci) => {
+      const ref = col(ci) + (ri + 1), st = ri === 0 ? ' s="1"' : '';
+      if (typeof c === 'number' && isFinite(c)) return '<c r="' + ref + '"' + st + '><v>' + c + '</v></c>';
+      if (c == null || c === '') return '';
+      return '<c r="' + ref + '" t="inlineStr"' + st + '><is><t xml:space="preserve">' + x(c) + '</t></is></c>';
+    }).join('') + '</row>').join('');
+    files['xl/worksheets/sheet' + (si + 1) + '.xml'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">' +
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+      (w.length ? '<cols>' + w.map((v, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + v + '" customWidth="1"/>').join('') + '</cols>' : '') +
+      '<sheetData>' + rows + '</sheetData></worksheet>';
+  });
+  files['[Content_Types].xml'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') + '</Types>';
+  files['_rels/.rels'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  files['xl/workbook.xml'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    names.map((n, i) => '<sheet name="' + x(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>';
+  files['xl/_rels/workbook.xml.rels'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') +
+    '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  files['xl/styles.xml'] = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFB88F33"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  return new Blob([zipStore(files)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+let CRC_T = null;
+function crc32(b) {
+  if (!CRC_T) { CRC_T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+  let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files) {      // zip without compression (every Excel and phone opens it)
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  Object.keys(files).forEach(n => {
+    const name = enc.encode(n), data = enc.encode(files[n]), crc = crc32(data);
+    const head = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+    parts.push(new Uint8Array(head), name, data);
+    cen.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length),
+      u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), name);
+    off += head.length + name.length + data.length;
+  });
+  const cl = cen.reduce((n, a) => n + a.length, 0), cnt = Object.keys(files).length;
+  return new Blob(parts.concat(cen, [new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(cnt), u16(cnt), u32(cl), u32(off), u16(0)))]));
+}
+const metal = c => /silver/i.test(c) ? 'Silver' : 'Gold';
+const tcase = t => String(t || '').charAt(0) + String(t || '').slice(1).toLowerCase();
+// one row per piece (stock lists, shops, status lists)
+function pieceRows(items, place) {
+  const head = ['Place', 'Status', 'Type', 'Design', 'SKU', 'Metal', 'Piece no.', 'Made', 'Ordered', 'Order no.', 'Last scan', 'By', 'Sales month', 'Sent to', 'Now', 'Note'];
+  const rows = items.slice().sort((a, b) => String(a.type).localeCompare(b.type) || String(a.name).localeCompare(b.name) || String(a.sku).localeCompare(b.sku) ||
+    metal(a.colour).localeCompare(metal(b.colour)) || byFifo(a, b)).map(i => [i._place || place || '', i._st || i.status || '', tcase(i.type), i.name, i.sku, metal(i.colour), i.id,
+    i.made ? fmtDay(i.made) : '', i.ordered ? fmtDay(i.ordered) : '', i.orderNo || '', i.when ? fmtWhen(i.when) : '', i.by || '', i.soldMonth || '',
+    i.sentTo || '', i.sentTo ? (i.nowWho || '') + (i.nowSt ? ' · ' + i.nowSt : '') : '', (i.reason || i.flag || '').split('\n').join(' · ')]);
+  // drop columns that are empty in every row
+  if (!rows.length) return [head];
+  const keep = head.map((h, c) => rows.some(r => r[c] !== '' && r[c] != null));
+  return [head.filter((h, c) => keep[c])].concat(rows.map(r => r.filter((v, c) => keep[c])));
+}
+function designRows(items) {
+  const m = {};
+  items.forEach(i => { const k = i.type + '|' + i.name + '|' + i.sku; const r = m[k] = m[k] || [tcase(i.type), i.name, i.sku, 0, 0, 0]; r[/silver/i.test(i.colour) ? 4 : 3]++; r[5]++; });
+  const rows = Object.values(m).sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1], undefined, { sensitivity: 'base' }) || a[2].localeCompare(b[2]));
+  const tot = ['', 'TOTAL', '', 0, 0, 0]; rows.forEach(r => { tot[3] += r[3]; tot[4] += r[4]; tot[5] += r[5]; });
+  tot._cls = 'tot';
+  return [['Type', 'Design', 'SKU', 'Gold', 'Silver', 'Total']].concat(rows, [tot]);
+}
+function locItems(L, onlyStock) {
+  const out = []; L.statuses.forEach(S => { if (!onlyStock || S.status === 'In stock') S.items.forEach(i => out.push(Object.assign({ _place: L.location, _st: S.label || S.status }, i))); });
+  return out;
+}
+
+// ===================== Phone app: bottom menu with a round Scan button, install, updates =====================
+const TAB_ICO = {
+  dash: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h2v2H8zM14 9h2v2h-2zM8 14h2v1M13 13h3v3h-3"/>',
+  stock: '<path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+  shops: '<path d="M4 10h16l-1-5H5z"/><path d="M5 10v10h14V10M10 20v-5h4v5"/>',
+  moves: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  orders: '<path d="M7 3h10v18l-5-3-5 3z"/><path d="M10 8h4M10 12h4"/>',
+  probs: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'
+};
+function phone() { return window.matchMedia('(max-width: 760px)').matches; }
+function decorateTabs(set) {
+  // icon + label in every tab; on phones the bar sits at the bottom and Scan is a round button in the middle
+  const n = set.length, mid = Math.floor(n / 2), others = set.filter(x => x[0] !== 'scan');
+  set.forEach(x => {
+    const b = $(TAB_ID[x[0]]);
+    const badge = b.querySelector('.badge');
+    b.innerHTML = '<i aria-hidden="true"><svg viewBox="0 0 24 24">' + (TAB_ICO[x[0]] || '') + '</svg></i><span class="tlab">' + esc(x[1]) + '</span>';
+    if (badge) b.appendChild(badge);
+    b.classList.toggle('fab', x[0] === 'scan');
+    const pos = x[0] === 'scan' ? mid : (others.indexOf(x) < mid ? others.indexOf(x) : others.indexOf(x) + 1);
+    b.style.setProperty('--po', pos);
+  });
+  document.body.classList.add('hasnav');
+}
+function tabTap(t) {      // the round Scan button also starts the camera (scanner page)
+  const again = TAB === t;
+  tab(t);
+  if (t === 'scan' && phone() && (again || !items.size) && !camOn) toggleCamera();
+}
+let INSTALL_EVT = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL_EVT = e; });
+window.addEventListener('appinstalled', () => { INSTALL_EVT = null; store('indah_installed', '1'); });
+function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+function installApp() {
+  if (INSTALL_EVT) { INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.finally(() => { INSTALL_EVT = null; openHelp(); }); return; }
+  $('helpInstall').classList.remove('hidden');
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r => { try { r.update(); } catch (e) {} }).catch(() => {}));
+  // a new version took over: reload once, between screens (never while pieces are waiting to be saved)
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded || items.size) return; reloaded = true; location.reload(); });
+}
+
+// ===================== Help + 1-minute guided tour =====================
+const TOURS = {
+  common: [
+    ['#tabScan', 'Scan', 'Tap Scan and hold each QR sticker inside the white box. Every piece you scan is added to the list.'],
+    ['#scanView .sh', 'Choose the step', 'Choose what happened to each piece (or use Set all), then tap Save once. A typed piece number only shows the piece.'],
+    ['#tabStock', 'Stock', 'Your stock by design, gold and silver. Tap a design to see each piece and its history. “1st out” = send that piece first.'],
+    ['#tabMoves', 'Movements', 'Every scan in and out of your places, newest first. Search by piece, design or person.'],
+    ['#helpBtn', 'Help and language', 'Open Help any time to see this tour again. Switch between English and Bahasa Indonesia here.']
+  ],
+  team: [['#tabShops', 'Shops', 'Your shops: pick one to see what is on sale there and mark pieces as sold.']],
+  factory: [['#tabOrders', 'Orders', 'New production orders from INDAH come here. Check the price per piece and send the quotation. Labels are printed once INDAH approves.']],
+  admin: [['#tabDash', 'Dashboard', 'Sales, stock, speed, QC fails and missed scans for every team at a glance.'],
+          ['#tabOrders', 'Orders', 'Make a production order, approve the factory quotation, then print the labels.'],
+          ['#tabProbs', 'Problems', 'Errors on anyone\'s screen are listed here automatically, with who and where.']]
+};
+let TOUR = null;
+function tourSteps() {
+  const c = TOURS.common, extra = TOURS[ROLE] || TOURS.team;
+  return c.slice(0, 4).concat(extra, c.slice(4)).filter(s => { const el = document.querySelector(s[0]); return el && el.offsetParent !== null; });
+}
+function startTour() {
+  closeHelp();
+  const back = TAB;
+  if (TAB !== 'scan') tab('scan');
+  TOUR = { steps: tourSteps(), i: 0, back: back };
+  if (!TOUR.steps.length) { TOUR = null; return; }
+  let box = $('tour'); if (!box) { box = document.createElement('div'); box.id = 'tour'; document.body.appendChild(box); }
+  box.className = 'tour'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  tourShow();
+}
+function tourShow() {
+  const s = TOUR.steps[TOUR.i], el = document.querySelector(s[0]);
+  el.scrollIntoView({ block: 'center', behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+  const r = el.getBoundingClientRect(), pad = 6, n = TOUR.steps.length, last = TOUR.i === n - 1;
+  const below = r.top < window.innerHeight / 2;
+  $('tour').innerHTML = '<div class="tspot" style="left:' + (r.left - pad) + 'px;top:' + (r.top - pad) + 'px;width:' + (r.width + pad * 2) + 'px;height:' + (r.height + pad * 2) + 'px"></div>' +
+    '<div class="tcard" style="' + (below ? 'top:' + Math.min(window.innerHeight - 220, r.bottom + 14) : 'bottom:' + Math.min(window.innerHeight - 220, window.innerHeight - r.top + 14)) + 'px">' +
+    '<div class="tstep">' + (TOUR.i + 1) + ' / ' + n + '</div><h3>' + esc(s[1]) + '</h3><p>' + esc(s[2]) + '</p>' +
+    '<div class="row"><button onclick="tourEnd()">Skip</button>' + (TOUR.i ? '<button onclick="TOUR.i--;tourShow()">Back</button>' : '') +
+    '<button class="primary" onclick="' + (last ? 'tourEnd()' : 'TOUR.i++;tourShow()') + '">' + (last ? 'Done' : 'Next') + '</button></div></div>';
+  $('tour').querySelector('.tcard .primary').focus();
+}
+function tourEnd() {
+  store('indah_tour_' + ROLE, '1'); const t = $('tour'); if (t) t.remove();
+  const back = TOUR && TOUR.back; TOUR = null; window.scrollTo(0, 0);
+  if (back && back !== 'scan') tab(back);
+}
+window.addEventListener('resize', () => { if (TOUR) tourShow(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (TOUR) tourEnd(); else if (!$('helpBox').classList.contains('hidden')) closeHelp(); } });
+
+const HELP = {
+  all: [
+    ['Scanning', ['Tap Scan (the round button on a phone) and hold the sticker inside the white box. You hear a ding for each piece.',
+      'No camera? Use your phone camera app or Google Lens on the sticker, or take a photo of it.',
+      'Choose the step for each piece, then tap Save once. Nothing is saved until you tap Save.',
+      'A typed piece number only shows the piece and its history. To change a piece, scan its sticker.']],
+    ['First made, first out', ['When a design has more than one piece, the oldest one is marked “1st out”. Send or sell that one first.']],
+    ['Missed scans', ['If someone receives a piece that was not scanned out, it is flagged so the sender can confirm it. Flagged pieces show under Stock.']],
+    ['Downloads', ['Stock, shop, movement and order lists have Excel and PDF buttons. PDF opens the print window: choose “Save as PDF”.']],
+    ['Privacy', ['Each team sees only its own places. Prices and customer details are for the admin only.']],
+    ['Something went wrong?', ['Errors are sent to the admin automatically. If a save failed, the pieces stay in your list: try Save again when you have internet.']]
+  ],
+  factory: [['Production orders', ['New orders from INDAH show under Orders. Check the price per piece (filled in from the last order), change it if needed, and send the quotation.',
+    'When INDAH approves, print the labels from the order: one QR sticker per piece.']]],
+  admin: [['Production orders', ['Orders → New order: pick designs and quantities, then send to the factory. Approve or reject the quotation; approval makes the pieces and labels.']],
+    ['Corrections', ['Admin can type a piece number to add it to the scan list for a correction. Every correction is saved with your name.']]],
+  team: [['Shops', ['Under Shops, pick a shop to see what is on sale there. Use Mark pieces as sold with the shop\'s sales month.']]]
+};
+function helpHtml() {
+  const sec = (HELP[ROLE] || (ROLE ? HELP.team : [])).concat(HELP.all);
+  return '<h2 id="helpTitle">Help</h2>' +
+    '<div class="hrow"><span>Language</span>' + langSwitch() + '</div>' +
+    '<div class="row hacts"><button class="primary" onclick="startTour()">Start the tour</button>' +
+    (isStandalone() ? '' : '<button onclick="installApp()">Install as phone app</button>') + '</div>' +
+    '<div id="helpInstall" class="card hidden"><b>Install as phone app</b>' +
+    '<p>Android (Chrome): tap ⋮ (top right) → Install app (or Add to Home screen).</p>' +
+    '<p>iPhone (Safari): tap the Share button → Add to Home Screen.</p>' +
+    '<p>The app opens from your home screen like any other app and always loads the newest version when you are online.</p></div>' +
+    sec.map(s => '<details><summary>' + esc(s[0]) + '</summary>' + s[1].map(p => '<p>' + esc(p) + '</p>').join('') + '</details>').join('');
+}
+function openHelp() {
+  $('help').innerHTML = helpHtml();
+  $('helpBox').classList.remove('hidden'); document.body.classList.add('noscroll');
+  $('helpBox').querySelector('.histX').focus();
+}
+function closeHelp() { $('helpBox').classList.add('hidden'); document.body.classList.remove('noscroll'); }
+// places, teams and people stay unchanged when translating
+function refreshNames() {
+  const l = [NAME];
+  (TEAMS_LIST || []).forEach(t => l.push(t.name, t.col));
+  Object.keys(HUBWHO || {}).forEach(k => { const v = HUBWHO[k]; if (typeof v === 'string') l.push(v); });
+  if (STOCK) { STOCK.locations.forEach(L => l.push(L.location)); (STOCK.shops || []).forEach(x => l.push(x)); }
+  if (typeof MV !== 'undefined' && MV && MV.moves) MV.moves.forEach(m => l.push(m.from, m.to, m.by));
+  setNames(l.filter(x => typeof x === 'string' && x.trim()));
+}
+
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // "2026-12-11 12:38" -> "11 Dec 26 12:38" (d mmm yy); other formats are shown as they are
 function fmtWhen(s, noTime) {
@@ -850,6 +1580,7 @@ function signIn() {
     PH = setup.photos || {}; TYPE_NAMES = setup.typeNames || {};
     $('manual').placeholder = viewOnlyHint();
     $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
+    refreshNames(); $('langApp').innerHTML = langSwitch();
     setTabs();
     $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
     show($('loginMsg'), '', '');
@@ -861,6 +1592,7 @@ function signIn() {
     LINK_ID = '';
     render();
     tab(toScan ? 'scan' : ROLE === 'admin' ? 'dash' : 'stock');
+    if (!toScan && !load('indah_tour_' + ROLE)) setTimeout(startTour, 700);      // first time on this phone: the 1-minute tour
   }).catch(e => { if (!PICK) pickTeam(''); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); });
 }
 function signOut() { store('indah_pin'); location.href = location.pathname; }
@@ -911,6 +1643,7 @@ function setTabs() {
   const set = TAB_SET[ROLE] || TAB_SET.team, bar = $('tabDash').parentNode;
   Object.values(TAB_ID).forEach(id => $(id).classList.add('hidden'));
   set.forEach(x => { const b = $(TAB_ID[x[0]]); b.textContent = x[1]; b.classList.remove('hidden'); bar.appendChild(b); });
+  decorateTabs(set);
   paintBadges();
 }
 function tab(t) {
@@ -1009,7 +1742,7 @@ function combinedHtml(d) {
   const types = [...new Set(list.map(r => r.type))].sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b));
   html += '<div class="wide"><table class="st cmb"><tr><th class="n">#</th><th>Name / code</th><th class="n">G/S</th>' +
     cols.map(c => '<th class="n">' + esc(c[1]) + '</th>').join('') + '<th class="n">Total</th></tr>';
-  const tot = {}; let all = 0;
+  const tot = {}; let all = 0; const xr = [['Type', 'Design', 'SKU', 'Metal'].concat(cols.map(c => c[1]), ['Total'])];
   const cell = v => '<td class="n' + (v ? '' : ' z') + '">' + (v || '·') + '</td>';
   types.forEach(t => {
     const rs = list.filter(r => r.type === t).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
@@ -1024,8 +1757,12 @@ function combinedHtml(d) {
       html += '<tr><td class="n">' + (same ? '' : n) + '</td><td class="nm">' + (same ? '' : esc(r.name) + '<br><span class="when">' + esc(r.sku) + '</span>') +
         '</td><td class="n">' + (/silver/i.test(r.colour) ? 'S' : 'G') + '</td>' + cols.map(c => cell(r.c[c[0]])).join('') + '<td class="n"><b>' + r.t + '</b></td></tr>';
       cols.forEach(c => tot[c[0]] = (tot[c[0]] || 0) + (r.c[c[0]] || 0)); all += r.t;
+      xr.push([tcase(t), r.name, r.sku, metal(r.colour)].concat(cols.map(c => r.c[c[0]] || 0), [r.t]));
     });
   });
+  const xt = ['', 'TOTAL', '', ''].concat(cols.map(c => tot[c[0]] || 0), [all]); xt._cls = 'tot'; xr.push(xt);
+  EXP.combined = { title: 'Combined table ' + (st.find(x => x[0] === COMBO_ST) || ['', ''])[1], wide: true, sheets: [{ name: 'Combined', rows: xr }] };
+  html = html.replace('<div class="wide">', expBar('combined') + '<div class="wide">');
   html += '<tr class="tot"><td></td><td colspan="2">TOTAL</td>' + cols.map(c => '<td class="n">' + (tot[c[0]] || 0) + '</td>').join('') +
     '<td class="n">' + all + '</td></tr></table></div><div class="hint">Each team column = its stock place plus its shops. Swipe the table sideways if it is cut off.</div>';
   return html;
@@ -1037,18 +1774,25 @@ function refreshTabs(btn) {
 }
 function alertMsg(t) { $('stock').insertAdjacentHTML('afterbegin', '<div class="msg err">' + esc(t) + '</div>'); }
 function renderStock(d) {
-  STOCK = d;
+  STOCK = d; refreshNames();
   const note = STOCK_MSG ? '<div class="msg ok">' + esc(STOCK_MSG) + '</div>' : ''; STOCK_MSG = '';
   const admin = d.role === 'admin';
-  const head = note + (admin ? stockPicker() : '');
-  if (admin && STOCK_VIEW === 'combined') { $('stock').innerHTML = head + combinedHtml(d); return; }
+  if (admin && STOCK_VIEW === 'combined') { $('stock').innerHTML = note + stockPicker() + combinedHtml(d); return; }
   const shown = d.locations.map((L, li) => [L, li]).filter(x => !admin || STOCK_VIEW === 'all' || x[0].missedBox ||
     (STOCK_VIEW === 'other' ? !x[0].team : x[0].team === STOCK_VIEW));
+  if (admin) {      // admin: every place in this view, one line per place + status, and every piece
+    const xs = [], byP = [['Place', 'Status', 'Gold', 'Silver', 'Total']];
+    shown.forEach(([L]) => { if (L.missedBox) return; L.statuses.forEach(S => { const g = S.items.filter(i => !/silver/i.test(i.colour)).length;
+      byP.push([L.location, S.label || S.status, g, S.items.length - g, S.items.length]); S.items.forEach(i => xs.push(Object.assign({ _place: L.location, _st: S.label || S.status }, i))); }); });
+    EXP.places = { title: 'Stock ' + (STOCK_VIEW === 'all' ? 'all places' : ((TEAMS_LIST.find(t => t.key === STOCK_VIEW) || {}).name || 'other places')), sub: xs.length + ' pcs', wide: true,
+      sheets: [{ name: 'By place', rows: byP }, { name: 'Pieces', rows: pieceRows(xs), pdf: false }] };
+  }
   const box = ([L, li]) => '<div class="loc' + (L.missedBox ? ' miss' : L.sentBox ? ' sent' : '') + '"><h3><span>' + esc(L.location) +
     '</span><span>' + L.total + ' pcs</span></h3>' +
     L.statuses.map((S, si) => '<button class="tile' + (S.problem ? ' prob' : '') + '" onclick="openStock(' + li + ',' + si + ')"><span>' +
       esc(S.label || S.status) + '</span><span><b>' + S.count + '</b><span class="arr">›</span></span></button>').join('') + '</div>';
   // Bali / USA / Canada teams: their shops go in one "Shops" section where one shop is picked at a time
+  const head = note + (admin ? stockPicker() + expBar('places') : '');
   const shops = admin ? [] : (d.shops || []).slice().sort((a, b) => a.localeCompare(b));
   // My stock / Factory stock: the home place as a table like the Google Sheet (design × Gold / Silver), then the status boxes
   if (!admin && TAB !== 'shops') {
@@ -1067,7 +1811,12 @@ function renderStock(d) {
   if (SHOP && shops.indexOf(SHOP) < 0) SHOP = '';
   const first = shown.filter(x => shops.indexOf(x[0].location) < 0 && !x[0].sentBox), last = shown.filter(x => x[0].sentBox);
   const inShops = shops.reduce((n, s) => n + cnt(s), 0);
-  let sec = '<div class="shops"><div class="shh"><h2>Shops</h2><span>' + inShops + ' pcs in ' + shops.filter(cnt).length + ' of ' + shops.length + ' shops</span></div>' +
+  { const xs = [], byS = [['Shop', 'Gold', 'Silver', 'Total']];
+    shops.forEach(s => { const L = at[s] && at[s][0]; const it = L ? locItems(L, true) : []; const g = it.filter(i => !/silver/i.test(i.colour)).length;
+      byS.push([s, g, it.length - g, it.length]); it.forEach(i => xs.push(i)); });
+    const t = ['TOTAL', 0, 0, 0]; byS.slice(1).forEach(r => { t[1] += r[1]; t[2] += r[2]; t[3] += r[3]; }); t._cls = 'tot'; byS.push(t);
+    EXP.shops = { title: 'Shops stock', sub: inShops + ' pcs', sheets: [{ name: 'By shop', rows: byS }, { name: 'Pieces', rows: pieceRows(xs), pdf: false }] }; }
+  let sec = '<div class="shops"><div class="shh"><h2>Shops</h2><span>' + inShops + ' pcs in ' + shops.filter(cnt).length + ' of ' + shops.length + ' shops</span></div>' + (SHOP ? '' : expBar('shops')) +
     '<select onchange="pickShop(this.value)"><option value="">All shops</option>' +
     shops.map((s, i) => '<option value="' + i + '"' + (s === SHOP ? ' selected' : '') + '>' + esc(s) + ' \u2013 ' + cnt(s) + ' pcs</option>').join('') + '</select>';
   if (!SHOP) sec += '<div class="loc">' + shops.map((s, i) => '<button class="tile' + (cnt(s) ? '' : ' zero') + '" onclick="pickShop(' + i + ')"><span>' + esc(s) +
@@ -1142,7 +1891,11 @@ function openStock(li, si, fromHistory, swap) {
     (t[k] = t[k] || { name: i.name, sku: i.sku, colour: i.colour, pcs: [] }).pcs.push(i);
   });
   const tnames = Object.keys(types).sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b));
-  let html = '<div class="dh"><div><b>' + esc(S.label || S.status) + '</b><small>' + esc(L.location) + '</small></div><b>' + items.length + ' pcs</b></div>' + extra;
+  const xi = items.map(i => Object.assign({ _place: L.location, _st: S.label || S.status }, i));
+  EXP.detail = { title: L.location + ' – ' + (S.label || S.status) + (SOLD_M ? ' ' + SOLD_M : ''), sub: items.length + ' pcs', wide: true,
+    sheets: [{ name: 'By design', rows: designRows(items) }, { name: 'Pieces', rows: pieceRows(xi) }] };
+  let html = '<div class="dh"><div><b>' + esc(S.label || S.status) + '</b><small>' + esc(L.location) + '</small></div><b>' + items.length + ' pcs</b></div>' +
+    (items.length ? expBar('detail') : '') + extra;
   const sk = S.status === 'In stock' ? sellKey(L.location) : '';
   if (sk && SELL === li + ':' + si) { $('stockBody').innerHTML = html + sellHtml(L, S, sk); return showDetail(li, si, fromHistory, swap); }
   if (sk) html += '<button class="primary" style="width:100%;margin-bottom:12px" onclick="SELL=\'' + li + ':' + si + '\';openStock(' + li + ',' + si + ',true)">Mark pieces as sold</button>';
@@ -1572,9 +2325,11 @@ function gridHtml(L, fac) {
   const list = Object.values(rows), G = pcs.filter(i => !/silver/i.test(i.colour)).length, Sv = pcs.length - G;
   const shown = list.reduce((n, r) => n + r.g.length + r.s.length, 0);
   const types = [...new Set(list.map(r => r.type))].sort((a, b) => a === 'OTHER' ? 1 : b === 'OTHER' ? -1 : a.localeCompare(b));
+  EXP.grid = { title: (fac ? 'Factory ready stock ' : '') + L.location, sub: (fac ? 'QC passed, at the factory' : 'On sale here') + ' · ' + pcs.length + ' pcs',
+    sheets: [{ name: 'By design', rows: designRows(pcs) }, { name: 'Pieces', rows: pieceRows(locItems(L, true)), pdf: false }] };
   let h = '<div class="ghead"><div><h2>' + esc(fac ? 'Ready stock – ' + L.location : L.location) + '</h2><p>' +
     (fac ? 'QC passed, at the factory' : 'On sale here') + (other ? ' · ' + other + ' more in other statuses below' : '') + '</p></div>' +
-    '<div class="gtot"><span><b>' + G + '</b>Gold</span><span><b>' + Sv + '</b>Silver</span><span><b>' + (G + Sv) + '</b>Total</span></div></div>' +
+    '<div class="gtot"><span><b>' + G + '</b>Gold</span><span><b>' + Sv + '</b>Silver</span><span><b>' + (G + Sv) + '</b>Total</span></div></div>' + (pcs.length ? expBar('grid') : '') +
     '<div class="gfind"><input id="gfind" type="search" placeholder="Search design, code or piece ID" value="' + esc(FIND) + '" oninput="findStock(this.value)" aria-label="Search stock">' +
     (q && list.length ? '<small>' + shown + ' of ' + (G + Sv) + ' pieces match</small>' : '') + '</div>';
   if (!list.length) return h + '<div class="msg ok">' + (q ? 'Nothing matches “' + esc(FIND) + '”.' : 'No pieces on sale here right now.') + '</div>';
@@ -1643,6 +2398,12 @@ function renderMoves() {
   let h = '<div class="ghead"><div><h2>Movements</h2><p>' + (MV.role === 'admin' ? 'All places' : MV.role === 'factory' ? 'In and out of the factory' : 'In and out of your places') +
     ', last ' + MV.days + ' days</p></div><div class="seg">' + [7, 30, 90].map(n => '<button class="' + (MV_DAYS === n ? 'on' : '') + '" onclick="MV_DAYS=' + n + ';loadMoves()">' + n + ' days</button>').join('') + '</div></div>' +
     '<div class="gfind"><input type="search" placeholder="Search piece, design, step, place or person" value="' + esc(MV_FIND) + '" oninput="MV_FIND=this.value;clearTimeout(FIND_T);FIND_T=setTimeout(()=>{renderMoves();const f=document.querySelector(\'#moves input\');f.focus();f.setSelectionRange(f.value.length,f.value.length)},200)" aria-label="Search movements"></div>';
+  refreshNames();
+  EXP.moves = { title: 'Movements last ' + MV.days + ' days' + (q ? ' – ' + MV_FIND : ''), sub: list.length + ' scans', wide: true,
+    sheets: [{ name: 'Movements', rows: [['Date', 'Time', 'Piece no.', 'Design', 'SKU', 'Metal', 'Step', 'From', 'To', 'Status', 'By', 'Reason']].concat(
+      list.map(m => [fmtDay(String(m.when).slice(0, 10)), String(m.when).slice(11, 16), m.id, String(m.design || '').replace(/^the\s+/i, ''), m.sku || '', metal(m.colour),
+        m.action, m.from && m.from !== m.to ? m.from : '', m.to, m.status, m.by || '', m.reason || ''])) }] };
+  if (list.length) h += expBar('moves');
   if (!list.length) return $('moves').innerHTML = h + '<div class="msg ok">No movements' + (q ? ' match “' + esc(MV_FIND) + '”' : ' in this period') + '.</div>';
   Object.keys(days).sort().reverse().forEach(d => {
     h += '<h3 class="mday">' + esc(fmtWhen(d, true)) + ' <span>' + days[d].length + '</span></h3><div class="mlist">' + days[d].map(m =>
@@ -1667,7 +2428,7 @@ function labelHtml(i) {
   const name = String(i.design || '').trim().replace(/^the\s+/i, '').toUpperCase();
   const p = String(i.id).split('-');                 // IC-ER-261202 | BE111-S-003
   const a = p.length >= 6 ? p.slice(0, 3).join('-') : i.id, b = p.length >= 6 ? p.slice(3).join('-') : (i.sku + ' ' + String(i.colour || '').toUpperCase());
-  return '<div class="lbl">' + qrSvg(i.id) + '<div class="l1">' + esc(a) + '</div><div class="l2">' + esc(b) + '</div>' +
+  return '<div class="lbl noi18n">' + qrSvg(i.id) + '<div class="l1">' + esc(a) + '</div><div class="l2">' + esc(b) + '</div>' +
     '<div class="l3">' + esc(name) + '</div><div class="l4">INDAH COUTURE</div></div>';
 }
 function printLabels(mode, pieces) {
@@ -1798,15 +2559,12 @@ function sec(id, title, sub, body, icon) {
 }
 function table(head, rows, csvName) {
   if (!rows.length) return '<div class="dnone">Nothing in this period.</div>';
-  DASH.csv = DASH.csv || {}; if (csvName) DASH.csv[csvName] = [head].concat(rows.map(r => r.map(c => String(c == null ? '' : c).replace(/<[^>]+>/g, ''))));
-  return (csvName ? '<div class="csvr"><button class="csv" onclick="dlCsv(\'' + csvName + '\')">Download CSV</button></div>' : '') +
+  const cellv = c => { const t = String(c == null ? '' : c).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
+    return /^-?\d+(\.\d+)?$/.test(t) ? +t : t; };
+  if (csvName) EXP['d_' + csvName] = { title: csvName, wide: head.length > 6, sheets: [{ name: csvName, rows: [head].concat(rows.map(r => r.map(cellv))) }] };
+  return (csvName ? '<div class="csvr">' + expBar('d_' + csvName) + '</div>' : '') +
     '<div class="dtab"><table><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' +
     rows.map(r => '<tr>' + r.map(c => '<td>' + (c == null ? '' : isPieceNo(String(c)) ? '<button class="pid" data-pid="' + c + '">' + c + '</button>' : c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
-}
-function dlCsv(name) {
-  const rows = DASH.csv[name], text = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' }));
-  a.download = 'INDAH ' + name + ' ' + DASH.now.slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
 const TEAM_OF_WHO = () => { const o = {}; Object.keys(DASH.teams).forEach(t => o[DASH.teams[t].who] = t); return o; };
 function teamName(t) { return DASH.teams[t] ? DASH.teams[t].who : t === 'admin' ? 'Admin' : t || '–'; }
@@ -2170,6 +2928,11 @@ function renderPO() {
   if (admin && o.priv) h += '<div class="card"><span class="dk">Private note (admin only)</span> ' + esc(o.priv) + '</div>';
   if (o.toFac) h += '<div class="warn">' + (o.status === PO_ST.REJECTED ? 'Quotation rejected: ' : 'Note to factory: ') + esc(o.toFac) + '</div>';
   if (o.facNote) h += '<div class="card"><span class="dk">Factory note</span> ' + esc(o.facNote) + '</div>';
+  { const pp = l => l.price !== '' && l.price != null ? num2(l.price) : num2(l.def);
+    const xr = [['#', 'Design', 'SKU', 'Metal', 'Qty', 'USD / pc', 'USD total']].concat(o.lines.map((l, i) => [i + 1, String(l.name || '').replace(/^the\s+/i, ''), l.sku,
+      l.metal === 'SILVER' ? 'Silver' : 'Gold', l.qty, pp(l) || '', pp(l) ? Math.round(pp(l) * l.qty * 100) / 100 : '']));
+    const t = ['', 'TOTAL', '', '', o.pieces, '', Math.round(o.lines.reduce((n, l) => n + pp(l) * l.qty, 0) * 100) / 100]; t._cls = 'tot'; xr.push(t);
+    EXP.po = { title: 'Production order ' + o.no + (o.title ? ' ' + o.title : ''), sheets: [{ name: 'Order ' + o.no, rows: xr }] }; }
   h += '<div class="polines">' + o.lines.map((l, i) => poLineRow(o, l, i, quote ? 'quote' : '')).join('') + '</div>';
   if (quote) {
     h += '<div class="pototal"><span>Total</span><b id="poTot">' + usd(o.lines.reduce((n, l) => n + num2(l.price !== '' && l.price != null ? l.price : l.def) * l.qty, 0)) + '</b></div>' +
@@ -2190,6 +2953,7 @@ function renderPO() {
     '<div class="row" style="margin-top:10px"><button class="primary" style="flex:1" onclick="printOrderLabels(\'' + esc(o.no) + '\',\'roll\')">Label printer (30 × 15 mm)</button>' +
     '<button style="flex:1" onclick="printOrderLabels(\'' + esc(o.no) + '\',\'a4\')">A4 sticker sheet</button></div></div>';
   h += '<div class="row" style="margin-top:10px"><button onclick="printOrderSheet(\'' + esc(o.no) + '\')">Order sheet for the factory (print / PDF)</button>' +
+    '<button onclick="dlXlsx(\'po\')">' + ICO_DL + 'Excel</button>' +
     (admin && [PO_ST.DRAFT, PO_ST.SENT, PO_ST.QUOTED, PO_ST.REJECTED].indexOf(o.status) >= 0 ? '<button onclick="decidePO(\'' + esc(o.no) + '\',\'cancel\')">Cancel order</button>' : '') + '</div>' +
     '<div id="poMsg"></div>';      // every message about this order shows here (never over the page)
   if (admin && o.log) h += more('Order log', o.log.split('\n').length, '<pre class="polog">' + esc(o.log) + '</pre>');
@@ -2370,6 +3134,7 @@ function refreshProds(btn) {
 }
 
 function start() {
+  $('langTop').innerHTML = langSwitch(); startI18n();
   const p = load('indah_pin');
   if (p) { $('pin').value = p; signIn(); }
 }
