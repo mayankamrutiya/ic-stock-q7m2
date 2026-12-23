@@ -655,7 +655,7 @@
     body.hasnav #app .tabs button.fab.on::after { display:none; }
     body.hasnav #app .tabs button.fab:active i { background:var(--gold-d); transform:scale(.96); }
     body.hasnav #app .tabs .badge { position:absolute; top:2px; left:calc(50% + 6px); margin:0; min-width:16px; height:16px; line-height:16px; font-size:9.5px; padding:0 4px; }
-    body.hasnav .bar { bottom:calc(64px + env(safe-area-inset-bottom)); box-shadow:0 -2px 8px rgba(0,0,0,.04); padding:8px 12px; }
+    body.hasnav .bar { bottom:calc(52px + env(safe-area-inset-bottom)); box-shadow:0 -2px 8px rgba(0,0,0,.04); padding:8px 12px 42px; }
     body.hasnav .pobar { bottom:calc(66px + env(safe-area-inset-bottom)); }
     .signed .sacts { display:flex; justify-content:center; margin:6px 0 0; }
   }
@@ -794,6 +794,10 @@
   .orow { grid-template-columns:minmax(0, 1.4fr) 130px minmax(0, 1fr) 270px; } .or4 { align-items:center; }
   .hl li > * > span::first-letter { text-transform:uppercase; } .hn { overflow:hidden; } .hn .dl { line-height:1.35; }
   @media (max-width: 760px) { .orow { grid-template-columns:1fr auto; } }
+  .systate { display:flex; align-items:center; gap:8px; margin:14px 0 0; font-size:12.5px; color:#776f62; } .systate i { width:9px; height:9px; border-radius:50%; background:#CFC6B4; flex:none; } .systate.near i { background:#D9A441; } .systate.live i { background:#3F8F55; box-shadow:0 0 0 4px rgba(63,143,85,.18); } .systate.live span, .systate.near span { color:var(--ink); font-weight:600; }
+  tr.syn td { animation:synin 2.2s ease-out 1; } @keyframes synin { 0% { background:#FBEFCF; } 100% { background:transparent; } }
+  .sytoast { position:fixed; right:20px; bottom:calc(90px + env(safe-area-inset-bottom)); z-index:60; display:flex; align-items:center; gap:12px; max-width:min(400px, calc(100vw - 32px)); background:#fff; border:1px solid var(--gold); border-radius:14px; padding:10px 12px; box-shadow:0 10px 30px rgba(60,48,20,.2); font-size:13.5px; } .sytoast .tx { flex:1; min-width:0; } .sytoast small { display:block; font-size:12px; color:#776f62; } .sytoast button { padding:9px 13px; font-size:12.5px; letter-spacing:.2px; text-transform:none; }
+  @media (prefers-reduced-motion: reduce) { tr.syn td { animation:none; } }
   @media print { .side { display:none !important; } }
 </style>
 </head>
@@ -886,6 +890,7 @@
         <a href="#" onclick="$('photo').click();return false">Take a photo instead</a></div>
       <input id="photo" type="file" accept="image/*" capture="environment" class="hidden" onchange="scanPhoto(this)">
 
+      <div id="syState" class="systate hidden" role="status"></div>
       <div class="sh">
         <h2>Scanned pieces</h2>
         <div id="setAllBox" class="hidden">
@@ -1381,6 +1386,16 @@ const T_ID3 = {
  "Stock → By product shows one line per design and metal with a number for every stage. Tap a number to see those pieces.": "Stok → Per produk menampilkan satu baris per desain dan logam dengan angka di setiap tahap. Tekan angka untuk melihat perhiasannya.",
  "When INDAH approves, open Orders → Labels to print. After printing, confirm that the labels came out right and they leave the list.": "Setelah INDAH menyetujui, buka Pesanan → Label untuk dicetak. Setelah mencetak, konfirmasi bahwa label tercetak benar dan label hilang dari daftar."
 };
+Object.assign(T_ID3, {
+ "Same login on a phone and a computer? Scans show on both.": "Login yang sama di HP dan komputer? Scan tampil di keduanya.",
+ "Live with your phone": "Terhubung langsung dengan HP Anda", "Live with your computer": "Terhubung langsung dengan komputer Anda", "Live with {n} devices": "Terhubung langsung dengan {n} perangkat",
+ "Connected to your phone (a few seconds behind)": "Terhubung dengan HP Anda (terlambat beberapa detik)", "Connected to your computer (a few seconds behind)": "Terhubung dengan komputer Anda (terlambat beberapa detik)", "Connected to {n} devices (a few seconds behind)": "Terhubung dengan {n} perangkat (terlambat beberapa detik)",
+ "Scanned on your phone": "Di-scan di HP Anda", "Scanned on your computer": "Di-scan di komputer Anda", "Open list": "Buka daftar",
+ "{n} piece(s) were saved on your phone.": "{n} perhiasan sudah disimpan di HP Anda.", "{n} piece(s) were saved on your computer.": "{n} perhiasan sudah disimpan di komputer Anda.",
+ "Share my scan list with my other devices (same login)": "Bagikan daftar scan ke perangkat saya yang lain (login sama)", "Phone and computer together": "HP dan komputer bersama",
+ "Sign in with the same login on your phone and your computer. A piece you scan on the phone shows on the computer at once. Choose the step and tap Save on either one, once.": "Masuk dengan login yang sama di HP dan komputer. Perhiasan yang di-scan di HP langsung tampil di komputer. Pilih langkah dan tekan Simpan di salah satunya, cukup sekali.",
+ "Do two people use the same login? Each can switch this off: tap your name, then untick Share my scan list.": "Dua orang memakai login yang sama? Masing-masing bisa mematikannya: tekan nama Anda, lalu hapus centang Bagikan daftar scan."
+});
 Object.keys(T_ID3).forEach(k => { if (!(k in T_ID)) T_ID[k] = T_ID3[k]; });
 P_ID.push(
   [/^(\d+) of (\d+) passed QC$/, (m, a, b) => a + ' dari ' + b + ' lolos QC'], [/^QC failed: (.+)$/, (m, a) => 'Gagal QC: ' + tr(a)],
@@ -1709,6 +1724,8 @@ const HELP = {
       'No camera? Use your phone camera app or Google Lens on the sticker, or take a photo of it.',
       'Choose the step for each piece, then tap Save once. Nothing is saved until you tap Save.',
       'A typed piece number only shows the piece and its history. To change a piece, scan its sticker.']],
+    ['Phone and computer together', ['Sign in with the same login on your phone and your computer. A piece you scan on the phone shows on the computer at once. Choose the step and tap Save on either one, once.',
+      'Do two people use the same login? Each can switch this off: tap your name, then untick Share my scan list.']],
     ['First made, first out', ['When a design has more than one piece, the oldest one is marked “1st out”. Send or sell that one first.']],
     ['Missed scans', ['If someone receives a piece that was not scanned out, it is flagged so the sender can confirm it. Flagged pieces show under Stock.']],
     ['Downloads', ['Stock, shop, movement and order lists have Excel and PDF buttons. PDF opens the print window: choose “Save as PDF”.']],
@@ -1863,7 +1880,7 @@ function signIn() {
     if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID, { via: 'scan' }); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
     const toScan = !!LINK_ID || items.size > 0;
     LINK_ID = '';
-    render();
+    render(); syStart();
     tab(toScan ? 'scan' : ROLE === 'admin' ? 'dash' : 'stock');
     if (!toScan && !load('indah_tour_' + ROLE)) setTimeout(startTour, 700);      // first time on this phone: the 1-minute tour
   }).catch(e => { if (!PICK) pickTeam(''); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); });
@@ -2402,7 +2419,7 @@ function gotInfo(id, info, quiet) {
     if (items.has(info.id)) { render(); if (!quiet) { beep('dup'); show($('msg'), info.id + ' (old number ' + id + ') is already in the list.', 'ok'); } return; }
     id = info.id;
   }
-  const it = Object.assign({ id: id, seq: old.seq, via: old.via }, info, { loading: false,
+  const it = Object.assign({ id: id, seq: old.seq, via: old.via, syn: old.syn }, info, { loading: false,
     choice: old.choice || '', dest: old.dest || '', reason: old.reason || '', detail: old.detail || '' });
   const pre = old.preset;
   if (pre) Object.assign(it, { choice: pre.choice || '', dest: pre.dest || '', reason: pre.reason || '', detail: pre.detail || '' });
@@ -2507,7 +2524,7 @@ function rowHtml(i, n) {
   if (i.blocked) ac += '<div class="why">' + esc(i.blocked) + '</div>';
   if (want) ac += '<div class="why">' + esc(want) + '</div>';
   const flag = i.flag ? '<div class="warn">⚠ ' + esc(i.flag.split('\n').join(' · ')) + '</div>' : '';
-  return '<tr class="' + (isBad(i) ? 'bad' : want ? 'want' : '') + '"><td class="n">' + n + '</td>' +
+  return '<tr class="' + (isBad(i) ? 'bad' : want ? 'want' : '') + (i.syn && Date.now() - i.syn < 2500 ? ' syn' : '') + '"><td class="n">' + n + '</td>' +
     '<td class="it"><div class="itw">' + thumb(i.sku, i.colour, 'sm') + '<div><b>' + esc(String(i.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(i.colour) +
       '<div class="sub">' + esc(i.id) + '<span class="skuM"> · ' + esc(i.sku) + '</span></div>' + (i.via === 'typed' && ROLE === 'admin' ? '<div class="sub">typed – admin correction</div>' : '') + '</div></div></td>' +
     '<td class="sku">' + esc(i.sku) + '</td>' +
@@ -2517,15 +2534,17 @@ function rowHtml(i, n) {
     '<td class="x"><button onclick="removeId(\'' + esc(i.id) + '\')" aria-label="Remove">✕</button></td></tr>';
 }
 function render() {
+  if (SY.hold) return;                                // several changes from another device: drawn once at the end
   const arr = [...items.values()].sort((a, b) => a.seq - b.seq);
   $('tbl').innerHTML = arr.length ? '<table class="scan"><thead><tr><th class="n">#</th><th>Item</th><th>SKU</th><th>Current status</th><th>Dates</th><th>Step</th><th></th></tr></thead><tbody>' +
     arr.map((i, k) => rowHtml(i, k + 1)).reverse().join('') + '</tbody></table>' : '<div class="empty">No pieces yet. Tap <b>Start scanning</b> or type a number.</div>';
   store('indah_pending2', JSON.stringify(arr.map(i => ({ id: i.id, choice: i.choice || '', dest: i.dest || '', reason: i.reason || '', detail: i.detail || '', via: i.via || 'typed' }))));
   $('count').textContent = arr.length + (arr.length === 1 ? ' piece' : ' pieces');
-  $('saveBtn').disabled = !arr.length;
+  $('saveBtn').disabled = !arr.length || SAVING;
   $('rmBad').classList.toggle('hidden', !arr.some(isBad));
   $('printSel').classList.toggle('hidden', ROLE !== 'admin' || !arr.some(i => i.found));
   renderSetAll(arr);
+  syLocal();
 }
 // "Set all": every step that fits at least one piece; applied to each piece it fits
 function renderSetAll(arr) {
@@ -2626,7 +2645,9 @@ function markBlocked(list) {
   render(); beep(false); $('saveBtn').disabled = false;
   show($('msg'), 'Nothing saved. ' + list.length + ' piece(s) need attention:\n' + list.map(b => b.id + ' – ' + b.why).join('\n'), 'err');
 }
+let SAVING = false;
 function save() {
+  if (SAVING) return;
   const arr = [...items.values()];
   if (arr.some(i => i.loading)) { show($('msg'), 'Still checking pieces – wait a second and tap Save again.', 'err'); return; }
   const bad = arr.filter(isBad);
@@ -2638,16 +2659,17 @@ function save() {
     const a = AMAP[i.choice];
     return { id: i.id, action: i.choice, dest: a.fromDest ? i.location : (a.dest.length ? i.dest : ''), reason: i.reason || '', detail: (i.detail || '').trim(), via: i.via || 'typed' };
   });
-  $('saveBtn').disabled = true; show($('msg'), 'Saving ' + rows.length + '…', 'ok');
+  SAVING = true; $('saveBtn').disabled = true; show($('msg'), 'Saving ' + rows.length + '…', 'ok');
   call('save', { data: { note: $('note').value, rows: rows } }).then(r => {
+    SAVING = false;
     if (r.blocked && r.blocked.length) { markBlocked(r.blocked); return; }
     let t = 'Saved ' + r.saved + ' piece(s) at ' + r.when + ':\n' + (r.summary || []).map(s => '• ' + s.n + ' → ' + s.to + ' (' + s.status + ')').join('\n');
     if (r.flagged) t += '\n' + r.flagged + ' piece(s) flagged for the sender to confirm (not scanned out, or sent to another place).';
     if (r.fixed) t += '\n' + r.fixed + ' flag(s) confirmed.';
     if (r.notScanned && r.notScanned.length) t += '\n\nExpected here but NOT scanned (' + r.notScanned.length + '):\n' + r.notScanned.join('\n');
-    items.clear(); render(); $('note').value = ''; loadPieces();
+    SY.saved = true; rows.forEach(x => items.delete(x.id)); render(); SY.saved = false; $('note').value = ''; loadPieces();      // pieces scanned meanwhile stay in the list
     show($('msg'), t, 'ok');
-  }).catch(e => { $('saveBtn').disabled = false; show($('msg'), e.message === 'Failed to fetch' ? 'No internet connection – nothing saved. Try again.' : e.message, 'err'); });
+  }).catch(e => { SAVING = false; $('saveBtn').disabled = false; show($('msg'), e.message === 'Failed to fetch' ? 'No internet connection – nothing saved. Try again.' : e.message, 'err'); });
 }
 
 // ===================== Stock as a sheet: one row per design, Gold | Silver | Total =====================
@@ -3414,6 +3436,7 @@ function openAccount(msg) {
     [['pCur', 'Current PIN'], ['pNew', 'New PIN'], ['pNew2', 'New PIN again']].map(x => '<label for="' + x[0] + '">' + x[1] + '</label><input id="' + x[0] + '" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20">').join('') +
     '<label class="ck"><input type="checkbox" onchange="[\'pCur\',\'pNew\',\'pNew2\'].forEach(i=>$(i).type=this.checked?\'text\':\'password\')"> <span>Show PIN</span></label>' +
     '<div id="pMsg"></div><button class="primary big" id="pBtn" onclick="savePin()">Change PIN</button>' +
+    '<label class="ck"><input type="checkbox"' + (load('indah_sync') === '0' ? '' : ' checked') + ' onchange="sySwitch(this.checked)"> <span>Share my scan list with my other devices (same login)</span></label>' +
     '<div class="row acts"><button onclick="closeHist();openHelp()">Help</button><button onclick="signOut()">Sign out</button></div>');
 }
 function savePin() {
@@ -3499,6 +3522,175 @@ function openStage(s) {
   pieceListSide(t, (STAGE_PCS[s] || []).map(p => ({ id: p.id, sku: p.sku, colour: p.colour, name: p.name, type: p.type, loc: p.loc, st: p.st, made: p.made, ordered: p.ordered, orderNo: p.orderNo, when: p.last, by: p.by, soldMonth: p.soldMonth })));
 }
 function goLast() { STOCK_VIEW = 'product'; PT = { quick: 'last', type: '', metal: '', team: '' }; tab('stock'); }
+
+// ===================== Same login on two devices: one scan list (23 Dec 2026) =====================
+// Every device keeps the shared list as id -> { t: time of the last change, a: 1 in the list / 0 removed / 2 saved, v: scan or typed,
+// f: [step, place, reason, details] }; the newest change of a piece wins, so the order in which changes arrive does not matter.
+// Way 1 (instant): the devices talk straight to each other (WebRTC, encrypted); the server only introduces them.
+// Way 2 (seconds): when a network blocks way 1, the changes pass through our own Google server (kept 30 minutes at most).
+const SY = { on: false, dev: '', rev: Date.now(), sent: 0, sentAt: 0, m: new Map(), clock: 0, sig: {}, peers: {}, near: {}, known: {}, busy: false, again: false, timer: 0, act: 0, hold: false, saved: false, user: false, bad: {} };
+const SY_NEAR = 75, SY_KIND = matchMedia('(pointer: coarse)').matches ? 'phone' : 'computer';
+function syNow() { return SY.clock = Math.max(Date.now(), SY.clock + 1); }
+function syPack(id, e) { return [id, e.t, e.a, e.v, e.f]; }
+function syAll() { const old = SY.clock - 15 * 60000, o = []; SY.m.forEach((e, id) => { if (e.a === 1 || e.t > old) o.push(syPack(id, e)); }); return o.slice(-400); }
+function syFields(i) { return [i.choice || '', i.dest || '', i.reason || '', i.detail || '']; }
+document.addEventListener('change', () => { SY.user = true; setTimeout(() => SY.user = false, 0); }, true);
+
+function syStart() {
+  if (SY.on || load('indah_sync') === '0') { syPaint(); return; }
+  let t = {}; try { t = JSON.parse(load('indah_sync_t') || '{}') || {}; } catch (e) {}
+  try { SY.dev = SY.dev || sessionStorage.getItem('indah_dev') || ''; } catch (e) {}      // the same after a reload
+  SY.dev = SY.dev || Array.from(crypto.getRandomValues(new Uint8Array(6)), b => ('0' + b.toString(16)).slice(-2)).join('');
+  try { sessionStorage.setItem('indah_dev', SY.dev); } catch (e) {}
+  SY.m.clear();
+  items.forEach(i => { const p = i.preset || i; SY.m.set(i.id, { t: +t[i.id] || syNow(), a: 1, v: i.via, f: syFields(p) }); });
+  SY.on = true; SY.rev++; SY.act = Date.now(); syPoll();
+}
+function syStop() { SY.on = false; clearTimeout(SY.timer); Object.keys(SY.peers).forEach(syDrop); SY.near = {}; SY.sig = {}; syPaint(); }
+function sySwitch(on) { store('indah_sync', on ? undefined : '0'); if (on) syStart(); else syStop(); }
+
+/** Called after every change of the list on this device: finds what changed and tells the other devices. */
+function syLocal() {
+  if (!SY.on) return;
+  const ch = [];
+  items.forEach(i => {
+    const e = SY.m.get(i.id);
+    if (!e || e.a !== 1) { const n = { t: syNow(), a: 1, v: i.via || 'typed', f: syFields(i.preset || {}), n: 1 }; SY.m.set(i.id, n); ch.push(syPack(i.id, n)); }
+    else if (SY.user && !i.loading && (e.n || syFields(i).join('\n') !== e.f.join('\n'))) { e.n = 0; e.f = syFields(i); e.t = syNow(); ch.push(syPack(i.id, e)); }
+  });
+  SY.m.forEach((e, id) => { if (e.a === 1 && !items.has(id)) { e.a = SY.saved ? 2 : 0; e.t = syNow(); ch.push(syPack(id, e)); } });
+  if (!ch.length) return;
+  SY.rev++; SY.act = Date.now(); syKeep(); sySend(ch); syKick(30);
+}
+function syKeep() { const t = {}; items.forEach(i => { const e = SY.m.get(i.id); if (e) t[i.id] = e.t; }); store('indah_sync_t', JSON.stringify(t)); }
+
+/** Changes from another device. */
+function syMerge(list, kind) {
+  if (!SY.on || !Array.isArray(list)) return;
+  let added = [], saved = 0, any = false; const S = x => String(x == null ? '' : x).slice(0, 300);
+  SY.hold = true;
+  try {
+    list.forEach(r => {
+      if (!Array.isArray(r)) return;
+      const id = String(r[0]), t = +r[1], a = +r[2], f = (Array.isArray(r[4]) ? r[4] : []).slice(0, 4).map(S); while (f.length < 4) f.push('');
+      const old = SY.m.get(id);
+      if (!isPieceNo(id) || !(t > 0) || (old && old.t >= t)) return;
+      SY.clock = Math.max(SY.clock, t); any = true;
+      SY.m.set(id, { t: t, a: a, v: r[3] === 'scan' ? 'scan' : 'typed', f: f, n: f[0] ? 0 : 1 });
+      const i = items.get(id);
+      if (a !== 1) { if (i) { items.delete(id); if (a === 2) saved++; } return; }
+      if (!i) { addId(id, { quiet: true, preset: { choice: f[0], dest: f[1], reason: f[2], detail: f[3] }, via: r[3] }); const n = items.get(id); if (n) n.syn = Date.now(); added.push(id); return; }
+      if (i.loading) { i.preset = { choice: f[0], dest: f[1], reason: f[2], detail: f[3] }; return; }
+      if (!f[0] || (i.opts || []).some(o => o.key === f[0])) { i.choice = f[0]; i.dest = f[1]; i.reason = f[2]; i.detail = f[3]; i.blocked = ''; i.want = false; if (f[0]) { store('indah_last', f[0]); if (f[1]) store('indah_dest_' + f[0], f[1]); } }
+    });
+  } finally { SY.hold = false; }
+  if (!any) return;
+  SY.act = Date.now(); syKeep(); syRender();
+  if (saved) { show($('msg'), saved + ' piece(s) were saved on your ' + kind + '.', 'ok'); clearTimeout(SY.re); SY.re = setTimeout(loadPieces, 400); STOCK_FRESH = 0; }
+  if (added.length && TAB !== 'scan') syToast(added, kind);
+}
+// draw the list again without closing what the person is typing in
+function syRender() {
+  const f = document.activeElement, on = f && f.dataset && f.dataset.id && f.dataset.f ? [f.dataset.id, f.dataset.f, f.tagName === 'INPUT' ? f.selectionStart : -1] : null;
+  render();
+  if (on) { const x = [...document.querySelectorAll('#tbl [data-f="' + on[1] + '"]')].find(e => e.dataset.id === on[0]); if (x) { x.focus({ preventScroll: true }); if (on[2] >= 0) try { x.setSelectionRange(on[2], on[2]); } catch (e) {} } }
+}
+function syToast(ids, kind) {
+  let b = $('syToast'); if (!b) { b = document.createElement('div'); b.id = 'syToast'; b.className = 'sytoast'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  const c = CACHE.get(ids[ids.length - 1]);
+  b.innerHTML = (c ? thumb(c.sku, c.colour, 'sm') : '') + '<span class="tx"><b>' + esc(c ? c.design : ids[ids.length - 1]) + '</b><small>' + esc('Scanned on your ' + kind) + '</small></span><button onclick="$(\'syToast\').remove();tab(\'scan\')">Open list</button>';
+  clearTimeout(SY.tt); SY.tt = setTimeout(() => b.remove(), 8000);
+}
+
+// ----- the line above the list -----
+function syPaint() {
+  const b = $('syState'); if (!b) return;
+  const l = Object.keys(SY.near), live = l.filter(d => syOpen(d));
+  b.className = 'systate' + (!SY.on ? ' hidden' : live.length && live.length === l.length ? ' live' : l.length ? ' near' : '');
+  const k = l.length === 1 ? 'your ' + SY.near[l[0]] : l.length + ' devices';
+  const t = !l.length ? 'Same login on a phone and a computer? Scans show on both.' : live.length === l.length ? 'Live with ' + k : 'Connected to ' + k + ' (a few seconds behind)';
+  if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = '<i></i><span>' + esc(t) + '</span>'; }
+}
+
+// ----- way 2: our own server, also used to find the other devices -----
+function syKick(ms) { if (!SY.on) return; clearTimeout(SY.timer); SY.timer = setTimeout(syPoll, ms); }
+function syNext() {
+  const l = Object.keys(SY.near), idle = Date.now() - SY.act;
+  if (!l.length) return idle > 600000 ? 30000 : TAB === 'scan' ? 3000 : 10000;
+  if (l.every(syOpen)) return 25000;
+  return idle < 180000 ? 1000 : idle < 900000 ? 4000 : 20000;
+}
+function syPoll() {
+  if (!SY.on || document.hidden) return;
+  if (SY.busy) { SY.again = true; return; }
+  SY.busy = true; SY.again = false;
+  const rev = SY.rev, full = rev !== SY.sent || Date.now() - SY.sentAt > 300000;
+  rawCall('sync', { data: { dev: SY.dev, kind: SY_KIND, rev: rev, state: full ? JSON.stringify({ m: syAll(), g: SY.sig }) : '', known: SY.known } }).then(r => {
+    SY.busy = false; if (!SY.on) return;
+    if (full) { SY.sent = rev; SY.sentAt = Date.now(); }
+    const near = {};
+    (r.devs || []).forEach(d => {
+      const kind = d.k === 'phone' ? 'phone' : 'computer'; if (d.ago < SY_NEAR || syOpen(d.d)) near[d.d] = kind;
+      if (!d.s) return;
+      let s; try { s = JSON.parse(d.s); } catch (e) { return; }
+      SY.known[d.d] = d.r; syMerge(s.m, kind);
+      if (near[d.d] && s.g && s.g[SY.dev]) sySignal(d.d, s.g[SY.dev]);
+    });
+    Object.keys(SY.known).forEach(d => { if (!(r.devs || []).some(x => x.d === d)) delete SY.known[d]; });
+    if (Object.keys(near).some(d => !SY.near[d])) SY.act = Date.now();
+    SY.near = near; Object.keys(near).forEach(syMeet); syPaint();
+    syKick(SY.again || SY.rev !== SY.sent ? 30 : syNext());
+  }).catch(e => {
+    SY.busy = false;
+    if (/Unknown request|Wrong PIN/.test(e.message)) { syStop(); return; }      // server not updated yet, or the PIN was changed
+    syKick(8000);
+  });
+}
+window.addEventListener('pagehide', () => { if (SY.on && typeof API === 'string') try { navigator.sendBeacon(API, JSON.stringify({ fn: 'sync', pin: PIN, data: { dev: SY.dev, kind: SY_KIND, bye: 1 } })); } catch (e) {} });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { SY.act = Date.now(); syKick(50); } });
+
+// ----- way 1: straight from device to device -----
+function syOpen(d) { const p = SY.peers[d]; return !!(p && p.dc && p.dc.readyState === 'open'); }
+function sySend(ch, only) {
+  const l = only ? [only] : Object.keys(SY.peers);
+  for (let k = 0; k < ch.length; k += 100) { const t = JSON.stringify({ m: ch.slice(k, k + 100) }); l.forEach(d => { if (syOpen(d)) try { SY.peers[d].dc.send(t); } catch (e) {} }); }
+}
+function syDrop(d) { const p = SY.peers[d]; delete SY.peers[d]; if (SY.sig[d]) { delete SY.sig[d]; SY.rev++; } if (p) { clearTimeout(p.to); try { p.pc.close(); } catch (e) {} } }
+function syPeer(d, sid) {
+  syDrop(d);
+  const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }), p = SY.peers[d] = { pc: pc, dc: null, sid: sid };
+  p.to = setTimeout(() => { if (SY.peers[d] === p && !syOpen(d)) { syDrop(d); const b = SY.bad[d] = SY.bad[d] || { n: 0 }; b.n++; b.until = Date.now() + (b.n > 2 ? 300000 : 3000); } }, 25000);
+  pc.onconnectionstatechange = () => { if (SY.peers[d] === p && /failed|closed/.test(pc.connectionState)) { syDrop(d); syPaint(); syKick(300); } };
+  return p;
+}
+function syWire(d, p, dc) {
+  p.dc = dc;
+  dc.onopen = () => { if (SY.sig[d]) { delete SY.sig[d]; SY.rev++; } clearTimeout(p.to); delete SY.bad[d]; sySend(syAll(), d); syPaint(); };
+  dc.onmessage = e => { try { syMerge(JSON.parse(e.data).m, SY.near[d] || 'phone'); } catch (x) {} };
+  dc.onclose = () => { if (SY.peers[d] === p) { syDrop(d); delete SY.near[d]; syPaint(); syKick(300); } };
+}
+function syGather(pc) { return new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 1200); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); }); }
+// the device with the lower number calls, the other one answers
+function syMeet(d) {
+  if (typeof RTCPeerConnection === 'undefined' || SY.peers[d] || SY.dev > d || (SY.bad[d] && SY.bad[d].until > Date.now())) return;
+  try {
+    const sid = Math.random().toString(36).slice(2, 10), p = syPeer(d, sid), pc = p.pc;
+    syWire(d, p, pc.createDataChannel('list'));
+    pc.createOffer().then(o => pc.setLocalDescription(o)).then(() => syGather(pc)).then(() => { if (SY.peers[d] !== p) return; SY.sig[d] = { s: sid, o: pc.localDescription.sdp }; SY.rev++; syKick(10); }).catch(() => {});
+  } catch (e) {}
+}
+function sySignal(d, g) {
+  if (typeof RTCPeerConnection === 'undefined') return;
+  const p = SY.peers[d];
+  try {
+    if (g.o && SY.dev > d && (!p || p.sid !== g.s)) {
+      const n = syPeer(d, g.s), pc = n.pc;
+      pc.ondatachannel = e => syWire(d, n, e.channel);
+      pc.setRemoteDescription({ type: 'offer', sdp: g.o }).then(() => pc.createAnswer()).then(a => pc.setLocalDescription(a)).then(() => syGather(pc))
+        .then(() => { if (SY.peers[d] !== n) return; SY.sig[d] = { s: g.s, a: pc.localDescription.sdp }; SY.rev++; syKick(10); }).catch(() => {});
+    } else if (g.a && p && p.sid === g.s && p.pc.signalingState === 'have-local-offer') p.pc.setRemoteDescription({ type: 'answer', sdp: g.a }).catch(() => {});
+  } catch (e) {}
+}
 
 // read ?id= from the link, then auto sign-in on this phone
 
