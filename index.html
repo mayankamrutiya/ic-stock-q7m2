@@ -683,6 +683,118 @@
   .camtools button { min-height:0; padding:6px 12px; border-radius:20px; border:1px solid rgba(255,255,255,.7); background:rgba(0,0,0,.45);
     color:#fff; font-size:12px; letter-spacing:.5px; text-transform:none; }
   .camtools button.on { background:var(--gold); border-color:var(--gold); }
+  /* ===== V3 (23 Dec): side panel ===== */
+  .side { position:fixed; inset:0; z-index:45; }
+  .sideBg { position:absolute; inset:0; background:rgba(30,26,20,.35); }
+  .sideIn { position:absolute; right:0; top:0; bottom:0; width:min(500px, 100%); background:#fff; overflow:auto; padding:22px 22px 40px; box-shadow:-10px 0 34px rgba(60,48,20,.16); text-align:left; overscroll-behavior:contain; }
+  .sdh { padding-right:44px; } .sdh h2 { font-family:var(--serif); font-weight:400; font-size:22px; margin:0 0 4px; line-height:1.3; }
+  .sdh p { margin:0 0 4px; font-size:13px; color:#6b6458; line-height:1.5; } .sdh .ostate { display:inline-block; margin-top:6px; }
+  .sdt { font-family:var(--serif); font-weight:400; font-size:16px; margin:22px 0 8px; color:var(--ink); }
+  .sdg { display:flex; justify-content:space-between; margin:18px 0 4px; padding-bottom:6px; border-bottom:1px solid var(--line); font-size:13px; font-weight:600; } .sdg b { color:var(--gold-d); }
+  .spc { display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid #F3EEE4; border-radius:0; padding:8px 2px; font-size:13.5px; letter-spacing:0; text-transform:none; color:var(--ink); font-weight:400; }
+  .spc:hover { background:#FDFAF3; } .spc > span:nth-child(2) { flex:1; min-width:0; } .spc b { font-weight:600; } .spc small { display:block; font-size:11.5px; color:#776f62; overflow-wrap:anywhere; }
+  .spr { text-align:right; flex:none; } .spr em { font-style:normal; font-size:10.5px; font-weight:600; color:#fff; background:var(--gold-d); border-radius:4px; padding:1px 6px; }
+  .side .row { display:flex; flex-wrap:wrap; gap:8px; } .side .row button { font-size:12px; padding:10px 12px; letter-spacing:.3px; text-transform:none; }
+  .side .lbs { margin-top:16px; } .side .lbs button { flex:1; }
+  @media (min-width: 1180px) {      /* a computer: the list stays usable beside the panel */
+    .side { left:auto; width:500px; } .sideBg { display:none; }
+    body.hasside main { margin-right:520px; margin-left:auto; max-width:min(980px, calc(100vw - 540px)); }
+  }
+  /* progress line of one piece */
+  .jr { list-style:none; display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); margin:16px 0 14px; padding:0; }
+  .jr li { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:1px; padding:0 2px; border:0; margin:0; font-size:11px; color:#776f62; justify-content:flex-start; }
+  .jr li::before { content:''; position:absolute; top:6px; left:-50%; width:100%; height:2px; background:#E6DDCB; } .jr li:first-child::before { display:none; }
+  .jr li.done::before, .jr li.cur::before { background:var(--gold); }
+  .jr i { position:relative; width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid #DDD2BB; margin-bottom:4px; }
+  .jr .done i { background:var(--gold); border-color:var(--gold); }
+  .jr .cur i { background:var(--gold-d); border-color:var(--gold-d); box-shadow:0 0 0 4px rgba(200,168,104,.28); } .jr .bad i { background:var(--red); border-color:var(--red); box-shadow:0 0 0 4px rgba(179,38,30,.16); }
+  .jr b { font-weight:500; line-height:1.25; } .jr .cur b { color:var(--ink); font-weight:700; } .jr .bad b { color:var(--red); }
+  .jr span { font-size:10.5px; line-height:1.3; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .jr .done span:not(.by), .jr .cur span:not(.by) { color:var(--gold-d); }
+  .jr.sm { margin:10px 0 2px; } .jr.sm i { width:10px; height:10px; } .jr.sm li::before { top:4px; } .jr.sm .cur i { box-shadow:0 0 0 3px rgba(200,168,104,.28); }
+  .jr li::before { z-index:0; } .jr i { z-index:1; } .jr b, .jr span { letter-spacing:0; } .jr.sm b { font-size:10.5px; }
+  .sref { font-size:12.5px; padding:10px 14px; letter-spacing:.3px; text-transform:none; } .upd { width:100%; margin-top:8px; }
+  .ogr { border:1px solid var(--line); border-radius:12px; margin-top:10px; padding:0 12px; } .ogr summary { cursor:pointer; display:flex; justify-content:space-between; padding:11px 0; font-size:13.5px; font-weight:600; list-style:none; }
+  .ogr summary::-webkit-details-marker { display:none; } .ogr summary b { color:var(--gold-d); } .ogr summary b::after { content:' +'; font-weight:400; } .ogr[open] summary b::after { content:' –'; }
+  .opc { display:flex; gap:10px; padding:11px 0; border-top:1px solid #F3EEE4; font-size:13px; } .opc > div { flex:1; min-width:0; } .opc .pid { font-size:11.5px; padding:2px 7px; margin-top:3px; }
+  .osum { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12.5px; color:#5d564a; } .osum i { display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px; } .osum b { color:var(--ink); }
+  /* orders list + filters */
+  .vseg { display:inline-flex; background:#F6F1E6; border-radius:999px; padding:4px; margin-top:16px; }
+  .vseg button { border:0; background:none; border-radius:999px; padding:9px 18px; font-size:13px; letter-spacing:.2px; text-transform:none; color:#6b6458; min-height:0; }
+  .vseg button.on { background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 5px rgba(80,60,20,.14); } .vseg em { font-style:normal; background:var(--gold-d); color:#fff; border-radius:999px; font-size:11px; padding:1px 7px; margin-left:7px; font-weight:600; }
+  .vseg.sm { margin:0; } .vseg.sm button { padding:7px 14px; font-size:12px; }
+  .oacts { display:flex; gap:8px; } .wr { color:#A4401F; font-style:normal; font-weight:600; }
+  .ofil { display:grid; grid-template-columns:minmax(200px, 2fr) repeat(4, minmax(110px, 1fr)); gap:10px; margin-top:14px; align-items:end; }
+  .ofil input, .ofil select { margin:0; height:42px; padding:0 12px; font-size:14px; border-radius:8px; width:100%; } .ofil select { padding-right:28px; }
+  .ofil label { margin:0; font-size:12px; letter-spacing:0; text-transform:none; color:#6b6458; } .ofil label span { display:block; margin-bottom:4px; }
+  .oline { display:flex; align-items:center; gap:14px; margin-top:12px; font-size:13px; color:#6b6458; } .oline .exp { margin:0 0 0 auto; } button.lnk { background:none; border:0; padding:4px 0; color:var(--gold-d); text-decoration:underline; font-size:12.5px; letter-spacing:0; text-transform:none; min-height:0; width:auto; }
+  .orows { border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:10px; }
+  .orow { display:grid; grid-template-columns:minmax(150px, 1.5fr) 1fr 1.3fr minmax(150px, auto); gap:16px; align-items:center; width:100%; text-align:left; background:#fff; border:0; border-top:1px solid var(--line); border-radius:0; padding:13px 16px; letter-spacing:0; text-transform:none; color:var(--ink); font-weight:400; font-size:13.5px; position:relative; }
+  .orow:first-child { border-top:0; } .orow:hover, .orow.sel { background:#FDF9F0; } .orow.wait::before, .orow.sel::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold); }
+  .or1 b { font-family:var(--serif); font-weight:400; font-size:17px; color:var(--gold-d); display:block; } .or2 b { font-weight:600; display:block; } .orow small { font-size:12px; color:#776f62; } .orow .obar { height:8px; margin:0 0 5px; }
+  .or4 { display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end; } .ostate { letter-spacing:.2px; text-transform:none; font-size:12px; } .ostate.urg { background:#2E2A24; color:#F6E7C4; }
+  .orows + .olegend { margin-top:12px; }
+  body.hasside .orow { grid-template-columns:1.4fr 1fr 1.2fr; } body.hasside .orow .or4 { grid-column:1 / -1; justify-content:flex-start; } body.hasside .ofil { grid-template-columns:1fr 1fr; } body.hasside .ofil input { grid-column:1 / -1; }
+  /* labels queue */
+  .labopt { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:14px; } label.ck { display:inline-flex; align-items:center; gap:7px; margin:0; font-size:13px; letter-spacing:0; text-transform:none; color:var(--ink); cursor:pointer; } label.ck input { width:18px; height:18px; margin:0; accent-color:var(--gold-d); }
+  .labask { border:1px solid var(--gold); background:#FFFBF1; border-radius:12px; padding:14px 16px; margin-top:12px; } .labask p { margin:3px 0 10px; font-size:13px; color:#6b6458; } .labask .row { display:flex; gap:8px; } .labask .row button { flex:1; text-transform:none; letter-spacing:.2px; }
+  .labg { border:1px solid var(--line); border-radius:12px; margin-top:10px; overflow:hidden; } .labh { display:flex; align-items:center; gap:12px; padding:9px 14px; } .labh > button:not(.labt):not(.lnk) { padding:8px 16px; font-size:12.5px; text-transform:none; letter-spacing:.2px; }
+  .labt { flex:1; min-width:0; background:none; border:0; text-align:left; padding:4px 0; color:var(--ink); letter-spacing:0; text-transform:none; } .labt b { font-family:var(--serif); font-weight:400; font-size:16px; } .labt b::before { content:'+ '; color:var(--gold-d); } .labt[aria-expanded=true] b::before { content:'– '; } .labt small { display:block; font-size:12px; color:#776f62; font-weight:400; } .labt small:empty { display:none; }
+  .labn { font-size:13px; color:#6b6458; white-space:nowrap; } .labl { border-top:1px solid var(--line); padding:4px 14px 10px; } .labp { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid #F3EEE4; font-size:13px; } .labp > span:nth-of-type(2) { flex:1; min-width:0; } .labp small { display:block; font-size:11.5px; color:#776f62; }
+  .labp > i { width:10px; height:10px; border-radius:3px; flex:none; background:var(--gold); } .labp > i.old { background:#CFCAC0; } .labs { text-align:right; }
+  /* stock by product */
+  body.wideStock #stockView { max-width:none; }
+  .qts { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; margin-top:14px; } .qt { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-align:left; letter-spacing:0; text-transform:none; color:var(--ink); }
+  .qt b { display:block; font-family:var(--serif); font-weight:400; font-size:24px; line-height:1.2; } .qt span { font-size:12px; color:#6b6458; font-weight:400; line-height:1.35; display:block; } .qt.on { border-color:var(--gold); background:#FFFBF1; box-shadow:inset 0 0 0 1px var(--gold); }
+  .wideStock .ofil { grid-template-columns:minmax(200px, 2fr) repeat(3, minmax(120px, 1fr)); }
+  .ptab { border:1px solid var(--line); border-radius:12px; overflow:auto; max-height:78vh; } .ptab table { border-collapse:separate; border-spacing:0; width:100%; font-size:13px; }
+  .ptab th { position:sticky; top:0; z-index:2; background:#FAF5EA; color:#6b5526; font-size:11.5px; font-weight:600; padding:10px 6px; text-align:center; line-height:1.25; border-bottom:1px solid var(--line); } .ptab th:first-child { text-align:left; padding-left:14px; }
+  .ptab td { padding:6px; text-align:center; border-bottom:1px solid #F3EEE4; } .ptab .pn { display:flex; align-items:center; gap:10px; text-align:left; padding-left:14px; min-width:210px; } .ptab .pn b { font-weight:600; display:block; } .ptab .pn small { font-size:11.5px; color:#776f62; }
+  .ptab td button { min-width:34px; min-height:30px; padding:4px 8px; border-radius:8px; border:1px solid #E6DAC0; background:#fff; color:var(--ink); font-size:13px; letter-spacing:0; } .ptab td button:hover { border-color:var(--gold); background:#FFFBF1; } .ptab td.t button { background:var(--gold-d); border-color:var(--gold-d); color:#fff; font-weight:600; }
+  .ptab .pty td { text-align:left; background:#FDFBF6; font-family:var(--serif); font-size:14px; color:var(--gold-d); padding:9px 14px; } .ptab .d { white-space:nowrap; font-size:12px; color:#5d564a; } .ptab .d small { color:#8a8275; }
+  /* header counters + account */
+  .hico { position:relative; width:36px; height:36px; min-height:0; padding:0; border:1px solid #E6DAC0; border-radius:50%; background:#fff; display:inline-flex; align-items:center; justify-content:center; } .hico svg { width:18px; height:18px; fill:none; stroke:var(--gold-d); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .hico em { position:absolute; top:-5px; right:-6px; min-width:18px; height:18px; border-radius:9px; background:var(--red); color:#fff; font-style:normal; font-size:10.5px; line-height:18px; font-weight:700; padding:0 5px; letter-spacing:0; } .hico:hover { border-color:var(--gold); }
+  .acc { color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold-d); } .acts { display:flex; gap:8px; margin-top:12px; } .acts button { flex:1; }
+  #hist .todo em { white-space:nowrap; } #hist .ck { margin:12px 0; } #pBtn { margin-top:6px; }
+  /* ===== home: the necklace ===== */
+  .home { margin-top:18px; }
+  .neck { position:relative; border:1px solid #EFE5D1; border-radius:18px; background:radial-gradient(120% 90% at 50% 0, #FFFEFB 0, #FBF5E8 100%); padding:26px 0 20px; overflow:hidden; }
+  .chain { position:absolute; left:0; right:0; top:40px; width:100%; height:120px; overflow:visible; } .chain path { fill:none; vector-effect:non-scaling-stroke; }
+  .chain .c1 { stroke:#C9A765; stroke-width:3; stroke-dasharray:1 5; stroke-linecap:round; } .chain .c2 { stroke:#fff; stroke-width:4; stroke-linecap:round; stroke-dasharray:5 200; stroke-dashoffset:8; opacity:0; animation:glint 2.4s .35s ease-in-out 1; }
+  @keyframes glint { 0% { stroke-dashoffset:8; opacity:0; } 12% { opacity:.95; } 88% { opacity:.95; } 100% { stroke-dashoffset:-100; opacity:0; } }
+  .beads { position:relative; display:flex; height:214px; }
+  .nb { flex:1 1 0; min-width:0; background:none; border:0; padding:0 2px; display:flex; flex-direction:column; align-items:center; transform:translateY(calc(14px + var(--y) * 120px - 28px)); height:fit-content; letter-spacing:0; text-transform:none; color:var(--ink); font-weight:400; }
+  .nb .gem { flex:none; margin:calc((56px - var(--s)) / 2) 0; transition:transform .18s; } .nb:hover { background:none; } .nb:hover .gem { transform:scale(1.12); } .nb b { font-family:var(--serif); font-weight:400; font-size:21px; line-height:1.1; margin-top:2px; } .nb span { font-size:12px; color:#6b6458; line-height:1.3; }
+  .nb.zero b { color:#A89F8E; } .nb.zero .gem { background:#fff; box-shadow:0 0 0 1.5px #DCCFB4; }
+  .pendant { display:flex; justify-content:center; margin-top:2px; position:relative; } .pendant > i { position:absolute; left:50%; top:-10px; width:1px; height:16px; background:#C9A765; } .pendant > div { text-align:center; min-width:210px; background:#fff; border:1px solid #E6D6B2; border-radius:14px 14px 60px 60px; padding:14px 26px 22px; margin-top:6px; box-shadow:0 6px 18px rgba(140,108,53,.10); }
+  .pendant b { font-family:var(--serif); font-weight:400; font-size:34px; line-height:1.1; display:block; } .pendant span { font-size:13px; } .pendant small { font-size:12px; color:#6b6458; } .pendant .metal { width:130px; margin:8px auto 5px; }
+  .hnums { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-top:16px; } .hn { position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px 12px; text-align:left; letter-spacing:0; text-transform:none; color:var(--ink); font-weight:400; display:flex; flex-direction:column; min-width:0; }
+  button.hn:hover { border-color:var(--gold); background:#fff; } .hn > span { font-size:12.5px; color:#6b6458; } .hn b { font-family:var(--serif); font-weight:400; font-size:27px; line-height:1.25; } .hn b.mny { font-size:22px; line-height:1.55; } .dl { font-size:12px; color:#776f62; } .dl.good { color:#2E6B3A; } .dl.badd { color:#A4401F; }
+  .spark { width:84px; height:22px; margin-top:6px; overflow:visible; } .spark path { fill:none; stroke:#C8A868; stroke-width:1.6; stroke-linejoin:round; } .spark circle { fill:var(--gold-d); }
+  .hls { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:16px; } .hl { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; background:#fff; min-width:0; } .hl h3 { font-family:var(--serif); font-weight:400; font-size:18px; margin:0 0 4px; display:flex; align-items:center; gap:9px; text-align:left; }
+  .hl h3::before { content:''; width:11px; height:11px; transform:rotate(45deg); border-radius:2px; background:#C9C2B4; } .h3good h3::before { background:linear-gradient(135deg, #F2DFAE, #B98F3E); } .h3mid h3::before { background:linear-gradient(135deg, #EFEFEF, #A2A2A2); } .h3bad h3::before { background:linear-gradient(135deg, #DB8A8F, #8B2430); }
+  .hl ul { list-style:none; margin:0; padding:0; } .hl li { border:0; border-top:1px solid #F3EEE4; padding:0; display:block; margin:0; } .hl li:first-child { border-top:0; } .hl li > button, .hl li > div { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; background:none; border:0; border-radius:0; padding:10px 0; text-align:left; font-size:13px; line-height:1.4; letter-spacing:0; text-transform:none; color:var(--ink); font-weight:400; min-height:0; }
+  .hl li > button:hover > span { color:var(--gold-d); } .hl li i { font-style:normal; font-weight:600; } .hl li > * > b { flex:none; font-size:12.5px; font-weight:600; border:1px solid #E6DAC0; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  @media (max-width: 900px) { .ofil, .wideStock .ofil { grid-template-columns:1fr 1fr; } .ofil input { grid-column:1 / -1; } .qts { grid-template-columns:repeat(2, 1fr); } .qts .qt:first-child { grid-column:1 / -1; } .hls { grid-template-columns:1fr; } }
+  @media (max-width: 760px) {
+    .sideIn { width:100%; padding:20px 16px calc(40px + env(safe-area-inset-bottom)); } .side .row button { flex:1 1 45%; }
+    .orow, body.hasside .orow { grid-template-columns:1fr auto; gap:8px 12px; } .or2 { text-align:right; } .or3 { grid-column:1 / -1; } .or4, body.hasside .orow .or4 { grid-column:1 / -1; justify-content:flex-start; }
+    .oacts { width:100%; } .oacts button { flex:1; } .vseg { display:flex; } .vseg button { flex:1; padding:9px 8px; } .labh { flex-wrap:wrap; } .labt { flex-basis:60%; } .oline { flex-wrap:wrap; }
+    /* by product: one card per design, only the stages that have pieces */
+    .ptab { max-height:none; overflow:visible; border:0; } .ptab thead { display:none; } .ptab table, .ptab tbody { display:block; } .ptab tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px; border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:8px; } .ptab td { display:inline-flex; align-items:center; gap:6px; border:0; padding:0; font-size:12.5px; } .ptab td.z, .ptab td:empty { display:none; }
+    .ptab .pn { flex:1 0 100%; padding:0 0 4px; } .ptab td[data-l]::before { content:attr(data-l); color:#6b6458; } .ptab td[data-l] { background:#FBF7EE; border-radius:8px; padding:3px 4px 3px 9px; } .ptab td.s, .ptab td.d { padding:7px 9px; } .ptab tr.pty { border:0; padding:8px 2px 0; margin:0; } .ptab .pty td { background:none; padding:0; }
+    /* the necklace hangs down on a phone */
+    .neck { padding:12px 14px 18px; } .chain { display:none; } .beads { flex-direction:column; height:auto; } .beads::before { content:''; position:absolute; left:31px; top:30px; bottom:-14px; width:0; border-left:3px dotted #C9A765; }
+    .nb { flex-direction:row; transform:none; width:100%; gap:14px; min-height:54px; padding:0 4px; } .nb .gem { --z:min(var(--s), 44px); width:var(--z); height:var(--z); margin:0 calc((56px - var(--z)) / 2); position:relative; } .nb span { order:2; font-size:14px; flex:1; text-align:left; color:var(--ink); } .nb b { order:3; font-size:20px; margin:0; }
+    .pendant { justify-content:flex-start; margin-top:8px; } .pendant > i { display:none; } .pendant > div { width:100%; border-radius:14px; } .hnums { grid-template-columns:1fr 1fr; }
+    .jr b, .jr.sm b { font-size:9.5px; } .opc { flex-wrap:wrap; } .opc > div { flex-basis:60%; } .opc .jr { margin-left:-58px; } .jr span { font-size:9.5px; } .jr.sm .by { display:none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chain .c2 { animation:none; } .nb .gem { transition:none; } }
+  .ofil input[type=search] { border:1px solid #DDD0B8; background:#fff; font-family:inherit; -webkit-appearance:none; appearance:none; }
+  .orow { grid-template-columns:minmax(0, 1.4fr) 130px minmax(0, 1fr) 270px; } .or4 { align-items:center; }
+  .hl li > * > span::first-letter { text-transform:uppercase; } .hn { overflow:hidden; } .hn .dl { line-height:1.35; }
+  @media (max-width: 760px) { .orow { grid-template-columns:1fr auto; } }
+  @media print { .side { display:none !important; } }
 </style>
 </head>
 <body>
@@ -731,7 +843,7 @@
 
   <!-- Scanner -->
   <section id="app" class="hidden">
-    <div class="signed">Signed in as <b id="who"></b> · <span id="team"></span> · <a href="#" onclick="signOut();return false">change</a><span class="sacts"><span id="langApp"></span><a href="#" id="helpBtn" class="helpbtn" onclick="openHelp();return false" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.3"/></svg><span>Help</span></a></span></div>
+    <div class="signed">Signed in as <a href="#" class="acc" onclick="openAccount();return false" aria-label="My account"><b id="who"></b></a> · <span id="team"></span> · <a href="#" onclick="signOut();return false">change</a><span class="sacts"><button id="hFlag" class="hico" onclick="openFlags()" aria-label="Flagged pieces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg></button><button id="hBell" class="hico" onclick="openBell()" aria-label="What needs you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></svg></button><span id="langApp"></span><a href="#" id="helpBtn" class="helpbtn" onclick="openHelp();return false" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.3"/></svg><span>Help</span></a></span></div>
     <div class="tabs" style="margin-top:10px">
       <button id="tabDash" onclick="tabTap('dash')">Dashboard</button>
       <button id="tabScan" class="on" onclick="tabTap('scan')">Scan</button>
@@ -745,13 +857,14 @@
     <div id="movesView" class="hidden"><div id="moves"></div></div>
     <div id="histBox" class="hist hidden" role="dialog" aria-modal="true" aria-labelledby="histTitle" onclick="if(event.target===this)closeHist()">
       <div class="histIn"><button class="histX" onclick="closeHist()" aria-label="Close">×</button><div id="hist"></div></div></div>
+    <div id="sideBox" class="side hidden"><div class="sideBg" onclick="closeSide()"></div><aside class="sideIn" role="dialog" aria-labelledby="sideTitle"><button class="histX" onclick="closeSide()" aria-label="Close">×</button><div id="side"></div></aside></div>
     <div id="dashView" class="hidden"><div id="dash"></div></div>
     <div id="helpBox" class="hist hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle" onclick="if(event.target===this)closeHelp()">
       <div class="histIn"><button class="histX" onclick="closeHelp()" aria-label="Close">×</button><div id="help"></div></div></div>
     <div id="ordersView" class="hidden"><div id="orders"></div></div>
     <div id="stockView" class="hidden">
       <div id="stockList">
-        <button style="width:100%" onclick="loadStock()">Refresh</button>
+        <button style="width:100%" class="sref" onclick="loadStock()">Refresh</button>
         <div id="stock"></div>
       </div>
       <div id="stockDetail" class="hidden">
@@ -1129,6 +1242,153 @@ const T_ID2 = {
   'Light': 'Lampu', 'USD / pc ': 'USD / pcs'
 };
 Object.assign(T_ID, T_ID2);
+const T_ID3 = {
+ "{n} labels": "{n} label",
+ "{n} label": "{n} label",
+ "{n} pcs": "{n} pcs",
+ "6 to 20 letters or numbers. Only you should know it.": "6 sampai 20 huruf atau angka. Hanya Anda yang boleh tahu.",
+ "Already printed": "Sudah dicetak",
+ "Also show printed labels": "Tampilkan juga label yang sudah dicetak",
+ "Approved": "Disetujui",
+ "Rejected": "Ditolak",
+ "Average days from order to made": "Rata-rata hari dari pesan sampai jadi",
+ "Best place": "Tempat terbaik",
+ "Best seller": "Paling laku",
+ "By product (every stage)": "Per produk (setiap tahap)",
+ "Change PIN": "Ganti PIN",
+ "Change my PIN": "Ganti PIN saya",
+ "Clear filters": "Hapus filter",
+ "Comparison arrows start when there are scans from an earlier period. Small lines show the last 8 weeks.": "Panah perbandingan mulai muncul setelah ada scan dari periode sebelumnya. Garis kecil menunjukkan 8 minggu terakhir.",
+ "Small lines show the last 8 weeks.": "Garis kecil menunjukkan 8 minggu terakhir.",
+ "Arrows compare with the {n} days before. Small lines show the last 8 weeks.": "Panah membandingkan dengan {n} hari sebelumnya. Garis kecil menunjukkan 8 minggu terakhir.",
+ "Current PIN": "PIN sekarang",
+ "New PIN": "PIN baru",
+ "New PIN again": "PIN baru sekali lagi",
+ "Show PIN": "Tampilkan PIN",
+ "PIN changed": "PIN sudah diganti",
+ "Use your new PIN next time. This phone stays signed in; other phones ask for the new PIN.": "Pakai PIN baru lain kali. HP ini tetap masuk; HP lain akan meminta PIN baru.",
+ "Your current PIN is not right.": "PIN sekarang tidak benar.",
+ "The two new PINs are not the same.": "Kedua PIN baru tidak sama.",
+ "Use 6 to 20 letters or numbers.": "Pakai 6 sampai 20 huruf atau angka.",
+ "This works after the next app update. Ask the admin.": "Ini bisa dipakai setelah pembaruan aplikasi berikutnya. Tanya admin.",
+ "Designs with one piece left": "Desain yang tinggal satu",
+ "Did the labels come out right?": "Apakah label tercetak dengan benar?",
+ "Due date": "Tanggal perlu",
+ "Every piece": "Setiap perhiasan",
+ "Existing stock without a printed label": "Stok lama tanpa label tercetak",
+ "Fastest piece made": "Perhiasan tercepat jadi",
+ "Finished": "Selesai",
+ "Fix now": "Perbaiki sekarang",
+ "Needs polish": "Perlu dipoles",
+ "Shining": "Berkilau",
+ "Flag, bell and account": "Bendera, lonceng dan akun",
+ "Flagged pieces": "Perhiasan bertanda",
+ "No flagged pieces. Every scan matches.": "Tidak ada perhiasan bertanda. Semua scan cocok.",
+ "Gold and silver": "Emas dan perak",
+ "Home and stock by product": "Beranda dan stok per produk",
+ "In shop": "Di toko",
+ "In shops": "Di toko",
+ "Labels to print": "Label untuk dicetak",
+ "Main reason": "Alasan utama",
+ "Making": "Dibuat",
+ "Being made": "Sedang dibuat",
+ "Most QC fails": "Paling sering gagal QC",
+ "My account": "Akun saya",
+ "Needs action first": "Perlu tindakan dulu",
+ "Newest first": "Terbaru dulu",
+ "Oldest first": "Terlama dulu",
+ "Sort": "Urutkan",
+ "Show": "Tampilkan",
+ "Quotation": "Penawaran",
+ "Priority": "Prioritas",
+ "No order matches these filters.": "Tidak ada pesanan yang cocok dengan filter ini.",
+ "No prices yet": "Belum ada harga",
+ "Not sent yet": "Belum dikirim",
+ "Waiting for approval": "Menunggu persetujuan",
+ "No, keep them here": "Belum, tetap di sini",
+ "No": "Tidak",
+ "Not in production yet": "Belum diproduksi",
+ "Nothing got worse in this period.": "Tidak ada yang memburuk di periode ini.",
+ "Nothing matches these filters.": "Tidak ada yang cocok dengan filter ini.",
+ "Nothing is late, flagged or waiting for a check.": "Tidak ada yang terlambat, bertanda atau menunggu dicek.",
+ "Best sellers and improvements show here once there are scans in this period.": "Yang paling laku dan yang membaik tampil di sini setelah ada scan di periode ini.",
+ "Oldest made": "Paling lama dibuat",
+ "One QR sticker per piece. A label leaves this list when you confirm that it is printed.": "Satu stiker QR per perhiasan. Label hilang dari daftar ini setelah Anda konfirmasi sudah dicetak.",
+ "Only shown here in the app. Nobody gets a message or email.": "Hanya tampil di aplikasi ini. Tidak ada yang mendapat pesan atau email.",
+ "Open technical problems": "Masalah teknis terbuka",
+ "open technical problems": "masalah teknis terbuka",
+ "Orders to quote": "Pesanan untuk diberi harga",
+ "Quotations to approve": "Penawaran untuk disetujui",
+ "Pieces received": "Perhiasan diterima",
+ "Pieces sent": "Perhiasan dikirim",
+ "Pieces sold": "Perhiasan terjual",
+ "Pieces made": "Perhiasan dibuat",
+ "Print": "Cetak",
+ "Print all new: {n}": "Cetak semua yang baru: {n}",
+ "Progress": "Kemajuan",
+ "QC fail rate": "Persentase gagal QC",
+ "Search order, design or code": "Cari pesanan, desain atau kode",
+ "Search orders": "Cari pesanan",
+ "Search design or code": "Cari desain atau kode",
+ "The first 200 are shown. The Excel file has all of them.": "200 pertama ditampilkan. File Excel berisi semuanya.",
+ "The first 200 are shown. Print includes all of them.": "200 pertama ditampilkan. Cetak mencakup semuanya.",
+ "To check": "Perlu dicek",
+ "Waiting for your approval: {n}": "Menunggu persetujuan Anda: {n}",
+ "Waiting for your quotation: {n}": "Menunggu penawaran Anda: {n}",
+ "What needs you": "Yang menunggu Anda",
+ "All done. Nothing is waiting for you.": "Semua selesai. Tidak ada yang menunggu Anda.",
+ "Yes, mark as printed": "Ya, tandai sudah dicetak",
+ "Your PIN is easy to guess. Change it.": "PIN Anda mudah ditebak. Gantilah.",
+ "Your quotation": "Penawaran Anda",
+ "designs older than 6 months": "desain lebih lama dari 6 bulan",
+ "designs with pieces to check": "desain dengan perhiasan perlu dicek",
+ "designs: last piece left": "desain: tinggal satu",
+ "designs: none ready, on the way": "desain: belum siap, sedang jalan",
+ "labels to print": "label untuk dicetak",
+ "orders wait for your quotation": "pesanan menunggu penawaran Anda",
+ "quotations wait for your approval": "penawaran menunggu persetujuan Anda",
+ "pieces in hand": "perhiasan yang ada",
+ "pieces ready to sell": "perhiasan siap dijual",
+ "received pieces wait for QC": "perhiasan diterima menunggu QC",
+ "returned pieces wait for a check": "perhiasan retur menunggu dicek",
+ "flagged pieces (missed scan or wrong place)": "perhiasan bertanda (lupa scan atau salah tempat)",
+ "flagged pieces: please confirm": "perhiasan bertanda: mohon konfirmasi",
+ "pieces travelling more than 14 days": "perhiasan di jalan lebih dari 14 hari",
+ "wholesale USD": "harga grosir USD",
+ "same as before": "sama seperti sebelumnya",
+ "Better": "Membaik",
+ "Worse": "Memburuk",
+ "In a shop more than 90 days": "Di toko lebih dari 90 hari",
+ "No pieces here.": "Tidak ada perhiasan di sini.",
+ "All labels are printed.": "Semua label sudah dicetak.",
+ "new": "baru",
+ "Open": "Terbuka",
+ "Label printer (30 × 15 mm)": "Printer label (30 × 15 mm)",
+ "Labels: label printer": "Label: printer label",
+ "Labels: A4 sheet": "Label: lembar A4",
+ "Travelling": "Di perjalanan",
+ "Received": "Diterima",
+ "Ordered": "Dipesan",
+ "At the factory": "Di pabrik",
+ "Saving…": "Menyimpan…",
+ "Sign out": "Keluar",
+ "Tap a number to see those pieces. Total = pieces not sold. Sold = the last 12 months.": "Tekan angka untuk melihat perhiasannya. Total = belum terjual. Terjual = 12 bulan terakhir.",
+ "The number shows how many things wait for you. Tap it to see them and open each one.": "Angka menunjukkan berapa hal yang menunggu Anda. Tekan untuk melihat dan membukanya.",
+ "The flag shows how many pieces are flagged. The bell lists what is waiting for you. Tap a line to open it. Nobody gets a message or email.": "Bendera menunjukkan jumlah perhiasan bertanda. Lonceng menampilkan yang menunggu Anda. Tekan satu baris untuk membukanya. Tidak ada yang mendapat pesan atau email.",
+ "Tap your name to change your own PIN.": "Tekan nama Anda untuk mengganti PIN sendiri.",
+ "Tap an order to open it beside the list: progress, quotation, labels and every piece with its own progress line.": "Tekan pesanan untuk membukanya di samping daftar: kemajuan, penawaran, label dan setiap perhiasan dengan garis kemajuannya.",
+ "Each bead of the necklace is a stage. A bigger bead means more pieces. Tap a bead to see them.": "Setiap manik kalung adalah satu tahap. Manik lebih besar berarti lebih banyak perhiasan. Tekan manik untuk melihatnya.",
+ "Stock → By product shows one line per design and metal with a number for every stage. Tap a number to see those pieces.": "Stok → Per produk menampilkan satu baris per desain dan logam dengan angka di setiap tahap. Tekan angka untuk melihat perhiasannya.",
+ "When INDAH approves, open Orders → Labels to print. After printing, confirm that the labels came out right and they leave the list.": "Setelah INDAH menyetujui, buka Pesanan → Label untuk dicetak. Setelah mencetak, konfirmasi bahwa label tercetak benar dan label hilang dari daftar."
+};
+Object.keys(T_ID3).forEach(k => { if (!(k in T_ID)) T_ID[k] = T_ID3[k]; });
+P_ID.push(
+  [/^(\d+) of (\d+) passed QC$/, (m, a, b) => a + ' dari ' + b + ' lolos QC'], [/^QC failed: (.+)$/, (m, a) => 'Gagal QC: ' + tr(a)],
+  [/^(\d+) pieces from the inventory sheets\. Print them place by place when you tag that stock\.$/, (m, a) => a + ' perhiasan dari sheet inventaris. Cetak per tempat saat Anda memberi label stok itu.'],
+  [/^Tap "Already printed" again \(within 6 seconds\) to mark (\d+) labels as printed\.$/, (m, a) => 'Tekan "Sudah dicetak" lagi (dalam 6 detik) untuk menandai ' + a + ' label sudah dicetak.'],
+  [/^(\d+) labels marked as printed\.$/, (m, a) => a + ' label ditandai sudah dicetak.'], [/^printed (.+?)( · (\d+) times)?$/, (m, a, b, c) => 'dicetak ' + monID(a) + (c ? ' · ' + c + ' kali' : '')],
+  [/^(\d+) items? needs? you$/, (m, a) => a + ' hal menunggu Anda'], [/^late, due (.+)$/, (m, a) => 'terlambat, perlu ' + monID(a)], [/^([▲▼] [\d.]+) points$/, (m, a) => a + ' poin'],
+  [/^(.+) \((Gold|Silver)\)( – (.+))?$/, (m, a, b, c, d) => a + ' (' + tr(b) + ')' + (d ? ' – ' + tr(d) : '')]);
 P_ID.push(
   [/^· (.+)$/, (m, a) => '· ' + tr(a)],
   [/^made (.+)$/, (m, a) => 'dibuat ' + monID(a)], [/^ordered (.+)$/, (m, a) => 'dipesan ' + tr(a)],
@@ -1399,6 +1659,7 @@ const TOURS = {
     ['#scanView .sh', 'Choose the step', 'Choose what happened to each piece (or use Set all), then tap Save once. A typed piece number only shows the piece.'],
     ['#tabStock', 'Stock', 'Your stock by design, gold and silver. Tap a design to see each piece and its history. “1st out” = send that piece first.'],
     ['#tabMoves', 'Movements', 'Every scan in and out of your places, newest first. Search by piece, design or person.'],
+    ['#hBell', 'What needs you', 'The number shows how many things wait for you. Tap it to see them and open each one.'],
     ['#helpBtn', 'Help and language', 'Open Help any time to see this tour again. Switch between English and Bahasa Indonesia here.']
   ],
   team: [['#tabShops', 'Shops', 'Your shops: pick one to see what is on sale there and mark pieces as sold.']],
@@ -1451,12 +1712,14 @@ const HELP = {
     ['First made, first out', ['When a design has more than one piece, the oldest one is marked “1st out”. Send or sell that one first.']],
     ['Missed scans', ['If someone receives a piece that was not scanned out, it is flagged so the sender can confirm it. Flagged pieces show under Stock.']],
     ['Downloads', ['Stock, shop, movement and order lists have Excel and PDF buttons. PDF opens the print window: choose “Save as PDF”.']],
+    ['Flag, bell and account', ['The flag shows how many pieces are flagged. The bell lists what is waiting for you. Tap a line to open it. Nobody gets a message or email.', 'Tap your name to change your own PIN.']],
     ['Privacy', ['Each team sees only its own places. Prices and customer details are for the admin only.']],
     ['Something went wrong?', ['Errors are sent to the admin automatically. If a save failed, the pieces stay in your list: try Save again when you have internet.']]
   ],
   factory: [['Production orders', ['New orders from INDAH show under Orders. Check the price per piece (filled in from the last order), change it if needed, and send the quotation.',
-    'When INDAH approves, print the labels from the order: one QR sticker per piece.']]],
-  admin: [['Production orders', ['Orders → New order: pick designs and quantities, then send to the factory. Approve or reject the quotation; approval makes the pieces and labels.']],
+    'When INDAH approves, open Orders → Labels to print. After printing, confirm that the labels came out right and they leave the list.']]],
+  admin: [['Production orders', ['Orders → New order: pick designs and quantities, then send to the factory. Approve or reject the quotation; approval makes the pieces and labels.', 'Tap an order to open it beside the list: progress, quotation, labels and every piece with its own progress line.']],
+    ['Home and stock by product', ['Each bead of the necklace is a stage. A bigger bead means more pieces. Tap a bead to see them.', 'Stock → By product shows one line per design and metal with a number for every stage. Tap a number to see those pieces.']],
     ['Corrections', ['Admin can type a piece number to add it to the scan list for a correction. Every correction is saved with your name.']]],
   team: [['Shops', ['Under Shops, pick a shop to see what is on sale there. Use Mark pieces as sold with the shop\'s sales month.']]]
 };
@@ -1743,6 +2006,7 @@ function setTabs() {
 }
 function tab(t) {
   if (t !== TAB) { FIND = ''; OPEN_ROW = ''; }
+  hideSide();
   TAB = t;
   const v = { stock: 'stockView', dash: 'dashView', orders: 'ordersView', moves: 'movesView', shops: 'stockView', probs: 'probsView' };
   const c = !v[t];
@@ -1769,36 +2033,6 @@ function orderState(o) {
   if (o.stock + o.repair > 0) return ['Ready at factory', 'ok'];
   return ['Complete – all sent', 'done'];
 }
-function renderOrders() {
-  const all = ORD.orders, open = all.filter(o => o.sent < o.n), list = ORD_ALL ? all : open;
-  const fac = ORD.role === 'factory';
-  let h = '<div class="ohead"><div><h3>Order status</h3><p>' + all.length + ' order' + (all.length === 1 ? '' : 's') + ' · ' + open.length + ' still open</p></div>' +
-    '<div class="seg"><button class="' + (ORD_ALL ? '' : 'on') + '" onclick="ORD_ALL=false;renderOrders()">Open</button>' +
-    '<button class="' + (ORD_ALL ? 'on' : '') + '" onclick="ORD_ALL=true;renderOrders()">All</button>' +
-    '<button onclick="loadOrders()">Refresh</button></div></div>' +
-    '<div class="olegend">' + OSTAGE.map(x => '<span><i class="ob-' + x[0] + '"></i>' + x[1] + '</span>').join('') + '</div>';
-  if (!list.length) h += '<div class="dnone">No open orders. Tap <b>All</b> to see finished ones.</div>';
-  list.forEach(o => {
-    const s = orderState(o), done = o.n - o.placed - o.prod;
-    h += '<section class="dsec ord"><div class="otop"><div><h3>#' + esc(o.no) + (o.name ? ' <small>' + esc(o.name) + '</small>' : '') + '</h3>' +
-      '<p class="dsub">Ordered ' + esc(o.date ? fmtDay(o.date) : '–') + ' · ' + o.n + ' piece' + (o.n === 1 ? '' : 's') +
-      (o.firstMade ? ' · QC passed ' + esc(fmtDay(o.firstMade)) + (o.lastMade !== o.firstMade ? ' – ' + esc(fmtDay(o.lastMade)) : '') : '') + '</p></div>' +
-      '<span class="ostate ' + s[1] + '">' + esc(s[0]) + '</span></div>' +
-      '<div class="obar" role="img" aria-label="' + OSTAGE.map(x => x[1] + ' ' + o[x[0]]).join(', ') + '">' +
-        OSTAGE.filter(x => o[x[0]]).map(x => '<i class="ob-' + x[0] + '" style="flex:' + o[x[0]] + '" title="' + x[1] + ': ' + o[x[0]] + '"></i>').join('') + '</div>' +
-      '<div class="onums">' + OSTAGE.map(x => '<div' + (o[x[0]] ? '' : ' class="z"') + '><b>' + o[x[0]] + '</b><span>' + x[1] + '</span></div>').join('') +
-        '<div class="pct"><b>' + Math.round(done / o.n * 100) + '%</b><span>QC passed</span></div></div>' +
-      (o.redo ? '<div class="warn">⚠ ' + o.redo + ' piece' + (o.redo === 1 ? '' : 's') + ' failed QC and ' + (o.redo === 1 ? 'is' : 'are') + ' back in production.</div>' : '') +
-      '<details' + (list.length === 1 ? ' open' : '') + '><summary>' + o.lines.length + ' design' + (o.lines.length === 1 ? '' : 's') + '</summary><div class="dtab"><table><tr><th>Design</th><th>Ordered</th>' +
-        OSTAGE.map(x => '<th>' + x[1] + '</th>').join('') + '</tr>' +
-        o.lines.map(l => '<tr><td><b>' + esc(String(l.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(l.colour) + '<div class="sub">' + esc(l.sku) + '</div></td><td>' + l.n + '</td>' +
-          OSTAGE.map(x => '<td' + (l[x[0]] ? '' : ' class="z"') + '>' + (l[x[0]] || '–') + (x[0] === 'prod' && l.redo ? ' <small class="wr">(' + l.redo + ' QC fail)</small>' : '') + '</td>').join('') + '</tr>').join('') +
-      '</table></div></details></section>';
-  });
-  if (fac) h += '<p class="dsub" style="margin-top:14px">"Sent" counts every piece that has left the factory after QC.</p>';
-  $('orders').innerHTML = h;
-}
-
 function loadStock() {
   closeStock();
   $('stock').innerHTML = '<div class="msg ok">Loading…</div>';
@@ -1806,12 +2040,12 @@ function loadStock() {
 }
 
 // ----- My stock: one line per stock type at each place; tap opens it as its own page -----
-let STOCK = null, STOCK_FRESH = 0, TEAMS_LIST = [], STOCK_VIEW = 'all', COMBO_ST = 'In stock', FIND = '', OPEN_ROW = '';
+let STOCK = null, STOCK_FRESH = 0, TEAMS_LIST = [], STOCK_VIEW = 'product', COMBO_ST = 'In stock', FIND = '', OPEN_ROW = '';
 const USE_HISTORY = !(window.google && google.script);      // the Google page runs in a frame: use the Back button only
 function stockPicker() {
-  const o = [['all', 'All places']].concat(TEAMS_LIST.map(t => [t.key, t.name]),
+  const o = [['product', 'By product (every stage)'], ['all', 'All places']].concat(TEAMS_LIST.map(t => [t.key, t.name]),
     [['other', 'Other (POC, online customers, missing)'], ['combined', 'Combined table – all inventories']]);
-  return '<button style="width:100%;margin-top:8px" onclick="refreshProds(this)">Update products & photos from the website</button>' +
+  return '<button class="sref upd" onclick="refreshProds(this)">Update products & photos from the website</button>' +
     '<label>Show</label><select onchange="STOCK_VIEW=this.value;renderStock(STOCK)">' +
     o.map(x => '<option value="' + x[0] + '"' + (x[0] === STOCK_VIEW ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select>';
 }
@@ -1872,6 +2106,9 @@ function renderStock(d) {
   STOCK = d; refreshNames();
   const note = STOCK_MSG ? '<div class="msg ok">' + esc(STOCK_MSG) + '</div>' : ''; STOCK_MSG = '';
   const admin = d.role === 'admin';
+  document.body.classList.toggle('wideStock', admin && STOCK_VIEW === 'product');
+  if (FLAG_GO) { FLAG_GO = false; const li = d.locations.findIndex(L => L.missedBox); if (li >= 0) setTimeout(() => openStock(li, 0), 0); }
+  if (admin && STOCK_VIEW === 'product') { $('stock').innerHTML = note + stockPicker() + productHtml(d); return; }
   if (admin && STOCK_VIEW === 'combined') { $('stock').innerHTML = note + stockPicker() + combinedHtml(d); return; }
   const shown = d.locations.map((L, li) => [L, li]).filter(x => !admin || STOCK_VIEW === 'all' || x[0].missedBox ||
     (STOCK_VIEW === 'other' ? !x[0].team : x[0].team === STOCK_VIEW));
@@ -2083,6 +2320,7 @@ function stockBack() {
   if (USE_HISTORY && history.state && history.state.stock) history.back(); else closeStock();
 }
 window.addEventListener('popstate', e => {
+  if (!$('sideBox').classList.contains('hidden')) { hideSide(); return; }
   if (e.state && e.state.stock && STOCK) openStock(e.state.stock[0], e.state.stock[1], true); else closeStock();
 });
 // Missed scans box: put every piece in the scan list with the late-scan step chosen
@@ -2476,6 +2714,7 @@ function openHist(id) {
       (h.orderNo ? ' · order ' + esc(h.orderNo) + (h.orderNo === '000' ? ' (existing stock)' : '') : '') + (h.oldId ? '<br><span class="sub">old sticker ' + esc(h.oldId) + '</span>' : '') + '</p></div></div>' +
       '<div class="hfacts"><div><span>Made (factory QC)</span><b>' + (h.made ? esc(fmtDay(h.made)) : h.orderNo === '000' ? 'before tracking' : 'not yet') + '</b></div>' +
       '<div><span>Ordered</span><b>' + (h.ordered ? esc(fmtDay(h.ordered)) : '–') + '</b></div>' + (h.soldMonth ? '<div><span>Sold</span><b>' + esc(h.soldMonth) + '</b></div>' : '') + '</div>' +
+      stepLine({ status: h.status, location: h.location, ordered: h.ordered, made: h.made, orderNo: h.orderNo, moves: h.moves.slice().reverse(), reason: h.status === 'In production' && h.moves.some(m => /^QC failed/.test(m.action)) ? '1' : '' }) +
       '<div class="hnow"><span>Now</span><b>' + esc(h.status) + '</b><span>' + esc(h.location) + '</span></div>' +
       (ROLE === 'admin' ? '<button class="lnk" onclick="closeHist();tab(\'scan\');addId(\'' + esc(h.id) + '\',{via:\'typed\'})">Add to the scan list (admin correction)</button>' : '') +
       (h.flag ? '<div class="why">⚠ ' + esc(h.flag.split('\n').join(' · ')) + '</div>' : '') +
@@ -2835,13 +3074,6 @@ function renderDash() {
         Object.keys(sessions).filter(k => k.indexOf(n + '|') === 0).length, Object.keys(people[n].days).length, esc(fmtWhen(people[n].last))])), 'user');
 
   // ---- at a glance: the strand (pieces by stage), what needs you, four facts
-  const sc = count(P, stage);
-  const STR = [['Order placed', 'Ordered', 'pearl', 'f'], ['In production', 'Being made', 'pearl', 'f'], ['Factory stock', 'At the factory', 'champ', 'f'],
-    ['In transit', 'Travelling', 'citrine', 'ft'], ['Waiting for QC', 'Waiting for QC', 'citrine', 't'], ['Team stock', 'Team stock', 'gold', 't'],
-    ['In shops', 'In shops', 'gold', 't'], ['Sold / shipped', 'Sold', 'jade', 't']]
-    .filter(x => D.admin || (showF && x[3].indexOf('f') >= 0) || (showT && D.role !== 'factory' && x[3].indexOf('t') >= 0))
-    .map(x => ({ l: x[1], n: sc[x[0]] || 0, c: x[2] }));
-  const drops = [['Repair / returns', sc['Repair / returns'] || 0, 'qc'], ['Missing', sc['Missing'] || 0, 'skips']].filter(x => x[1]);
   const age = p => days(p.last || now, now), nOf = f => P.filter(f).length;
   const todo = [
     [flagged.length, 'flagged piece' + (flagged.length === 1 ? '' : 's') + ' to confirm (missed scan or wrong place)', 'skips', 'garnet'],
@@ -2852,23 +3084,7 @@ function renderDash() {
     [nOf(p => p.st === 'Repair (factory)' && age(p) > 14), 'in repair more than 14 days', 'qc', 'garnet'],
     [nOf(p => p.st === 'Returned – needs QC' && age(p) > 7), 'returned, waiting for factory QC more than 7 days', 'speed', 'garnet']
   ].filter(x => x[0]);
-  const money = '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fact = (n, l, sub, go) => '<' + (go ? 'button onclick="tab(\'' + go + '\')"' : 'div') + ' class="fact' + (go ? ' go' : '') + '"><b>' + n + '</b><span>' + l + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</' + (go ? 'button' : 'div') + '>';
-  const g = G(P.filter(live)), sv = S(P.filter(live));
-  SX.glance = '<section class="glance">' +
-    '<div class="strand-wrap"><h3>Where your jewellery is</h3><div class="strand" role="list" style="--n:' + STR.length + '">' + STR.map(x => {
-      const max = Math.max.apply(null, STR.map(y => y.n).concat([1]));
-      return '<div class="bead' + (x.n ? '' : ' zero') + '" role="listitem"><span class="setting"><i class="gem ' + x.c + '" style="--s:' + (x.n ? Math.round(20 + 30 * Math.sqrt(x.n / max)) : 14) + 'px"></i></span>' +
-        '<b>' + x.n + '</b><span>' + esc(x.l) + '</span></div>'; }).join('') + '</div>' +
-      (drops.length ? '<div class="drops">' + drops.map(x => '<button onclick="setSec(\'' + x[2] + '\')"><i class="gem garnet" style="--s:12px"></i>' + x[1] + ' ' + esc(x[0].toLowerCase()) + '</button>').join('') + '</div>' : '') + '</div>' +
-    '<div class="glance-row"><div class="needs"><h3>' + (todo.length ? 'Needs you' : 'All clear') + '</h3>' +
-      (todo.length ? todo.map(x => '<button class="todo" onclick="setSec(\'' + x[2] + '\')"><i class="gem ' + x[3] + '" style="--s:12px"></i><span><b>' + x[0] + '</b> ' + esc(x[1]) + '</span><em>View</em></button>').join('')
-        : '<p class="calm">Nothing is late, flagged or waiting for a check.</p>') + '</div>' +
-      '<div class="facts">' +
-        '<button class="fact go" onclick="tab(\'stock\')"><b>' + P.filter(live).length + '</b><span>Pieces in hand</span><div class="metal" aria-hidden="true">' + (g ? '<i class="au" style="flex:' + g + '"></i>' : '') + (sv ? '<i class="ag" style="flex:' + sv + '"></i>' : '') + '</div><small>' + g + ' gold, ' + sv + ' silver</small></button>' +
-        (noSales ? fact(fstock.length, 'Factory stock', 'QC passed, ready to send', 'stock') + fact(notReady.length, 'Being made', P.filter(p => p.st === 'Order placed').length + ' not started yet', 'orders')
-          : fact(inShops.length, 'In shops', Array.from(new Set(inShops.map(p => p.loc))).length + ' shops', D.admin ? 'stock' : 'shops') + fact(soldMonth.length, 'Sold this month', sold12.length + ' in the last 12 months', D.admin ? '' : 'stock')) +
-        fact(money, 'Stock value', 'wholesale USD, unsold') + '</div></div></section>';
+  SX.glance = homeHtml({ P: P, M: M, since: since, stage: stage, live: live, inShops: inShops, value: value, todo: todo });
 
   const SECS = [['glance', 'At a glance'], ['stock', 'Stock'], ['qc', 'QC'], ['skips', 'Missed scans'], ['sales', 'Sales'], ['speed', 'Speed'], ['act', 'Activity']].filter(x => SX[x[0]]);
   if (!SX[DF.sec]) DF.sec = 'glance';
@@ -2878,6 +3094,411 @@ function renderDash() {
 }
 // a long list stays folded until asked for
 function more(title, n, html) { return n ? '<details class="more"><summary>' + esc(title) + ' <span>' + n + '</span></summary>' + html + '</details>' : '<h4>' + esc(title) + '</h4>' + html; }
+
+
+// ===================== V3 (23 Dec 2026): piece progress line, side panel, order filters, labels queue, by-product stock,
+// header counters, my account, new home =====================
+
+// ----- side panel: beside the list on a computer, full screen on a phone -----
+let SIDE_CLOSE = null, SIDE_FROM = null;
+function openSide(html, onClose) {
+  const was = !$('sideBox').classList.contains('hidden');
+  SIDE_CLOSE = onClose || null;
+  $('side').innerHTML = html; $('sideBox').classList.remove('hidden'); document.body.classList.add('hasside');
+  if (!was) {
+    SIDE_FROM = document.activeElement; $('sideBox').querySelector('.sideIn').scrollTop = 0;
+    if (USE_HISTORY) try { history.pushState({ side: 1 }, ''); } catch (e) {}
+    $('sideBox').querySelector('.histX').focus({ preventScroll: true });
+  }
+}
+function hideSide() {
+  if ($('sideBox').classList.contains('hidden')) return;
+  $('sideBox').classList.add('hidden'); document.body.classList.remove('hasside'); $('side').innerHTML = '';
+  const f = SIDE_CLOSE; SIDE_CLOSE = null; if (f) f();
+  if (SIDE_FROM && SIDE_FROM.isConnected) SIDE_FROM.focus({ preventScroll: true });
+}
+function closeSide() { if (USE_HISTORY && history.state && history.state.side) history.back(); else hideSide(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('histBox').classList.contains('hidden') && !TOUR && !$('sideBox').classList.contains('hidden')) closeSide(); }, true);   // first: a piece history on top closes before the panel
+
+// ----- progress line of one piece: Ordered → Making → QC passed → Sent → Received → In shop → Sold -----
+const STEPS = ['Ordered', 'Making', 'QC passed', 'Sent', 'Received', 'In shop', 'Sold'];
+const facHub = () => Object.keys(HUBWHO).find(k => HUBWHO[k] === 'Factory') || 'Factory (Java)';
+function stepOf(st, loc) {
+  if (st === 'Order placed') return 0;
+  if (st === 'In production' || st === 'Repair (factory)' || st === 'Returned – needs QC') return 1;
+  if (st === 'In transit' || st === 'Returning to factory') return 3;
+  if (st === 'Sold' || st === 'Shipped to customer') return 6;
+  if (/^With /.test(st)) return 4;
+  if (loc === facHub()) return 2;
+  return HUBWHO[loc] ? 4 : 5;
+}
+const BAD_ST = ['Repair (factory)', 'Returned – needs QC', 'Returning to factory', 'Shop return – needs check', 'QC failed – held for factory', 'Missing', 'QC hold'];
+/** p = { status, location, ordered, made, orderNo, reason, moves (oldest first) } */
+function stepLine(p, small) {
+  const F = facHub(), at = [], now = stepOf(p.status, p.location);
+  (p.moves || []).forEach(m => {
+    const i = m.status === 'Order placed' ? 0 : m.status === 'In production' ? 1 : m.status === 'In transit' ? 3 :
+      m.status === 'Sold' || m.status === 'Shipped to customer' ? 6 : m.to === F ? (m.status === 'In stock' && /QC passed/.test(m.action) ? 2 : -1) :
+      HUBWHO[m.to] ? (m.status === 'In stock' || m.status === 'Received – QC pending' ? 4 : -1) : m.status === 'In stock' ? 5 : -1;
+    if (i < 0 || (i < 2 && at[i]) || (i === 4 && at[4] && m.from === m.to)) return;
+    at[i] = { d: m.when, by: m.by };
+  });
+  if (!at[0] && p.ordered) at[0] = { d: isoDay(p.ordered), by: '' };
+  if (!at[2] && p.made) at[2] = { d: p.made, by: '' };
+  let ix = STEPS.map((x, i) => i);
+  if (ROLE === 'factory') ix = ix.slice(0, 4);                                     // the factory's part ends when the piece is sent
+  if (String(p.orderNo) === '000') ix = ix.filter(i => i >= Math.min(now, 4));      // older stock: its steps before tracking are not known
+  if (now === 6 && !at[5]) ix = ix.filter(i => i !== 5);                           // sold without going through a shop
+  const bad = BAD_ST.indexOf(p.status) >= 0 || (p.status === 'In production' && p.reason);
+  return '<ol class="jr' + (small ? ' sm' : '') + '" style="--n:' + ix.length + '">' + ix.map(i => {
+    const done = i < now, cur = i === Math.min(now, ix[ix.length - 1]), x = i <= now ? at[i] : null;
+    return '<li class="' + (cur ? 'cur' + (bad ? ' bad' : '') : done ? 'done' : '') + '"' + (cur ? ' aria-current="step"' : '') + '><i></i><b>' + esc(STEPS[i]) + '</b>' +
+      (x ? '<span>' + esc(small ? fmtWhen(String(x.d).slice(0, 10), true).replace(/ \d\d$/, '') : fmtWhen(String(x.d).slice(0, 10), true)) + '</span>' + (x.by ? '<span class="by">' + esc(x.by) + '</span>' : '') : '') + '</li>';
+  }).join('') + '</ol>';
+}
+
+// ----- list of pieces in the side panel (from the home necklace and the by-product table) -----
+function pieceListSide(title, list) {
+  const cap = 200, by = {};
+  list.slice().sort((a, b) => a.loc.localeCompare(b.loc) || a.name.localeCompare(b.name) || a.colour.localeCompare(b.colour) || byFifo(a, b)).slice(0, cap)
+    .forEach(p => (by[p.loc] = by[p.loc] || []).push(p));
+  const n = {}; list.forEach(p => n[p.loc] = (n[p.loc] || 0) + 1);
+  const xs = list.map(p => Object.assign({ _place: p.loc, _st: p.st }, p));
+  EXP.side = { title: title, sub: list.length + ' pcs', wide: true, sheets: [{ name: 'By design', rows: designRows(list) }, { name: 'Pieces', rows: pieceRows(xs) }] };
+  openSide('<div class="sdh"><h2 id="sideTitle">' + esc(title) + '</h2><p>' + list.length + ' pcs</p></div>' + (list.length ? expBar('side') : '<div class="dnone">No pieces here.</div>') +
+    Object.keys(by).map(l => '<h4 class="sdg"><span>' + esc(l) + '</span><b>' + n[l] + '</b></h4>' + by[l].map((p, k, a) => {
+      const twin = q => q && q.sku === p.sku && q.colour === p.colour && q.st === p.st, first = p.st === 'In stock' && !twin(a[k - 1]) && twin(a[k + 1]);
+      return '<button class="spc" data-pid="' + esc(p.id) + '">' + thumb(p.sku, p.colour, 'sm') + '<span><b>' + esc(p.name) + '</b> ' + chip(p.colour) + '<small>' + esc(p.id) + '</small></span>' +
+        '<span class="spr">' + (first ? '<em>1st out</em>' : '') + '<small>' + esc(fifoLabel(p)) + '</small></span></button>'; }).join('')).join('') +
+    (list.length > cap ? '<p class="hint">The first 200 are shown. The Excel file has all of them.</p>' : ''));
+}
+
+// ===================== Orders: one list with filters, details in the side panel =====================
+const OF0 = { show: 'open', q: '', quo: '', pri: '', sort: 'first' };
+let OF = Object.assign({}, OF0), OVIEW = 'orders', OPCS = {}, OF_T = 0;
+const QUO = { 'Draft': 'Not sent yet', 'Sent to factory': 'No prices yet', 'Quotation sent': 'Waiting for approval', 'Quotation rejected – please re-quote': 'Rejected', 'Approved – in production': 'Approved', 'Cancelled': 'Cancelled' };
+function mergedOrders() {
+  const m = {}, today = stamp();
+  ORD.orders.forEach(o => m[o.no] = { no: o.no, title: o.name || '', n: o.n, date: isoDay(o.date), due: '', st: o, po: null });
+  PO.orders.forEach(p => { const x = m[p.no] = m[p.no] || { no: p.no, n: p.pieces, date: String(p.created).slice(0, 10), st: null };
+    x.po = p; x.title = p.title || x.title || ''; x.due = p.due || ''; });
+  return Object.values(m).map(x => {
+    x.quo = x.po ? QUO[x.po.status] || x.po.status : '';
+    x.urgent = !!(x.po && x.po.priority === 'Urgent');
+    x.done = x.st ? x.st.sent >= x.st.n : !!(x.po && x.po.status === PO_ST.CANCELLED);
+    x.wait = !!(x.po && poWaiting(x.po));
+    x.late = !x.done && !!x.due && x.due < today;
+    x.state = x.st ? orderState(x.st) : [x.po.status, x.po.status === PO_ST.CANCELLED ? 'off' : x.wait ? 'go' : ''];
+    return x;
+  });
+}
+function findOrders(v) { OF.q = v; clearTimeout(OF_T); OF_T = setTimeout(() => { renderOrders(); const f = $('ofind'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 200); }
+function orderSeg() {
+  return '<div class="vseg" role="tablist"><button role="tab" aria-selected="' + (OVIEW === 'orders') + '" class="' + (OVIEW === 'orders' ? 'on' : '') + '" onclick="OVIEW=\'orders\';renderOrders()">Orders</button>' +
+    '<button role="tab" aria-selected="' + (OVIEW === 'labels') + '" class="' + (OVIEW === 'labels' ? 'on' : '') + '" onclick="showLabels()"><span>Labels to print</span>' + (BADGE.labels ? '<em>' + BADGE.labels + '</em>' : '') + '</button></div>';
+}
+function renderOrders() {
+  if (PO_EDIT) { hideSide(); renderPOForm(); return; }
+  if (OVIEW === 'labels') { renderLabels(); return; }
+  const admin = PO.role === 'admin', all = mergedOrders(), q = OF.q.trim().toLowerCase();
+  let list = all.filter(x => (OF.show === 'all' || (OF.show === 'done' ? x.done : !x.done)) && (!OF.quo || x.quo === OF.quo) && (!OF.pri || (OF.pri === 'Urgent') === x.urgent) &&
+    (!q || (x.no + ' ' + x.title + ' ' + (x.po ? x.po.lines.map(l => l.name + ' ' + l.sku).join(' ') : '') + ' ' + (x.st ? x.st.lines.map(l => l.design + ' ' + l.sku).join(' ') : '')).toLowerCase().indexOf(q) >= 0));
+  const num = (a, b) => String(b.no).localeCompare(String(a.no), undefined, { numeric: true });
+  const rank = x => (x.wait ? 0 : x.late ? 1 : x.urgent && !x.done ? 2 : x.po && x.po.status === PO_ST.DRAFT ? 3 : x.done ? 5 : 4);
+  list.sort(OF.sort === 'old' ? (a, b) => num(b, a) : OF.sort === 'due' ? (a, b) => (a.due || '9').localeCompare(b.due || '9') || num(a, b) : OF.sort === 'new' ? num : (a, b) => rank(a) - rank(b) || num(a, b));
+  const sel = (k, label, opts) => '<label><span>' + label + '</span><select onchange="OF.' + k + '=this.value;renderOrders()">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (OF[k] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>';
+  EXP.orders = { title: 'Production orders', sub: list.length + ' orders', wide: true, sheets: [{ name: 'Orders', rows: [['Order no.', 'Title', 'Qty', 'Ordered', 'Needed by', 'Quotation', 'State', 'Not started', 'In production', 'Factory stock', 'Repair / returned', 'Sent', 'USD total']].concat(
+    list.map(x => [x.no, x.title, x.n, x.date ? fmtDay(x.date) : '', x.due ? fmtDay(x.due) : '', x.quo, x.state[0]].concat(OSTAGE.map(s => x.st ? x.st[s[0]] : ''), [x.po && x.po.total ? num2(x.po.total) : '']))) }] };
+  const wait = all.filter(x => x.wait).length, any = OF.q || OF.quo || OF.pri || OF.show !== 'open' || OF.sort !== 'first';
+  let h = orderSeg() + '<div class="ohead"><div><h3>Production orders</h3><p>' + (wait ? '<b class="wr">' + (admin ? 'Waiting for your approval' : 'Waiting for your quotation') + ': ' + wait + '</b>' :
+      admin ? 'Make an order, the factory sends its price, you approve, labels are made.' : 'New orders from INDAH: enter your price per piece and send the quotation.') + '</p></div>' +
+      '<div class="oacts"><button onclick="loadOrders()">Refresh</button>' + (admin ? '<button class="primary" onclick="newPO()">+ New order</button>' : '') + '</div></div>' +
+    '<div class="ofil"><input id="ofind" type="search" placeholder="Search order, design or code" aria-label="Search orders" value="' + esc(OF.q) + '" oninput="findOrders(this.value)">' +
+      sel('show', 'Show', [['open', 'Open'], ['done', 'Finished'], ['all', 'All']]) +
+      sel('quo', 'Quotation', [['', 'All'], ['No prices yet', 'No prices yet'], ['Waiting for approval', 'Waiting for approval'], ['Approved', 'Approved'], ['Rejected', 'Rejected']].concat(admin ? [['Not sent yet', 'Not sent yet']] : [])) +
+      sel('pri', 'Priority', [['', 'All'], ['Urgent', 'Urgent'], ['Normal', 'Normal']]) +
+      sel('sort', 'Sort', [['first', 'Needs action first'], ['due', 'Due date'], ['new', 'Newest first'], ['old', 'Oldest first']]) + '</div>' +
+    '<div class="oline"><span>' + list.length + (list.length === 1 ? ' order' : ' orders') + '</span>' + (any ? '<button class="lnk" onclick="OF=Object.assign({},OF0);renderOrders()">Clear filters</button>' : '') + (list.length ? expBar('orders') : '') + '</div>';
+  if (!list.length) h += '<div class="dnone">' + (any ? 'No order matches these filters.' : admin ? 'No open production orders. Tap <b>+ New order</b> to make one.' : 'No new orders right now.') + '</div>';
+  h += '<div class="orows">' + list.map(x => {
+    const s = x.st, ready = s ? s.n - s.placed - s.prod : 0;
+    return '<button class="orow' + (x.wait ? ' wait' : '') + (x.no === PO_OPEN ? ' sel' : '') + '" onclick="openPO(\'' + esc(x.no) + '\')">' +
+      '<span class="or1"><b>#' + esc(x.no) + '</b><span>' + esc(x.title || 'Production order') + '</span></span>' +
+      '<span class="or2"><b>' + x.n + ' pcs</b><small>' + (x.late ? '<em class="wr">late, due ' + esc(fmtDay(x.due)) + '</em>' : x.due ? 'due ' + esc(fmtDay(x.due)) : 'ordered ' + esc(x.date ? fmtDay(x.date) : '–')) + '</small></span>' +
+      '<span class="or3">' + (s ? '<span class="obar">' + OSTAGE.filter(k => s[k[0]]).map(k => '<i class="ob-' + k[0] + '" style="flex:' + s[k[0]] + '"></i>').join('') + '</span><small>' + ready + ' of ' + s.n + ' passed QC</small>' : '<small>Not in production yet</small>') + '</span>' +
+      '<span class="or4">' + (x.urgent && !x.done ? '<span class="ostate urg">Urgent</span>' : '') + '<span class="ostate ' + x.state[1] + '">' + esc(x.state[0]) + '</span>' +
+        (x.quo && x.st == null && x.quo !== x.state[0] && x.quo !== 'Cancelled' ? '<small>' + esc(x.quo) + '</small>' : '') + '</span></button>'; }).join('') + '</div>' +
+    '<div class="olegend">' + OSTAGE.map(x => '<span><i class="ob-' + x[0] + '"></i>' + x[1] + '</span>').join('') + '</div>';
+  $('orders').innerHTML = h;
+  if (PO_OPEN) renderPO();
+}
+function openPO(no) { PO_OPEN = no; PO_EDIT = null; if (!OPCS[no]) loadPcs(no); renderOrders(); }
+function closePO() { if (!$('sideBox').classList.contains('hidden')) closeSide(); else { PO_OPEN = ''; renderOrders(); } }
+let PCS_WAIT = {};
+function loadPcs(no) {
+  if (PCS_WAIT[no]) return; PCS_WAIT[no] = 1;
+  call('orderPieces', { no: no }).then(d => { delete PCS_WAIT[no]; OPCS[no] = d.pieces; const b = $('opcs'); if (b && PO_OPEN === no) b.innerHTML = orderPcsHtml(no); })
+    .catch(e => { delete PCS_WAIT[no]; const b = $('opcs'); if (b && PO_OPEN === no) b.innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+}
+function orderPcsHtml(no) {
+  const list = OPCS[no]; if (!list) return '<div class="msg ok">Loading…</div>';
+  if (!list.length) return '';
+  const g = {}; list.forEach(p => { const k = p.status || 'Pieces'; (g[k] = g[k] || []).push(p); });
+  const keys = Object.keys(g).sort((a, b) => (BAD_ST.indexOf(b) >= 0) - (BAD_ST.indexOf(a) >= 0) || stepOf(a, g[a][0].location) - stepOf(b, g[b][0].location));
+  return '<h4 class="sdt">Every piece</h4>' + keys.map((k, i) => '<details class="ogr"' + (list.length <= 14 || (keys.length > 1 && i === 0) ? ' open' : '') + '><summary><span>' + esc(k) + '</span><b>' + g[k].length + '</b></summary>' +
+    g[k].map(p => '<div class="opc">' + thumb(p.sku, p.colour, 'sm') + '<div><b>' + esc(String(p.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(p.colour) + ' <button class="pid" data-pid="' + esc(p.id) + '">' + esc(p.id) + '</button>' +
+      (p.moves ? stepLine(p, true) : '') + (p.reason && p.status === 'In production' ? '<div class="why">QC failed: ' + esc(p.reason) + '</div>' : '') + '</div></div>').join('') + '</details>').join('');
+}
+// progress of the whole order + its labels (inside the panel)
+function orderProgressHtml(x) {
+  const o = x.st; if (!o) return '';
+  return '<h4 class="sdt">Progress</h4><div class="obar" role="img" aria-label="' + OSTAGE.map(k => k[1] + ' ' + o[k[0]]).join(', ') + '">' + OSTAGE.filter(k => o[k[0]]).map(k => '<i class="ob-' + k[0] + '" style="flex:' + o[k[0]] + '"></i>').join('') + '</div>' +
+    '<div class="osum">' + OSTAGE.filter(k => o[k[0]]).map(k => '<span><i class="ob-' + k[0] + '"></i>' + k[1] + ' <b>' + o[k[0]] + '</b></span>').join('') + '</div>' +
+    (o.redo ? '<div class="warn">⚠ ' + o.redo + ' piece' + (o.redo === 1 ? '' : 's') + ' failed QC and ' + (o.redo === 1 ? 'is' : 'are') + ' back in production.</div>' : '');
+}
+
+// ===================== Labels to print =====================
+let LAB = null, LAB_ALL = false, LAB_OPEN = {}, LAB_MODE = load('indah_labmode') || 'roll', LAB_ASK = null;
+function showLabels() { hideSide(); OVIEW = 'labels'; LAB = null; $('orders').innerHTML = orderSeg() + '<div class="msg ok">Loading…</div>'; loadLabels(); }
+function loadLabels(msg) {
+  call('labels').then(d => {
+    LAB = { names: d.names, p: d.pieces.map(r => ({ id: r[0], sku: r[1], colour: r[2], design: r[3], no: r[4], st: r[5], loc: r[6], n: r[7], last: r[8] })) };
+    if (OVIEW === 'labels') renderLabels(); if (msg) show($('labMsg'), msg, 'ok');
+  }).catch(e => { if (OVIEW === 'labels') $('orders').innerHTML = orderSeg() + '<div class="msg err">' + esc(/Unknown request/.test(e.message) ? 'This works after the next app update. Ask the admin.' : e.message) + '</div>'; });
+}
+function labGroups() {
+  const g = {};
+  LAB.p.filter(p => LAB_ALL || !p.n).forEach(p => { const k = p.no === '000' ? '000|' + p.loc : p.no; (g[k] = g[k] || []).push(p); });
+  return Object.keys(g).sort((a, b) => (a.slice(0, 3) === '000') - (b.slice(0, 3) === '000') || (a.slice(0, 3) === '000' ? a.localeCompare(b) : b.localeCompare(a, undefined, { numeric: true }))).map(k => [k, g[k]]);
+}
+function renderLabels() {
+  if (!LAB) return;
+  const gs = labGroups(), fresh = LAB.p.filter(p => !p.n && p.no !== '000'), old = LAB.p.filter(p => !p.n && p.no === '000').length;
+  let h = orderSeg() + '<div class="ohead"><div><h3>Labels to print</h3><p>One QR sticker per piece. A label leaves this list when you confirm that it is printed.</p></div>' +
+    (fresh.length ? '<button class="primary" onclick="labPrint(\'*\')">Print all new: ' + fresh.length + '</button>' : '') + '</div>' +
+    '<div class="labopt"><div class="vseg sm"><button class="' + (LAB_MODE === 'roll' ? 'on' : '') + '" onclick="labMode(\'roll\')">Label printer (30 × 15 mm)</button><button class="' + (LAB_MODE === 'a4' ? 'on' : '') + '" onclick="labMode(\'a4\')">A4 sticker sheet</button></div>' +
+    '<label class="ck"><input type="checkbox"' + (LAB_ALL ? ' checked' : '') + ' onchange="LAB_ALL=this.checked;renderLabels()"> <span>Also show printed labels</span></label></div><div id="labMsg"></div>';
+  if (LAB_ASK) h += '<div class="labask" role="alertdialog"><b>Did the labels come out right?</b><p>' + LAB_ASK.length + ' labels</p><div class="row"><button class="primary" onclick="labDone(true)">Yes, mark as printed</button><button onclick="labDone(false)">No, keep them here</button></div></div>';
+  if (!gs.length) h += '<div class="dnone">All labels are printed.</div>';
+  let head = false;
+  gs.forEach(([k, l]) => {
+    const ex = k.slice(0, 4) === '000|', open = LAB_OPEN[k];
+    if (ex && !head) { head = true; h += '<h4 class="sdt">Existing stock without a printed label' + '</h4><p class="hint">' + old + ' pieces from the inventory sheets. Print them place by place when you tag that stock.</p>'; }
+    const un = l.filter(p => !p.n).length;
+    h += '<section class="labg"><div class="labh"><button class="labt" aria-expanded="' + !!open + '" onclick="LAB_OPEN[\'' + esc(k).replace(/'/g, "\\'") + '\']=' + !open + ';renderLabels()"><b>' + (ex ? esc(k.slice(4)) : '#' + esc(k)) + '</b><small>' +
+      (ex ? '' : esc(LAB.names[k] || '')) + '</small></button><span class="labn">' + l.length + (l.length === 1 ? ' label' : ' labels') + '</span>' +
+      '<button onclick="labPrint(\'' + esc(k).replace(/'/g, "\\'") + '\')">Print</button>' + (un ? '<button class="lnk" onclick="labMark(\'' + esc(k).replace(/'/g, "\\'") + '\')">Already printed</button>' : '') + '</div>' +
+      (open ? '<div class="labl">' + l.slice(0, 200).map(p => '<div class="labp"><i class="' + (p.n ? 'old' : 'new') + '"></i>' + thumb(p.sku, p.colour, 'xs') + '<span><b>' + esc(String(p.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(p.colour) + '<small>' + esc(p.id) + '</small></span>' +
+        '<small class="labs">' + (p.n ? 'printed ' + esc(fmtDay(String(p.last).slice(0, 10))) + (p.n > 1 ? ' · ' + p.n + ' times' : '') : 'new') + '</small></div>').join('') + (l.length > 200 ? '<p class="hint">The first 200 are shown. Print includes all of them.</p>' : '') + '</div>' : '') + '</section>';
+  });
+  $('orders').innerHTML = h;
+}
+function labMode(m) { LAB_MODE = m; store('indah_labmode', m); renderLabels(); }
+function labSet(k) { return k === '*' ? LAB.p.filter(p => !p.n && p.no !== '000') : (labGroups().find(x => x[0] === k) || [0, []])[1]; }
+function labPrint(k) { const l = labSet(k); if (!l.length) return; LAB_ASK = l.map(p => p.id); printLabels(LAB_MODE, l); renderLabels(); window.scrollTo(0, 0); }
+function labDone(yes) { const ids = LAB_ASK; LAB_ASK = null; if (yes) sendMarked(ids, () => loadLabels(ids.length + ' labels marked as printed.')); else renderLabels(); }
+function labMark(k) {
+  const ids = labSet(k).filter(p => !p.n).map(p => p.id);
+  if (CONFIRM !== 'lab' + k) { CONFIRM = 'lab' + k; show($('labMsg'), 'Tap "Already printed" again (within 6 seconds) to mark ' + ids.length + ' labels as printed.', 'err'); $('labMsg').scrollIntoView({ block: 'center' }); setTimeout(() => { if (CONFIRM === 'lab' + k) CONFIRM = ''; }, 6000); return; }
+  CONFIRM = ''; sendMarked(ids, () => loadLabels(ids.length + ' labels marked as printed.'));
+}
+function sendMarked(ids, then) {
+  call('markLabels', { data: { ids: ids } }).then(() => { then(); loadBadges(); }).catch(e => { const m = $('labMsg') || $('poMsg'); if (OVIEW === 'labels' && !PO_OPEN) renderLabels(); show($('labMsg') || m, e.message, 'err'); });
+}
+// printing from the order panel asks the same question there
+function printOrderLabels(no, mode) {
+  show($('poMsg'), 'Preparing labels…', 'ok');
+  call('orderPieces', { no: no }).then(d => {
+    OPCS[no] = d.pieces; const ids = d.pieces.map(p => p.id); printLabels(mode, d.pieces);
+    $('poMsg').innerHTML = '<div class="labask"><b>Did the labels come out right?</b><p>' + ids.length + ' labels</p><div class="row"><button class="primary" id="poYes">Yes, mark as printed</button><button id="poNo">No</button></div></div>';
+    $('poYes').onclick = () => sendMarked(ids, () => show($('poMsg'), ids.length + ' labels marked as printed.', 'ok'));
+    $('poNo').onclick = () => show($('poMsg'), '', '');
+    $('poMsg').scrollIntoView({ block: 'center' });
+  }).catch(e => show($('poMsg'), e.message, 'err'));
+}
+
+// ===================== Stock by product (admin): one line per design + metal, a number for every stage =====================
+const PCOL = [['ord', 'Ordered'], ['make', 'Making'], ['fac', 'Factory stock'], ['move', 'Travelling'], ['chk', 'To check'], ['team', 'Team stock'], ['shop', 'In shops']];
+let PT = { quick: '', type: '', metal: '', team: '' };
+function pcol(st, loc) {
+  if (st === 'Order placed') return 'ord';
+  if (st === 'In production') return 'make';
+  if (st === 'In transit') return 'move';
+  if (st === 'Sold') return 'sold';
+  if (st === 'In stock') return loc === facHub() ? 'fac' : HUBWHO[loc] ? 'team' : 'shop';
+  return ['Missing', 'Shipped to customer', 'Given away (PR / gift)', 'Sample / display'].indexOf(st) >= 0 ? '' : 'chk';
+}
+function productRows(d) {
+  const R = {};
+  d.locations.forEach(L => { if (L.missedBox || L.sentBox || (PT.team && L.team !== PT.team)) return; L.statuses.forEach(S => { const c = pcol(S.status, L.location); if (!c) return; S.items.forEach(i => {
+    const m = /silver/i.test(i.colour) ? 'SILVER' : 'GOLD', k = i.sku + '|' + m;
+    const r = R[k] = R[k] || { k: k, sku: i.sku, colour: m, name: i.name, type: i.type, c: {}, sold: 0, t: 0, sale: 0, old: '', nodate: 0 };
+    if (c === 'sold') { r.sold++; return; }
+    (r.c[c] = r.c[c] || []).push({ id: i.id, sku: i.sku, colour: i.colour, name: i.name, type: i.type, loc: L.location, st: S.status, made: i.made, ordered: i.ordered, orderNo: i.orderNo, when: i.when, by: i.by });
+    r.t++; if (c === 'fac' || c === 'team' || c === 'shop') { r.sale++; if (i.made) { const x = String(i.made).slice(0, 10); if (!r.old || x < r.old) r.old = x; } else r.nodate++; }
+  }); }); });
+  return Object.values(R);
+}
+let PROWS = [];
+function productHtml(d) {
+  const all = PROWS = productRows(d), half = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10), q = FIND.trim().toLowerCase();
+  const Q = { last: r => r.sale === 1, out: r => !r.sale && r.t > 0, old: r => r.old && r.old < half, chk: r => (r.c.chk || []).length };
+  const n = k => all.filter(Q[k]).length, sale = all.reduce((x, r) => x + r.sale, 0);
+  const list = all.filter(r => r.t && (!PT.quick || Q[PT.quick](r)) && (!PT.type || r.type === PT.type) && (!PT.metal || r.colour === PT.metal) && (!q || (r.name + ' ' + r.sku).toLowerCase().indexOf(q) >= 0))
+    .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.sku.localeCompare(b.sku) || a.colour.localeCompare(b.colour));
+  const types = [...new Set(all.map(r => r.type))].sort(), cnt = (r, c) => (r.c[c] || []).length;
+  const xr = [['Type', 'Design', 'SKU', 'Metal'].concat(PCOL.map(c => c[1]), ['Total', 'Sold', 'Oldest made'])].concat(list.map(r => [tcase(r.type), r.name, r.sku, metal(r.colour)].concat(PCOL.map(c => cnt(r, c[0])), [r.t, r.sold, r.old ? fmtDay(r.old) : ''])));
+  const tot = ['', 'TOTAL', '', ''].concat(PCOL.map(c => list.reduce((x, r) => x + cnt(r, c[0]), 0)), [list.reduce((x, r) => x + r.t, 0), list.reduce((x, r) => x + r.sold, 0), '']); tot._cls = 'tot'; xr.push(tot);
+  EXP.prod = { title: 'Stock by product', sub: list.length + ' lines', wide: true, sheets: [{ name: 'By product', rows: xr }] };
+  const tile = (k, v, l) => '<button class="qt' + (PT.quick === k ? ' on' : '') + '" aria-pressed="' + (PT.quick === k) + '" onclick="PT.quick=PT.quick===\'' + k + '\'?\'\':\'' + k + '\';renderStock(STOCK)"><b>' + v + '</b><span>' + l + '</span></button>';
+  const sel = (k, label, o) => '<label><span>' + label + '</span><select onchange="PT.' + k + '=this.value;renderStock(STOCK)">' + o.map(x => '<option value="' + esc(x[0]) + '"' + (PT[k] === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select></label>';
+  let h = '<div class="qts">' + tile('', sale, 'pieces ready to sell') + tile('last', n('last'), 'designs: last piece left') + tile('out', n('out'), 'designs: none ready, on the way') + tile('chk', n('chk'), 'designs with pieces to check') + tile('old', n('old'), 'designs older than 6 months') + '</div>' +
+    '<div class="ofil"><input id="gfind" type="search" placeholder="Search design or code" aria-label="Search stock" value="' + esc(FIND) + '" oninput="findStock(this.value)">' +
+    sel('type', 'Type', [['', 'All types']].concat(types.map(t => [t, tcase(t)]))) + sel('metal', 'Metal', [['', 'Gold and silver'], ['GOLD', 'Gold'], ['SILVER', 'Silver']]) + sel('team', 'Team', [['', 'All teams']].concat(TEAMS_LIST.map(t => [t.key, t.name]))) + '</div>' + expBar('prod');
+  if (!list.length) return h + '<div class="dnone">Nothing matches these filters.</div>';
+  h += '<div class="ptab"><table><thead><tr><th>Design</th>' + PCOL.map(c => '<th>' + c[1] + '</th>').join('') + '<th>Total</th><th>Sold</th><th>Oldest made</th></tr></thead><tbody>';
+  let last = '';
+  list.forEach(r => {
+    if (r.type !== last) { last = r.type; h += '<tr class="pty"><td colspan="11">' + esc(tcase(r.type)) + '</td></tr>'; }
+    h += '<tr><td class="pn">' + thumb(r.sku, r.colour, 'sm') + '<span><b>' + esc(r.name) + '</b><small>' + chip(r.colour) + ' ' + esc(r.sku) + '</small></span></td>' +
+      PCOL.map(c => { const v = cnt(r, c[0]); return '<td class="' + (v ? 'v' : 'z') + '" data-l="' + c[1] + '">' + (v ? '<button data-pc="' + c[0] + '" data-k="' + esc(r.k) + '">' + v + '</button>' : '') + '</td>'; }).join('') +
+      '<td class="t" data-l="Total"><button data-pc="" data-k="' + esc(r.k) + '">' + r.t + '</button></td><td class="' + (r.sold ? 's' : 'z') + '" data-l="Sold">' + (r.sold || '') + '</td>' +
+      '<td class="d" data-l="Oldest made">' + (r.old ? esc(fmtDay(r.old)) : r.nodate ? '<small>before tracking</small>' : '') + '</td></tr>';
+  });
+  return h + '</tbody></table></div><p class="hint">Tap a number to see those pieces. Total = pieces not sold. Sold = the last 12 months.</p>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pc]'); if (!b) return;
+  const r = PROWS.find(x => x.k === b.dataset.k); if (!r) return;
+  const c = b.dataset.pc, l = c ? r.c[c] : [].concat.apply([], PCOL.map(x => r.c[x[0]] || []));
+  pieceListSide(r.name + ' (' + metal(r.colour) + ')' + (c ? ' – ' + PCOL.find(x => x[0] === c)[1] : ''), l);
+});
+
+// ===================== Header: flag + bell + my account =====================
+function paintHeader() {
+  const b = BADGE, n = todoList().length;
+  const c = (id, v) => { const e = $(id); if (!e) return; const x = e.querySelector('em'); if (v) { if (x) x.textContent = v; else e.insertAdjacentHTML('beforeend', '<em>' + v + '</em>'); } else if (x) x.remove(); };
+  c('hFlag', b.flags); c('hBell', n);
+}
+function todoList() {
+  const b = BADGE, A = ROLE === 'admin', F = ROLE === 'factory', x = [];
+  if (b.orders) x.push([b.orders, A ? 'quotations wait for your approval' : 'orders wait for your quotation', 'orders']);
+  if (b.flags) x.push([b.flags, A ? 'flagged pieces (missed scan or wrong place)' : 'flagged pieces: please confirm', 'flags']);
+  if (b.qc) x.push([b.qc, 'received pieces wait for QC', 'stock']);
+  if (b.returns) x.push([b.returns, 'returned pieces wait for a check', 'stock']);
+  if (b.late) x.push([b.late, 'pieces travelling more than 14 days', 'speed']);
+  if (b.labels && F) x.push([b.labels, 'labels to print', 'labels']);
+  if (b.problems) x.push([b.problems, 'open technical problems', 'probs']);
+  if (b.weakPin) x.push(['!', 'Your PIN is easy to guess. Change it.', 'account']);
+  return x;
+}
+function openBell() {
+  const l = todoList();
+  modal('<h2 id="histTitle">What needs you</h2>' + (l.length ? l.map(x => '<button class="todo" onclick="goTodo(\'' + x[2] + '\')"><span><b>' + x[0] + '</b> <span>' + esc(x[1]) + '</span></span><em>Open</em></button>').join('') : '<p class="calm">All done. Nothing is waiting for you.</p>') +
+    '<p class="hint">Only shown here in the app. Nobody gets a message or email.</p>');
+}
+function modal(html) { $('hist').innerHTML = html; $('histBox').classList.remove('hidden'); document.body.classList.add('noscroll'); $('histBox').querySelector('.histX').focus(); }
+let FLAG_GO = false;
+function goTodo(k) {
+  closeHist(); if (!$('sideBox').classList.contains('hidden')) hideSide();
+  if (k === 'account') openAccount();
+  else if (k === 'speed') { DF.sec = 'speed'; tab('dash'); }
+  else if (k === 'labels') { tab('orders'); OVIEW = 'labels'; }
+  else if (k === 'flags') { FLAG_GO = true; STOCK_FRESH = 0; tab('stock'); }
+  else tab(k);
+}
+function openFlags() { if (BADGE.flags) goTodo('flags'); else modal('<h2 id="histTitle">Flagged pieces</h2><p class="calm">No flagged pieces. Every scan matches.</p>'); }
+function openAccount(msg) {
+  modal('<h2 id="histTitle">My account</h2><p class="hd"><b>' + esc(NAME) + '</b><br>' + esc($('team').textContent) + '</p>' +
+    '<h4 class="sdt">Change my PIN</h4><p class="hint">6 to 20 letters or numbers. Only you should know it.</p>' +
+    [['pCur', 'Current PIN'], ['pNew', 'New PIN'], ['pNew2', 'New PIN again']].map(x => '<label for="' + x[0] + '">' + x[1] + '</label><input id="' + x[0] + '" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20">').join('') +
+    '<label class="ck"><input type="checkbox" onchange="[\'pCur\',\'pNew\',\'pNew2\'].forEach(i=>$(i).type=this.checked?\'text\':\'password\')"> <span>Show PIN</span></label>' +
+    '<div id="pMsg"></div><button class="primary big" id="pBtn" onclick="savePin()">Change PIN</button>' +
+    '<div class="row acts"><button onclick="closeHist();openHelp()">Help</button><button onclick="signOut()">Sign out</button></div>');
+}
+function savePin() {
+  const a = $('pCur').value.trim(), b = $('pNew').value.trim(), c = $('pNew2').value.trim(), m = $('pMsg');
+  if (a !== PIN) return show(m, 'Your current PIN is not right.', 'err');
+  if (b !== c) return show(m, 'The two new PINs are not the same.', 'err');
+  if (!/^[A-Za-z0-9]{6,20}$/.test(b)) return show(m, 'Use 6 to 20 letters or numbers.', 'err');
+  $('pBtn').disabled = true; show(m, 'Saving…', 'ok');
+  call('changePin', { data: { cur: a, next: b } }).then(() => { PIN = b; store('indah_pin', b); modal('<h2 id="histTitle">PIN changed</h2><p class="calm">Use your new PIN next time. This phone stays signed in; other phones ask for the new PIN.</p>'); loadBadges(); })
+    .catch(e => { $('pBtn').disabled = false; show(m, /Unknown request/.test(e.message) ? 'This works after the next app update. Ask the admin.' : e.message, 'err'); });
+}
+
+// ===================== Home: the necklace, the numbers against the period before, and three short lists =====================
+function spark(v) {
+  const max = Math.max.apply(null, v.concat([1])), w = 84, h = 22, pt = v.map((x, i) => (i * w / (v.length - 1)).toFixed(1) + ' ' + (h - 2 - x / max * (h - 5)).toFixed(1));
+  return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><path d="M' + pt.join('L') + '"/><circle cx="' + pt[pt.length - 1].split(' ')[0] + '" cy="' + pt[pt.length - 1].split(' ')[1] + '" r="2.4"/></svg>';
+}
+/** x = everything renderDash already worked out */
+let STAGE_PCS = {};
+function homeHtml(x) {
+  const D = DASH, now = D.now, P = x.P, admin = D.admin, fac = D.role === 'factory', nf = v => Number(v).toLocaleString('en-US');
+  // ---- the necklace: one bead per stage, bigger bead = more pieces
+  const R = fac ? ['Order placed', 'In production', 'Factory stock', 'In transit'] : admin ? ['Order placed', 'In production', 'Factory stock', 'In transit', 'Waiting for QC', 'Team stock', 'In shops', 'Sold / shipped'] : ['In transit', 'Waiting for QC', 'Team stock', 'In shops', 'Sold / shipped'];
+  const NAME_ = { 'Order placed': 'Ordered', 'In production': 'Being made', 'Factory stock': 'At the factory', 'In transit': 'Travelling', 'Sold / shipped': 'Sold' };
+  const GEM = { 'Order placed': 'pearl', 'In production': 'pearl', 'Factory stock': 'champ', 'In transit': 'citrine', 'Waiting for QC': 'citrine', 'Team stock': 'gold', 'In shops': 'gold', 'Sold / shipped': 'jade' };
+  STAGE_PCS = {}; P.forEach(p => { const s = x.stage(p); (STAGE_PCS[s] = STAGE_PCS[s] || []).push(p); });
+  const val = s => (STAGE_PCS[s] || []).length, max = Math.max.apply(null, R.map(val).concat([1])), k = R.length;
+  const hang = i => { const u = (i + 0.5) / k * 2 - 1; return 1 - u * u; };          // 0 at the ends, 1 in the middle
+  const W = 1000, H = 150, curve = 'M0 0Q' + W / 2 + ' ' + H * 2 + ' ' + W + ' 0';
+  const live = P.filter(x.live), g = live.filter(p => !/silver/i.test(p.colour)).length, sv = live.length - g;
+  const neck = '<div class="neck" style="--k:' + k + '"><svg class="chain" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="c1" d="' + curve + '"/><path class="c2" d="' + curve + '" pathLength="100"/></svg>' +
+    '<div class="beads">' + R.map((s, i) => '<button class="nb' + (val(s) ? '' : ' zero') + '" style="--y:' + hang(i).toFixed(3) + '" onclick="openStage(\'' + s + '\')"><i class="gem ' + GEM[s] + '" style="--s:' + (val(s) ? Math.round(22 + 34 * Math.sqrt(val(s) / max)) : 14) + 'px"></i><b>' + nf(val(s)) + '</b><span>' + (NAME_[s] || s) + '</span></button>').join('') + '</div>' +
+    '<div class="pendant"><i></i><div><b>' + nf(live.length) + '</b><span>pieces in hand</span><div class="metal" aria-hidden="true">' + (g ? '<i class="au" style="flex:' + g + '"></i>' : '') + (sv ? '<i class="ag" style="flex:' + sv + '"></i>' : '') + '</div><small>' + nf(g) + ' gold, ' + nf(sv) + ' silver</small></div></div></div>';
+
+  // ---- numbers: this period against the period before it
+  const all = DF.range === 'all', len = all ? 0 : Math.max(1, Math.round(days(x.since, now.slice(0, 10))));
+  const pv = new Date(dms(x.since + ' 12:00') - len * DAY).toISOString().slice(0, 10);
+  const prev = all ? [] : D.moves.filter(m => m.day < x.since && moveIn(m, pv));
+  const first = D.moves.reduce((a, m) => m.day < a ? m.day : a, '9999'), nocmp = all || first >= x.since;      // nothing to compare with yet
+  const F = D.teams.factory.hub, made = m => m.qcPass && m.to === F && m.st === 'In stock', sent = m => m.send && m.st === 'In transit', recv = m => m.recv && m.to !== F;
+  const rate = l => { const c = l.filter(m => m.qcPass || m.qcFail).length; return c ? l.filter(m => m.qcFail).length / c * 100 : null; };
+  const wk = f => { const o = Array(8).fill(0), t0 = dms(now.slice(0, 10) + ' 23:59'); D.moves.forEach(m => { if (!f(m) || !moveIn(m, '0000')) return; const w = Math.floor((t0 - dms(m.at)) / (7 * DAY)); if (w >= 0 && w < 8) o[7 - w]++; }); return o; };
+  const N = [];
+  const num = (key, label, f, up, sec) => N.push({ key: key, l: label, v: x.M.filter(f).length, p: prev.filter(f).length, up: up, w: wk(f), sec: sec });
+  if (admin || fac) num('made', 'Pieces made', made, 1, 'speed');
+  num('sent', 'Pieces sent', sent, 1, 'speed');
+  if (!admin && !fac) num('recv', 'Pieces received', recv, 1, 'act');
+  if (!fac) num('sold', 'Pieces sold', m => m.sold, 1, 'sales');
+  num('skip', 'Missed scans', m => !!m.skip || !!m.wrong, -1, 'skips');
+  const ra = rate(x.M), rb = rate(prev); N.push({ key: 'qc', l: 'QC fail rate', v: ra == null ? '–' : ra, p: rb, up: -1, pct: 1, sec: 'qc' });
+  const delta = n => {
+    if (nocmp || n.v === '–' || n.p == null || (!n.v && !n.p)) return '<small class="dl">&nbsp;</small>';
+    const d = n.pct ? Math.round((n.v - n.p) * 10) / 10 : n.v - n.p; if (!d) return '<small class="dl">same as before</small>';
+    return '<small class="dl ' + ((d > 0) === (n.up > 0) ? 'good' : 'badd') + '">' + (d > 0 ? '▲ ' : '▼ ') + Math.abs(d) + (n.pct ? ' points' : '') + '</small>';
+  };
+  const nums = '<div class="hnums">' + N.map(n => '<button class="hn" onclick="setSec(\'' + n.sec + '\')"><span>' + n.l + '</span><b>' + (n.pct && n.v !== '–' ? n.v.toFixed(1) + '%' : n.v === '–' ? '–' : nf(n.v)) + '</b>' + delta(n) + (n.w ? spark(n.w) : '') + '</button>').join('') +
+    '<div class="hn"><span>Stock value</span><b class="mny">$' + Math.round(x.value).toLocaleString('en-US') + '</b><small class="dl">wholesale USD</small></div></div>' +
+    '<p class="hint">' + (all ? 'Small lines show the last 8 weeks.' : nocmp ? 'Comparison arrows start when there are scans from an earlier period. Small lines show the last 8 weeks.' : 'Arrows compare with the ' + len + ' days before. Small lines show the last 8 weeks.') + '</p>';
+
+  // ---- three lists
+  const top = (l, f) => topN(count(l, f), 1)[0], good = [], mid = [], bad = [];
+  const add = (a, t, v, sec) => a.push('<li>' + (sec ? '<button onclick="' + (/\(/.test(sec) ? sec : 'setSec(\'' + sec + '\')') + '">' : '<div>') + '<span>' + t + '</span><b>' + v + '</b>' + (sec ? '</button>' : '</div>') + '</li>');
+  const nm = m => m.name + (/silver/i.test(m.colour) ? ' (Silver)' : ' (Gold)'), two = (a, b) => '<span>' + a + '</span> <i>' + esc(b) + '</i>';
+  const sold = x.M.filter(m => m.sold);
+  if (!fac && sold.length) { const a = top(sold, nm), b = top(sold, 'to'); add(good, two('Best seller', a.l), a.v, 'sales'); add(good, two('Best place', b.l), b.v, 'sales'); }
+  N.forEach(n => { if (nocmp || n.v === '–' || n.p == null || n.v === n.p) return; const better = (n.v > n.p) === (n.up > 0), f = v => n.pct ? v.toFixed(1) + '%' : nf(v);
+    add(better ? good : mid, two(better ? 'Better' : 'Worse', n.l), f(n.p) + ' → ' + f(n.v), n.sec); });
+  const mk = P.filter(p => p.made && p.ordered && p.made.slice(0, 10) >= x.since).map(p => Math.max(0, days(p.ordered, p.made.slice(0, 10))));
+  if (mk.length && (admin || fac)) add(good, '<span>Fastest piece made</span>', Math.min.apply(null, mk).toFixed(0) + ' d', 'speed');
+  const fails = x.M.filter(m => m.qcFail);
+  if (fails.length) { const a = top(fails, nm), b = top(fails, 'reason'); add(mid, two('Most QC fails', a.l), a.v, 'qc'); if (b) add(mid, two('Main reason', b.l), b.v, 'qc'); }
+  if (mk.length > 3 && (admin || fac)) add(mid, '<span>Average days from order to made</span>', (mk.reduce((a, b) => a + b, 0) / mk.length).toFixed(1), 'speed');
+  const slow = x.inShops.filter(p => days(p.last || now, now) > 90); if (slow.length) add(mid, '<span>In a shop more than 90 days</span>', slow.length, 'stock');
+  if (admin) { const c = count(P.filter(p => p.st === 'In stock'), p => p.sku + '|' + p.colour), one = Object.keys(c).filter(z => c[z] === 1).length; if (one) add(mid, '<span>Designs with one piece left</span>', one, 'goLast()'); }
+  if (BADGE.orders) add(bad, '<span>' + (admin ? 'Quotations to approve' : 'Orders to quote') + '</span>', BADGE.orders, 'tab(\'orders\')'.replace(/'/g, '&#39;'));
+  if (BADGE.problems) add(bad, '<span>Open technical problems</span>', BADGE.problems, 'tab(\'probs\')'.replace(/'/g, '&#39;'));
+  x.todo.forEach(t => add(bad, '<span>' + esc(t[1]) + '</span>', t[0], t[2]));
+  const col = (c, t, l, empty) => '<section class="hl ' + c + '"><h3>' + t + '</h3>' + (l.length ? '<ul>' + l.slice(0, 6).join('') + '</ul>' : '<p class="calm">' + empty + '</p>') + '</section>';
+  return '<section class="home">' + neck + nums + '<div class="hls">' + col('h3bad', 'Fix now', bad, 'Nothing is late, flagged or waiting for a check.') + col('h3mid', 'Needs polish', mid, 'Nothing got worse in this period.') + col('h3good', 'Shining', good, 'Best sellers and improvements show here once there are scans in this period.') + '</div></section>';
+}
+function openStage(s) {
+  const t = { 'Order placed': 'Ordered', 'In production': 'Being made', 'Factory stock': 'At the factory', 'In transit': 'Travelling', 'Sold / shipped': 'Sold' }[s] || s;
+  pieceListSide(t, (STAGE_PCS[s] || []).map(p => ({ id: p.id, sku: p.sku, colour: p.colour, name: p.name, type: p.type, loc: p.loc, st: p.st, made: p.made, ordered: p.ordered, orderNo: p.orderNo, when: p.last, by: p.by, soldMonth: p.soldMonth })));
+}
+function goLast() { STOCK_VIEW = 'product'; PT = { quick: 'last', type: '', metal: '', team: '' }; tab('stock'); }
 
 // read ?id= from the link, then auto sign-in on this phone
 
@@ -2946,11 +3567,11 @@ function call(fn, extra) {
 // ----- badges (red numbers on Orders / Problems) -----
 let BADGE = { orders: 0, problems: 0 }, BADGE_T = 0;
 function loadBadges() {
-  if (ROLE !== 'admin' && ROLE !== 'factory') return;
-  call('badges').then(b => { BADGE = b; paintBadges(); }).catch(() => {});
+  rawCall('badges').then(b => { BADGE = b; paintBadges(); }).catch(() => {});
   clearTimeout(BADGE_T); BADGE_T = setTimeout(loadBadges, 180000);
 }
 function paintBadges() {
+  paintHeader();
   [['tabOrders', BADGE.orders], ['tabProbs', BADGE.problems]].forEach(x => {
     const b = $(x[0]); if (!b) return;
     let s = b.querySelector('.badge');
@@ -2972,42 +3593,16 @@ function poPill(o) {
   return '<span class="ostate ' + c + '">' + esc(o.status) + '</span>';
 }
 function loadPOrders(then) {
-  call('porders').then(d => { PO = d; if (then) then(); else renderOrders(); })
+  OPCS = {};
+  Promise.all([call('orders'), call('porders')]).then(r => { ORD = r[0]; PO = r[1]; if (then) then(); else renderOrders(); })
     .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
 }
 function loadOrders() {
   $('orders').innerHTML = '<div class="msg ok">Loading…</div>';
-  Promise.all([call('orders'), call('porders')]).then(r => { ORD = r[0]; PO = r[1]; renderOrders(); loadBadges(); })
+  OPCS = {};
+  Promise.all([call('orders'), call('porders')]).then(r => { ORD = r[0]; PO = r[1]; if (OVIEW === 'labels') showLabels(); else renderOrders(); loadBadges(); })
     .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
 }
-function poListHtml() {
-  if (!PO) return '';
-  const admin = PO.role === 'admin', list = PO.orders;
-  const wait = list.filter(poWaiting), rest = list.filter(o => !poWaiting(o) && o.status !== PO_ST.CANCELLED && o.status !== PO_ST.APPROVED);
-  const done = list.filter(o => o.status === PO_ST.APPROVED || o.status === PO_ST.CANCELLED);
-  const card = o => '<button class="pocard' + (poWaiting(o) ? ' wait' : '') + '" onclick="openPO(\'' + esc(o.no) + '\')"><span class="pon">#' + esc(o.no) + '</span>' +
-    '<span class="pot"><b>' + esc(o.title || 'Production order') + '</b><small>' + o.pieces + ' pcs · ' + o.lines.length + ' line' + (o.lines.length === 1 ? '' : 's') +
-    (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <em>urgent</em>' : '') +
-    (o.total ? ' · ' + usd(o.total) : '') + '</small></span>' + poPill(o) + '</button>';
-  let h = '<div class="ohead"><div><h3>Production orders</h3><p>' + (admin ? 'Make an order, the factory sends its price, you approve, labels are made.'
-    : 'New orders from INDAH: enter your price per piece and send the quotation.') + '</p></div>' +
-    (admin ? '<button class="primary" onclick="newPO()">+ New order</button>' : '') + '</div>';
-  if (wait.length) h += '<div class="powait"><h4>' + (admin ? 'Waiting for your approval' : 'Waiting for your quotation') + ' · ' + wait.length + '</h4>' + wait.map(card).join('') + '</div>';
-  if (rest.length) h += '<div class="polist">' + rest.map(card).join('') + '</div>';
-  if (!wait.length && !rest.length) h += '<div class="dnone">' + (admin ? 'No open production orders. Tap <b>+ New order</b> to make one.' : 'No new orders right now.') + '</div>';
-  if (done.length) h += more('Approved and cancelled orders', done.length, '<div class="polist">' + done.map(card).join('') + '</div>');
-  return '<section class="dsec poSec">' + h + '</section>';
-}
-// orders page = production orders (new) + order status by stage (pieces already made)
-const renderOrdersOld = renderOrders;
-renderOrders = function () {
-  if (PO_EDIT) { renderPOForm(); return; }
-  if (PO_OPEN) { renderPO(); return; }
-  renderOrdersOld();
-  $('orders').insertAdjacentHTML('afterbegin', poListHtml());
-};
-function openPO(no) { PO_OPEN = no; PO_EDIT = null; renderOrders(); window.scrollTo(0, 0); }
-function closePO() { PO_OPEN = ''; PO_EDIT = null; renderOrders(); }
 function poLineRow(o, l, i, mode) {
   const name = String(l.name || l.sku).replace(/^the\s+/i, '');
   let price = '';
@@ -3021,14 +3616,21 @@ function poLineRow(o, l, i, mode) {
     '<div class="por">' + price + '</div></div>';
 }
 function renderPO() {
-  const o = (PO.orders || []).find(x => x.no === PO_OPEN);
-  if (!o) { PO_OPEN = ''; renderOrders(); return; }
+  const X = mergedOrders().find(x => x.no === PO_OPEN), o = X && X.po;
+  if (!X) { PO_OPEN = ''; hideSide(); return; }
+  const done = () => { PO_OPEN = ''; if (TAB === 'orders' && ORD && !PO_EDIT && OVIEW === 'orders') renderOrders(); };
+  if (!o) {      // an order from before the app: progress, labels and pieces only
+    openSide('<div class="sdh"><h2 id="sideTitle">Order #' + esc(X.no) + '</h2><p>' + esc(X.title) + '</p><p>' + X.n + ' pieces · ordered ' + esc(X.date ? fmtDay(X.date) : '–') + '</p><span class="ostate ' + X.state[1] + '">' + esc(X.state[0]) + '</span></div>' +
+      orderProgressHtml(X) + '<div class="row lbs"><button onclick="printOrderLabels(\'' + esc(X.no) + '\',\'roll\')">Labels: label printer</button><button onclick="printOrderLabels(\'' + esc(X.no) + '\',\'a4\')">Labels: A4 sheet</button></div><div id="poMsg"></div>' +
+      '<div id="opcs">' + orderPcsHtml(X.no) + '</div>', done);
+    if (!OPCS[X.no]) loadPcs(X.no);
+    return;
+  }
   const admin = PO.role === 'admin', fac = PO.role === 'factory';
   const quote = fac && (o.status === PO_ST.SENT || o.status === PO_ST.REJECTED);
-  let h = '<a href="#" class="back" onclick="closePO();return false">‹ All orders</a>' +
-    '<div class="ohead"><div><h3>Order #' + esc(o.no) + (o.title ? ' <small>' + esc(o.title) + '</small>' : '') + '</h3>' +
+  let h = '<div class="sdh"><h2 id="sideTitle">Order #' + esc(o.no) + '</h2>' + (o.title ? '<p>' + esc(o.title) + '</p>' : '') +
     '<p>' + o.pieces + ' pieces · made ' + esc(fmtWhen(o.created)) + ' by ' + esc(o.by) +
-    (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <b class="wr">URGENT</b>' : '') + '</p></div>' + poPill(o) + '</div>';
+    (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <b class="wr">URGENT</b>' : '') + '</p>' + (X.st ? '<span class="ostate ' + X.state[1] + '">' + esc(X.state[0]) + '</span>' : poPill(o)) + '</div>';
   if (admin && o.priv) h += '<div class="card"><span class="dk">Private note (admin only)</span> ' + esc(o.priv) + '</div>';
   if (o.toFac) h += '<div class="warn">' + (o.status === PO_ST.REJECTED ? 'Quotation rejected: ' : 'Note to factory: ') + esc(o.toFac) + '</div>';
   if (o.facNote) h += '<div class="card"><span class="dk">Factory note</span> ' + esc(o.facNote) + '</div>';
@@ -3037,7 +3639,9 @@ function renderPO() {
       l.metal === 'SILVER' ? 'Silver' : 'Gold', l.qty, pp(l) || '', pp(l) ? Math.round(pp(l) * l.qty * 100) / 100 : '']));
     const t = ['', 'TOTAL', '', '', o.pieces, '', Math.round(o.lines.reduce((n, l) => n + pp(l) * l.qty, 0) * 100) / 100]; t._cls = 'tot'; xr.push(t);
     EXP.po = { title: 'Production order ' + o.no + (o.title ? ' ' + o.title : ''), sheets: [{ name: 'Order ' + o.no, rows: xr }] }; }
-  h += '<div class="polines">' + o.lines.map((l, i) => poLineRow(o, l, i, quote ? 'quote' : '')).join('') + '</div>';
+  const lines = '<div class="polines">' + o.lines.map((l, i) => poLineRow(o, l, i, quote ? 'quote' : '')).join('') + '</div>';
+  if (X.st) h += orderProgressHtml(X);
+  h += '<h4 class="sdt">' + (quote ? 'Your quotation' : 'Quotation') + '</h4>' + lines;
   if (quote) {
     h += '<div class="pototal"><span>Total</span><b id="poTot">' + usd(o.lines.reduce((n, l) => n + num2(l.price !== '' && l.price != null ? l.price : l.def) * l.qty, 0)) + '</b></div>' +
       '<p class="sub">Prices are filled in from INDAH\'s last order. Change any price if needed, then send.</p>' +
@@ -3061,7 +3665,10 @@ function renderPO() {
     (admin && [PO_ST.DRAFT, PO_ST.SENT, PO_ST.QUOTED, PO_ST.REJECTED].indexOf(o.status) >= 0 ? '<button onclick="decidePO(\'' + esc(o.no) + '\',\'cancel\')">Cancel order</button>' : '') + '</div>' +
     '<div id="poMsg"></div>';      // every message about this order shows here (never over the page)
   if (admin && o.log) h += more('Order log', o.log.split('\n').length, '<pre class="polog">' + esc(o.log) + '</pre>');
-  $('orders').innerHTML = h;
+  if (X.st) h += '<div id="opcs">' + orderPcsHtml(o.no) + '</div>';
+  if (X.st && !OPCS[o.no]) loadPcs(o.no);
+  const keep = $('sideBox').querySelector('.sideIn').scrollTop;
+  openSide(h, done); $('sideBox').querySelector('.sideIn').scrollTop = keep;
 }
 function poTotal() {
   const o = PO.orders.find(x => x.no === PO_OPEN); if (!o) return;
@@ -3085,7 +3692,7 @@ function decidePO(no, decision) {
   show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? 'Approving and making the pieces…' : 'Saving…', 'ok');
   call('poDecide', { data: { no: no, decision: decision, note: why } }).then(r => {
     loadPOrders(() => { renderOrders(); loadBadges();
-      show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? r.pieces + ' pieces made (' + r.first + ' … ' + r.last + '). Print the labels below; the factory was told by email.'
+      show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? r.pieces + ' pieces made (' + r.first + ' … ' + r.last + '). Print the labels in this panel.'
         : decision === 'reject' ? 'Quotation sent back to the factory.' : 'Order cancelled.', 'ok'); });
   }).catch(e => show($('poMsg') || $('ordMsg') || document.createElement('div'), e.message, 'err'));
 }
@@ -3101,6 +3708,7 @@ function confirmBox(kind, no) {
 // ----- new order / edit draft (admin) -----
 function newPO() { PO_EDIT = { no: '', title: '', due: '', priority: 'Normal', priv: '', toFac: '', qty: {} }; PF = { q: '', t: '' }; loadProducts(); }
 function editPO(no) {
+  hideSide();
   const o = PO.orders.find(x => x.no === no); if (!o) return;
   const qty = {}; o.lines.forEach(l => { qty[l.sku + '|' + l.metal] = l.qty; });
   PO_EDIT = { no: o.no, title: o.title, due: o.due, priority: o.priority, priv: o.priv || '', toFac: o.toFac || '', qty: qty };
@@ -3171,11 +3779,6 @@ function savePO(send) {
   }).catch(e => show($('poMsg'), e.message, 'err'));
 }
 // ----- printing: labels of an order, and the order sheet for the factory -----
-function printOrderLabels(no, mode) {
-  show($('poMsg'), 'Preparing labels…', 'ok');
-  call('orderPieces', { no: no }).then(d => { show($('poMsg'), '', ''); printLabels(mode, d.pieces); })
-    .catch(e => show($('poMsg'), e.message, 'err'));
-}
 function printOrderSheet(no) {
   const o = PO.orders.find(x => x.no === no); if (!o) return;
   const pp = l => l.price !== '' && l.price != null ? l.price : l.def;     // quoted price, else the last order price
