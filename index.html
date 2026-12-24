@@ -813,6 +813,7 @@
   .sum5, .stm5 { width:100%; border-collapse:collapse; font-size:13px; } .sum5 td, .stm5 td, .stm5 th { padding:7px 4px; border-bottom:1px solid #F3EEE4; text-align:left; } .sum5 td:last-child { text-align:right; white-space:nowrap; } .stm5 { font-size:12px; } .stm5 th { color:#6b5526; font-weight:600; }
   .two5 { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .two5 > div { min-width:0; } .two5 input { width:100%; } .cks { display:flex; gap:20px; margin-top:14px; } .ofil.two { grid-template-columns:2fr 1fr; } .req5 { border:1px solid var(--gold); background:#FFFBF1; border-radius:12px; padding:12px 14px; margin-top:8px; } .req5 p { margin:0 0 4px; font-size:13.5px; overflow-wrap:anywhere; white-space:pre-line; } .rq i { font-style:normal; margin:0 8px; color:var(--gold-d); } .req5 .row { display:flex; gap:8px; align-items:center; margin-top:8px; }
   .tags5 { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; } .tag5 { display:inline-flex; align-items:center; gap:4px; background:#2E2A24; color:#F6E7C4; border-radius:5px; padding:3px 9px; font-size:12px; font-weight:500; line-height:1.4; } .tag5 button, .side .tag5 button { background:none; border:0; color:inherit; padding:0 0 0 4px; font-size:14px; min-height:0; line-height:1; width:auto; } .tags5 input { width:96px; margin:0; padding:5px 9px; height:30px; font-size:12.5px; border-radius:6px; } #tagAll { margin-top:10px; } .tlist { display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px 14px; border-bottom:1px solid #F3EEE4; }
+  .pbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0 12px; padding:10px 14px; background:#FBF6EA; border:1px solid #E6DFD0; } .pbar label { display:flex; align-items:center; gap:9px; margin:0; cursor:pointer; font-size:14px; } #probs input[type=checkbox] { width:20px; height:20px; margin:0; padding:0; flex:none; accent-color:#8A6A1F; cursor:pointer; vertical-align:-4px; } .prt .pck { margin-right:6px !important; }
   .pframe { width:100%; border-collapse:collapse; } .pframe > thead > tr > td { height:11mm; padding:0; } .pframe > tfoot > tr > td { height:12mm; padding:0; } .pframe > tbody > tr > td { padding:0 14mm; vertical-align:top; }
   .inv5 { font-family:Arial, sans-serif; font-size:11px; line-height:1.45; color:#2b2620; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .inv5 * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .ivlogo { text-align:center; align-self:center; } .ivlogo img { display:block; height:27mm; width:auto; margin:0 auto; }
@@ -1029,6 +1030,9 @@ const T_ID = {
   'This QR code is not an INDAH sticker.': 'Kode QR ini bukan stiker INDAH.', 'Reading photo…': 'Membaca foto…',
   'No QR code found in the photo. Use the camera app or Google Lens instead.': 'Tidak ada kode QR di foto. Pakai aplikasi kamera atau Google Lens.',
   'Still checking pieces – wait a second and tap Save again.': 'Masih memeriksa – tunggu sebentar lalu tekan Simpan lagi.',
+  'Mark all resolved': 'Tandai semua selesai',
+  'Mark selected resolved': 'Tandai yang dipilih selesai',
+  'Saving…': 'Menyimpan…',
   'Connection dropped': 'Koneksi terputus',
   'No internet connection – nothing saved. Try again.': 'Tidak ada internet – tidak ada yang disimpan. Coba lagi.',
   'Saving {n}…': 'Menyimpan {n}…',
@@ -4670,23 +4674,44 @@ function probGroups() {
   return G;
 }
 function renderProbs() {
-  const G = probGroups();
+  const G = PROB_G = probGroups(), nOpen = G.filter(p => p.status === 'Open').length;
   let h = '<div class="ohead"><div><h3>Technical problems</h3><p>Errors on anyone\'s screen and server problems, with who and where. Add a comment, then mark it resolved.</p></div>' +
     '<div class="seg"><button class="' + (PROBS_ALL ? '' : 'on') + '" onclick="PROBS_ALL=false;loadProbs()">Open</button><button class="' + (PROBS_ALL ? 'on' : '') + '" onclick="PROBS_ALL=true;loadProbs()">All</button>' +
     '<button onclick="loadProbs()">Refresh</button></div></div>';
   if (!PROBS.length) h += '<div class="dnone">No technical problems ' + (PROBS_ALL ? 'logged.' : 'open.') + ' 🎉</div>';
-  h += G.map(p => '<div class="prob' + (p.status === 'Open' ? ' open' : '') + '"><div class="prt"><b>' + esc(/^Failed to fetch$/.test(p.message) ? 'Connection dropped' : p.message) + '</b><span class="ostate ' + (p.status === 'Open' ? 'go' : 'ok') + '">' + esc(p.status) + '</span></div>' +
+  if (nOpen > 1) h += '<div class="pbar"><label><input type="checkbox" id="pAll" onchange="probPickAll(this.checked)"> <span>Select all</span></label><button class="primary" id="pRes" onclick="probResolve(this)"></button></div>';
+  h += G.map((p, gi) => '<div class="prob' + (p.status === 'Open' ? ' open' : '') + '"><div class="prt"><b>' + (p.status === 'Open' && nOpen > 1 ? '<input type="checkbox" class="pck" data-g="' + gi + '" aria-label="Select" onchange="probCount()"> ' : '') + esc(/^Failed to fetch$/.test(p.message) ? 'Connection dropped' : p.message) + '</b><span class="ostate ' + (p.status === 'Open' ? 'go' : 'ok') + '">' + esc(p.status) + '</span></div>' +
     '<div class="sub">' + esc(fmtWhen(p.when)) + ' · ' + esc(p.who) + (p.team ? ' (' + esc(p.team) + ')' : '') + (p.rows.length > 1 ? ' · <span>' + p.rows.length + ' entries</span>' : '') + '</div><div class="sub">' + esc(p.wheres.map(w => w.replace(/ \(\d{4}-\d\d-\d\dT[^)]*\)$/, '')).filter((w, i, l) => l.indexOf(w) === i).join(', ')) + '</div>' +
     (p.detail || p.device ? '<details><summary>Details</summary><pre class="polog">' + esc(p.detail + (p.device ? '\n\nDevice: ' + p.device : '')) + '</pre></details>' : '') +
     '<label class="sr" for="pc' + p.row + '">Comment</label><input id="pc' + p.row + '" type="text" value="' + esc(p.comment) + '" placeholder="Comment (what was done)">' +
     (p.updBy ? '<div class="sub">Updated by ' + esc(p.updBy) + ' · ' + esc(fmtWhen(p.updAt)) + '</div>' : '') +
     '<div class="row"><button onclick="probSave(\'' + p.rows.join(',') + '\',\'' + p.status + '\')">Save comment</button>' +
     '<button class="' + (p.status === 'Open' ? 'primary' : '') + '" onclick="probSave(\'' + p.rows.join(',') + '\',\'' + (p.status === 'Open' ? 'Resolved' : 'Open') + '\')">' + (p.status === 'Open' ? 'Mark resolved' : 'Reopen') + '</button></div></div>').join('');
-  $('probs').innerHTML = h;
+  $('probs').innerHTML = h; probCount();
+}
+let PROB_G = [];
+function probPicked() { return [...document.querySelectorAll('#probs .pck')].filter(x => x.checked).map(x => PROB_G[+x.dataset.g]); }
+function probPickAll(on) { document.querySelectorAll('#probs .pck').forEach(x => { x.checked = on; }); probCount(); }
+function probCount() {
+  const b = $('pRes'); if (!b) return;
+  const all = document.querySelectorAll('#probs .pck').length, n = probPicked().length;
+  $('pAll').checked = n === all; $('pAll').indeterminate = n > 0 && n < all;
+  b.innerHTML = '<span>' + (n && n < all ? 'Mark selected resolved' : 'Mark all resolved') + '</span> (' + (n || all) + ')';
+}
+/** Ticked problems (or all open ones when nothing is ticked) → Resolved; 6 requests at a time. Comments typed in the boxes are saved too. */
+function probResolve(b) {
+  const L = probPicked(), G = L.length ? L : PROB_G.filter(p => p.status === 'Open'), jobs = [];
+  G.forEach(p => { const c = ($('pc' + p.row) || {}).value || ''; p.rows.forEach(r => jobs.push({ row: r, status: 'Resolved', comment: c })); });
+  const total = jobs.length; let done = 0, bad = '';
+  document.querySelectorAll('#probs button, #probs input').forEach(x => { x.disabled = true; });
+  const tick = () => { b.innerHTML = '<span>Saving…</span> ' + done + ' / ' + total; }; tick();
+  const next = () => { const j = jobs.shift(); if (!j || bad) return Promise.resolve(); return call('problemUpdate', { data: j }).then(() => { done++; tick(); return next(); }, e => { bad = e.message; }); };
+  Promise.all([1, 2, 3, 4, 5, 6].map(next)).then(() => call('problems', { all: PROBS_ALL })).then(d => { PROBS = d.problems; renderProbs(); loadBadges(); if (bad) alertBox($('probs'), bad); })
+    .catch(e => { renderProbs(); alertBox($('probs'), bad || e.message); });
 }
 function probSave(rows, status) {
   const L = String(rows).split(',').map(Number), c = $('pc' + L[0]).value;
-  L.reduce((q, r) => q.then(() => call('problemUpdate', { data: { row: r, status: status, comment: c } })), Promise.resolve()).then(() => loadProbs())
+  Promise.all(L.map(r => call('problemUpdate', { data: { row: r, status: status, comment: c } }))).then(() => loadProbs())
     .catch(e => alertBox($('probs'), e.message));
 }
 function alertBox(el, t) { el.insertAdjacentHTML('afterbegin', '<div class="msg err">' + esc(t) + '</div>'); }
