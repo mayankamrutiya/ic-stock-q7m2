@@ -1019,6 +1019,7 @@ const T_ID = {
   'This QR code is not an INDAH sticker.': 'Kode QR ini bukan stiker INDAH.', 'Reading photo…': 'Membaca foto…',
   'No QR code found in the photo. Use the camera app or Google Lens instead.': 'Tidak ada kode QR di foto. Pakai aplikasi kamera atau Google Lens.',
   'Still checking pieces – wait a second and tap Save again.': 'Masih memeriksa – tunggu sebentar lalu tekan Simpan lagi.',
+  'Connection dropped': 'Koneksi terputus',
   'No internet connection – nothing saved. Try again.': 'Tidak ada internet – tidak ada yang disimpan. Coba lagi.',
   'Saving {n}…': 'Menyimpan {n}…',
   'Nothing saved. {n} piece(s) in red cannot be saved. Tap "Remove red pieces" (or ✕) and save again.': 'Tidak ada yang disimpan. {n} pcs merah tidak bisa disimpan. Tekan "Hapus yang merah" (atau ✕) lalu simpan lagi.',
@@ -4344,9 +4345,11 @@ function viewOnlyHint() { return ROLE === 'admin' ? 'Type a piece number (admin:
 // ----- technical problems: page errors and failed connections are sent to the admin's Problems list -----
 let ERRQ = []; try { ERRQ = JSON.parse(load('indah_errq') || '[]'); } catch (e) {}
 function device() { return (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 180) + ' · ' + innerWidth + '×' + innerHeight; }
+let LAST_ERR = { k: '', t: 0 };
 function reportErr(where, message, detail) {
   const m = String(message || ''); if (!m || /^Technical problem/.test(m)) return;     // server problems are logged there already
-  if (ERRQ.length > 20) return;
+  if (ERRQ.length > 20 || (LAST_ERR.k === m && Date.now() - LAST_ERR.t < 60000)) return;     // the same error within a minute = one line
+  LAST_ERR = { k: m, t: Date.now() };
   ERRQ.push({ where: String(where || TAB), message: m.slice(0, 400), detail: String(detail || '').slice(0, 1200), device: device(), at: new Date().toISOString() });
   store('indah_errq', JSON.stringify(ERRQ));
   sendErrs();
@@ -4365,9 +4368,24 @@ window.addEventListener('unhandledrejection', e => { const r = e.reason || {}; r
 window.addEventListener('online', sendErrs);
 // every request goes through here: a connection or Google problem is logged (a person's own mistake is not)
 const TECH = /Failed to fetch|NetworkError|Load failed|network|timed? ?out|ScriptError|quota|Service invoked|Exceeded|We're sorry|Internal error|Unexpected token/i;
-function call(fn, extra) {
+// Requests that only read data are tried again (after 1 and 3 seconds) before they count as a problem. Saves are never repeated by themselves.
+const READS = ['setup', 'pieces', 'lookup', 'stock', 'dash', 'orders', 'history', 'moves', 'products', 'porders', 'orderPieces', 'labels', 'cases', 'photo', 'visits', 'sales', 'settings', 'allProducts', 'tags', 'problems'];
+let LEAVING = false;
+window.addEventListener('pagehide', () => { LEAVING = true; });
+window.addEventListener('pageshow', () => { LEAVING = false; });
+function wakeUp(ms) {                                   // waits ms, and until the page is on the screen again (phone asleep, other tab)
+  return new Promise(res => setTimeout(() => {
+    if (!document.hidden) return res();
+    const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); res(); } };
+    document.addEventListener('visibilitychange', f);
+  }, ms));
+}
+function call(fn, extra, n) {
+  n = n || 0; const pin = PIN;
   return rawCall(fn, extra).then(r => { if (ERRQ.length) setTimeout(sendErrs, 50); return r; }, e => {
-    if (TECH.test(e.message) && fn !== 'logError') reportErr('request ' + fn + ' (' + TAB + ')', e.message, '');
+    const tech = TECH.test(e.message);
+    if (tech && n < 2 && READS.indexOf(fn) >= 0 && !LEAVING) return wakeUp(n ? 3000 : 1000).then(() => { if (PIN !== pin) throw e; return call(fn, extra, n + 1); });
+    if (tech && !LEAVING) reportErr('request ' + fn + ' (' + TAB + ')', e.message, '');
     throw e;
   });
 }
@@ -4620,23 +4638,31 @@ function loadProbs() {
   call('problems', { all: PROBS_ALL }).then(d => { PROBS = d.problems; renderProbs(); loadBadges(); })
     .catch(e => { $('probs').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
 }
+/** Lines of the same person, device and error within 2 minutes are one problem. */
+function probGroups() {
+  const G = [], at = s => Date.parse(String(s).replace(/ (\d):/, ' 0$1:').replace(' ', 'T') + ':00Z') || 0;
+  PROBS.forEach(p => { const g = G.find(x => x.who === p.who && x.message === p.message && x.device.split(' · ')[0] === p.device.split(' · ')[0] && x.status === p.status && x.comment === p.comment && Math.abs(at(x.when) - at(p.when)) <= 120000);
+    if (g) { g.rows.push(p.row); if (g.wheres.indexOf(p.where) < 0) g.wheres.push(p.where); } else G.push(Object.assign({}, p, { rows: [p.row], wheres: [p.where] })); });
+  return G;
+}
 function renderProbs() {
-  const open = PROBS.filter(p => p.status === 'Open');
+  const G = probGroups();
   let h = '<div class="ohead"><div><h3>Technical problems</h3><p>Errors on anyone\'s screen and server problems, with who and where. Add a comment, then mark it resolved.</p></div>' +
     '<div class="seg"><button class="' + (PROBS_ALL ? '' : 'on') + '" onclick="PROBS_ALL=false;loadProbs()">Open</button><button class="' + (PROBS_ALL ? 'on' : '') + '" onclick="PROBS_ALL=true;loadProbs()">All</button>' +
     '<button onclick="loadProbs()">Refresh</button></div></div>';
   if (!PROBS.length) h += '<div class="dnone">No technical problems ' + (PROBS_ALL ? 'logged.' : 'open.') + ' 🎉</div>';
-  h += PROBS.map(p => '<div class="prob' + (p.status === 'Open' ? ' open' : '') + '"><div class="prt"><b>' + esc(p.message) + '</b><span class="ostate ' + (p.status === 'Open' ? 'go' : 'ok') + '">' + esc(p.status) + '</span></div>' +
-    '<div class="sub">' + esc(fmtWhen(p.when)) + ' · ' + esc(p.who) + (p.team ? ' (' + esc(p.team) + ')' : '') + ' · ' + esc(p.where) + '</div>' +
+  h += G.map(p => '<div class="prob' + (p.status === 'Open' ? ' open' : '') + '"><div class="prt"><b>' + esc(/^Failed to fetch$/.test(p.message) ? 'Connection dropped' : p.message) + '</b><span class="ostate ' + (p.status === 'Open' ? 'go' : 'ok') + '">' + esc(p.status) + '</span></div>' +
+    '<div class="sub">' + esc(fmtWhen(p.when)) + ' · ' + esc(p.who) + (p.team ? ' (' + esc(p.team) + ')' : '') + (p.rows.length > 1 ? ' · <span>' + p.rows.length + ' entries</span>' : '') + '</div><div class="sub">' + esc(p.wheres.map(w => w.replace(/ \(\d{4}-\d\d-\d\dT[^)]*\)$/, '')).filter((w, i, l) => l.indexOf(w) === i).join(', ')) + '</div>' +
     (p.detail || p.device ? '<details><summary>Details</summary><pre class="polog">' + esc(p.detail + (p.device ? '\n\nDevice: ' + p.device : '')) + '</pre></details>' : '') +
     '<label class="sr" for="pc' + p.row + '">Comment</label><input id="pc' + p.row + '" type="text" value="' + esc(p.comment) + '" placeholder="Comment (what was done)">' +
     (p.updBy ? '<div class="sub">Updated by ' + esc(p.updBy) + ' · ' + esc(fmtWhen(p.updAt)) + '</div>' : '') +
-    '<div class="row"><button onclick="probSave(' + p.row + ',\'' + p.status + '\')">Save comment</button>' +
-    '<button class="' + (p.status === 'Open' ? 'primary' : '') + '" onclick="probSave(' + p.row + ',\'' + (p.status === 'Open' ? 'Resolved' : 'Open') + '\')">' + (p.status === 'Open' ? 'Mark resolved' : 'Reopen') + '</button></div></div>').join('');
+    '<div class="row"><button onclick="probSave(\'' + p.rows.join(',') + '\',\'' + p.status + '\')">Save comment</button>' +
+    '<button class="' + (p.status === 'Open' ? 'primary' : '') + '" onclick="probSave(\'' + p.rows.join(',') + '\',\'' + (p.status === 'Open' ? 'Resolved' : 'Open') + '\')">' + (p.status === 'Open' ? 'Mark resolved' : 'Reopen') + '</button></div></div>').join('');
   $('probs').innerHTML = h;
 }
-function probSave(row, status) {
-  call('problemUpdate', { data: { row: row, status: status, comment: $('pc' + row).value } }).then(() => loadProbs())
+function probSave(rows, status) {
+  const L = String(rows).split(',').map(Number), c = $('pc' + L[0]).value;
+  L.reduce((q, r) => q.then(() => call('problemUpdate', { data: { row: r, status: status, comment: c } })), Promise.resolve()).then(() => loadProbs())
     .catch(e => alertBox($('probs'), e.message));
 }
 function alertBox(el, t) { el.insertAdjacentHTML('afterbegin', '<div class="msg err">' + esc(t) + '</div>'); }
