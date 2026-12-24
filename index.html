@@ -79,7 +79,7 @@
   .ttl { font-family:var(--serif); font-weight:400; font-size:19px; letter-spacing:3px; text-transform:uppercase; text-align:center; margin:22px 0 6px; color:var(--ink); }
   .ttl + p { text-align:center; color:var(--grey); font-size:13px; margin:0 0 8px; }
   label { display:block; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--grey); margin:18px 0 7px; font-weight:500; }
-  select, input[type=text], input[type=password] { width:100%; padding:12px; font-family:var(--sans); font-size:15px; color:var(--ink);
+  select, input[type=text], input[type=password], input[type=url], input[type=date], input[type=search], input:not([type]) { width:100%; padding:12px; font-family:var(--sans); font-size:15px; color:var(--ink);
           border:1px solid #D9D2C4; border-radius:2px; background:#fff; -webkit-appearance:none; appearance:none; }
   select { background-image:linear-gradient(45deg,transparent 50%,var(--gold-d) 50%),linear-gradient(135deg,var(--gold-d) 50%,transparent 50%);
           background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%; background-size:5px 5px; background-repeat:no-repeat; padding-right:32px; }
@@ -798,6 +798,26 @@
   tr.syn td { animation:synin 2.2s ease-out 1; } @keyframes synin { 0% { background:#FBEFCF; } 100% { background:transparent; } }
   .sytoast { position:fixed; right:20px; bottom:calc(90px + env(safe-area-inset-bottom)); z-index:60; display:flex; align-items:center; gap:12px; max-width:min(400px, calc(100vw - 32px)); background:#fff; border:1px solid var(--gold); border-radius:14px; padding:10px 12px; box-shadow:0 10px 30px rgba(60,48,20,.2); font-size:13.5px; } .sytoast .tx { flex:1; min-width:0; } .sytoast small { display:block; font-size:12px; color:#776f62; } .sytoast button { padding:9px 13px; font-size:12.5px; letter-spacing:.2px; text-transform:none; }
   @media (prefers-reduced-motion: reduce) { tr.syn td { animation:none; } }
+  /* ===== V5 (24 Dec): More, cases, visits, sales, products, settings, tags ===== */
+  .mos { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; margin-top:16px; } .mo { position:relative; display:flex; align-items:center; gap:14px; text-align:left; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; letter-spacing:0; text-transform:none; color:var(--ink); } .mo:hover { border-color:var(--gold); background:#FFFDF8; }
+  .mo i { flex:none; width:44px; height:44px; border-radius:50%; background:#F8F1E1; display:flex; align-items:center; justify-content:center; } .mo svg { width:22px; height:22px; fill:none; stroke:var(--gold-d); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; } .mo b { display:block; font-family:var(--serif); font-weight:400; font-size:16.5px; } .mo small { display:block; margin-top:3px; font-size:12.5px; line-height:1.4; color:#6b6458; font-weight:400; } .mo em { position:absolute; top:10px; right:10px; font-style:normal; background:var(--red); color:#fff; border-radius:999px; min-width:20px; padding:2px 6px; text-align:center; font-size:11px; font-weight:700; }
+  .mohead { align-items:center; } .mohead .oacts select { margin:0; height:42px; min-width:130px; } #moreView textarea, .side textarea, #more textarea { width:100%; font:inherit; font-size:14.5px; border:1px solid #DDD0B8; border-radius:8px; padding:10px 12px; background:#fff; color:var(--ink); }
+  .spc.lst { padding:11px 14px; } .orows .spc.lst:last-child { border-bottom:0; } .lst .spr { display:flex; flex-direction:column; align-items:flex-end; gap:3px; } .lst .spr small { display:block; } .spc em.wr { font-style:normal; color:#A4401F; background:none; padding:0; font-size:inherit; }
+  .side .big, #more .big { width:100%; margin-top:14px; } .side button:not(.histX):not(.spc):not(.pid):not(.lnk):not([class*=pd]) { text-transform:none; letter-spacing:.2px; } .c5 { background:#FBF7EE; border-radius:10px; padding:11px 14px; font-size:13.5px; line-height:1.5; margin:12px 0; overflow-wrap:anywhere; } .log5 { list-style:none; margin:6px 0; padding:0; font-size:12.5px; color:#5d564a; line-height:1.5; } .log5 li { border-top:1px solid #F3EEE4; padding:7px 0; display:block; overflow-wrap:anywhere; }
+  .pics { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; } .pics button { position:relative; width:86px; height:86px; padding:0; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#FBF7EE; } .pics img { width:100%; height:100%; object-fit:cover; display:block; } .pics em { position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; background:rgba(30,26,20,.75); color:#fff; font-style:normal; line-height:19px; font-size:14px; } .bigpic { width:100%; border-radius:10px; }
+  label.padd { display:flex; align-items:center; justify-content:center; width:86px; height:86px; margin:0; border:1px dashed var(--gold); border-radius:10px; font-size:12.5px; letter-spacing:0; text-transform:none; color:var(--gold-d); cursor:pointer; } label.padd.wide { width:100%; height:50px; margin-top:14px; } .padd input { position:absolute; width:1px; height:1px; opacity:0; } .padd:focus-within { outline:2px solid var(--gold-d); }
+  .vstart .row { display:flex; gap:8px; } .vstart select { flex:1; margin:0; min-width:0; } .vlast { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0 26px; font-size:13px; } .vlast div { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid #F3EEE4; padding:8px 0; } .vlast b { font-weight:600; white-space:nowrap; }
+  .vrow { display:flex; align-items:center; gap:10px; border-bottom:1px solid #F3EEE4; padding:8px 6px; font-size:13.5px; } .vrow > span:not(.stp):not(.th) { flex:1; min-width:0; } .vrow small { display:block; font-size:11.5px; color:#776f62; } .vrow > b { white-space:nowrap; } .vrow.eq { background:#F3F8F1; } .vrow.part { background:#FFF9EC; } .vrow.over { background:#FBEDE8; }
+  .stp { display:flex; align-items:center; gap:4px; flex:none; } .stp button, .side .stp button { width:38px; height:38px; min-height:0; padding:0; font-size:18px; border-radius:50%; border:1px solid #E0D2B4; background:#fff; color:var(--gold-d); } .stp button:disabled { opacity:.35; } .stp b { min-width:46px; text-align:center; font-weight:600; } .stp b small { display:inline; } .prc { width:118px !important; flex:none; margin:0 !important; text-align:right; height:40px; }
+  .vdif { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #F3EEE4; padding:8px 0; font-size:13px; } .vdif small { display:block; font-size:11.5px; color:#776f62; } .gr { color:#2E6B3A; } .qts.four { grid-template-columns:repeat(4, 1fr); } .side .qts.four { grid-template-columns:repeat(4, 1fr); gap:6px; } .side .qt { padding:9px 10px; } .qt b.sm { font-size:18px; line-height:1.6; }
+  .sum5, .stm5 { width:100%; border-collapse:collapse; font-size:13px; } .sum5 td, .stm5 td, .stm5 th { padding:7px 4px; border-bottom:1px solid #F3EEE4; text-align:left; } .sum5 td:last-child { text-align:right; white-space:nowrap; } .stm5 { font-size:12px; } .stm5 th { color:#6b5526; font-weight:600; }
+  .two5 { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .two5 > div { min-width:0; } .two5 input { width:100%; } .cks { display:flex; gap:20px; margin-top:14px; } .ofil.two { grid-template-columns:2fr 1fr; } .req5 { border:1px solid var(--gold); background:#FFFBF1; border-radius:12px; padding:12px 14px; margin-top:8px; } .req5 p { margin:0 0 4px; font-size:13.5px; overflow-wrap:anywhere; white-space:pre-line; } .rq i { font-style:normal; margin:0 8px; color:var(--gold-d); } .req5 .row { display:flex; gap:8px; align-items:center; margin-top:8px; }
+  .tags5 { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; } .tag5 { display:inline-flex; align-items:center; gap:4px; background:#2E2A24; color:#F6E7C4; border-radius:5px; padding:3px 9px; font-size:12px; font-weight:500; line-height:1.4; } .tag5 button, .side .tag5 button { background:none; border:0; color:inherit; padding:0 0 0 4px; font-size:14px; min-height:0; line-height:1; width:auto; } .tags5 input { width:96px; margin:0; padding:5px 9px; height:30px; font-size:12.5px; border-radius:6px; } #tagAll { margin-top:10px; } .tlist { display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px 14px; border-bottom:1px solid #F3EEE4; }
+  .inv5 { font-family:Arial, sans-serif; font-size:10.5px; color:#222; } .ivt { background:#B88F33 !important; color:#fff; font-weight:700; font-size:15px; padding:10px 14px; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ivh { display:flex; justify-content:space-between; gap:20px; margin:14px 0; } .ivh td { padding:3px 14px 3px 0; vertical-align:top; } .ivh td:first-child { color:#666; } .ivr { text-align:right; max-width:45%; } .ivr img { height:70px; } .ivl { width:100%; border-collapse:collapse; } .ivl th { background:#B88F33 !important; color:#fff; padding:6px 5px; text-align:left; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ivl td { border-bottom:1px solid #ddd; padding:6px 5px; } .ivl .r { text-align:right; white-space:nowrap; } .ivl .tot td { font-weight:700; background:#FBF3DF !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ivl .due td { font-weight:700; font-size:13px; } .gd, .sv { padding:2px 7px; border-radius:4px; background:#F4E3B5 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .sv { background:#E3E3E6 !important; }
+  @media (max-width: 760px) { .qts.four { grid-template-columns:1fr 1fr; } .ofil.two { grid-template-columns:1fr; } .mohead { flex-wrap:wrap; } .mohead .oacts { width:100%; } }
+  input[type=search] { -webkit-appearance:none; appearance:none; border:1px solid #DDD0B8; } .vrow > .ph, .vrow > .th, .vrow > [class*=sm]:first-child { flex:0 0 40px !important; } .ofil { grid-template-columns:minmax(190px, 2fr) repeat(auto-fit, minmax(118px, 1fr)); } body.hasside .ofil { grid-template-columns:1fr 1fr; } .wideStock .ofil { grid-template-columns:minmax(200px, 2fr) repeat(3, minmax(120px, 1fr)); }
+  @media (max-width: 900px) { .ofil, .wideStock .ofil { grid-template-columns:1fr 1fr; } .qts.four .qt:first-child { grid-column:auto; } }
+  @media (max-width: 760px) { .ofil.two { grid-template-columns:1fr; } body.hasnav #app .tabs button { font-size:9.5px; letter-spacing:-.1px; padding-left:0; padding-right:0; } }
   @media print { .side { display:none !important; } }
 </style>
 </head>
@@ -856,7 +876,9 @@
       <button id="tabMoves" class="hidden" onclick="tabTap('moves')">Movements</button>
       <button id="tabOrders" class="hidden" onclick="tabTap('orders')">Orders</button>
       <button id="tabProbs" class="hidden" onclick="tabTap('probs')">Problems</button>
+      <button id="tabMore" class="hidden" onclick="if(TAB==='more')MORE='';tabTap('more')">More</button>
     </div>
+    <div id="moreView" class="hidden"><div id="more"></div></div>
     <div id="probsView" class="hidden"><div id="probs"></div></div>
     <div id="movesView" class="hidden"><div id="moves"></div></div>
     <div id="histBox" class="hist hidden" role="dialog" aria-modal="true" aria-labelledby="histTitle" onclick="if(event.target===this)closeHist()">
@@ -900,6 +922,7 @@
         </div>
       </div>
       <div id="tbl"></div>
+      <input id="tagAll" class="hidden" list="tagl5" placeholder="Add a tag to all pieces in the list" aria-label="Add a tag to all pieces in the list" maxlength="24" onchange="tagScan(this)">
       <button id="rmBad" class="hidden" onclick="removeBlocked()">Remove red pieces</button>
       <select id="printSel" class="hidden" onchange="printLabels(this.value)" aria-label="Print stickers for the pieces in the list">
         <option value="">Print stickers…</option><option value="roll">Label printer (30 × 15 mm)</option><option value="a4">A4 sticker sheet</option></select>
@@ -1396,6 +1419,239 @@ Object.assign(T_ID3, {
  "Sign in with the same login on your phone and your computer. A piece you scan on the phone shows on the computer at once. Choose the step and tap Save on either one, once.": "Masuk dengan login yang sama di HP dan komputer. Perhiasan yang di-scan di HP langsung tampil di komputer. Pilih langkah dan tekan Simpan di salah satunya, cukup sekali.",
  "Do two people use the same login? Each can switch this off: tap your name, then untick Share my scan list.": "Dua orang memakai login yang sama? Masing-masing bisa mematikannya: tekan nama Anda, lalu hapus centang Bagikan daftar scan."
 });
+Object.assign(T_ID3, {
+ "+ 2 to 5 photos of the display (optional)": "+ 2 sampai 5 foto display (opsional)",
+ "+ New case": "+ Kasus baru",
+ "+ New product": "+ Produk baru",
+ "+ Photo": "+ Foto",
+ "+ tag": "+ tag",
+ "More": "Lainnya",
+ "‹ More": "‹ Lainnya",
+ "‹ All visits": "‹ Semua kunjungan",
+ "Active": "Aktif",
+ "Switched off": "Dimatikan",
+ "No retail price (IDR)": "Tanpa harga jual (IDR)",
+ "No wholesale price (USD)": "Tanpa harga grosir (USD)",
+ "No photo": "Tanpa foto",
+ "Add a tag": "Tambah tag",
+ "Add a tag inside an order or a piece’s history. To tag many pieces at once, put them in the scan list and use the tag box there. Only admins see tags.": "Tambahkan tag di dalam pesanan atau riwayat perhiasan. Untuk banyak perhiasan sekaligus, masukkan ke daftar scan dan pakai kotak tag di sana. Hanya admin yang melihat tag.",
+ "Add a tag to all pieces in the list": "Tambah tag ke semua perhiasan di daftar",
+ "Add, edit, switch off, prices": "Tambah, ubah, matikan, harga",
+ "Address": "Alamat",
+ "Amount in rupiah": "Jumlah dalam rupiah",
+ "Bank name, account number, account holder, contact": "Nama bank, nomor rekening, pemilik rekening, kontak",
+ "By order (batch)": "Per pesanan (batch)",
+ "Most common reason": "Alasan paling sering",
+ "Order": "Pesanan",
+ "Change a price only when the shop sold for another price. It counts for this invoice only.": "Ubah harga hanya jika toko menjual dengan harga lain. Hanya berlaku untuk faktur ini.",
+ "Changing a price needs the other admin’s approval. The SKUs Master sheet is not changed.": "Perubahan harga perlu persetujuan admin lain. Sheet SKUs Master tidak diubah.",
+ "Changing it needs the other admin’s approval.": "Perubahan perlu persetujuan admin lain.",
+ "Checked": "Sudah dicek",
+ "To check": "Perlu dicek",
+ "All correct": "Semua benar",
+ "Checked, close this visit": "Sudah dicek, tutup kunjungan ini",
+ "Choose a place first.": "Pilih tempat dulu.",
+ "Closed": "Selesai",
+ "Open": "Terbuka",
+ "Code": "Kode",
+ "Continue": "Lanjutkan",
+ "Cost in USD": "Biaya dalam USD",
+ "Cost in USD (optional)": "Biaya dalam USD (opsional)",
+ "Count a shop, see what is missing or extra, add photos": "Hitung toko, lihat yang kurang atau lebih, tambah foto",
+ "Counted": "Terhitung",
+ "Expected": "Seharusnya",
+ "counted": "terhitung",
+ "expected": "seharusnya",
+ "missing": "kurang",
+ "extra": "lebih",
+ "Customer": "Pelanggan",
+ "Factory": "Pabrik",
+ "Shop": "Toko",
+ "Days to pay": "Hari untuk membayar",
+ "Decided": "Sudah diputuskan",
+ "Differences": "Perbedaan",
+ "Everything matches.": "Semua cocok.",
+ "Errors the app noticed": "Kesalahan yang dicatat aplikasi",
+ "Finish the count": "Selesaikan hitungan",
+ "Finishing does not change the stock. You see the differences first.": "Menyelesaikan tidak mengubah stok. Anda melihat perbedaannya dulu.",
+ "First fill in the store % and invoice prefix of this shop in Settings.": "Isi dulu % toko dan awalan faktur toko ini di Pengaturan.",
+ "From rupiah": "Mulai rupiah",
+ "from Rp": "mulai Rp",
+ "History": "Riwayat",
+ "INDAH part": "Bagian INDAH",
+ "Invoice": "Faktur",
+ "Invoice PDF": "PDF faktur",
+ "Invoice date": "Tanggal faktur",
+ "Invoice prefix": "Awalan faktur",
+ "Invoiced together with": "Difaktur bersama",
+ "together with": "bersama",
+ "Labels like Christmas or VIP on orders and pieces": "Label seperti Natal atau VIP pada pesanan dan perhiasan",
+ "Last visit per place": "Kunjungan terakhir per tempat",
+ "Less": "Kurangi",
+ "Make the invoice": "Buat faktur",
+ "Make the invoice again": "Buat ulang faktur",
+ "Month": "Bulan",
+ "Monthly sales, invoice PDF, payments, statement": "Penjualan bulanan, PDF faktur, pembayaran, laporan",
+ "Name on the invoice": "Nama di faktur",
+ "Name": "Nama",
+ "Net for INDAH": "Bersih untuk INDAH",
+ "New case": "Kasus baru",
+ "New product": "Produk baru",
+ "No closed cases yet.": "Belum ada kasus selesai.",
+ "No open cases.": "Tidak ada kasus terbuka.",
+ "No invoice yet": "Belum ada faktur",
+ "No sales entered": "Belum ada penjualan",
+ "No tags yet.": "Belum ada tag.",
+ "Not decided": "Belum diputuskan",
+ "Note about the visit (optional)": "Catatan kunjungan (opsional)",
+ "Note (optional)": "Catatan (opsional)",
+ "Details (optional)": "Detail (opsional)",
+ "Nothing changed.": "Tidak ada perubahan.",
+ "Nothing waits.": "Tidak ada yang menunggu.",
+ "Nothing matches.": "Tidak ada yang cocok.",
+ "Nothing is counted yet.": "Belum ada yang dihitung.",
+ "One case per broken or returned piece: what, where, who pays": "Satu kasus per perhiasan rusak atau retur: apa, di mana, siapa bayar",
+ "Open a case": "Buka kasus",
+ "Open the case": "Buka kasus",
+ "Pieces with a problem but no case yet": "Perhiasan bermasalah yang belum punya kasus",
+ "Partly paid": "Dibayar sebagian",
+ "Paid": "Lunas",
+ "Draft": "Draf",
+ "Sent": "Terkirim",
+ "Cancelled": "Dibatalkan",
+ "Payment details on invoices": "Info pembayaran di faktur",
+ "Payment received": "Pembayaran diterima",
+ "Percent": "Persen",
+ "Percent of the INDAH part, from this amount on.": "Persen dari bagian INDAH, mulai jumlah ini.",
+ "Bonus for the shop’s sales team": "Bonus untuk tim penjualan toko",
+ "Photo": "Foto",
+ "Photo link, gold": "Link foto, emas",
+ "Photo link, silver": "Link foto, perak",
+ "Photos": "Foto",
+ "Piece number": "Nomor perhiasan",
+ "Problem": "Masalah",
+ "Products": "Produk",
+ "Repair": "Perbaikan",
+ "In repair": "Sedang diperbaiki",
+ "Solved": "Selesai",
+ "Written off": "Dihapuskan",
+ "Exchange": "Tukar",
+ "Refund": "Pengembalian uang",
+ "Customer return": "Retur pelanggan",
+ "Repairs and returns": "Perbaikan dan retur",
+ "Retail": "Harga jual",
+ "Retail price": "Harga jual",
+ "Retail price in rupiah": "Harga jual dalam rupiah",
+ "retail": "harga jual",
+ "price": "harga",
+ "Sales entered here start with the pieces marked as sold in this app. Invoices made before in the Master Sheet are not in these totals.": "Penjualan di sini mulai dari perhiasan yang ditandai terjual di aplikasi ini. Faktur lama di Master Sheet tidak termasuk.",
+ "Save": "Simpan",
+ "Save the payment": "Simpan pembayaran",
+ "Saved.": "Tersimpan.",
+ "Scan each sticker. For pieces without a sticker tap +.": "Scan setiap stiker. Untuk perhiasan tanpa stiker tekan +.",
+ "Scanned here, but the app had them elsewhere": "Di-scan di sini, tetapi aplikasi mencatatnya di tempat lain",
+ "Missing pieces": "Perhiasan yang kurang",
+ "Ask the shop first. Sold pieces belong in Shop sales, not in missing. If pieces have no sticker, the app takes the newest numbers of that design.": "Tanya toko dulu. Yang terjual masuk ke Penjualan toko, bukan hilang. Jika tanpa stiker, aplikasi mengambil nomor terbaru dari desain itu.",
+ "Search name or code": "Cari nama atau kode",
+ "Set how many of each design the shop sold. The app takes the oldest pieces. If the shop gives sticker numbers, use Stock, open the shop and tick the exact pieces.": "Isi berapa yang terjual per desain. Aplikasi mengambil yang paling lama. Jika toko memberi nomor stiker, pakai Stok, buka tokonya dan centang perhiasannya.",
+ "Settings and approvals": "Pengaturan dan persetujuan",
+ "Shop sales and invoices": "Penjualan toko dan faktur",
+ "Shop visits and counts": "Kunjungan dan hitung toko",
+ "Technical problems": "Masalah teknis",
+ "Start": "Mulai",
+ "State": "Status",
+ "Statement": "Laporan",
+ "Statement PDF": "PDF laporan",
+ "Store %": "% toko",
+ "Store %, invoice details, bonus. A second admin approves.": "% toko, info faktur, bonus. Admin kedua menyetujui.",
+ "store % missing": "% toko belum ada",
+ "no invoice prefix": "awalan faktur belum ada",
+ "Switched off: not in new orders any more. Its pieces stay in stock.": "Dimatikan: tidak ada lagi di pesanan baru. Perhiasannya tetap di stok.",
+ "Tags": "Tag",
+ "Tag": "Tag",
+ "Tap again to approve": "Tekan lagi untuk menyetujui",
+ "Tap again": "Tekan lagi",
+ "Tap again to throw away": "Tekan lagi untuk membuang",
+ "Tap again to move them": "Tekan lagi untuk memindahkan",
+ "Tap again to mark them as missing": "Tekan lagi untuk menandai hilang",
+ "Tap again to cancel it": "Tekan lagi untuk membatalkan",
+ "Throw away": "Buang",
+ "Approve": "Setujui",
+ "Reject": "Tolak",
+ "Withdraw": "Tarik kembali",
+ "The other admin must approve this.": "Admin lain harus menyetujui ini.",
+ "Waiting for approval": "Menunggu persetujuan",
+ "The admin decides who pays.": "Admin memutuskan siapa yang membayar.",
+ "The bonus is never printed on the invoice.": "Bonus tidak pernah dicetak di faktur.",
+ "The case does not move the piece. Scan it for each step as usual.": "Kasus tidak memindahkan perhiasan. Tetap scan setiap langkah seperti biasa.",
+ "The code needs letters and numbers, for example BB111.": "Kode harus berisi huruf dan angka, misalnya BB111.",
+ "This only records it here. Check the money in Rino’s sheet first.": "Ini hanya mencatat di sini. Cek uangnya dulu di sheet Rino.",
+ "This piece is not at one of your places. Check the number.": "Perhiasan ini tidak ada di tempat Anda. Cek nomornya.",
+ "This piece already has an open case.": "Perhiasan ini sudah punya kasus terbuka.",
+ "Choose the type and the problem.": "Pilih jenis dan masalahnya.",
+ "Total due (on the invoice)": "Total tagihan (di faktur)",
+ "Update": "Perbarui",
+ "Visits": "Kunjungan",
+ "What happens": "Yang dilakukan",
+ "Which place do you count?": "Tempat mana yang Anda hitung?",
+ "Which shop?": "Toko yang mana?",
+ "Who pays": "Siapa membayar",
+ "Who pays:": "Siapa membayar:",
+ "Wholesale gold (USD)": "Grosir emas (USD)",
+ "Wholesale silver (USD)": "Grosir perak (USD)",
+ "Retail price (IDR)": "Harga jual (IDR)",
+ "never": "belum pernah",
+ "no IDR price": "tanpa harga IDR",
+ "no USD price": "tanpa harga USD",
+ "price missing": "harga belum ada",
+ "sales changed after the invoice": "penjualan berubah setelah faktur",
+ "waits for approval": "menunggu persetujuan",
+ "A new price waits for the other admin.": "Harga baru menunggu admin lain.",
+ "open, all months": "belum dibayar, semua bulan",
+ "pieces sold": "perhiasan terjual",
+ "– choose –": "– pilih –",
+ "– own invoice –": "– faktur sendiri –",
+ "Not expected here": "Tidak seharusnya di sini",
+ "I sent it": "Sudah saya kirim",
+ "Not sent yet": "Belum dikirim",
+ "Cancel invoice": "Batalkan faktur",
+ "Due": "Tagihan",
+ "Received": "Diterima",
+ "Date": "Tanggal",
+ "Back": "Kembali",
+ "Shops": "Toko",
+ "Order title": "Judul pesanan",
+ "changes wait for your approval": "perubahan menunggu persetujuan Anda",
+ "cases: decide who pays": "kasus: putuskan siapa membayar",
+ "pieces to repair": "perhiasan untuk diperbaiki",
+ "shop counts to check": "hitungan toko untuk dicek",
+ "Repairs, shop visits and more": "Perbaikan, kunjungan toko dan lainnya",
+ "Shop sales, prices and approvals": "Penjualan toko, harga dan persetujuan",
+ "Open More. Repairs and returns: open a case for a broken or returned piece, add up to 5 photos and notes. The case does not move the piece, so scan it for each step as usual.": "Buka Lainnya. Perbaikan dan retur: buka kasus untuk perhiasan rusak atau retur, tambah sampai 5 foto dan catatan. Kasus tidak memindahkan perhiasan, jadi tetap scan setiap langkah.",
+ "Shop visits and counts: choose the shop, scan every sticker, tap + for pieces without a sticker, then finish. You see what is missing or extra. The stock changes only when someone taps the button for it.": "Kunjungan dan hitung toko: pilih toko, scan setiap stiker, tekan + untuk perhiasan tanpa stiker, lalu selesaikan. Anda melihat yang kurang atau lebih. Stok berubah hanya jika seseorang menekan tombolnya.",
+ "More → Shop sales and invoices: enter what a shop sold, make the invoice, download the PDF and send it yourself. Then mark it as sent and record the payment.": "Lainnya → Penjualan toko dan faktur: isi yang terjual, buat faktur, unduh PDF dan kirim sendiri. Lalu tandai terkirim dan catat pembayarannya.",
+ "Store %, prices, bonus and payment details change only after the other admin approves them in More → Settings and approvals.": "% toko, harga, bonus dan info pembayaran berubah hanya setelah admin lain menyetujui di Lainnya → Pengaturan dan persetujuan.",
+ "Tags are labels like Christmas or VIP. Add them inside an order or in a piece’s history. Only admins see them.": "Tag adalah label seperti Natal atau VIP. Tambahkan di dalam pesanan atau riwayat perhiasan. Hanya admin yang melihatnya.",
+ "This photo cannot be saved. Take it again.": "Foto ini tidak bisa disimpan. Ambil lagi.",
+ "There are already 5 photos.": "Sudah ada 5 foto.",
+ "Plating / colour faded": "Lapisan / warna pudar",
+ "Remove photo": "Hapus foto"
+});
+P_ID.unshift(
+  [/^(\d+) pcs, (Rp[\d,]+)$/, (m, a, b) => a + ' pcs, ' + b], [/^([A-Z0-9]+), (\d+) in stock$/, (m, a, b) => a + ', ' + b + ' di stok'], [/^([A-Z0-9]+), (\d+) scanned$/, (m, a, b) => a + ', ' + b + ' di-scan'], [/^([A-Z0-9]{4,}) · (Gold|Silver)( \+ Silver)?( · )?$/, (m, a, b, c, e) => a + ' · ' + (b === 'Gold' ? 'Emas' : 'Perak') + (c ? ' + Perak' : '') + (e || '')],
+  [/^([A-Z][a-z]{2} \d{4}) · store (\d+%|not set) · (\d+) pieces in stock$/, (m, a, b, c) => monID(a) + ' · toko ' + (b === 'not set' ? 'belum diisi' : b) + ' · ' + c + ' perhiasan di stok'],
+  [/^A count is not finished: (.+)$/, (m, a) => 'Hitungan belum selesai: ' + a], [/^Started (.+)$/, (m, a) => 'Mulai ' + monID(a)], [/^Case (R\d+)$/, (m, a) => 'Kasus ' + a], [/^Case (R\d+) is open\. Add up to 5 photos\.$/, (m, a) => 'Kasus ' + a + ' terbuka. Tambah sampai 5 foto.'],
+  [/^(Repair|Customer return|Exchange|Refund), opened (.+?)( by (.+))?$/, (m, a, b, c, e) => tr(a) + ', dibuka ' + monID(b) + (e ? ' oleh ' + e : '')], [/^(R\d+) · (.+)$/, (m, a, b) => a + ' · ' + tr(b)], [/^(Factory|Shop|Customer|INDAH|Not decided) \$([\d.]+)$/, (m, a, b) => tr(a) + ' $' + b],
+  [/^Now: (.+?)(, ([^,]+))?$/, (m, a, b, c) => 'Sekarang: ' + tr(a) + (c ? ', ' + c : '')], [/^Checked by (.+), (.+)$/, (m, a, b) => 'Dicek oleh ' + a + ', ' + monID(b)], [/^Visit (V\d+), (.+)$/, (m, a, b) => 'Kunjungan ' + a + ', ' + monID(b)], [/^(\d+ [A-Z][a-z]{2} \d\d \d\d:\d\d, .+?)(, (\d+) photos)?$/, (m, a, b, c) => monID(a) + (c ? ', ' + c + ' foto' : '')],
+  [/^Move (\d+) to (.+)$/, (m, a, b) => 'Pindahkan ' + a + ' ke ' + b], [/^Mark (\d+) as missing$/, (m, a) => 'Tandai ' + a + ' hilang'], [/^(\d+) piece\(s\) moved to (.+)\.$/, (m, a, b) => a + ' perhiasan dipindah ke ' + b + '.'], [/^(\d+) piece\(s\) marked as missing\.$/, (m, a) => a + ' perhiasan ditandai hilang.'],
+  [/^Tap again: finish with (\d+) not counted$/, (m, a) => 'Tekan lagi: selesai dengan ' + a + ' belum terhitung'], [/^Tap again: (\d+) sold in (.+)$/, (m, a, b) => 'Tekan lagi: ' + a + ' terjual di ' + monID(b)], [/^(\d+) piece\(s\) saved as sold in (.+)\.$/, (m, a, b) => a + ' perhiasan disimpan terjual di ' + monID(b) + '.'], [/^Save (\d+) as sold$/, (m, a) => 'Simpan ' + a + ' sebagai terjual'],
+  [/^Enter sales of (.+)$/, (m, a) => 'Isi penjualan ' + monID(a)], [/^Sales of (.+)$/, (m, a) => 'Penjualan ' + monID(a)], [/^Sold in (.+)$/, (m, a) => 'Terjual di ' + monID(a)], [/^Invoice (\S+)$/, (m, a) => 'Faktur ' + a], [/^Invoice (\S+) is made as a draft\. .+$/, (m, a) => 'Faktur ' + a + ' dibuat sebagai draf. Periksa, unduh PDF dan kirim sendiri.'], [/^(WOI\S+): (.+)$/, (m, a, b) => a + ': ' + tr(b)],
+  [/^[Ss]tore (\d+%)$/, (m, a) => 'Toko ' + a], [/^Bonus for the sales team (.+)$/, (m, a) => 'Bonus tim penjualan ' + a], [/^open (Rp[\d,]+)$/, (m, a) => 'belum dibayar ' + a], [/^Received (\d+ .+)$/, (m, a) => 'Diterima ' + monID(a)],
+  [/^(.+) counted\.$/, (m, a) => a + ' terhitung.'], [/^(.+) counted, but the app does not expect it here\.$/, (m, a) => a + ' terhitung, tetapi aplikasi tidak mencatatnya di sini.'], [/^(.+) is already counted\.$/, (m, a) => a + ' sudah dihitung.'],
+  [/^Saving photo (\d) of (\d)…$/, (m, a, b) => 'Menyimpan foto ' + a + ' dari ' + b + '…'], [/^(\d) photos? saved\.$/, (m, a) => a + ' foto tersimpan.'], [/^Photo (\d)$/, (m, a) => 'Foto ' + a],
+  [/^(\d+) change\(s\) wait for the other admin\.( The rest is saved\.)?$/, (m, a, b) => a + ' perubahan menunggu admin lain.' + (b ? ' Sisanya tersimpan.' : '')], [/^Saved\. (\d+) price change\(s\) wait for the other admin\.$/, (m, a) => 'Tersimpan. ' + a + ' perubahan harga menunggu admin lain.'], [/^Request (A\d+): (.+)\.$/, (m, a, b) => 'Permintaan ' + a + ': ' + ({ Approved: 'Disetujui', Rejected: 'Ditolak', Withdrawn: 'Ditarik kembali' }[b] || b) + '.'],
+  [/^Store %, prices, bonus, payment details and days to pay change only after the other admin says yes \((.+)\)\.$/, (m, a) => '% toko, harga, bonus, info pembayaran dan hari bayar berubah hanya setelah admin lain setuju (' + a + ').'], [/^([A-Z0-9]{4,}), changed by (.+)$/, (m, a, b) => a + ', diubah oleh ' + monID(b)],
+  [/^Tag "(.+)" added to (\d+) pieces\. Nothing else is saved\.$/, (m, a, b) => 'Tag "' + a + '" ditambahkan ke ' + b + ' perhiasan. Yang lain belum disimpan.']);
 Object.keys(T_ID3).forEach(k => { if (!(k in T_ID)) T_ID[k] = T_ID3[k]; });
 P_ID.push(
   [/^(\d+) of (\d+) passed QC$/, (m, a, b) => a + ' dari ' + b + ' lolos QC'], [/^QC failed: (.+)$/, (m, a) => 'Gagal QC: ' + tr(a)],
@@ -1630,7 +1886,8 @@ const TAB_ICO = {
   shops: '<path d="M4 10h16l-1-5H5z"/><path d="M5 10v10h14V10M10 20v-5h4v5"/>',
   moves: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
   orders: '<path d="M7 3h10v18l-5-3-5 3z"/><path d="M10 8h4M10 12h4"/>',
-  probs: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'
+  probs: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'
 };
 function phone() { return window.matchMedia('(max-width: 760px)').matches; }
 function decorateTabs(set) {
@@ -1729,6 +1986,7 @@ const HELP = {
     ['First made, first out', ['When a design has more than one piece, the oldest one is marked “1st out”. Send or sell that one first.']],
     ['Missed scans', ['If someone receives a piece that was not scanned out, it is flagged so the sender can confirm it. Flagged pieces show under Stock.']],
     ['Downloads', ['Stock, shop, movement and order lists have Excel and PDF buttons. PDF opens the print window: choose “Save as PDF”.']],
+    ['Repairs, shop visits and more', ['Open More. Repairs and returns: open a case for a broken or returned piece, add up to 5 photos and notes. The case does not move the piece, so scan it for each step as usual.', 'Shop visits and counts: choose the shop, scan every sticker, tap + for pieces without a sticker, then finish. You see what is missing or extra. The stock changes only when someone taps the button for it.']],
     ['Flag, bell and account', ['The flag shows how many pieces are flagged. The bell lists what is waiting for you. Tap a line to open it. Nobody gets a message or email.', 'Tap your name to change your own PIN.']],
     ['Privacy', ['Each team sees only its own places. Prices and customer details are for the admin only.']],
     ['Something went wrong?', ['Errors are sent to the admin automatically. If a save failed, the pieces stay in your list: try Save again when you have internet.']]
@@ -1736,6 +1994,7 @@ const HELP = {
   factory: [['Production orders', ['New orders from INDAH show under Orders. Check the price per piece (filled in from the last order), change it if needed, and send the quotation.',
     'When INDAH approves, open Orders → Labels to print. After printing, confirm that the labels came out right and they leave the list.']]],
   admin: [['Production orders', ['Orders → New order: pick designs and quantities, then send to the factory. Approve or reject the quotation; approval makes the pieces and labels.', 'Tap an order to open it beside the list: progress, quotation, labels and every piece with its own progress line.']],
+    ['Shop sales, prices and approvals', ['More → Shop sales and invoices: enter what a shop sold, make the invoice, download the PDF and send it yourself. Then mark it as sent and record the payment.', 'Store %, prices, bonus and payment details change only after the other admin approves them in More → Settings and approvals.', 'Tags are labels like Christmas or VIP. Add them inside an order or in a piece’s history. Only admins see them.']],
     ['Home and stock by product', ['Each bead of the necklace is a stage. A bigger bead means more pieces. Tap a bead to see them.', 'Stock → By product shows one line per design and metal with a number for every stage. Tap a number to see those pieces.']],
     ['Corrections', ['Admin can type a piece number to add it to the scan list for a correction. Every correction is saved with your name.']]],
   team: [['Shops', ['Under Shops, pick a shop to see what is on sale there. Use Mark pieces as sold with the shop\'s sales month.']]]
@@ -1880,7 +2139,7 @@ function signIn() {
     if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID, { via: 'scan' }); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
     const toScan = !!LINK_ID || items.size > 0;
     LINK_ID = '';
-    render(); syStart();
+    render(); syStart(); loadTags();
     tab(toScan ? 'scan' : ROLE === 'admin' ? 'dash' : 'stock');
     if (!toScan && !load('indah_tour_' + ROLE)) setTimeout(startTour, 700);      // first time on this phone: the 1-minute tour
   }).catch(e => { if (!PICK) pickTeam(''); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); });
@@ -1901,6 +2160,7 @@ function onScan(text) {
   lastCam = id; lastCamAt = now;
   if (held) { flash(!good ? 'bad' : 'hit'); return; }     // same sticker still in front of the camera: no new sound
   if (!good) { flash('bad'); beep('err'); show($('msg'), 'This QR code is not an INDAH sticker.', 'err'); return; }
+  if (vCounting()) { visScan(id); return; }                  // counting a shop: the scan goes to the count, not to the scan list
   if (items.has(id)) { flash('dup'); beep('dup'); show($('msg'), id + ' is already in the list.', 'ok'); return; }
   flash('hit');
   addId(id, { fromCam: true, via: 'scan' });                           // the ding (or buzz) plays once the piece is checked
@@ -2008,11 +2268,11 @@ function stopCamera() { if (camOn) toggleCamera(); }
 // Each person sees the tabs for their own work, in the order they use them (Jay, 18 Dec): stock teams start on their stock,
 // the factory on factory stock; the dashboard is last for everyone except admin.
 const TAB_SET = {
-  admin:   [['dash', 'Dashboard'], ['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders'], ['probs', 'Problems']],
-  factory: [['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders'], ['dash', 'Dashboard']],
-  team:    [['scan', 'Scan'], ['stock', 'My stock'], ['shops', 'Shops'], ['moves', 'Movements'], ['dash', 'Dashboard']]
+  admin:   [['dash', 'Dashboard'], ['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders'], ['more', 'More']],
+  factory: [['scan', 'Scan'], ['stock', 'Stock'], ['moves', 'Movements'], ['orders', 'Orders'], ['dash', 'Dashboard'], ['more', 'More']],
+  team:    [['scan', 'Scan'], ['stock', 'My stock'], ['shops', 'Shops'], ['moves', 'Movements'], ['dash', 'Dashboard'], ['more', 'More']]
 };
-const TAB_ID = { dash: 'tabDash', scan: 'tabScan', stock: 'tabStock', shops: 'tabShops', moves: 'tabMoves', orders: 'tabOrders', probs: 'tabProbs' };
+const TAB_ID = { dash: 'tabDash', scan: 'tabScan', stock: 'tabStock', shops: 'tabShops', moves: 'tabMoves', orders: 'tabOrders', probs: 'tabProbs', more: 'tabMore' };
 let TAB = 'scan';
 function setTabs() {
   const set = TAB_SET[ROLE] || TAB_SET.team, bar = $('tabDash').parentNode;
@@ -2025,18 +2285,20 @@ function tab(t) {
   if (t !== TAB) { FIND = ''; OPEN_ROW = ''; }
   hideSide();
   TAB = t;
-  const v = { stock: 'stockView', dash: 'dashView', orders: 'ordersView', moves: 'movesView', shops: 'stockView', probs: 'probsView' };
+  const v = { stock: 'stockView', dash: 'dashView', orders: 'ordersView', moves: 'movesView', shops: 'stockView', probs: 'probsView', more: 'moreView' };
   const c = !v[t];
-  ['stockView', 'dashView', 'ordersView', 'movesView', 'probsView'].forEach(id => $(id).classList.toggle('hidden', v[t] !== id));
+  ['stockView', 'dashView', 'ordersView', 'movesView', 'probsView', 'moreView'].forEach(id => $(id).classList.toggle('hidden', v[t] !== id));
   $('scanView').classList.toggle('hidden', !c);
   $('bar').classList.toggle('hidden', !c);
-  Object.keys(TAB_ID).forEach(k => $(TAB_ID[k]).classList.toggle('on', k === t || (c && k === 'scan')));
+  Object.keys(TAB_ID).forEach(k => $(TAB_ID[k]).classList.toggle('on', k === t || (c && k === 'scan') || (k === 'more' && t === 'probs')));
+  if (t !== 'more') camHome();
   if (!c) stopCamera();
   if (t === 'stock' || t === 'shops') { if (STOCK && STOCK_FRESH > Date.now() - 60000) { closeStock(); renderStock(STOCK); } else loadStock(); }
   if (t === 'dash') loadDash();
   if (t === 'orders') loadOrders();
   if (t === 'moves') loadMoves();
   if (t === 'probs') loadProbs();
+  if (t === 'more') loadMore();
 }
 
 // ---------- Order status (factory + admin): one card per order #, a bar by stage, one line per design + colour ----------
@@ -2542,7 +2804,7 @@ function render() {
   $('count').textContent = arr.length + (arr.length === 1 ? ' piece' : ' pieces');
   $('saveBtn').disabled = !arr.length || SAVING;
   $('rmBad').classList.toggle('hidden', !arr.some(isBad));
-  $('printSel').classList.toggle('hidden', ROLE !== 'admin' || !arr.some(i => i.found));
+  $('printSel').classList.toggle('hidden', ROLE !== 'admin' || !arr.some(i => i.found)); $('tagAll').classList.toggle('hidden', ROLE !== 'admin' || !arr.some(i => i.found));
   renderSetAll(arr);
   syLocal();
 }
@@ -2737,7 +2999,7 @@ function openHist(id) {
       '<div class="hfacts"><div><span>Made (factory QC)</span><b>' + (h.made ? esc(fmtDay(h.made)) : h.orderNo === '000' ? 'before tracking' : 'not yet') + '</b></div>' +
       '<div><span>Ordered</span><b>' + (h.ordered ? esc(fmtDay(h.ordered)) : '–') + '</b></div>' + (h.soldMonth ? '<div><span>Sold</span><b>' + esc(h.soldMonth) + '</b></div>' : '') + '</div>' +
       stepLine({ status: h.status, location: h.location, ordered: h.ordered, made: h.made, orderNo: h.orderNo, moves: h.moves.slice().reverse(), reason: h.status === 'In production' && h.moves.some(m => /^QC failed/.test(m.action)) ? '1' : '' }) +
-      '<div class="hnow"><span>Now</span><b>' + esc(h.status) + '</b><span>' + esc(h.location) + '</span></div>' +
+      tagRow('piece', h.id) + '<div class="hnow"><span>Now</span><b>' + esc(h.status) + '</b><span>' + esc(h.location) + '</span></div>' +
       (ROLE === 'admin' ? '<button class="lnk" onclick="closeHist();tab(\'scan\');addId(\'' + esc(h.id) + '\',{via:\'typed\'})">Add to the scan list (admin correction)</button>' : '') +
       (h.flag ? '<div class="why">⚠ ' + esc(h.flag.split('\n').join(' · ')) + '</div>' : '') +
       (h.note ? '<p class="hint">' + esc(h.note) + '</p>' : '') +
@@ -3003,6 +3265,9 @@ function renderDash() {
   const allFailCount = count(D.moves.filter(m => m.qcFail && m.day >= since), 'id');
   const repeat = Object.keys(allFailCount).filter(id => allFailCount[id] > 1);
   const repair = P.filter(p => p.st === 'Repair (factory)').map(p => [esc(p.id), esc(p.name) + ' ' + chip(p.colour), esc(p.reason || '–'), Math.floor(days(p.last || now, now))]);
+  const ordOf = m => { const p = D.byId[m.id]; return p && p.orderNo ? p.orderNo : ''; }, cb = count(checks, ordOf), fb = count(fails, ordOf);
+  const batchRows = Object.keys(cb).filter(k => k && k !== '000').sort((a, b) => (fb[b] || 0) / cb[b] - (fb[a] || 0) / cb[a] || b.localeCompare(a, undefined, { numeric: true })).slice(0, 15)
+    .map(k => { const t = topN(count(fails.filter(m => ordOf(m) === k), 'reason'), 1)[0]; return ['#' + esc(k), cb[k], fb[k] || 0, pct(fb[k] || 0, cb[k]), t ? esc(t.l) : '–']; });
   SX.qc = sec('qc', 'QC fails', fails.length + ' fails out of ' + checks.length + ' QC checks (' + pct(fails.length, checks.length) + ') in the period. ' +
     'A check = any "QC passed" or "QC failed" scan (factory or team, incl. "Received + QC passed").',
     '<div class="qcrow">' + ring(checks.length ? Math.round(fails.length / checks.length * 100) : 0, 'fail rate') + '<div class="tiles">' +
@@ -3011,6 +3276,7 @@ function renderDash() {
       tile('Back to production', fails.filter(m => m.st === 'In production').length, 'new pieces that failed QC', '', 'box') + '</div></div>' +
     '<h4>Fail rate by team</h4>' + table(['Team', 'QC checks', 'Fails', 'Fail rate'], teamRows) +
     '<h4>By reason</h4>' + hbars(topN(count(fails, 'reason'), 10)) +
+    '<h4>By order (batch)</h4>' + table(['Order', 'QC checks', 'Fails', 'Fail rate', 'Most common reason'], batchRows) +
     '<h4>By design</h4>' + hbars(topN(count(fails, m => m.name + (/silver/i.test(m.colour) ? ' · Silver' : ' · Gold')), 8)) +
     (repair.length ? '<h4>Repair queue</h4>' + table(['Piece', 'Design', 'Reason', 'Days waiting'], repair) : '') +
     more('All QC fails', fails.length, table(['Date', 'Piece', 'Design', 'Team', 'Scanned by', 'Reason', 'Result', 'Now'],
@@ -3196,7 +3462,7 @@ function pieceListSide(title, list) {
 }
 
 // ===================== Orders: one list with filters, details in the side panel =====================
-const OF0 = { show: 'open', q: '', quo: '', pri: '', sort: 'first' };
+const OF0 = { show: 'open', q: '', quo: '', pri: '', tag: '', sort: 'first' };
 let OF = Object.assign({}, OF0), OVIEW = 'orders', OPCS = {}, OF_T = 0;
 const QUO = { 'Draft': 'Not sent yet', 'Sent to factory': 'No prices yet', 'Quotation sent': 'Waiting for approval', 'Quotation rejected – please re-quote': 'Rejected', 'Approved – in production': 'Approved', 'Cancelled': 'Cancelled' };
 function mergedOrders() {
@@ -3223,7 +3489,7 @@ function renderOrders() {
   if (PO_EDIT) { hideSide(); renderPOForm(); return; }
   if (OVIEW === 'labels') { renderLabels(); return; }
   const admin = PO.role === 'admin', all = mergedOrders(), q = OF.q.trim().toLowerCase();
-  let list = all.filter(x => (OF.show === 'all' || (OF.show === 'done' ? x.done : !x.done)) && (!OF.quo || x.quo === OF.quo) && (!OF.pri || (OF.pri === 'Urgent') === x.urgent) &&
+  let list = all.filter(x => (OF.show === 'all' || (OF.show === 'done' ? x.done : !x.done)) && (!OF.quo || x.quo === OF.quo) && (!OF.pri || (OF.pri === 'Urgent') === x.urgent) && (!OF.tag || !TG || (TG.order[x.no] || []).indexOf(OF.tag) >= 0) &&
     (!q || (x.no + ' ' + x.title + ' ' + (x.po ? x.po.lines.map(l => l.name + ' ' + l.sku).join(' ') : '') + ' ' + (x.st ? x.st.lines.map(l => l.design + ' ' + l.sku).join(' ') : '')).toLowerCase().indexOf(q) >= 0));
   const num = (a, b) => String(b.no).localeCompare(String(a.no), undefined, { numeric: true });
   const rank = x => (x.wait ? 0 : x.late ? 1 : x.urgent && !x.done ? 2 : x.po && x.po.status === PO_ST.DRAFT ? 3 : x.done ? 5 : 4);
@@ -3231,7 +3497,7 @@ function renderOrders() {
   const sel = (k, label, opts) => '<label><span>' + label + '</span><select onchange="OF.' + k + '=this.value;renderOrders()">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (OF[k] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>';
   EXP.orders = { title: 'Production orders', sub: list.length + ' orders', wide: true, sheets: [{ name: 'Orders', rows: [['Order no.', 'Title', 'Qty', 'Ordered', 'Needed by', 'Quotation', 'State', 'Not started', 'In production', 'Factory stock', 'Repair / returned', 'Sent', 'USD total']].concat(
     list.map(x => [x.no, x.title, x.n, x.date ? fmtDay(x.date) : '', x.due ? fmtDay(x.due) : '', x.quo, x.state[0]].concat(OSTAGE.map(s => x.st ? x.st[s[0]] : ''), [x.po && x.po.total ? num2(x.po.total) : '']))) }] };
-  const wait = all.filter(x => x.wait).length, any = OF.q || OF.quo || OF.pri || OF.show !== 'open' || OF.sort !== 'first';
+  const wait = all.filter(x => x.wait).length, any = OF.q || OF.quo || OF.pri || OF.tag || OF.show !== 'open' || OF.sort !== 'first';
   let h = orderSeg() + '<div class="ohead"><div><h3>Production orders</h3><p>' + (wait ? '<b class="wr">' + (admin ? 'Waiting for your approval' : 'Waiting for your quotation') + ': ' + wait + '</b>' :
       admin ? 'Make an order, the factory sends its price, you approve, labels are made.' : 'New orders from INDAH: enter your price per piece and send the quotation.') + '</p></div>' +
       '<div class="oacts"><button onclick="loadOrders()">Refresh</button>' + (admin ? '<button class="primary" onclick="newPO()">+ New order</button>' : '') + '</div></div>' +
@@ -3239,13 +3505,14 @@ function renderOrders() {
       sel('show', 'Show', [['open', 'Open'], ['done', 'Finished'], ['all', 'All']]) +
       sel('quo', 'Quotation', [['', 'All'], ['No prices yet', 'No prices yet'], ['Waiting for approval', 'Waiting for approval'], ['Approved', 'Approved'], ['Rejected', 'Rejected']].concat(admin ? [['Not sent yet', 'Not sent yet']] : [])) +
       sel('pri', 'Priority', [['', 'All'], ['Urgent', 'Urgent'], ['Normal', 'Normal']]) +
+      (admin && TG && Object.keys(TG.order).length ? sel('tag', 'Tag', [['', 'All']].concat([...new Set([].concat.apply([], Object.values(TG.order)))].sort().map(t => [t, t]))) : '') +
       sel('sort', 'Sort', [['first', 'Needs action first'], ['due', 'Due date'], ['new', 'Newest first'], ['old', 'Oldest first']]) + '</div>' +
     '<div class="oline"><span>' + list.length + (list.length === 1 ? ' order' : ' orders') + '</span>' + (any ? '<button class="lnk" onclick="OF=Object.assign({},OF0);renderOrders()">Clear filters</button>' : '') + (list.length ? expBar('orders') : '') + '</div>';
   if (!list.length) h += '<div class="dnone">' + (any ? 'No order matches these filters.' : admin ? 'No open production orders. Tap <b>+ New order</b> to make one.' : 'No new orders right now.') + '</div>';
   h += '<div class="orows">' + list.map(x => {
     const s = x.st, ready = s ? s.n - s.placed - s.prod : 0;
     return '<button class="orow' + (x.wait ? ' wait' : '') + (x.no === PO_OPEN ? ' sel' : '') + '" onclick="openPO(\'' + esc(x.no) + '\')">' +
-      '<span class="or1"><b>#' + esc(x.no) + '</b><span>' + esc(x.title || 'Production order') + '</span></span>' +
+      '<span class="or1"><b>#' + esc(x.no) + '</b><span>' + esc(x.title || 'Production order') + (admin && TG && TG.order[x.no] ? ' ' + TG.order[x.no].map(t => '<span class="tag5">' + esc(t) + '</span>').join('') : '') + '</span></span>' +
       '<span class="or2"><b>' + x.n + ' pcs</b><small>' + (x.late ? '<em class="wr">late, due ' + esc(fmtDay(x.due)) + '</em>' : x.due ? 'due ' + esc(fmtDay(x.due)) : 'ordered ' + esc(x.date ? fmtDay(x.date) : '–')) + '</small></span>' +
       '<span class="or3">' + (s ? '<span class="obar">' + OSTAGE.filter(k => s[k[0]]).map(k => '<i class="ob-' + k[0] + '" style="flex:' + s[k[0]] + '"></i>').join('') + '</span><small>' + ready + ' of ' + s.n + ' passed QC</small>' : '<small>Not in production yet</small>') + '</span>' +
       '<span class="or4">' + (x.urgent && !x.done ? '<span class="ostate urg">Urgent</span>' : '') + '<span class="ostate ' + x.state[1] + '">' + esc(x.state[0]) + '</span>' +
@@ -3411,6 +3678,9 @@ function todoList() {
   if (b.late) x.push([b.late, 'pieces travelling more than 14 days', 'speed']);
   if (b.labels && F) x.push([b.labels, 'labels to print', 'labels']);
   if (b.problems) x.push([b.problems, 'open technical problems', 'probs']);
+  if (b.approvals) x.push([b.approvals, 'changes wait for your approval', 'm:set']);
+  if (b.cases) x.push([b.cases, A ? 'cases: decide who pays' : 'pieces to repair', 'm:cases']);
+  if (b.visits) x.push([b.visits, 'shop counts to check', 'm:visit']);
   if (b.weakPin) x.push(['!', 'Your PIN is easy to guess. Change it.', 'account']);
   return x;
 }
@@ -3427,6 +3697,7 @@ function goTodo(k) {
   else if (k === 'speed') { DF.sec = 'speed'; tab('dash'); }
   else if (k === 'labels') { tab('orders'); OVIEW = 'labels'; }
   else if (k === 'flags') { FLAG_GO = true; STOCK_FRESH = 0; tab('stock'); }
+  else if (k.slice(0, 2) === 'm:') { MORE = k.slice(2); tab('more'); }
   else tab(k);
 }
 function openFlags() { if (BADGE.flags) goTodo('flags'); else modal('<h2 id="histTitle">Flagged pieces</h2><p class="calm">No flagged pieces. Every scan matches.</p>'); }
@@ -3692,6 +3963,351 @@ function sySignal(d, g) {
   } catch (e) {}
 }
 
+
+// ===================== V5 (24 Dec 2026): More – repairs, shop visits, sales + invoices, products, settings, tags =====================
+let MORE = '', MD = {};      // open page of the More tab, its data
+const MO = {
+  cases: ['Repairs and returns', 'One case per broken or returned piece: what, where, who pays', '<path d="M14 4a5 5 0 0 0-6 6L3 15v4h4l5-5a5 5 0 0 0 6-6l-3 3-3-3z"/>'],
+  visit: ['Shop visits and counts', 'Count a shop, see what is missing or extra, add photos', '<path d="M8 4h8v3H8z"/><path d="M6 5H4v16h16V5h-2M8 13l3 3 5-6"/>'],
+  sales: ['Shop sales and invoices', 'Monthly sales, invoice PDF, payments, statement', '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
+  prods: ['Products', 'Add, edit, switch off, prices', '<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 9l3 12 3-12"/>'],
+  tags: ['Tags', 'Labels like Christmas or VIP on orders and pieces', '<path d="M3 12V4h8l10 10-7 7z"/><path d="M7.5 8v.5"/>'],
+  set: ['Settings and approvals', 'Store %, invoice details, bonus. A second admin approves.', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><path d="M14 5v4M8 15v4"/>'],
+  probs: ['Technical problems', 'Errors the app noticed', '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>']
+};
+const MO_SET = { admin: ['cases', 'visit', 'sales', 'prods', 'tags', 'set', 'probs'], factory: ['cases'], team: ['cases', 'visit'] };
+const NEW_SRV = 'This works after the next app update. Ask the admin.';
+function srvErr(e) { return /Unknown request/.test(e.message) ? NEW_SRV : e.message; }
+const rp = n => 'Rp' + Math.round(+n || 0).toLocaleString('en-US');
+const nm5 = s => String(s || '').replace(/^the\s+/i, '');
+function moBadge(k) { return { cases: BADGE.cases, visit: BADGE.visits, set: BADGE.approvals, probs: BADGE.problems }[k] || 0; }
+function loadMore() {
+  if (MORE && (MO_SET[ROLE] || MO_SET.team).indexOf(MORE) < 0) MORE = '';
+  if (MORE) { openMore(MORE); return; }
+  $('more').innerHTML = '<div class="ghead"><div><h2>More</h2></div></div><div class="mos">' + (MO_SET[ROLE] || MO_SET.team).map(k =>
+    '<button class="mo" onclick="openMore(\'' + k + '\')"><i aria-hidden="true"><svg viewBox="0 0 24 24">' + MO[k][2] + '</svg></i><span><b>' + MO[k][0] + '</b><small>' + MO[k][1] + '</small></span>' + (moBadge(k) ? '<em>' + moBadge(k) + '</em>' : '') + '</button>').join('') + '</div>';
+}
+function moHead(k, right) { return '<a href="#" class="back noprint" onclick="moreHome();return false">‹ More</a><div class="ghead mohead"><div><h2>' + MO[k][0] + '</h2><p>' + MO[k][1] + '</p></div>' + (right ? '<div class="oacts">' + right + '</div>' : '') + '</div><div id="moMsg"></div>'; }
+function moreHome() { camHome(); MORE = ''; hideSide(); loadMore(); window.scrollTo(0, 0); }
+function moPaint(html) { $('more').innerHTML = html; }
+function openMore(k) {
+  if (k === 'probs') { tab('probs'); return; }
+  camHome(); MORE = k; if (TAB !== 'more') { tab('more'); return; }
+  const fn = { cases: ['cases', renderCases], visit: ['visits', renderVisits], sales: ['sales', renderSales, () => ({ month: SMONTH })], prods: ['allProducts', renderProds], tags: ['tags', renderTags], set: ['settings', renderSet] }[k];
+  moPaint(moHead(k) + '<div class="msg ok">Loading…</div>');
+  call(fn[0], fn[2] ? fn[2]() : undefined).then(d => { if (MORE !== k || TAB !== 'more') return; MD[k] = d; fn[1](); }).catch(e => { if (MORE === k) moPaint(moHead(k) + '<div class="msg err">' + esc(srvErr(e)) + '</div>'); });
+}
+function moReload(msg) { const k = MORE; const fn = { cases: 'cases', visit: 'visits', sales: 'sales', prods: 'allProducts', tags: 'tags', set: 'settings' }[k], R = { cases: renderCases, visit: renderVisits, sales: renderSales, prods: renderProds, tags: renderTags, set: renderSet }[k];
+  return call(fn, k === 'sales' ? { month: SMONTH } : undefined).then(d => { if (MORE !== k) return; MD[k] = d; R(); if (msg) show($('moMsg'), msg, 'ok'); loadBadges(); }); }
+function opts5(list, v) { return list.map(o => { o = Array.isArray(o) ? o : [o, o]; return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
+function busy5(btn, el, p) { if (btn) btn.disabled = true; show(el, 'Saving…', 'ok'); return p.catch(e => { if (btn) btn.disabled = false; show(el, srvErr(e), 'err'); throw e; }); }
+
+// ----- photos (made small on the phone, kept in a private sheet) -----
+let PIC5 = {};
+async function shrink5(file) {
+  const b = await createImageBitmap(file), c = document.createElement('canvas');
+  for (const [max, q] of [[1100, 0.62], [900, 0.55], [700, 0.5]]) {
+    const k = Math.min(1, max / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+    c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); const d = c.toDataURL('image/jpeg', q); if (d.length < 400000) return d;
+  }
+  throw new Error('This photo cannot be saved. Take it again.');
+}
+function picsHtml(ref, ids, canAdd) {
+  setTimeout(() => ids.forEach(id => { const el = document.querySelector('[data-pic="' + id + '"]'); if (!el) return; const put = d => { el.innerHTML = '<img src="' + d + '" alt="">'; };
+    if (PIC5[id]) put(PIC5[id]); else call('photo', { id: id }).then(r => { PIC5[id] = r.data; const x = document.querySelector('[data-pic="' + id + '"]'); if (x) x.innerHTML = '<img src="' + r.data + '" alt="">'; }).catch(() => { el.textContent = '–'; }); }), 0);
+  return '<div class="pics" id="pics5">' + ids.map((id, i) => '<button data-pic="' + esc(id) + '" onclick="zoom5(this)" aria-label="Photo ' + (i + 1) + '">…</button>').join('') +
+    (canAdd && ids.length < 5 ? '<label class="padd">+ Photo<input type="file" accept="image/*" multiple onchange="addPics5(\'' + ref + '\',this,' + ids.length + ')"></label>' : '') + '</div>';
+}
+function zoom5(b) { const i = b.querySelector('img'); if (i) modal('<h2 id="histTitle">Photo</h2><img class="bigpic" src="' + i.src + '" alt="">'); }
+async function addPics5(ref, inp, have) {
+  const f = [...inp.files].slice(0, 5 - have), m = $('sdMsg') || $('moMsg'); let n = 0;
+  try { for (const x of f) { show(m, 'Saving photo ' + (n + 1) + ' of ' + f.length + '…', 'ok'); const d = await shrink5(x), r = await call('addPhoto', { data: { ref: ref, data: d } }); PIC5[r.id] = d; n++;
+      const L = MORE === 'cases' ? MD.cases.cases : MD.visit.visits, o = L.find(y => y.no === ref); if (o) o.pics.push(r.id); } } catch (e) { show(m, srvErr(e), 'err'); }
+  if (n) { if (MORE === 'cases') openCase(ref); else openVisit(ref); show($('sdMsg'), n + (n === 1 ? ' photo saved.' : ' photos saved.'), 'ok'); }
+}
+
+// ===================== Repairs and returns =====================
+let CF = 'open';
+function pays5(problem, type) { return /customer damage/i.test(problem) ? 'Customer' : /damaged at shop/i.test(problem) ? 'Shop' : /manufactur|plating|stone|finishing|clasp|chain|design|size/i.test(problem) ? 'Factory' : 'Not decided'; }
+function renderCases() {
+  const d = MD.cases, A = d.role === 'admin', open = d.cases.filter(c => c.state === 'Open' || c.state === 'In repair'), done = d.cases.filter(c => open.indexOf(c) < 0), list = CF === 'open' ? open : done;
+  const sum = {}; d.cases.forEach(c => { if (c.cost) sum[c.pays || 'Not decided'] = (sum[c.pays || 'Not decided'] || 0) + +c.cost; });
+  EXP.cases = { title: 'Repairs and returns', sub: d.cases.length + ' cases', wide: true, sheets: [{ name: 'Cases', rows: [['Case', 'Opened', 'State', 'Piece no.', 'Design', 'Metal', 'Type', 'Problem', 'Who pays', 'Cost (USD)', 'Now', 'Details']].concat(d.cases.map(c => [c.no, fmtWhen(c.opened), c.state, c.id, nm5(c.design), metal(c.colour), c.type, c.problem, c.pays, c.cost ? +c.cost : '', c.now, c.details])) }] };
+  let h = moHead('cases', d.role === 'factory' ? '' : '<button class="primary" onclick="newCase(\'\')">+ New case</button>');
+  if (A && Object.keys(sum).length) h += '<div class="qts">' + d.payers.filter(p => sum[p]).map(p => '<div class="qt"><b>$' + sum[p].toFixed(2) + '</b><span>' + p + '</span></div>').join('') + '</div>';
+  if (d.todo.length) h += '<h4 class="sdt">Pieces with a problem but no case yet</h4><div class="orows">' + d.todo.slice(0, 40).map(t => '<button class="spc lst" onclick="newCase(\'' + esc(t.id) + '\')">' + thumb(t.sku, t.colour, 'sm') + '<span><b>' + esc(nm5(t.design)) + '</b> ' + chip(t.colour) + '<small>' + esc(t.reason || t.status) + '</small></span><span class="spr"><small>' + esc(t.at) + '</small><em>Open a case</em></span></button>').join('') + '</div>';
+  h += '<div class="vseg"><button class="' + (CF === 'open' ? 'on' : '') + '" onclick="CF=\'open\';renderCases()">Open' + (open.length ? '<em>' + open.length + '</em>' : '') + '</button><button class="' + (CF === 'done' ? 'on' : '') + '" onclick="CF=\'done\';renderCases()">Closed</button></div>' + (d.cases.length ? expBar('cases') : '');
+  h += list.length ? '<div class="orows">' + list.map(c => '<button class="spc lst" onclick="openCase(\'' + c.no + '\')">' + thumb(c.sku, c.colour, 'sm') + '<span><b>' + esc(nm5(c.design)) + '</b> ' + chip(c.colour) + '<small>' + c.no + ' · ' + esc(c.problem) + '</small></span><span class="spr"><span class="ostate ' + (c.state === 'Open' ? 'go' : c.state === 'Solved' ? 'ok' : '') + '">' + esc(c.state) + '</span><small>' + (c.pays ? esc(c.pays) + (c.cost ? ' $' + esc(c.cost) : '') : '') + '</small></span></button>').join('') + '</div>'
+    : '<div class="dnone">' + (CF === 'open' ? 'No open cases.' : 'No closed cases yet.') + '</div>';
+  moPaint(h);
+}
+function newCase(id) {
+  const d = MD.cases, t = d.todo.find(x => x.id === id) || {}, pr = t.reason && d.reasons.find(r => t.reason.indexOf(r) >= 0) || '';
+  openSide('<div class="sdh"><h2 id="sideTitle">New case</h2></div><label for="cId">Piece number</label><input id="cId" autocapitalize="characters" value="' + esc(id) + '" placeholder="IC-RG-261202-FR111-G-001">' +
+    '<label for="cType">What happens</label><select id="cType">' + opts5(d.types, /customer return/i.test(t.reason || '') ? 'Customer return' : 'Repair') + '</select>' +
+    '<label for="cProb">Problem</label><select id="cProb" onchange="if($(\'cPays\'))$(\'cPays\').value=pays5(this.value)">' + opts5([['', '– choose –']].concat(d.reasons), pr) + '</select>' +
+    '<label for="cDet">Details (optional)</label><textarea id="cDet" rows="3" maxlength="600"></textarea>' +
+    (d.role === 'admin' ? '<label for="cPays">Who pays</label><select id="cPays">' + opts5(d.payers, pr ? pays5(pr) : 'Not decided') + '</select><label for="cCost">Cost in USD (optional)</label><input id="cCost" inputmode="decimal">' : '<p class="hint">The admin decides who pays.</p>') +
+    '<div id="sdMsg"></div><button class="primary big" id="cBtn" onclick="saveNewCase()">Open the case</button>');
+}
+function saveNewCase() {
+  const v = i => $(i) ? $(i).value : undefined;
+  busy5($('cBtn'), $('sdMsg'), call('saveCase', { data: { id: v('cId'), type: v('cType'), problem: v('cProb'), details: v('cDet'), pays: v('cPays'), cost: v('cCost') } })).then(r => moReload().then(() => { CF = 'open'; renderCases(); openCase(r.no); show($('sdMsg'), 'Case ' + r.no + ' is open. Add up to 5 photos.', 'ok'); })).catch(() => {});
+}
+function openCase(no) {
+  const d = MD.cases, c = d.cases.find(x => x.no === no); if (!c) return; const A = d.role === 'admin', F = d.role === 'factory';
+  openSide('<div class="sdh"><h2 id="sideTitle">Case ' + c.no + '</h2><p>' + esc(c.type) + ', opened ' + esc(fmtWhen(c.opened)) + (c.by ? ' by ' + esc(c.by) : '') + '</p><span class="ostate ' + (c.state === 'Open' ? 'go' : '') + '">' + esc(c.state) + '</span></div>' +
+    '<div class="htop">' + thumb(c.sku, c.colour, 'big') + '<div><p class="hd"><b>' + esc(nm5(c.design)) + '</b> ' + chip(c.colour) + '<br><button class="pid" data-pid="' + esc(c.id) + '">' + esc(c.id) + '</button></p><p class="hint">Now: ' + esc(c.now) + (c.at ? ', ' + esc(c.at) : '') + '</p></div></div>' +
+    '<p class="c5"><b>' + esc(c.problem) + '</b>' + (c.details ? '<br>' + esc(c.details) : '') + '</p>' + '<h4 class="sdt">Photos</h4>' + picsHtml(c.no, c.pics, true) +
+    '<h4 class="sdt">Update</h4>' + (A ? '<label for="cPays">Who pays</label><select id="cPays">' + opts5(d.payers, c.pays) + '</select>' : c.pays ? '<p class="hint">Who pays: <b>' + esc(c.pays) + '</b></p>' : '') +
+    (A || F ? '<label for="cCost">Cost in USD</label><input id="cCost" inputmode="decimal" value="' + esc(c.cost) + '">' : '') +
+    '<label for="cState">State</label><select id="cState">' + opts5(F ? [c.state].concat(c.state === 'Open' ? ['In repair'] : []) : d.states.filter(s => A || s !== 'Written off'), c.state) + '</select>' +
+    '<label for="cNote">Note (optional)</label><textarea id="cNote" rows="2" maxlength="500"></textarea><div id="sdMsg"></div><button class="primary big" id="cBtn" onclick="updCase(\'' + c.no + '\')">Save</button>' +
+    (c.log ? '<h4 class="sdt">History</h4><ul class="log5">' + c.log.split('\n').reverse().map(x => '<li>' + esc(x.replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)/, (m, a, b) => fmtWhen(a + ' ' + b))) + '</li>').join('') + '</ul>' : '') +
+    '<p class="hint">The case does not move the piece. Scan it for each step as usual.</p>');
+}
+function updCase(no) {
+  const v = i => $(i) ? $(i).value : undefined;
+  busy5($('cBtn'), $('sdMsg'), call('saveCase', { data: { no: no, pays: v('cPays'), cost: v('cCost'), state: v('cState'), note: v('cNote') } })).then(() => moReload().then(() => { openCase(no); show($('sdMsg'), 'Saved.', 'ok'); })).catch(() => {});
+}
+
+// ===================== Shop visits and counts =====================
+let VC = null;      // the count in progress: { place, start, found: { id: 1 }, counts: { "SKU|GOLD": n }, note }
+let VQ = '';
+function vKeep() { store('indah_visit', VC ? JSON.stringify(VC) : undefined); }
+function vKey(sku, colour) { const s = /silver/i.test(colour); let k = String(sku || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (s && /\dS$/.test(k)) k = k.slice(0, -1); return k + '|' + (s ? 'SILVER' : 'GOLD'); }
+function vCounting() { return TAB === 'more' && MORE === 'visit' && !!VC && !!$('vList'); }
+// the camera box is borrowed from the Scan tab and given back when leaving
+function camHere(el) { const b = $('camBtn'); if (!b || !el) return; el.append(b, $('camBox'), $('camHint')); }
+function camHome() { const b = $('camBtn'), v = $('scanView'); if (!b || b.parentNode === v) return; if (camOn) toggleCamera(); v.prepend(b, $('camBox'), $('camHint')); }
+function renderVisits() {
+  camHome(); const d = MD.visit; if (!VC) try { const s = JSON.parse(load('indah_visit') || 'null'); if (s && d.places.some(p => p.name === s.place)) VC = s; } catch (e) {}
+  const last = {}; d.visits.forEach(v => { if (!last[v.place]) last[v.place] = v; });
+  const age = v => v ? Math.max(0, Math.floor((Date.now() - Date.parse(v.end.slice(0, 10))) / 864e5)) : 1e6;
+  const P = d.places.slice().sort((a, b) => age(last[b.name]) - age(last[a.name]) || a.name.localeCompare(b.name));
+  EXP.visits = { title: 'Shop visits', sub: d.visits.length + ' visits', wide: true, sheets: [{ name: 'Visits', rows: [['No.', 'Place', 'Date', 'By', 'Expected', 'Found', 'Missing', 'Extra', 'State', 'Note']].concat(d.visits.map(v => [v.no, v.place, fmtWhen(v.end), v.by, v.exp, v.found, v.miss, v.extra, v.state, v.note])) }] };
+  moPaint(moHead('visit') + (VC ? '<div class="labask"><b>A count is not finished: ' + esc(VC.place) + '</b><p>Started ' + esc(fmtWhen(VC.start)) + '</p><div class="row"><button class="primary" onclick="goCount()">Continue</button><button onclick="dropCount(this)">Throw away</button></div></div>'
+      : '<div class="card vstart"><label for="vPlace">Which place do you count?</label><div class="row"><select id="vPlace">' + opts5([['', '– choose –']].concat(P.map(p => [p.name, p.name]))) + '</select><button class="primary" onclick="startCount()">Start</button></div></div>') +
+    (d.visits.length ? '<h4 class="sdt">Visits</h4>' + expBar('visits') + '<div class="orows">' + d.visits.map(v => '<button class="spc lst" onclick="openVisit(\'' + v.no + '\')"><span><b>' + esc(v.place) + '</b><small>' + esc(fmtWhen(v.end)) + ', ' + esc(v.by) + (v.pics.length ? ', ' + v.pics.length + ' photos' : '') + '</small></span><span class="spr"><span class="ostate ' + (v.state === 'To check' ? 'go' : 'ok') + '">' + esc(v.state) + '</span><small>' + v.found + ' of ' + v.exp + '</small></span></button>').join('') + '</div>' : '') +
+    '<h4 class="sdt">Last visit per place</h4><div class="vlast">' + P.map(p => '<div><span>' + esc(p.name) + '</span><b class="' + (age(last[p.name]) > 60 ? 'wr' : '') + '">' + (last[p.name] ? fmtDay(last[p.name].end.slice(0, 10)) : 'never') + '</b></div>').join('') + '</div>');
+}
+function dropCount(b) { if (b.dataset.ok) { VC = null; vKeep(); renderVisits(); } else { b.dataset.ok = 1; b.textContent = 'Tap again to throw away'; } }
+function startCount() { const p = $('vPlace').value; if (!p) { show($('moMsg'), 'Choose a place first.', 'err'); return; } VC = { place: p, start: stampMin(), found: {}, counts: {}, note: '' }; vKeep(); goCount(); }
+function stampMin() { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+function goCount() {
+  moPaint(moHead('visit') + '<div class="msg ok">Loading…</div>');
+  call('stock').then(s => { STOCK = s; STOCK_FRESH = Date.now(); if (MORE !== 'visit' || !VC) return;
+    const L = s.locations.find(x => x.location === VC.place), R = {};
+    ((L && L.statuses) || []).filter(S => S.status === 'In stock' || S.status === 'Sample / display').forEach(S => S.items.forEach(i => { const k = vKey(i.sku, i.colour), r = R[k] = R[k] || { k: k, sku: i.sku, colour: i.colour, name: i.name, type: i.type, exp: 0, ids: {} }; r.exp++; r.ids[i.id.toUpperCase()] = 1; }));
+    MD.count = R; drawCount(); }).catch(e => moPaint(moHead('visit') + '<div class="msg err">' + esc(e.message) + '</div>'));
+}
+function vRows() {
+  const R = {}; Object.values(MD.count).forEach(r => R[r.k] = Object.assign({}, r, { scan: 0, plus: +VC.counts[r.k] || 0 }));
+  Object.keys(VC.found).forEach(id => { const c = CACHE.get(id), k = c ? vKey(c.sku, c.colour) : '?|' + id; const r = R[k] = R[k] || { k: k, sku: c ? c.sku : id, colour: c ? c.colour : 'GOLD', name: c ? nm5(c.design) : id, type: 'NOT EXPECTED HERE', exp: 0, ids: {}, scan: 0, plus: +VC.counts[k] || 0 }; r.scan++; });
+  Object.keys(VC.counts).forEach(k => { if (!R[k] && +VC.counts[k]) R[k] = { k: k, sku: k.split('|')[0], colour: k.split('|')[1], name: k.split('|')[0], type: 'NOT EXPECTED HERE', exp: 0, ids: {}, scan: 0, plus: +VC.counts[k] }; });
+  return Object.values(R);
+}
+function drawCount() {
+  camHome();
+  moPaint('<a href="#" class="back" onclick="renderVisits();return false">‹ All visits</a><div class="ghead mohead"><div><h2>' + esc(VC.place) + '</h2><p>Scan each sticker. For pieces without a sticker tap +.</p></div><div class="gtot" id="vTot"></div></div><div id="vCam"></div><div id="moMsg"></div>' +
+    '<div class="gfind"><input type="search" id="vFind" placeholder="Search design or code" aria-label="Search design or code" value="' + esc(VQ) + '" oninput="VQ=this.value;drawCountList()"></div><div id="vList"></div>' +
+    '<label for="vNote">Note about the visit (optional)</label><textarea id="vNote" rows="2" maxlength="1000" oninput="VC.note=this.value;vKeep()">' + esc(VC.note) + '</textarea>' +
+    '<label class="padd wide">+ 2 to 5 photos of the display (optional)<input type="file" accept="image/*" multiple onchange="vPics(this)"></label><div class="pics" id="vPics"></div>' +
+    '<button class="primary big" id="vBtn" onclick="endCount(this)">Finish the count</button><p class="hint">Finishing does not change the stock. You see the differences first.</p>');
+  camHere($('vCam')); drawCountList(); vPicsDraw();
+}
+let VP = [];
+async function vPics(inp) { try { for (const f of [...inp.files].slice(0, 5 - VP.length)) VP.push(await shrink5(f)); } catch (e) { show($('moMsg'), e.message, 'err'); } inp.value = ''; vPicsDraw(); }
+function vPicsDraw() { const b = $('vPics'); if (b) b.innerHTML = VP.map((p, i) => '<button onclick="VP.splice(' + i + ',1);vPicsDraw()" aria-label="Remove photo"><img src="' + p + '" alt=""><em>×</em></button>').join(''); }
+function drawCountList() {
+  const q = VQ.trim().toLowerCase(), all = vRows(), t = {}; let ex = 0, got = 0; all.forEach(r => { ex += r.exp; got += r.scan + r.plus; });
+  $('vTot').innerHTML = '<span><b>' + got + '</b>Counted</span><span><b>' + ex + '</b>Expected</span>';
+  all.filter(r => !q || (r.name + ' ' + r.sku).toLowerCase().indexOf(q) >= 0).forEach(r => (t[r.type] = t[r.type] || []).push(r));
+  $('vList').innerHTML = Object.keys(t).sort((a, b) => (a === 'NOT EXPECTED HERE' ? -1 : b === 'NOT EXPECTED HERE' ? 1 : a.localeCompare(b))).map(k => '<div class="sgrp">' + esc(tcase(k)) + '</div>' + t[k].sort((a, b) => a.name.localeCompare(b.name) || a.colour.localeCompare(b.colour)).map(r => { const g = r.scan + r.plus;
+    return '<div class="vrow ' + (g === r.exp ? 'eq' : g > r.exp ? 'over' : g ? 'part' : '') + '">' + thumb(r.sku, r.colour, 'sm') + '<span><b>' + esc(r.name) + '</b> ' + chip(r.colour) + '<small>' + esc(r.sku) + (r.scan ? ', ' + r.scan + ' scanned' : '') + '</small></span>' +
+      '<span class="stp">' + (r.k[0] === '?' ? '' : '<button onclick="vPlus(\'' + r.k + '\',-1)" aria-label="Less"' + (r.plus ? '' : ' disabled') + '>−</button>') + '<b>' + g + '<small> / ' + r.exp + '</small></b>' + (r.k[0] === '?' ? '' : '<button onclick="vPlus(\'' + r.k + '\',1)" aria-label="More">+</button>') + '</span></div>'; }).join('')).join('') || '<div class="dnone">Nothing matches.</div>';
+}
+function vPlus(k, n) { VC.counts[k] = Math.max(0, (+VC.counts[k] || 0) + n); if (!VC.counts[k]) delete VC.counts[k]; vKeep(); drawCountList(); }
+function visScan(id) {
+  if (VC.found[id]) { flash('dup'); beep('dup'); show($('moMsg'), id + ' is already counted.', 'ok'); return; }
+  VC.found[id] = 1; vKeep(); const c = CACHE.get(id), r = c && MD.count[vKey(c.sku, c.colour)], here = r && r.ids[id];
+  flash('hit'); beep(!!here); drawCountList();
+  show($('moMsg'), (c ? nm5(c.design) + ' ' + metal(c.colour) : id) + (here ? ' counted.' : ' counted, but the app does not expect it here.'), here ? 'ok' : 'err');
+}
+function endCount(b) {
+  const got = vRows().reduce((n, r) => n + r.scan + r.plus, 0), ex = vRows().reduce((n, r) => n + r.exp, 0);
+  if (!b.dataset.ok && got < ex) { b.dataset.ok = 1; b.textContent = 'Tap again: finish with ' + (ex - got) + ' not counted'; return; }
+  if (camOn) toggleCamera();
+  busy5(b, $('moMsg'), call('saveVisit', { data: { place: VC.place, start: VC.start, found: Object.keys(VC.found), counts: VC.counts, note: VC.note } })).then(async r => {
+    const pics = VP; VC = null; VP = []; VQ = ''; vKeep(); let bad = '';
+    for (let i = 0; i < pics.length; i++) { show($('moMsg'), 'Saving photo ' + (i + 1) + ' of ' + pics.length + '…', 'ok'); try { await call('addPhoto', { data: { ref: r.no, data: pics[i] } }); } catch (e) { bad = ' Some photos were not saved: ' + e.message; } }
+    await moReload(); openVisit(r.no); if (bad) show($('sdMsg'), bad, 'err');
+  }).catch(() => {});
+}
+function openVisit(no) {
+  const v = MD.visit.visits.find(x => x.no === no); if (!v) return; const A = ROLE === 'admin', D = v.d, R = D.rows || [], ex = D.extra || [], ms = D.missing || [];
+  const key = A ? 'A_COUNT' : (ACTIONS.find(a => a.count) || {}).key, acts = v.state === 'To check';
+  EXP.visit1 = { title: 'Visit ' + v.place + ' ' + v.no, sub: fmtWhen(v.end), sheets: [{ name: 'Differences', rows: [['Design', 'SKU', 'Metal', 'Expected', 'Counted', 'Difference']].concat(R.map(r => [r[1], r[0].split('|')[0], metal(r[0]), r[2], r[3], r[3] - r[2]])) }] };
+  openSide('<div class="sdh"><h2 id="sideTitle">' + esc(v.place) + '</h2><p>Visit ' + v.no + ', ' + esc(fmtWhen(v.end)) + ', ' + esc(v.by) + '</p><span class="ostate ' + (acts ? 'go' : 'ok') + '">' + esc(v.state) + '</span></div>' +
+    '<div class="qts four"><div class="qt"><b>' + v.exp + '</b><span>expected</span></div><div class="qt"><b>' + v.found + '</b><span>counted</span></div><div class="qt"><b>' + v.miss + '</b><span>missing</span></div><div class="qt"><b>' + v.extra + '</b><span>extra</span></div></div>' +
+    (v.note ? '<p class="c5">' + esc(v.note) + '</p>' : '') + '<div id="sdMsg"></div><h4 class="sdt">Photos</h4>' + picsHtml(v.no, v.pics, true) +
+    (R.length ? '<h4 class="sdt">Differences</h4>' + expBar('visit1') + R.map(r => '<div class="vdif"><span><b>' + esc(r[1]) + '</b> ' + chip(r[0].split('|')[1]) + '<small>' + esc(r[0].split('|')[0]) + '</small></span><span>' + r[3] + ' of ' + r[2] + ' <b class="' + (r[3] < r[2] ? 'wr' : 'gr') + '">' + (r[3] > r[2] ? '+' : '−') + Math.abs(r[3] - r[2]) + '</b></span></div>').join('') : '<p class="calm">Everything matches.</p>') +
+    (ex.length ? '<h4 class="sdt">Scanned here, but the app had them elsewhere</h4>' + ex.map(x => '<div class="vdif"><span><b>' + esc(x.name) + '</b><small>' + esc(x.id) + '</small></span><small>' + esc(x.was) + (x.st ? ', ' + esc(x.st) : '') + '</small></div>').join('') + (acts && key ? '<button onclick="fixExtra(\'' + v.no + '\',\'' + key + '\',this)">Move ' + ex.length + ' to ' + esc(v.place) + '</button>' : '') : '') +
+    (A && ms.length && acts ? '<h4 class="sdt">Missing pieces</h4><p class="hint">Ask the shop first. Sold pieces belong in Shop sales, not in missing. If pieces have no sticker, the app takes the newest numbers of that design.</p><button onclick="fixMissing(\'' + v.no + '\',this)">Mark ' + ms.length + ' as missing</button>' : '') +
+    (A && acts ? '<button class="primary big" onclick="doneVisit(\'' + v.no + '\',this)">Checked, close this visit</button>' : '') + (v.checkedBy ? '<p class="hint">Checked by ' + esc(v.checkedBy) + ', ' + esc(fmtWhen(v.checkedAt)) + '</p>' : ''));
+}
+function twice5(b, t) { if (b.dataset.ok) return true; b.dataset.ok = 1; b.textContent = t; return false; }
+function stockFix(rows, note, msg, no, b) {
+  busy5(b, $('sdMsg'), call('save', { data: { note: note, rows: rows } }).then(r => { if (r.blocked && r.blocked.length) throw new Error('Nothing saved. ' + r.blocked.slice(0, 5).map(x => x.id + ': ' + x.why).join(' ')); return r; })).then(r => { STOCK_FRESH = 0; loadPieces(); b.remove(); show($('sdMsg'), r.saved + msg, 'ok'); }).catch(() => {});
+}
+function fixExtra(no, key, b) { if (!twice5(b, 'Tap again to move them')) return; const v = MD.visit.visits.find(x => x.no === no); stockFix(v.d.extra.map(x => ({ id: x.id, action: key, dest: v.place, via: 'scan' })), 'Shop visit ' + no, ' piece(s) moved to ' + v.place + '.', no, b); }
+function fixMissing(no, b) { if (!twice5(b, 'Tap again to mark them as missing')) return; const v = MD.visit.visits.find(x => x.no === no); stockFix(v.d.missing.map(id => ({ id: id, action: 'A_MISSING', dest: v.place, reason: 'Not found in stock count' })), 'Shop visit ' + no, ' piece(s) marked as missing.', no, b); }
+function doneVisit(no, b) { busy5(b, $('sdMsg'), call('checkVisit', { data: { no: no } })).then(() => moReload().then(() => openVisit(no))).catch(() => {}); }
+
+// ===================== Shop sales and invoices (admin) =====================
+let SMONTH = '', SPR = {};
+function months5() { const d = new Date(), o = []; for (let k = 0; k < 12; k++) { const x = new Date(d.getFullYear(), d.getMonth() - k, 1); o.push(MON[x.getMonth()] + ' ' + x.getFullYear()); } return o; }
+SMONTH = months5()[new Date().getDate() <= 20 ? 1 : 0];
+function owed5(s) { return s.inv.reduce((n, i) => n + (i.state === 'Sent' || i.state === 'Partly paid' ? i.net - i.paid : 0), 0); }
+function renderSales() {
+  const d = MD.sales, rows = d.shops.map(s => { const i = s.inv.find(x => x.month === d.month), pcs = s.lines.reduce((n, l) => n + l.qty, 0), ret = s.lines.reduce((n, l) => n + l.qty * l.price, 0); return { s: s, i: i, pcs: i ? i.pcs : pcs, ret: i ? i.retail : ret, ind: i ? i.indah : s.cfg.share === undefined || s.cfg.share === '' ? 0 : ret * (1 - s.cfg.share / 100), owe: owed5(s), miss: s.lines.some(l => !l.price), diff: i && i.pcs !== pcs }; });
+  const T = k => rows.reduce((n, r) => n + r[k], 0);
+  EXP.sales = { title: 'Shop sales ' + d.month, sub: T('pcs') + ' pcs', wide: true, sheets: [{ name: 'Shops', rows: [['Shop', 'Pieces sold', 'Retail (IDR)', 'INDAH part (IDR)', 'Invoice', 'State', 'Net after bonus (IDR)', 'Paid (IDR)', 'Open, all months (IDR)']].concat(rows.map(r => [r.s.shop, r.pcs, r.ret, Math.round(r.ind), r.i ? r.i.no : '', r.i ? r.i.state : r.pcs ? 'No invoice yet' : 'No sales entered', r.i ? r.i.net : '', r.i ? r.i.paid : '', r.owe])) }] };
+  moPaint(moHead('sales', '<select aria-label="Month" onchange="SMONTH=this.value;openMore(\'sales\')">' + opts5(months5(), d.month) + '</select>') +
+    '<div class="qts four"><div class="qt"><b>' + T('pcs') + '</b><span>pieces sold</span></div><div class="qt"><b class="sm">' + rp(T('ret')) + '</b><span>retail</span></div><div class="qt"><b class="sm">' + rp(T('ind')) + '</b><span>INDAH part</span></div><div class="qt"><b class="sm">' + rp(T('owe')) + '</b><span>open, all months</span></div></div>' + expBar('sales') +
+    '<div class="orows">' + rows.map(r => '<button class="spc lst" onclick="openShop5(\'' + esc(r.s.shop).replace(/'/g, "\\'") + '\')"><span><b>' + esc(r.s.shop) + '</b><small>' + (r.pcs ? r.pcs + ' pcs, ' + rp(r.ret) : 'No sales entered') + (r.miss ? ', <em class="wr">price missing</em>' : '') + (r.diff ? ', <em class="wr">sales changed after the invoice</em>' : '') + '</small></span><span class="spr">' +
+      (r.i ? '<span class="ostate ' + ({ Paid: 'ok', Draft: '', Sent: 'go', 'Partly paid': 'go' }[r.i.state] || '') + '">' + esc(r.i.state) + '</span>' : r.pcs ? '<span class="ostate">No invoice yet</span>' : '') + (r.owe ? '<small>open ' + rp(r.owe) + '</small>' : '') + '</span></button>').join('') + '</div>' +
+    '<p class="hint">Sales entered here start with the pieces marked as sold in this app. Invoices made before in the Master Sheet are not in these totals.</p>');
+}
+function shop5(n) { return MD.sales.shops.find(s => s.shop === n); }
+function openShop5(n, msg) {
+  const s = shop5(n), d = MD.sales, i = s.inv.find(x => x.month === d.month), Q = n.replace(/'/g, "\\'"), lock = i && i.state !== 'Draft', L = lock ? i.lines : s.lines, P = SPR[n + d.month] = SPR[n + d.month] || {};
+  if (i && !lock) i.lines.forEach(l => { if (P[l.k] === undefined && l.list) P[l.k] = l.price; });
+  const ok = s.cfg.prefix && s.cfg.share !== undefined && s.cfg.share !== '';
+  openSide('<div class="sdh"><h2 id="sideTitle">' + esc(n) + '</h2><p>' + esc(d.month) + ' · store ' + (ok ? s.cfg.share + '%' : 'not set') + ' · ' + s.stock + ' pieces in stock' + (s.places && s.places.length > 1 ? '<br>' + s.places.map(esc).join(' + ') : '') + '</p>' + (i ? '<span class="ostate ' + (i.state === 'Paid' ? 'ok' : i.state === 'Draft' ? '' : 'go') + '">' + esc(i.no) + ': ' + esc(i.state) + '</span>' : '') + '</div><div id="sdMsg"></div>' +
+    (ok ? '' : '<div class="warn">First fill in the store % and invoice prefix of this shop in Settings.</div>') +
+    (lock ? '' : '<button class="big" onclick="enterSales(\'' + esc(Q) + '\')">Enter sales of ' + esc(d.month) + '</button>') +
+    (L.length ? '<h4 class="sdt">Sold in ' + esc(d.month) + '</h4>' + L.map(l => '<div class="vrow">' + thumb(l.sku, l.metal, 'sm') + '<span><b>' + esc(l.name) + '</b> ' + chip(l.metal) + '<small>' + esc(l.sku) + ', ' + l.qty + ' pcs</small></span>' + (lock ? '<b>' + rp(l.price) + '</b>' : '<input class="prc" inputmode="numeric" aria-label="Retail price" data-pk="' + l.k + '" value="' + (P[l.k] || l.price || '') + '" placeholder="price" oninput="SPR[\'' + esc(Q) + d.month + '\'][this.dataset.pk]=+this.value.replace(/[^0-9]/g,\'\')">') + '</div>').join('') +
+        (lock ? '' : '<p class="hint">Change a price only when the shop sold for another price. It counts for this invoice only.</p>') : '') +
+    (L.length && ok && !lock ? '<label for="iDate">Invoice date</label><input id="iDate" type="date" value="' + (i ? i.date : stamp()) + '"><button class="primary big" id="iBtn" onclick="mkInv(\'' + esc(Q) + '\')">' + (i ? 'Make the invoice again' : 'Make the invoice') + '</button>' : '') +
+    (i ? '<h4 class="sdt">Invoice ' + esc(i.no) + '</h4><table class="sum5"><tr><td>Retail</td><td>' + rp(i.retail) + '</td></tr><tr><td>Store ' + i.share + '%</td><td>−' + rp(i.store) + '</td></tr><tr><td><b>Total due (on the invoice)</b></td><td><b>' + rp(i.indah) + '</b></td></tr><tr><td>Bonus for the sales team ' + i.bonusPct + '%</td><td>−' + rp(i.bonus) + '</td></tr><tr><td>Net for INDAH</td><td>' + rp(i.net) + '</td></tr>' + (i.paid ? '<tr><td>Received ' + fmtDay(i.paidOn) + '</td><td>' + rp(i.paid) + '</td></tr>' : '') + '</table><p class="hint">The bonus is never printed on the invoice.</p>' +
+      '<div class="row lbs"><button onclick="pdfInv(\'' + i.no + '\')">Invoice PDF</button>' + (i.state === 'Draft' ? '<button onclick="mkStep(\'' + i.no + '\',\'sent\',this)">I sent it</button>' : '') + (i.state === 'Sent' ? '<button onclick="mkStep(\'' + i.no + '\',\'draft\',this)">Not sent yet</button>' : '') + (i.state !== 'Paid' && !i.paid ? '<button onclick="if(twice5(this,\'Tap again to cancel it\'))mkStep(\'' + i.no + '\',\'cancel\',this)">Cancel invoice</button>' : '') + '</div>' +
+      (i.state === 'Sent' || i.state === 'Partly paid' ? '<h4 class="sdt">Payment received</h4><div class="two5"><div><label for="pAmt">Amount in rupiah</label><input id="pAmt" inputmode="numeric" value="' + (i.net - i.paid) + '"></div><div><label for="pDay">Date</label><input id="pDay" type="date" value="' + stamp() + '"></div></div><button onclick="mkStep(\'' + i.no + '\',\'paid\',this)">Save the payment</button><p class="hint">This only records it here. Check the money in Rino’s sheet first.</p>' : '') : '') +
+    (s.inv.length ? '<h4 class="sdt">Statement</h4>' + stm5(s) + '<div class="row lbs"><button onclick="pdfStm(\'' + esc(Q) + '\')">Statement PDF</button></div>' : ''));
+  if (msg) show($('sdMsg'), msg, 'ok');
+}
+function mKey(m) { return m.slice(4) + ('0' + (MON.indexOf(m.slice(0, 3)) + 1)).slice(-2); }
+function stm5(s, print) { const L = s.inv.slice().sort((a, b) => mKey(a.month).localeCompare(mKey(b.month))); return '<table class="stm5"><tr><th>Month</th><th>Invoice</th><th>Due</th><th>Received</th><th>State</th></tr>' + L.filter(i => !print || i.state !== 'Draft').map(i => '<tr><td>' + esc(i.month) + '</td><td>' + esc(i.no) + '</td><td>' + rp(print ? i.indah : i.net) + '</td><td>' + (i.paid ? rp(i.paid) : '–') + '</td><td>' + esc(i.state) + '</td></tr>').join('') + '</table>'; }
+function mkInv(n) { const d = MD.sales; busy5($('iBtn'), $('sdMsg'), call('makeInvoice', { data: { shop: n, month: d.month, date: $('iDate').value, prices: SPR[n + d.month] } })).then(r => moReload().then(() => openShop5(n, 'Invoice ' + r.no + ' is made as a draft. Check it, download the PDF and send it yourself.'))).catch(() => {}); }
+function mkStep(no, step, b) { const s = MD.sales.shops.find(x => x.inv.some(i => i.no === no)); busy5(b, $('sdMsg'), call('markInvoice', { data: { no: no, step: step, amount: $('pAmt') ? $('pAmt').value : '', date: step === 'paid' && $('pDay') ? $('pDay').value : '' } })).then(() => moReload().then(() => openShop5(s.shop, 'Saved.'))).catch(() => {}); }
+// ---- enter the shop's report by quantity ----
+let ES = null;
+function enterSales(n, place) {
+  const own = shop5(n).places || [n]; if (own.length > 1 && !place) { openSide('<div class="sdh"><h2 id="sideTitle">Which shop?</h2></div>' + own.map(p => '<button class="big" onclick="enterSales(\'' + esc(n.replace(/'/g, "\\'")) + '\',\'' + esc(p.replace(/'/g, "\\'")) + '\')">' + esc(p) + '</button>').join('')); return; }
+  place = place || n;
+  openSide('<div class="sdh"><h2 id="sideTitle">' + esc(n) + '</h2></div><div class="msg ok">Loading…</div>');
+  call('stock').then(s => { STOCK = s; STOCK_FRESH = Date.now(); const L = s.locations.find(x => x.location === place), R = {}; ((L && L.statuses) || []).filter(S => S.status === 'In stock').forEach(S => S.items.slice().sort(byFifo).forEach(i => { const k = vKey(i.sku, i.colour); (R[k] = R[k] || { k: k, sku: i.sku, colour: i.colour, name: i.name, ids: [] }).ids.push(i.id); }));
+    ES = { shop: n, place: place, rows: Object.values(R).sort((a, b) => a.name.localeCompare(b.name) || a.colour.localeCompare(b.colour)), n: {}, q: '' };
+    openSide('<div class="sdh"><h2 id="sideTitle">Sales of ' + esc(MD.sales.month) + '</h2><p>' + esc(place) + '</p></div><p class="hint">Set how many of each design the shop sold. The app takes the oldest pieces. If the shop gives sticker numbers, use Stock, open the shop and tick the exact pieces.</p><input type="search" placeholder="Search design or code" aria-label="Search design or code" oninput="ES.q=this.value;drawES()"><div id="esList"></div><div id="sdMsg"></div><button class="primary big" id="esBtn" onclick="saveES(this)" disabled>Save as sold</button><button class="big" onclick="openShop5(\'' + esc(n.replace(/'/g, "\\'")) + '\')">Back</button>');
+    drawES(); }).catch(e => openSide('<div class="msg err">' + esc(e.message) + '</div>'));
+}
+function drawES() {
+  const q = ES.q.trim().toLowerCase();
+  $('esList').innerHTML = ES.rows.filter(r => !q || (r.name + ' ' + r.sku).toLowerCase().indexOf(q) >= 0).map(r => { const v = ES.n[r.k] || 0; return '<div class="vrow ' + (v ? 'eq' : '') + '">' + thumb(r.sku, r.colour, 'sm') + '<span><b>' + esc(r.name) + '</b> ' + chip(r.colour) + '<small>' + esc(r.sku) + ', ' + r.ids.length + ' in stock</small></span><span class="stp"><button aria-label="Less" ' + (v ? '' : 'disabled ') + 'onclick="ES.n[\'' + r.k + '\']=' + (v - 1) + ';drawES()">−</button><b>' + v + '</b><button aria-label="More" ' + (v < r.ids.length ? '' : 'disabled ') + 'onclick="ES.n[\'' + r.k + '\']=' + (v + 1) + ';drawES()">+</button></span></div>'; }).join('') || '<div class="dnone">No pieces in stock at this shop.</div>';
+  const t = Object.values(ES.n).reduce((a, b) => a + b, 0), b = $('esBtn'); b.disabled = !t; b.textContent = t ? 'Save ' + t + ' as sold' : 'Save as sold'; delete b.dataset.ok;
+}
+function saveES(b) {
+  const m = MD.sales.month, rows = []; ES.rows.forEach(r => r.ids.slice(0, ES.n[r.k] || 0).forEach(id => rows.push({ id: id, action: 'A_SOLD', dest: ES.place })));
+  if (!twice5(b, 'Tap again: ' + rows.length + ' sold in ' + m)) return;
+  busy5(b, $('sdMsg'), call('save', { data: { note: 'Shop sales report ' + m, soldMonth: m, fromList: 'shopSold', rows: rows } }).then(r => { if (r.blocked && r.blocked.length) throw new Error('Nothing saved. ' + r.blocked.slice(0, 5).map(x => x.id + ': ' + x.why).join(' ')); return r; }))
+    .then(r => { STOCK_FRESH = 0; loadPieces(); const n = ES.shop; return moReload().then(() => openShop5(n, r.saved + ' piece(s) saved as sold in ' + m + '.')); }).catch(() => {});
+}
+function pdfInv(no) {
+  const s = MD.sales.shops.find(x => x.inv.some(i => i.no === no)), i = s.inv.find(x => x.no === no), c = s.cfg, pay = MD.sales.app.payment, L = []; i.lines.forEach(l => { for (let k = 0; k < l.qty; k++) L.push(l); });
+  const lg = document.querySelector('header .logo');
+  printDoc('<div class="inv5"><div class="ivt">INVOICE# ' + esc(i.no) + '</div><div class="ivh"><table><tr><td>Store name</td><td><b>' + esc(c.name || s.shop) + '</b></td></tr>' + (c.wa ? '<tr><td>WhatsApp</td><td>' + esc(c.wa) + '</td></tr>' : '') + (c.email ? '<tr><td>Email</td><td>' + esc(c.email) + '</td></tr>' : '') + (c.address ? '<tr><td>Address</td><td>' + esc(c.address) + '</td></tr>' : '') +
+    '<tr><td>Consignment</td><td>' + i.share + '%</td></tr><tr><td>Invoice date</td><td>' + esc(fmtDay(i.date)) + '</td></tr><tr><td>Due date</td><td>' + esc(fmtDay(i.due)) + '</td></tr></table><div class="ivr">' + (lg ? '<img src="' + lg.src + '" alt="INDAH Couture">' : '<b>INDAH COUTURE</b>') + (pay ? '<p>' + esc(pay).replace(/\n/g, '<br>') + '</p>' : '') + '</div></div>' +
+    '<table class="ivl"><tr><th>#</th><th>Sold month</th><th>Item description</th><th>Code</th><th>Qty</th><th>Colour</th><th class="r">Retail price</th><th class="r">Store ' + i.share + '%</th><th class="r">INDAH balance</th></tr>' + L.map((l, k) => '<tr><td>' + (k + 1) + '</td><td>' + esc(i.month) + '</td><td>' + esc(l.name) + '</td><td>' + esc(l.sku) + '</td><td>1</td><td><span class="' + (l.metal === 'SILVER' ? 'sv' : 'gd') + '">' + l.metal + '</span></td><td class="r">' + rp(l.price) + '</td><td class="r">' + rp(l.store) + '</td><td class="r">' + rp(l.price - l.store) + '</td></tr>').join('') +
+    '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td>' + i.pcs + '</td><td></td><td class="r">' + rp(i.retail) + '</td><td class="r">' + rp(i.store) + '</td><td class="r">' + rp(i.indah) + '</td></tr><tr class="due"><td colspan="8">Total due</td><td class="r">' + rp(i.indah) + '</td></tr></table>' +
+    '<p class="small">Please share a payment confirmation with us after the transfer. Thank you for your valued partnership.<br>Account Team, INDAH Couture</p></div>', 'A4');
+}
+function pdfStm(n) { const s = shop5(n), owe = s.inv.reduce((t, i) => t + (i.state === 'Sent' || i.state === 'Partly paid' ? i.indah - i.paid : 0), 0); printDoc('<div class="inv5"><div class="ivt">STATEMENT ' + esc(s.cfg.name || n) + '</div><p>Date: ' + fmtDay(stamp()) + '</p>' + stm5(s, true) + '<p><b>Open: ' + rp(owe) + '</b></p><p class="small">INDAH Couture, Account Team</p></div>', 'A4'); }
+
+// ===================== Products (admin) =====================
+let PQ = { q: '', f: 'on' };
+function renderProds() {
+  const d = MD.prods, q = PQ.q.trim().toLowerCase(), F = { on: p => p.active, off: p => !p.active, noidr: p => p.active && !p.retail, nousd: p => p.active && !(p.usdG || p.usdS), nopic: p => p.active && !p.phG && !p.phS };
+  const list = d.products.filter(p => F[PQ.f](p) && (!q || (p.name + ' ' + p.sku).toLowerCase().indexOf(q) >= 0)).sort((a, b) => a.name.localeCompare(b.name));
+  EXP.prods = { title: 'Products', sub: list.length + ' products', wide: true, sheets: [{ name: 'Products', rows: [['Code', 'Name', 'Type', 'Gold', 'Silver', 'Wholesale gold (USD)', 'Wholesale silver (USD)', 'Retail (IDR)', 'Active']].concat(list.map(p => [p.sku, p.name, p.type, p.gold ? 'Yes' : 'No', p.silver ? 'Yes' : 'No', p.usdG, p.usdS, p.retail || '', p.active ? 'Yes' : 'No'])) }] };
+  if (!$('pqList')) moPaint(moHead('prods', '<button class="primary" onclick="editProd(\'\')">+ New product</button>') + '<div class="ofil two"><input type="search" placeholder="Search name or code" aria-label="Search name or code" value="' + esc(PQ.q) + '" oninput="PQ.q=this.value;renderProds()"><label><span>Show</span><select id="pqF" onchange="PQ.f=this.value;renderProds()"></select></label></div><div id="pqList"></div>');
+  $('pqF').innerHTML = opts5([['on', 'Active'], ['off', 'Switched off'], ['noidr', 'No retail price (IDR)'], ['nousd', 'No wholesale price (USD)'], ['nopic', 'No photo']].map(x => [x[0], tr(x[1]) + ' (' + d.products.filter(F[x[0]]).length + ')']), PQ.f);
+  $('pqList').innerHTML = expBar('prods') + '<div class="orows">' + list.map(p => '<button class="spc lst" onclick="editProd(\'' + p.sku + '\')">' + pth(p) + '<span><b>' + esc(p.name || p.sku) + '</b><small>' + p.sku + ' · ' + [p.gold ? 'Gold' : '', p.silver ? 'Silver' : ''].filter(String).join(' + ') + (p.wait.length ? ' · <em class="wr">waits for approval</em>' : '') + '</small></span><span class="spr"><small>' + (p.usdG || p.usdS || 'no USD price') + '</small><small>' + (p.retail ? rp(p.retail) : 'no IDR price') + '</small></span></button>').join('') + '</div>' + (list.length ? '' : '<div class="dnone">Nothing matches.</div>');
+}
+function pth(p) { const u = p.phG || p.phS; return u ? '<span class="ph sm"><img src="' + esc(u) + (/cdn\.shopify\.com/.test(u) ? '?width=120' : '') + '" alt="" loading="lazy"></span>' : thumb(p.sku, 'GOLD', 'sm'); }
+function editProd(sku) {
+  const d = MD.prods, p = d.products.find(x => x.sku === sku) || { sku: '', name: '', type: '', gold: true, silver: true, usdG: '', usdS: '', phG: '', phS: '', active: true, retail: '', wait: [] }, T = d.types.slice(); if (p.type && T.indexOf(p.type.toUpperCase()) < 0) T.unshift(p.type.toUpperCase());
+  const ck = (id, l, on) => '<label class="ck"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '> <span>' + l + '</span></label>', w = k => p.wait.indexOf(k) >= 0 ? '<p class="hint wr">A new price waits for the other admin.</p>' : '';
+  openSide('<div class="sdh"><h2 id="sideTitle">' + (sku ? esc(p.name) : 'New product') + '</h2>' + (sku ? '<p>' + sku + (p.by ? ', changed by ' + esc(p.by.replace(/(\d{4}-\d\d-\d\d \d\d:\d\d).*/, (m, a) => fmtWhen(a))) : '') + '</p>' : '') + '</div>' + (sku ? '' : '<label for="eSku">Code</label><input id="eSku" autocapitalize="characters" placeholder="BB118" maxlength="14">') +
+    '<label for="eName">Name</label><input id="eName" maxlength="200" value="' + esc(p.name) + '"><label for="eType">Type</label><select id="eType">' + opts5([['', '– choose –']].concat(T.map(t => [t, tcase(t)])), p.type.toUpperCase()) + '</select>' +
+    '<div class="cks">' + ck('eGold', 'Gold', p.gold) + ck('eSilver', 'Silver', p.silver) + ck('eAct', 'Active', p.active) + '</div><p class="hint">Switched off: not in new orders any more. Its pieces stay in stock.</p>' +
+    '<div class="two5"><div><label for="eUG">Wholesale gold (USD)</label><input id="eUG" inputmode="decimal" value="' + esc(p.usdG) + '">' + w('usdG') + '</div><div><label for="eUS">Wholesale silver (USD)</label><input id="eUS" inputmode="decimal" value="' + esc(p.usdS) + '">' + w('usdS') + '</div></div><label for="eRet">Retail price in rupiah</label><input id="eRet" inputmode="numeric" value="' + (p.retail || '') + '">' + w('retail') +
+    '<label for="ePG">Photo link, gold</label><input id="ePG" type="url" value="' + esc(p.phG) + '" placeholder="https://"><label for="ePS">Photo link, silver</label><input id="ePS" type="url" value="' + esc(p.phS) + '" placeholder="https://">' +
+    '<div id="sdMsg"></div><button class="primary big" id="eBtn" onclick="saveProd(\'' + sku + '\')">Save</button><p class="hint">Changing a price needs the other admin’s approval. The SKUs Master sheet is not changed.</p>');
+}
+function saveProd(sku) {
+  const g = i => $(i).value.trim(), y = i => $(i).checked ? 'Yes' : 'No', o = MD.prods.products.find(x => x.sku === sku), yn = b => b ? 'Yes' : 'No';
+  const v = { name: g('eName'), type: g('eType'), gold: y('eGold'), silver: y('eSilver'), active: y('eAct'), usdG: g('eUG'), usdS: g('eUS'), retail: g('eRet'), phG: g('ePG'), phS: g('ePS') };
+  if (o) { const b = { name: o.name, type: o.type.toUpperCase(), gold: yn(o.gold), silver: yn(o.silver), active: yn(o.active), usdG: o.usdG, usdS: o.usdS, retail: String(o.retail || ''), phG: o.phG, phS: o.phS }; Object.keys(v).forEach(k => { if (v[k] === b[k]) delete v[k]; }); if (!Object.keys(v).length) { show($('sdMsg'), 'Nothing changed.', 'ok'); return; } }
+  busy5($('eBtn'), $('sdMsg'), call('saveProduct', { data: { sku: o ? sku : g('eSku'), isNew: !o, values: v } })).then(r => { PRODS = null; return moReload().then(() => { editProd(r.sku); show($('sdMsg'), r.asked ? 'Saved. ' + r.asked + ' price change(s) wait for the other admin.' : 'Saved.', 'ok'); }); }).catch(() => {});
+}
+
+// ===================== Tags (admin) =====================
+let TG = null;
+function loadTags(then) { if (ROLE !== 'admin') return; rawCall('tags').then(d => { TG = d; if (then) then(); }).catch(() => {}); }
+function tagRow(kind, target) {
+  if (ROLE !== 'admin' || !TG) return ''; const have = TG[kind][String(target).toUpperCase()] || [];
+  return '<div class="tags5" data-tk="' + kind + '" data-tt="' + esc(target) + '">' + have.map(t => '<span class="tag5">' + esc(t) + '<button aria-label="Remove tag ' + esc(t) + '" data-tx="' + esc(t) + '">×</button></span>').join('') + '<input list="tagl5" placeholder="+ tag" aria-label="Add a tag" maxlength="24"><datalist id="tagl5">' + Object.keys(TG.all).sort().map(t => '<option value="' + esc(t) + '">').join('') + '</datalist></div>';
+}
+function setTag5(box, tag, on) {
+  const kind = box.dataset.tk, t = box.dataset.tt;
+  call('setTag', { data: { kind: kind, targets: [t], tag: tag, on: on } }).then(() => loadTags(() => { document.querySelectorAll('.tags5').forEach(b => { if (b.dataset.tt === t) b.outerHTML = tagRow(kind, t); }); if (MORE === 'tags' && TAB === 'more') { MD.tags = TG; renderTags(); } })).catch(e => { box.insertAdjacentHTML('beforeend', '<span class="wr">' + esc(srvErr(e)) + '</span>'); });
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tx]'); if (b) setTag5(b.closest('.tags5'), b.dataset.tx, false); });
+document.addEventListener('change', e => { const b = e.target.closest && e.target.closest('.tags5'); if (b && e.target.value.trim()) setTag5(b, e.target.value.trim(), true); });
+let TOPEN = '';
+function renderTags() {
+  const d = TG = MD.tags, T = Object.keys(d.all).sort(), of = (k, t) => Object.keys(d[k]).filter(x => d[k][x].indexOf(t) >= 0);
+  moPaint(moHead('tags') + (T.length ? '<div class="orows">' + T.map(t => { const o = of('order', t), p = of('piece', t), on = TOPEN === t; return '<button class="spc lst" aria-expanded="' + on + '" onclick="TOPEN=' + (on ? "''" : '\'' + esc(t).replace(/'/g, "\\'") + '\'') + ';renderTags()"><span><b><span class="tag5">' + esc(t) + '</span></b></span><span class="spr"><small>' + (o.length ? o.length + ' orders' : '') + (o.length && p.length ? ', ' : '') + (p.length ? p.length + ' pieces' : '') + '</small></span></button>' +
+      (on ? '<div class="tlist">' + o.map(x => '<button class="pid" onclick="PO_OPEN=\'' + esc(x) + '\';tab(\'orders\')">Order #' + esc(x) + '</button>').join('') + p.map(x => '<button class="pid" data-pid="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div>' : ''); }).join('') + '</div>' : '<div class="dnone">No tags yet.</div>') +
+    '<p class="hint">Add a tag inside an order or a piece’s history. To tag many pieces at once, put them in the scan list and use the tag box there. Only admins see tags.</p>');
+}
+function tagScan(inp) {
+  const t = inp.value.trim(), ids = [...items.values()].filter(i => i.found).map(i => i.id); if (!t || !ids.length) return; inp.disabled = true;
+  call('setTag', { data: { kind: 'piece', targets: ids, tag: t, on: true } }).then(r => { inp.value = ''; inp.disabled = false; show($('msg'), 'Tag "' + r.tag + '" added to ' + r.changed + ' pieces. Nothing else is saved.', 'ok'); loadTags(); }).catch(e => { inp.disabled = false; show($('msg'), srvErr(e), 'err'); });
+}
+
+// ===================== Settings and approvals (admin) =====================
+const SF = { share: 'Store %', prefix: 'Invoice prefix', name: 'Name on the invoice', wa: 'WhatsApp', email: 'Email', address: 'Address', joined: 'Invoiced together with', bonus: 'Bonus steps', payment: 'Payment details on invoices', dueDays: 'Days to pay', usdG: 'Wholesale gold (USD)', usdS: 'Wholesale silver (USD)', retail: 'Retail price (IDR)' };
+function val5(f, v) { if (v === '') return '–'; if (f === 'bonus') return v.split(',').map(x => x.split(':')).map(x => 'from ' + rp(x[0]) + ': ' + x[1] + '%').join('; '); if (f === 'share') return v + '%'; if (f === 'retail') return rp(v); return v; }
+function renderSet() {
+  const d = MD.set, W = d.reqs.filter(r => r.state === 'Waiting'), O = d.reqs.filter(r => r.state !== 'Waiting'), bs = d.app.bonus.split(',').map(x => x.split(':'));
+  moPaint(moHead('set') + '<h4 class="sdt">Waiting for approval</h4>' + (W.length ? W.map(r => '<div class="req5"><p><b>' + esc(r.target ? r.target + ': ' : '') + '<span>' + esc(SF[r.field] || r.field) + '</span></b></p><p class="rq"><span>' + esc(val5(r.field, r.from)) + '</span><i>→</i><b>' + esc(val5(r.field, r.to)) + '</b></p><p class="hint">' + esc(r.by) + ', ' + esc(fmtWhen(r.when)) + '</p><div class="row">' +
+      (r.by === d.me ? '<button onclick="dec5(\'' + r.no + '\',false,this)">Withdraw</button><span class="hint">The other admin must approve this.</span>' : '<button class="primary" onclick="dec5(\'' + r.no + '\',true,this)">Approve</button><button onclick="dec5(\'' + r.no + '\',false,this)">Reject</button>') + '</div></div>').join('') : '<p class="calm">Nothing waits.</p>') +
+    '<p class="hint">Store %, prices, bonus, payment details and days to pay change only after the other admin says yes (' + d.admins.map(esc).join(', ') + ').</p>' +
+    '<h4 class="sdt">Shops</h4><div class="orows">' + d.shops.map(s => '<button class="spc lst" onclick="editShop(\'' + esc(s.shop).replace(/'/g, "\\'") + '\')"><span><b>' + esc(s.shop) + '</b><small>' + (s.joined ? '<span>together with</span> ' + esc(s.joined) : s.prefix || '<em class="wr">no invoice prefix</em>') + '</small></span><span class="spr"><small>' + (s.joined ? '' : s.share === '' ? '<em class="wr">store % missing</em>' : 'store ' + s.share + '%') + '</small></span></button>').join('') + '</div>' +
+    '<h4 class="sdt">Bonus for the shop’s sales team</h4><p class="hint">Percent of the INDAH part, from this amount on.</p><div id="bns">' + [0, 1, 2, 3, 4].map(i => '<div class="two5"><div><input inputmode="numeric" aria-label="From rupiah" class="bA" value="' + (bs[i] ? bs[i][0] : '') + '" placeholder="from Rp"></div><div><input inputmode="decimal" aria-label="Percent" class="bP" value="' + (bs[i] ? bs[i][1] : '') + '" placeholder="%"></div></div>').join('') + '</div>' +
+    '<label for="sPay">Payment details on invoices</label><textarea id="sPay" rows="5" maxlength="600" placeholder="Bank name, account number, account holder, contact">' + esc(d.app.payment) + '</textarea><label for="sDue">Days to pay</label><input id="sDue" inputmode="numeric" value="' + esc(d.app.dueDays) + '"><div id="setMsg"></div><button class="primary big" onclick="saveApp(this)">Save</button>' +
+    (O.length ? '<h4 class="sdt">Decided</h4><ul class="log5">' + O.slice(0, 20).map(r => '<li>' + esc(fmtWhen(r.decAt)) + ': ' + esc((r.target ? r.target + ' ' : '') + (SF[r.field] || r.field) + ' ' + val5(r.field, r.from) + ' → ' + val5(r.field, r.to) + ', ' + r.state + ' by ' + r.decBy) + '</li>').join('') + '</ul>' : ''));
+}
+function editShop(n) {
+  const s = MD.set.shops.find(x => x.shop === n), f = (k, a) => '<label for="s_' + k + '">' + SF[k] + '</label><input id="s_' + k + '" value="' + esc(s[k]) + '" ' + (a || '') + '>';
+  openSide('<div class="sdh"><h2 id="sideTitle">' + esc(n) + '</h2></div>' + f('share', 'inputmode="decimal"') + '<p class="hint">Changing it needs the other admin’s approval.</p>' + f('prefix', 'autocapitalize="characters" placeholder="WOI…" maxlength="10"') + f('name') + f('wa') + f('email') + f('address') + '<label for="s_joined">Invoiced together with</label><select id="s_joined">' + opts5([['', '– own invoice –']].concat(MD.set.shops.filter(x => x.shop !== n && !x.joined).map(x => [x.shop, x.shop])), s.joined) + '</select><div id="sdMsg"></div><button class="primary big" onclick="saveShop(\'' + esc(n).replace(/'/g, "\\'") + '\',this)">Save</button>');
+}
+function done5(r) { return r.asked ? r.asked + ' change(s) wait for the other admin.' + (r.saved ? ' The rest is saved.' : '') : r.saved ? 'Saved.' : 'Nothing changed.'; }
+function saveShop(n, b) { const s = MD.set.shops.find(x => x.shop === n), v = {}; ['share', 'prefix', 'name', 'wa', 'email', 'address', 'joined'].forEach(k => { const x = $('s_' + k).value.trim().replace(k === 'share' ? /%/g : /$^/, ''); if (x !== String(s[k])) v[k] = x; }); busy5(b, $('sdMsg'), call('saveSettings', { data: { kind: 'shop', target: n, values: v } })).then(r => moReload().then(() => { editShop(n); show($('sdMsg'), done5(r), 'ok'); })).catch(() => {}); }
+function saveApp(b) { const P = [...document.querySelectorAll('.bP')], bonus = [...document.querySelectorAll('.bA')].map((a, i) => [a.value.replace(/\D/g, ''), P[i].value.trim()]).filter(x => x[0]).map(x => x[0] + ':' + (x[1] || 0)).join(','); busy5(b, $('setMsg'), call('saveSettings', { data: { kind: 'app', values: { bonus: bonus, payment: $('sPay').value, dueDays: $('sDue').value } } })).then(r => moReload(done5(r)).then(() => window.scrollTo(0, 0))).catch(() => {}); }
+function dec5(no, ok, b) { if (!twice5(b, ok ? 'Tap again to approve' : 'Tap again')) return; busy5(b, $('moMsg'), call('decideRequest', { data: { no: no, ok: ok } })).then(r => moReload('Request ' + no + ': ' + r.state + '.')).catch(() => window.scrollTo(0, 0)); }
+
 // read ?id= from the link, then auto sign-in on this phone
 
 // ===================== V2 (21 Dec 2026): photos, typed = view only, production orders, technical problems =====================
@@ -3764,7 +4380,7 @@ function loadBadges() {
 }
 function paintBadges() {
   paintHeader();
-  [['tabOrders', BADGE.orders], ['tabProbs', BADGE.problems]].forEach(x => {
+  [['tabOrders', BADGE.orders], ['tabMore', (MO_SET[ROLE] || MO_SET.team).reduce((n, k) => n + moBadge(k), 0)]].forEach(x => {
     const b = $(x[0]); if (!b) return;
     let s = b.querySelector('.badge');
     if (!x[1]) { if (s) s.remove(); return; }
@@ -3831,6 +4447,7 @@ function renderPO() {
       l.metal === 'SILVER' ? 'Silver' : 'Gold', l.qty, pp(l) || '', pp(l) ? Math.round(pp(l) * l.qty * 100) / 100 : '']));
     const t = ['', 'TOTAL', '', '', o.pieces, '', Math.round(o.lines.reduce((n, l) => n + pp(l) * l.qty, 0) * 100) / 100]; t._cls = 'tot'; xr.push(t);
     EXP.po = { title: 'Production order ' + o.no + (o.title ? ' ' + o.title : ''), sheets: [{ name: 'Order ' + o.no, rows: xr }] }; }
+  h += tagRow('order', o.no);
   const lines = '<div class="polines">' + o.lines.map((l, i) => poLineRow(o, l, i, quote ? 'quote' : '')).join('') + '</div>';
   if (X.st) h += orderProgressHtml(X);
   h += '<h4 class="sdt">' + (quote ? 'Your quotation' : 'Quotation') + '</h4>' + lines;
