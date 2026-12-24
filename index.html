@@ -815,11 +815,11 @@
   .tags5 { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; } .tag5 { display:inline-flex; align-items:center; gap:4px; background:#2E2A24; color:#F6E7C4; border-radius:5px; padding:3px 9px; font-size:12px; font-weight:500; line-height:1.4; } .tag5 button, .side .tag5 button { background:none; border:0; color:inherit; padding:0 0 0 4px; font-size:14px; min-height:0; line-height:1; width:auto; } .tags5 input { width:96px; margin:0; padding:5px 9px; height:30px; font-size:12.5px; border-radius:6px; } #tagAll { margin-top:10px; } .tlist { display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px 14px; border-bottom:1px solid #F3EEE4; }
   .pframe { width:100%; border-collapse:collapse; } .pframe > thead > tr > td { height:11mm; padding:0; } .pframe > tfoot > tr > td { height:12mm; padding:0; } .pframe > tbody > tr > td { padding:0 14mm; vertical-align:top; }
   .inv5 { font-family:Arial, sans-serif; font-size:11px; line-height:1.45; color:#2b2620; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .inv5 * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  .ivlogo { text-align:center; margin:0 0 5mm; } .ivlogo img { display:block; height:27mm; width:auto; margin:0 auto; }
+  .ivlogo { text-align:center; align-self:center; } .ivlogo img { display:block; height:34mm; width:auto; margin:0 auto; }
   .ivt { display:flex; justify-content:space-between; align-items:center; background:#B88F33 !important; color:#fff; font-weight:700; font-size:15px; padding:9px 14px; } .ivt span:first-child { letter-spacing:2px; }
-  .ivh, .ivb { display:grid; grid-template-columns:1fr 1fr; gap:12mm; } .ivh { margin:6mm 0 7mm; } .ivb { margin-top:7mm; align-items:start; break-inside:avoid; }
+  .ivh, .ivb { display:grid; grid-template-columns:1fr 1fr; gap:12mm; } .ivh { grid-template-columns:1fr auto 1fr; gap:8mm; margin:7mm 0 8mm; } .ivh td { overflow-wrap:anywhere; } .ivb { margin-top:7mm; align-items:start; break-inside:avoid; }
   .inv5 h5 { font-family:Arial, sans-serif; font-size:11px; font-weight:700; color:#8A6A1F; margin:0 0 5px; padding:0 0 4px; border-bottom:2px solid #B88F33; text-transform:none; letter-spacing:0; }
-  .ivh table, .ivb table { width:100%; border-collapse:collapse; } .ivh td, .ivb td { padding:3px 0; vertical-align:top; text-align:left; } .ivh td:first-child:not([colspan]), .ivb td:first-child:not([colspan]) { color:#6f675c; width:31mm; } .inv5 .ivn { font-size:14px; }
+  .ivh table, .ivb table { width:100%; border-collapse:collapse; } .ivh td, .ivb td { padding:3px 0; vertical-align:top; text-align:left; } .ivh td:first-child:not([colspan]), .ivb td:first-child:not([colspan]) { color:#6f675c; width:31mm; } .ivh td:first-child:not([colspan]) { width:25mm; } .inv5 .ivn { font-size:14px; }
   .ivl { width:100%; border-collapse:collapse; font-size:11px; } .ivl tr { break-inside:avoid; } .inv5 .ivl th { background:#B88F33 !important; color:#fff; font-weight:700; padding:7px 6px; text-align:left; white-space:nowrap; } .inv5 .ivl td { border-bottom:1px solid #E6DFD0; padding:7px 6px; text-align:left; } .inv5 .ivl .r { text-align:right; white-space:nowrap; } .inv5 .ivl .c { text-align:center; }
   .inv5 .ivl .tot td { font-weight:700; background:#FBF3DF !important; border-bottom:1.5px solid #B88F33; } .inv5 .gd, .inv5 .sv { display:inline-block; min-width:15mm; padding:2px 7px; border-radius:4px; text-align:center; font-size:10px; } .inv5 .gd { background:#F6E3AE !important; } .inv5 .sv { background:#E1E1E3 !important; }
   .due5 { display:grid; grid-template-columns:1fr auto; align-items:baseline; background:#FBF3DF !important; border-top:2px solid #B88F33; padding:10px 12px; } .due5 span { font-size:13px; font-weight:700; } .due5 b { font-size:19px; white-space:nowrap; } .due5 small { grid-column:1 / 3; text-align:right; color:#6f675c; font-size:10.5px; }
@@ -4234,7 +4234,7 @@ function saveES(b) {
     .then(r => { STOCK_FRESH = 0; loadPieces(); const n = ES.shop; return moReload().then(() => openShop5(n, r.saved + ' piece(s) saved as sold in ' + m + '.')); }).catch(() => {});
 }
 function dayL(s) { const m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : String(s || ''); }
-function docHead(kind, no) { const lg = document.querySelector('header .logo'); return '<div class="ivlogo">' + (lg ? '<img src="' + lg.src + '" alt="INDAH Couture">' : '<b>INDAH COUTURE</b>') + '</div><div class="ivt"><span>' + kind + '</span><span>' + esc(no) + '</span></div>'; }
+function docHead(kind, no, left, right) { const lg = document.querySelector('header .logo'); return '<div class="ivt"><span>' + kind + '</span><span>' + esc(no) + '</span></div><div class="ivh">' + left + '<div class="ivlogo">' + (lg ? '<img src="' + lg.src + '" alt="INDAH Couture">' : '<b>INDAH COUTURE</b>') + '</div>' + (right || '<div></div>') + '</div>'; }
 /** Two-column block; each row is [label, value]. Empty values are left out. */
 function docBlock(title, rows) { return '<div><h5>' + title + '</h5><table>' + rows.filter(r => r[1]).map(r => r[0] ? '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>' : '<tr><td colspan="2">' + r[1] + '</td></tr>').join('') + '</table></div>'; }
 /** "Bank Name: MANDIRI" -> label + value; other lines stay whole. */
@@ -4242,8 +4242,8 @@ function payRows(pay) { return String(pay || '').split(/\n/).map(x => x.replace(
 function shopRows(s) { const c = s.cfg; return [['', '<b class="ivn">' + esc(c.name || s.shop) + '</b>'], ['Address', esc(c.address)], ['WhatsApp', esc(c.wa)], ['Email', esc(c.email)]]; }
 function pdfInv(no) {
   const s = MD.sales.shops.find(x => x.inv.some(i => i.no === no)), i = s.inv.find(x => x.no === no), L = []; i.lines.forEach(l => { for (let k = 0; k < l.qty; k++) L.push(l); });
-  printDoc('<div class="inv5">' + docHead('INVOICE', i.no) + '<div class="ivh">' + docBlock('Bill to', shopRows(s)) +
-      docBlock('Invoice details', [['Sales month', esc(i.month)], ['Invoice date', dayL(i.date)], ['Due date', '<b>' + dayL(i.due) + '</b>'], ['Consignment', i.share + '% store']]) + '</div>' +
+  printDoc('<div class="inv5">' + docHead('INVOICE', i.no, docBlock('Bill to', shopRows(s)),
+      docBlock('Invoice details', [['Sales month', esc(i.month)], ['Invoice date', dayL(i.date)], ['Due date', '<b>' + dayL(i.due) + '</b>'], ['Consignment', i.share + '% store']])) +
     '<table class="ivl"><thead><tr><th class="c">#</th><th>Item description</th><th>Code</th><th class="c">Colour</th><th class="c">Qty</th><th class="r">Retail price</th><th class="r">Store ' + i.share + '%</th><th class="r">INDAH balance</th></tr></thead><tbody>' +
     L.map((l, k) => '<tr><td class="c">' + (k + 1) + '</td><td>' + esc(l.name) + '</td><td>' + esc(l.sku) + '</td><td class="c"><span class="' + (l.metal === 'SILVER' ? 'sv' : 'gd') + '">' + l.metal + '</span></td><td class="c">1</td><td class="r">' + rp(l.price) + '</td><td class="r">' + rp(l.store) + '</td><td class="r">' + rp(l.price - l.store) + '</td></tr>').join('') +
     '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td class="c">' + i.pcs + '</td><td class="r">' + rp(i.retail) + '</td><td class="r">' + rp(i.store) + '</td><td class="r">' + rp(i.indah) + '</td></tr></tbody></table>' +
@@ -4252,7 +4252,7 @@ function pdfInv(no) {
 }
 function pdfStm(n) {
   const s = shop5(n), owe = s.inv.reduce((t, i) => t + (i.state === 'Sent' || i.state === 'Partly paid' ? i.indah - i.paid : 0), 0);
-  printDoc('<div class="inv5">' + docHead('STATEMENT', dayL(stamp())) + '<div class="ivh">' + docBlock('Shop', shopRows(s)) + (MD.sales.app.payment ? docBlock('Payment to', payRows(MD.sales.app.payment)) : '') + '</div>' +
+  printDoc('<div class="inv5">' + docHead('STATEMENT', dayL(stamp()), docBlock('Shop', shopRows(s)), MD.sales.app.payment ? docBlock('Payment to', payRows(MD.sales.app.payment)) : '') +
     stm5(s, true).replace('class="stm5"', 'class="stm5 ivl"') + '<div class="ivb"><div></div><div class="due5"><span>Open balance</span><b>' + rp(owe) + '</b></div></div><div class="ivf"><p>Thank you for your valued partnership.</p><p><b>Account Team, INDAH Couture</b></p></div></div>', 'A4', s.shop + ' Statement ' + dayL(stamp()));
 }
 
