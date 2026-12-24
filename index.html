@@ -813,7 +813,17 @@
   .sum5, .stm5 { width:100%; border-collapse:collapse; font-size:13px; } .sum5 td, .stm5 td, .stm5 th { padding:7px 4px; border-bottom:1px solid #F3EEE4; text-align:left; } .sum5 td:last-child { text-align:right; white-space:nowrap; } .stm5 { font-size:12px; } .stm5 th { color:#6b5526; font-weight:600; }
   .two5 { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .two5 > div { min-width:0; } .two5 input { width:100%; } .cks { display:flex; gap:20px; margin-top:14px; } .ofil.two { grid-template-columns:2fr 1fr; } .req5 { border:1px solid var(--gold); background:#FFFBF1; border-radius:12px; padding:12px 14px; margin-top:8px; } .req5 p { margin:0 0 4px; font-size:13.5px; overflow-wrap:anywhere; white-space:pre-line; } .rq i { font-style:normal; margin:0 8px; color:var(--gold-d); } .req5 .row { display:flex; gap:8px; align-items:center; margin-top:8px; }
   .tags5 { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; } .tag5 { display:inline-flex; align-items:center; gap:4px; background:#2E2A24; color:#F6E7C4; border-radius:5px; padding:3px 9px; font-size:12px; font-weight:500; line-height:1.4; } .tag5 button, .side .tag5 button { background:none; border:0; color:inherit; padding:0 0 0 4px; font-size:14px; min-height:0; line-height:1; width:auto; } .tags5 input { width:96px; margin:0; padding:5px 9px; height:30px; font-size:12.5px; border-radius:6px; } #tagAll { margin-top:10px; } .tlist { display:flex; flex-wrap:wrap; gap:6px; padding:10px 14px 14px; border-bottom:1px solid #F3EEE4; }
-  .inv5 { font-family:Arial, sans-serif; font-size:10.5px; color:#222; } .ivt { background:#B88F33 !important; color:#fff; font-weight:700; font-size:15px; padding:10px 14px; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ivh { display:flex; justify-content:space-between; gap:20px; margin:14px 0; } .ivh td { padding:3px 14px 3px 0; vertical-align:top; } .ivh td:first-child { color:#666; } .ivr { text-align:right; max-width:45%; } .ivr img { height:70px; } .ivl { width:100%; border-collapse:collapse; } .ivl th { background:#B88F33 !important; color:#fff; padding:6px 5px; text-align:left; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ivl td { border-bottom:1px solid #ddd; padding:6px 5px; } .ivl .r { text-align:right; white-space:nowrap; } .ivl .tot td { font-weight:700; background:#FBF3DF !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ivl .due td { font-weight:700; font-size:13px; } .gd, .sv { padding:2px 7px; border-radius:4px; background:#F4E3B5 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .sv { background:#E3E3E6 !important; }
+  .pframe { width:100%; border-collapse:collapse; } .pframe > thead > tr > td { height:11mm; padding:0; } .pframe > tfoot > tr > td { height:12mm; padding:0; } .pframe > tbody > tr > td { padding:0 14mm; vertical-align:top; }
+  .inv5 { font-family:Arial, sans-serif; font-size:11px; line-height:1.45; color:#2b2620; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .inv5 * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .ivlogo { text-align:center; margin:0 0 5mm; } .ivlogo img { display:block; height:27mm; width:auto; margin:0 auto; }
+  .ivt { display:flex; justify-content:space-between; align-items:center; background:#B88F33 !important; color:#fff; font-weight:700; font-size:15px; padding:9px 14px; } .ivt span:first-child { letter-spacing:2px; }
+  .ivh, .ivb { display:grid; grid-template-columns:1fr 1fr; gap:12mm; } .ivh { margin:6mm 0 7mm; } .ivb { margin-top:7mm; align-items:start; break-inside:avoid; }
+  .inv5 h5 { font-family:Arial, sans-serif; font-size:11px; font-weight:700; color:#8A6A1F; margin:0 0 5px; padding:0 0 4px; border-bottom:2px solid #B88F33; text-transform:none; letter-spacing:0; }
+  .ivh table, .ivb table { width:100%; border-collapse:collapse; } .ivh td, .ivb td { padding:3px 0; vertical-align:top; text-align:left; } .ivh td:first-child:not([colspan]), .ivb td:first-child:not([colspan]) { color:#6f675c; width:31mm; } .inv5 .ivn { font-size:14px; }
+  .ivl { width:100%; border-collapse:collapse; font-size:11px; } .ivl tr { break-inside:avoid; } .inv5 .ivl th { background:#B88F33 !important; color:#fff; font-weight:700; padding:7px 6px; text-align:left; white-space:nowrap; } .inv5 .ivl td { border-bottom:1px solid #E6DFD0; padding:7px 6px; text-align:left; } .inv5 .ivl .r { text-align:right; white-space:nowrap; } .inv5 .ivl .c { text-align:center; }
+  .inv5 .ivl .tot td { font-weight:700; background:#FBF3DF !important; border-bottom:1.5px solid #B88F33; } .inv5 .gd, .inv5 .sv { display:inline-block; min-width:15mm; padding:2px 7px; border-radius:4px; text-align:center; font-size:10px; } .inv5 .gd { background:#F6E3AE !important; } .inv5 .sv { background:#E1E1E3 !important; }
+  .due5 { display:grid; grid-template-columns:1fr auto; align-items:baseline; background:#FBF3DF !important; border-top:2px solid #B88F33; padding:10px 12px; } .due5 span { font-size:13px; font-weight:700; } .due5 b { font-size:19px; white-space:nowrap; } .due5 small { grid-column:1 / 3; text-align:right; color:#6f675c; font-size:10.5px; }
+  .ivf { text-align:center; margin-top:11mm; color:#5b5347; break-inside:avoid; } .ivf p { margin:0 0 5px; } .ivf b { color:#2b2620; }
   @media (max-width: 760px) { .qts.four { grid-template-columns:1fr 1fr; } .ofil.two { grid-template-columns:1fr; } .mohead { flex-wrap:wrap; } .mohead .oacts { width:100%; } }
   input[type=search] { -webkit-appearance:none; appearance:none; border:1px solid #DDD0B8; } .vrow > .ph, .vrow > .th, .vrow > [class*=sm]:first-child { flex:0 0 40px !important; } .ofil { grid-template-columns:minmax(190px, 2fr) repeat(auto-fit, minmax(118px, 1fr)); } body.hasside .ofil { grid-template-columns:1fr 1fr; } .wideStock .ofil { grid-template-columns:minmax(200px, 2fr) repeat(3, minmax(120px, 1fr)); }
   @media (max-width: 900px) { .ofil, .wideStock .ofil { grid-template-columns:1fr 1fr; } .qts.four .qt:first-child { grid-column:auto; } }
@@ -4223,16 +4233,28 @@ function saveES(b) {
   busy5(b, $('sdMsg'), call('save', { data: { note: 'Shop sales report ' + m, soldMonth: m, fromList: 'shopSold', rows: rows } }).then(r => { if (r.blocked && r.blocked.length) throw new Error('Nothing saved. ' + r.blocked.slice(0, 5).map(x => x.id + ': ' + x.why).join(' ')); return r; }))
     .then(r => { STOCK_FRESH = 0; loadPieces(); const n = ES.shop; return moReload().then(() => openShop5(n, r.saved + ' piece(s) saved as sold in ' + m + '.')); }).catch(() => {});
 }
+function dayL(s) { const m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : String(s || ''); }
+function docHead(kind, no) { const lg = document.querySelector('header .logo'); return '<div class="ivlogo">' + (lg ? '<img src="' + lg.src + '" alt="INDAH Couture">' : '<b>INDAH COUTURE</b>') + '</div><div class="ivt"><span>' + kind + '</span><span>' + esc(no) + '</span></div>'; }
+/** Two-column block; each row is [label, value]. Empty values are left out. */
+function docBlock(title, rows) { return '<div><h5>' + title + '</h5><table>' + rows.filter(r => r[1]).map(r => r[0] ? '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>' : '<tr><td colspan="2">' + r[1] + '</td></tr>').join('') + '</table></div>'; }
+/** "Bank Name: MANDIRI" -> label + value; other lines stay whole. */
+function payRows(pay) { return String(pay || '').split(/\n/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map(x => { const m = x.match(/^([^:]{2,30}):\s*(.+)$/); return m ? [m[1].replace(/^Account Holder Name$/i, 'Account holder').replace(/^Account Number$/i, 'Account number').replace(/^Bank Name$/i, 'Bank'), '<b>' + esc(m[2]) + '</b>'] : ['', esc(x)]; }); }
+function shopRows(s) { const c = s.cfg; return [['', '<b class="ivn">' + esc(c.name || s.shop) + '</b>'], ['Address', esc(c.address)], ['WhatsApp', esc(c.wa)], ['Email', esc(c.email)]]; }
 function pdfInv(no) {
-  const s = MD.sales.shops.find(x => x.inv.some(i => i.no === no)), i = s.inv.find(x => x.no === no), c = s.cfg, pay = MD.sales.app.payment, L = []; i.lines.forEach(l => { for (let k = 0; k < l.qty; k++) L.push(l); });
-  const lg = document.querySelector('header .logo');
-  printDoc('<div class="inv5"><div class="ivt">INVOICE# ' + esc(i.no) + '</div><div class="ivh"><table><tr><td>Store name</td><td><b>' + esc(c.name || s.shop) + '</b></td></tr>' + (c.wa ? '<tr><td>WhatsApp</td><td>' + esc(c.wa) + '</td></tr>' : '') + (c.email ? '<tr><td>Email</td><td>' + esc(c.email) + '</td></tr>' : '') + (c.address ? '<tr><td>Address</td><td>' + esc(c.address) + '</td></tr>' : '') +
-    '<tr><td>Consignment</td><td>' + i.share + '%</td></tr><tr><td>Invoice date</td><td>' + esc(fmtDay(i.date)) + '</td></tr><tr><td>Due date</td><td>' + esc(fmtDay(i.due)) + '</td></tr></table><div class="ivr">' + (lg ? '<img src="' + lg.src + '" alt="INDAH Couture">' : '<b>INDAH COUTURE</b>') + (pay ? '<p>' + esc(pay).replace(/\n/g, '<br>') + '</p>' : '') + '</div></div>' +
-    '<table class="ivl"><tr><th>#</th><th>Sold month</th><th>Item description</th><th>Code</th><th>Qty</th><th>Colour</th><th class="r">Retail price</th><th class="r">Store ' + i.share + '%</th><th class="r">INDAH balance</th></tr>' + L.map((l, k) => '<tr><td>' + (k + 1) + '</td><td>' + esc(i.month) + '</td><td>' + esc(l.name) + '</td><td>' + esc(l.sku) + '</td><td>1</td><td><span class="' + (l.metal === 'SILVER' ? 'sv' : 'gd') + '">' + l.metal + '</span></td><td class="r">' + rp(l.price) + '</td><td class="r">' + rp(l.store) + '</td><td class="r">' + rp(l.price - l.store) + '</td></tr>').join('') +
-    '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td>' + i.pcs + '</td><td></td><td class="r">' + rp(i.retail) + '</td><td class="r">' + rp(i.store) + '</td><td class="r">' + rp(i.indah) + '</td></tr><tr class="due"><td colspan="8">Total due</td><td class="r">' + rp(i.indah) + '</td></tr></table>' +
-    '<p class="small">Please share a payment confirmation with us after the transfer. Thank you for your valued partnership.<br>Account Team, INDAH Couture</p></div>', 'A4');
+  const s = MD.sales.shops.find(x => x.inv.some(i => i.no === no)), i = s.inv.find(x => x.no === no), L = []; i.lines.forEach(l => { for (let k = 0; k < l.qty; k++) L.push(l); });
+  printDoc('<div class="inv5">' + docHead('INVOICE', i.no) + '<div class="ivh">' + docBlock('Bill to', shopRows(s)) +
+      docBlock('Invoice details', [['Sales month', esc(i.month)], ['Invoice date', dayL(i.date)], ['Due date', '<b>' + dayL(i.due) + '</b>'], ['Consignment', i.share + '% store']]) + '</div>' +
+    '<table class="ivl"><thead><tr><th class="c">#</th><th>Item description</th><th>Code</th><th class="c">Colour</th><th class="c">Qty</th><th class="r">Retail price</th><th class="r">Store ' + i.share + '%</th><th class="r">INDAH balance</th></tr></thead><tbody>' +
+    L.map((l, k) => '<tr><td class="c">' + (k + 1) + '</td><td>' + esc(l.name) + '</td><td>' + esc(l.sku) + '</td><td class="c"><span class="' + (l.metal === 'SILVER' ? 'sv' : 'gd') + '">' + l.metal + '</span></td><td class="c">1</td><td class="r">' + rp(l.price) + '</td><td class="r">' + rp(l.store) + '</td><td class="r">' + rp(l.price - l.store) + '</td></tr>').join('') +
+    '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td class="c">' + i.pcs + '</td><td class="r">' + rp(i.retail) + '</td><td class="r">' + rp(i.store) + '</td><td class="r">' + rp(i.indah) + '</td></tr></tbody></table>' +
+    '<div class="ivb">' + (MD.sales.app.payment ? docBlock('Payment to', payRows(MD.sales.app.payment)) : '<div></div>') + '<div class="due5"><span>Total due</span><b>' + rp(i.indah) + '</b><small>by ' + dayL(i.due) + '</small></div></div>' +
+    '<div class="ivf"><p>Please share a payment confirmation with us after the transfer.<br>Thank you for your valued partnership.</p><p><b>Account Team, INDAH Couture</b></p></div></div>', 'A4', s.shop + ' Invoice ' + i.month);
 }
-function pdfStm(n) { const s = shop5(n), owe = s.inv.reduce((t, i) => t + (i.state === 'Sent' || i.state === 'Partly paid' ? i.indah - i.paid : 0), 0); printDoc('<div class="inv5"><div class="ivt">STATEMENT ' + esc(s.cfg.name || n) + '</div><p>Date: ' + fmtDay(stamp()) + '</p>' + stm5(s, true) + '<p><b>Open: ' + rp(owe) + '</b></p><p class="small">INDAH Couture, Account Team</p></div>', 'A4'); }
+function pdfStm(n) {
+  const s = shop5(n), owe = s.inv.reduce((t, i) => t + (i.state === 'Sent' || i.state === 'Partly paid' ? i.indah - i.paid : 0), 0);
+  printDoc('<div class="inv5">' + docHead('STATEMENT', dayL(stamp())) + '<div class="ivh">' + docBlock('Shop', shopRows(s)) + (MD.sales.app.payment ? docBlock('Payment to', payRows(MD.sales.app.payment)) : '') + '</div>' +
+    stm5(s, true).replace('class="stm5"', 'class="stm5 ivl"') + '<div class="ivb"><div></div><div class="due5"><span>Open balance</span><b>' + rp(owe) + '</b></div></div><div class="ivf"><p>Thank you for your valued partnership.</p><p><b>Account Team, INDAH Couture</b></p></div></div>', 'A4', s.shop + ' Statement ' + dayL(stamp()));
+}
 
 // ===================== Products (admin) =====================
 let PQ = { q: '', f: 'on' };
@@ -4620,13 +4642,15 @@ function printOrderSheet(no) {
     '<tr class="tot"><td colspan="5">Total</td><td class="r">' + o.pieces + '</td><td></td><td class="r">' + usd(o.total || o.lines.reduce((n, l) => n + num2(pp(l)) * l.qty, 0)) + '</td></tr></table>' +
     '<p class="small">Printed ' + esc(fmtWhen(new Date().toISOString().slice(0, 16).replace('T', ' '))) + ' from INDAH Stock.</p></div>', 'A4');
 }
-function printDoc(html, size) {
+/** name = file name for "Save as PDF". With a name the page has its own margins, so the browser adds no date, title or web address. */
+function printDoc(html, size, name) {
   let area = $('printArea'); if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
   let page = $('printPage'); if (!page) { page = document.createElement('style'); page.id = 'printPage'; document.head.appendChild(page); }
-  page.textContent = '@page { size: ' + (size || 'A4') + '; margin: 12mm; }';
-  area.innerHTML = html;
+  page.textContent = '@page { size: ' + (size || 'A4') + '; margin: ' + (name ? '0' : '12mm') + '; }';
+  area.innerHTML = name ? '<table class="pframe"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td>' + html + '</td></tr></tbody></table>' : html;
   document.body.classList.add('printing');
-  const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+  const title = document.title; if (name) document.title = name.replace(/[\\/:*?"<>|]+/g, ' ').trim();
+  const done = () => { document.title = title; document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);
   setTimeout(() => { try { window.print(); } catch (e) { done(); } }, 300);    // give the photos a moment to load
 }
