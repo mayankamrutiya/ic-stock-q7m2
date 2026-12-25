@@ -893,6 +893,10 @@
   .dbar { display:block; height:7px; width:100%; max-width:150px; border-radius:99px; background:#E8E3D7; overflow:hidden; margin:4px 0 3px; } .dbar i { display:block; height:100%; border-radius:99px; background:#3E9C8F; transform-origin:left; animation:dgrow .7s ease both; } .dbar.d-soon i { background:#D9A441; } .dbar.d-late i { background:#B4472A; } .dbar.none { background:none; border:1px dashed #CFC6B4; box-sizing:border-box; }
   @keyframes dgrow { from { transform:scaleX(0); } } .orow small.dtx { font-weight:600; color:#12645E; } .orow small.dtx.d-soon { color:#7A5A1E; } .orow small.dtx.d-late { color:#A4401F; }
   @media (max-width: 760px) { .or2 .dbar { width:120px; margin-left:auto; } }
+  .kbd { display:inline-block; margin-top:8px; } .u7row { display:flex; gap:8px; align-items:stretch; } .u7row input { flex:1; min-width:0; margin:0; } .u7row button { flex:none; margin:0; }
+  #step7 .ttl { margin-top:6px; } #step7 .ck { margin:8px 0; } .un7 { font-weight:600; color:var(--ink); }
+  .p7 { display:inline-block; font-size:11.5px; font-weight:600; border-radius:99px; padding:3px 10px; background:#EEE9DD; color:#5E574B; } .p7.ok { background:var(--lagoon-l); color:#12645E; } .p7.wait { background:#FBF0DA; color:#7A5A1E; } .p7.bad { background:#FBE4DC; color:#9A3718; }
+  .temp7 { background:#FBF6EA; border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0; } .temp7 small { display:block; color:#776f62; font-size:12px; } .temp7 b { display:block; font-size:19px; margin:2px 0 12px; user-select:all; } #t7 { font-family:ui-monospace, Consolas, Menlo, monospace; font-size:24px; letter-spacing:.5px; }
   .orow .or2 small { display:block; } .por .tp6 { display:table; margin:3px 0 0 auto; } .tp6 { display:inline-block; font-size:11px; font-weight:600; border-radius:99px; padding:1px 8px; background:#FBF0DA; color:#7A5A1E; } .tp6.wholesale { background:var(--lagoon-l); color:#12645E; } .psp .tp6 { display:block; text-align:center; margin-top:2px; }
   /* timeline */
   .g-quo { background:var(--amethyst); } .g-make { background:#C98A1B; } .g-wait { background:var(--lagoon); } .g-due { background:repeating-linear-gradient(45deg, #A3203A 0 5px, #C25068 5px 8px); } .olegend i.g-duemark { background:none; border-left:2px dashed #A3203A; border-radius:0; width:4px; }
@@ -954,11 +958,11 @@
           <div class="chosen"><span class="ico" id="pickIco"></span><div><b id="pickName"></b><small id="pickSub"></small></div></div>
           <form id="logF" onsubmit="signIn(true);return false">
           <label for="usr">User name</label>
-          <input id="usr" name="username" type="text" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" placeholder="Your name">
+          <input id="usr" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="Your user name">
           <label for="pin">Password</label>
-          <div class="pw6"><input id="pin" name="password" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Enter your PIN">
+          <div class="pw6"><input id="pin" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your password">
           <button type="button" id="eye6" onclick="eye6()" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-          <a href="#" id="kbdLink" class="kbd" onclick="toggleKbd();return false">Use letter keyboard (ABC)</a>
+          <a href="#" class="kbd" onclick="forgot7();return false">Forgot password?</a>
           <button type="submit" class="primary big" style="margin-top:14px">Sign in</button></form>
         </div>
         <div id="loginMsg"></div>
@@ -1050,7 +1054,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 // the link inside every new sticker QR (23 Dec 2026): the scanner page. It is short, so the QR has bigger dots (33 × 33 instead of 45 × 45).
 // Stickers printed before still carry the Google link and keep working.
-const LABEL_URL = 'https://mayankamrutiya.github.io/ic-stock-q7m2/';
+// link in the QR stickers = the address this page is opened from (so it follows a new address by itself); inside Google the fixed one
+const LABEL_URL = /google/.test(location.hostname) ? 'https://mayankamrutiya.github.io/ic-stock-q7m2/' : location.origin + location.pathname.replace(/[^\/]*$/, '');
 let PIN = '', NAME = '', ROLE = '', LINK_ID = '', ACTIONS = [], AMAP = {}, MISSED_WORDS = ' did not scan', HUBWHO = {};
 let scanner = null, camOn = false;
 const API = "https://script.google.com/macros/s/AKfycbxf4vNZ6ZL0qNaudZ2Pjogu1qY3UgPd2PoJp3Vx_5kaU-vnF5-pfcUykoaUPdTALZmG/exec";
@@ -1140,6 +1145,71 @@ const T_ID = {
   'Factory retail, silver (USD)': 'Eceran pabrik, perak (USD)',
   'Wholesale price in orders (with 20%):': 'Harga grosir di pesanan (dengan 20%):',
   'For small orders of this design. Empty: the wholesale price is used.': 'Untuk pesanan kecil desain ini. Kosong: dipakai harga grosir.',
+  'Your user name': 'Nama pengguna Anda',
+  'Your password': 'Kata sandi Anda',
+  'Forgot password?': 'Lupa kata sandi?',
+  'Enter your password.': 'Masukkan kata sandi Anda.',
+  'Too many wrong tries. Wait 10 minutes, or ask the admin for a new password.': 'Terlalu banyak salah. Tunggu 10 menit, atau minta kata sandi baru ke admin.',
+  'This temporary password is too old. Ask the admin for a new one.': 'Kata sandi sementara ini sudah tidak berlaku. Minta yang baru ke admin.',
+  'Please sign in again.': 'Silakan masuk lagi.',
+  'Your sign-in has ended. Please sign in again.': 'Sesi Anda berakhir. Silakan masuk lagi.',
+  'New: please sign in with your user name. Your PIN works one last time, then you choose your own password.': 'Baru: masuk dengan nama pengguna Anda. PIN Anda berlaku sekali lagi, lalu Anda memilih kata sandi sendiri.',
+  'Choose your password': 'Pilih kata sandi Anda',
+  'Hello': 'Halo',
+  'From now on you sign in with your own password.': 'Mulai sekarang Anda masuk dengan kata sandi sendiri.',
+  'Your user name:': 'Nama pengguna Anda:',
+  'New password': 'Kata sandi baru',
+  'New password again': 'Kata sandi baru sekali lagi',
+  '8 characters or more. Not your name, not 12345678. Only you should know it.': '8 karakter atau lebih. Bukan nama Anda, bukan 12345678. Hanya Anda yang boleh tahu.',
+  'Save and sign in': 'Simpan dan masuk',
+  'Use 8 to 64 characters.': 'Pakai 8 sampai 64 karakter.',
+  'The two new passwords are not the same.': 'Kedua kata sandi baru tidak sama.',
+  'This password is too easy to guess. Choose another one.': 'Kata sandi ini mudah ditebak. Pilih yang lain.',
+  'No space at the start or the end, please.': 'Jangan ada spasi di awal atau akhir.',
+  'The new password is the same as the old one.': 'Kata sandi baru sama dengan yang lama.',
+  'Your current password is not right.': 'Kata sandi sekarang tidak benar.',
+  'Enter your current password.': 'Masukkan kata sandi sekarang.',
+  '‹ Back to sign in': '‹ Kembali ke halaman masuk',
+  'Your request goes to the INDAH admins (Mayank and Jay). They see it in the app and give you a temporary password.': 'Permintaan Anda dikirim ke admin INDAH (Mayank dan Jay). Mereka melihatnya di aplikasi dan memberi Anda kata sandi sementara.',
+  'Ask for a new password': 'Minta kata sandi baru',
+  'Request sent. If the user name is right, an admin sees it now. No email or message is sent, so tell them yourself too.': 'Permintaan terkirim. Kalau nama pengguna benar, admin sudah melihatnya. Tidak ada email atau pesan, jadi beri tahu mereka juga.',
+  'Every user name exists only once.': 'Setiap nama pengguna hanya ada satu.',
+  'Change my password': 'Ganti kata sandi saya',
+  'Current password': 'Kata sandi sekarang',
+  'Change password': 'Ganti kata sandi',
+  'Password changed': 'Kata sandi sudah diganti',
+  'This device stays signed in. All your other devices ask for the new password.': 'Perangkat ini tetap masuk. Perangkat Anda yang lain akan meminta kata sandi baru.',
+  'Saved. Sign in with this user name next time.': 'Tersimpan. Lain kali masuk dengan nama pengguna ini.',
+  'User name: 3 to 20 letters or numbers, starting with a letter. No spaces.': 'Nama pengguna: 3 sampai 20 huruf atau angka, diawali huruf. Tanpa spasi.',
+  'This user name is already used. Choose another one.': 'Nama pengguna ini sudah dipakai. Pilih yang lain.',
+  'People and passwords': 'Orang dan kata sandi',
+  'User names, reset a password, add a person': 'Nama pengguna, reset kata sandi, tambah orang',
+  'people ask for a new password': 'orang meminta kata sandi baru',
+  'Own password': 'Kata sandi sendiri',
+  'Temporary password': 'Kata sandi sementara',
+  'Temporary password expired': 'Kata sandi sementara habis',
+  'Has not chosen a password yet': 'Belum memilih kata sandi',
+  'No password yet': 'Belum ada kata sandi',
+  'user name': 'nama pengguna',
+  'last sign-in': 'terakhir masuk',
+  'Last sign-in': 'Terakhir masuk',
+  'not signed in yet': 'belum pernah masuk',
+  'Asks for a new password': 'Meminta kata sandi baru',
+  '+ Add person': '+ Tambah orang',
+  'Reset password': 'Reset kata sandi',
+  'Access': 'Akses',
+  'Switch off': 'Matikan',
+  'Switch on': 'Nyalakan',
+  'Copy password': 'Salin kata sandi',
+  'Copied': 'Tersalin',
+  'Valid until': 'Berlaku sampai',
+  'valid until': 'berlaku sampai',
+  'New person': 'Orang baru',
+  'Add and make a password': 'Tambah dan buat kata sandi',
+  'Tap again to reset the password': 'Tekan lagi untuk reset kata sandi',
+  'Tap again to switch off': 'Tekan lagi untuk mematikan',
+  'Tap your name to change your user name or password.': 'Tekan nama Anda untuk mengganti nama pengguna atau kata sandi.',
+  'Forgot your password? Tap “Forgot password?” on the sign-in page. An admin gives you a temporary one.': 'Lupa kata sandi? Tekan “Lupa kata sandi?” di halaman masuk. Admin memberi Anda yang sementara.',
   'Factory warehouse': 'Gudang pabrik',
   'Returned / rejected': 'Retur / ditolak',
   'Sent to Bali': 'Dikirim ke Bali',
@@ -1333,6 +1403,7 @@ const T_ID = {
 };
 // patterns for messages with ids, names or several parts
 const P_ID = [
+  [/^This user name is not for (.+)\. Choose your own team\.$/, (m, a) => 'Nama pengguna ini bukan untuk ' + tr(a) + '. Pilih tim Anda sendiri.'],
   [/^This PIN is not for (.+)\. Choose your own team, or check the PIN\.$/, (m, a) => 'PIN ini bukan untuk ' + tr(a) + '. Pilih tim Anda sendiri, atau cek PIN-nya.'],
   [/^(.+) is already in the list\.$/, (m, a) => a + ' sudah ada di daftar.'],
   [/^(.+) is not in the Register\. Check the sticker\.$/, (m, a) => a + ' tidak ada di Register. Cek stikernya.'],
@@ -2190,7 +2261,7 @@ const HELP = {
     ['Missed scans', ['If someone receives a piece that was not scanned out, it is flagged so the sender can confirm it. Flagged pieces show under Stock.']],
     ['Downloads', ['Stock, shop, movement and order lists have Excel and PDF buttons. PDF opens the print window: choose “Save as PDF”.']],
     ['Repairs, shop visits and more', ['Open More. Repairs and returns: open a case for a broken or returned piece, add up to 5 photos and notes. The case does not move the piece, so scan it for each step as usual.', 'Shop visits and counts: choose the shop, scan every sticker, tap + for pieces without a sticker, then finish. You see what is missing or extra. The stock changes only when someone taps the button for it.']],
-    ['Flag, bell and account', ['The flag shows how many pieces are flagged. The bell lists what is waiting for you. Tap a line to open it. Nobody gets a message or email.', 'Tap your name to change your own PIN.']],
+    ['Flag, bell and account', ['The flag shows how many pieces are flagged. The bell lists what is waiting for you. Tap a line to open it. Nobody gets a message or email.', 'Tap your name to change your user name or password.', 'Forgot your password? Tap “Forgot password?” on the sign-in page. An admin gives you a temporary one.']],
     ['Privacy', ['Each team sees only its own places. Prices and customer details are for the admin only.']],
     ['Something went wrong?', ['Errors are sent to the admin automatically. If a save failed, the pieces stay in your list: try Save again when you have internet.']]
   ],
@@ -2296,50 +2367,49 @@ function beep(kind) {
   if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 60 : kind === 'dup' ? [30, 60, 30] : [150, 80, 150]);
 }
 
-// Sign-in: choose a team, then the PIN. The PIN decides the person; it must belong to the chosen team.
+// Sign-in: choose a team, then user name + password. The person must belong to the chosen team.
 const TEAM_PICK = { factory: ['factory'], bali: ['nyoman', 'anne'], usa: ['usa'], canada: ['canada'], admin: ['admin'] };
 const TEAM_NAME = { factory: ['Factory', 'Rino · Logam'], bali: ['Bali', 'Nyoman · Anne'], usa: ['USA', 'Coco'], canada: ['Canada', 'Christa · Hannah'], admin: ['Admin', 'Full access'] };
 let PICK = '';
 function pickTeam(k) {
-  PICK = k; show($('loginMsg'), '', '');
+  PICK = k; show($('loginMsg'), '', ''); step7Off();
   $('pickStep').classList.toggle('hidden', !!k); $('pinStep').classList.toggle('hidden', !k);
   if (!k) return;
   const t = document.querySelector('.team[onclick*="\'' + k + '\'"] .ico');
   $('pickIco').innerHTML = t ? t.innerHTML : '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>';
   $('pickName').textContent = TEAM_NAME[k][0]; $('pickSub').textContent = TEAM_NAME[k][1];
-  $('pin').value = ''; $('usr').value = load('indah_user_' + k); setKbd(k === 'admin' ? 'text' : 'numeric'); setTimeout(() => $($('usr').value ? 'pin' : 'usr').focus(), 50);
-}
-// PIN keyboard: numbers by default, letters for Admin; the link switches (for PINs with letters)
-function setKbd(m) {
-  const p = $('pin'); p.inputMode = m; p.setAttribute('inputmode', m);
-  $('kbdLink').textContent = m === 'numeric' ? 'Use letter keyboard (ABC)' : 'Use number keyboard (123)';
-}
-function toggleKbd() {
-  const p = $('pin'); setKbd(p.getAttribute('inputmode') === 'numeric' ? 'text' : 'numeric');
-  p.blur(); p.focus();                               // the phone opens the new keyboard
+  $('pin').value = ''; $('usr').value = load('indah_user_' + k); setTimeout(() => $($('usr').value ? 'pin' : 'usr').focus(), 50);
 }
 function eye6() { const p = $('pin'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('eye6').setAttribute('aria-pressed', on); p.focus(); }
 const nm6 = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 /** hand = typed on the sign-in page (user name + password); otherwise this device is still signed in */
 function signIn(hand) {
-  PIN = $('pin').value.trim(); const usr = $('usr').value.trim();
+  const typed = $('pin').value; PIN = typed.trim(); const usr = $('usr').value.trim();
   if (hand && !usr) { show($('loginMsg'), 'Enter your user name.', 'err'); $('usr').focus(); return; }
-  if (!PIN) { show($('loginMsg'), 'Enter your PIN.', 'err'); return; }
+  if (!PIN) { show($('loginMsg'), 'Enter your password.', 'err'); $('pin').focus(); return; }
   show($('loginMsg'), 'Checking…', 'ok'); splash('load'); const t0 = Date.now(), team = PICK;
   const fail = m => { splashOff(); PIN = ''; dropData(); show($('loginMsg'), m, 'err'); };
-  const check = s => hand && nm6(usr) !== nm6(s.name) && nm6(usr) !== nm6(s.name).split(' ')[0] ? 'Wrong user name or password'
-    : team && TEAM_PICK[team].indexOf(s.role) < 0 ? 'This PIN is not for ' + TEAM_NAME[team][0] + '. Choose your own team, or check the PIN.' : '';
+  const team7 = role => team && TEAM_PICK[team].indexOf(role) < 0 ? 'This user name is not for ' + TEAM_NAME[team][0] + '. Choose your own team.' : '';
+  const check = s => hand && nm6(usr) !== nm6(s.name) && nm6(usr) !== nm6(s.name).split(' ')[0] ? 'Wrong user name or password' : team7(s.role);
   const go = s => { if (hand && team) store('indah_user_' + team, usr); store('indah_pin', PIN); const link = !!LINK_ID; enter(s); if (link) { splashOff(); return; }      // a scanned sticker opens at once
     setTimeout(() => { splash('hi', NAME); setTimeout(splashOff, CALM() || !hand ? 900 : 1500); }, CALM() || !hand ? 0 : Math.max(0, 700 - (Date.now() - t0))); };
-  openData().then(have => {
+  const open = s => openData().then(() => { SRV = s.srv || {}; SRV_VER = s.ver || ''; putData('setup', null, s); go(s); begin(); });
+  // user name + password: the server answers with a key for this device; the password is not kept
+  const byName = () => { PIN = ''; return rawCall('login', { data: { user: usr, pass: typed } }).then(r => { PIN = r.token;
+    const no = team7(r.must ? r.role : r.setup.role); if (no) { rawCall('logout').catch(() => {}); fail(no); return; }
+    if (r.must) { splashOff(); $('pin').value = ''; askNewPw(r, open); return; }
+    return open(r.setup); }); };
+  if (hand) { byName().catch(e => { if (/Unknown request/.test(e.message)) { PIN = typed.trim(); return byPin(); } throw e; }).catch(e => { PIN = ''; splashOff(); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); }); return; }
+  byPin();
+  function byPin() { return openData().then(have => {
     if (have && !hand) {                 // this device was signed in: the last data shows at once, the PIN is checked meanwhile
       const s = JSON.parse(DATA.setup.s); go(s);
-      call('setup').then(n => { if (n.role !== s.role) { putData('setup', null, n); setTimeout(() => location.reload(), 1200); return; } SRV = n.srv || {}; SRV_VER = SRV_VER || n.ver || ''; if (putData('setup', null, n)) useSetup(n); begin(); })
-        .catch(e => { if (/Wrong PIN|used by two people/.test(e.message)) { store('indah_pin'); dropData().then(() => location.reload()); return; } show6(e.message); begin(); });
+      call('setup').then(n => { if (n.role !== s.role) { putData('setup', null, n); setTimeout(() => location.reload(), 1200); return; } SRV = n.srv || {}; SRV_VER = SRV_VER || n.ver || ''; if (SRV.login && !isTok(PIN)) { backToLogin('New: please sign in with your user name. Your PIN works one last time, then you choose your own password.'); return; } if (putData('setup', null, n)) useSetup(n); begin(); })
+        .catch(e => { if (ENDED.test(e.message)) { backToLogin('Please sign in again.'); return; } show6(e.message); begin(); });
       return;
     }
-    return call('setup', hand ? { user: usr } : undefined).then(s => { const bad = check(s); if (bad) { fail(bad); return; } SRV = s.srv || {}; SRV_VER = s.ver || ''; putData('setup', null, s); go(s); begin(); });
-  }).catch(e => { const tech = TECH.test(e.message); if (!hand && !tech) store('indah_pin'); if (!PICK) pickTeam(''); splashOff(); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : hand && e.message === 'Wrong PIN' ? 'Wrong user name or password' : e.message, 'err'); });
+    return call('setup', hand ? { user: usr } : undefined).then(s => { const bad = check(s); if (bad) { fail(bad); return; } SRV = s.srv || {}; if (SRV.login && !isTok(PIN)) { backToLogin('New: please sign in with your user name. Your PIN works one last time, then you choose your own password.'); return; } SRV_VER = s.ver || ''; putData('setup', null, s); go(s); begin(); });
+  }).catch(e => { const tech = TECH.test(e.message); if (!hand && !tech) store('indah_pin'); if (!PICK) pickTeam(''); splashOff(); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : hand && e.message === 'Wrong PIN' ? 'Wrong user name or password' : ENDED.test(e.message) ? 'Please sign in again.' : e.message, 'err'); }); }
 }
 function useSetup(setup) {
   NAME = setup.name; ROLE = setup.role;
@@ -2377,7 +2447,6 @@ function begin() {
   setTimeout(prefetch, 1200);
   if (!toScan && !load('indah_tour_' + ROLE)) setTimeout(startTour, 2600);      // first time on this phone: the 1-minute tour
 }
-function signOut() { store('indah_pin'); dropData().then(() => { location.href = location.pathname; }); }
 
 // Live camera: keeps scanning until stopped
 // corners flash: green = INDAH sticker read, gold = already in the list, red = not an INDAH sticker
@@ -3302,7 +3371,7 @@ function printLabels(mode, pieces) {
   document.body.classList.add('printing');
   const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);
-  try { window.print(); } catch (e) { done(); show($('msg'), 'Printing is blocked on this page – open the scanner page (GitHub link) to print stickers.', 'err'); }
+  try { window.print(); } catch (e) { done(); show($('msg'), 'Printing is blocked on this page – open the INDAH Stock page to print stickers.', 'err'); }
   setTimeout(done, 60000);
   show($('msg'), list.length + ' sticker(s) sent to the printer. Print at 100% (no scaling). Stick each one on the piece with the same ID.', 'ok');
 }
@@ -3900,7 +3969,8 @@ function todoList() {
   if (b.approvals) x.push([b.approvals, 'changes wait for your approval', 'm:set']);
   if (b.cases) x.push([b.cases, A ? 'cases: decide who pays' : 'pieces to repair', 'm:cases']);
   if (b.visits) x.push([b.visits, 'shop counts to check', 'm:visit']);
-  if (b.weakPin) x.push(['!', 'Your PIN is easy to guess. Change it.', 'account']);
+  if (b.resets) x.push([b.resets, 'people ask for a new password', 'm:people']);
+  if (b.weakPin && !SRV.login) x.push(['!', 'Your PIN is easy to guess. Change it.', 'account']);
   return x;
 }
 function openBell() {
@@ -3920,7 +3990,7 @@ function goTodo(k) {
   else tab(k);
 }
 function openFlags() { if (BADGE.flags) goTodo('flags'); else modal('<h2 id="histTitle">Flagged pieces</h2><p class="calm">No flagged pieces. Every scan matches.</p>'); }
-function openAccount(msg) {
+function openAccountOld(msg) {            // server before the user names
   modal('<h2 id="histTitle">My account</h2><p class="hd"><b>' + esc(NAME) + '</b><br>' + esc($('team').textContent) + '</p>' +
     '<h4 class="sdt">Change my PIN</h4><p class="hint">6 to 20 letters or numbers. Only you should know it.</p>' +
     [['pCur', 'Current PIN'], ['pNew', 'New PIN'], ['pNew2', 'New PIN again']].map(x => '<label for="' + x[0] + '">' + x[1] + '</label><input id="' + x[0] + '" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20">').join('') +
@@ -4133,7 +4203,7 @@ function syPoll() {
     syKick(SY.again || SY.rev !== SY.sent ? 30 : syNext());
   }).catch(e => {
     SY.busy = false;
-    if (/Unknown request|Wrong PIN/.test(e.message)) { syStop(); return; }      // server not updated yet, or the PIN was changed
+    if (/Unknown request|Wrong PIN|sign-in has ended/.test(e.message)) { syStop(); return; }      // server not updated yet, or the PIN was changed
     syKick(8000);
   });
 }
@@ -4193,14 +4263,15 @@ const MO = {
   prods: ['Products', 'Add, edit, switch off, prices', '<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 9l3 12 3-12"/>'],
   tags: ['Tags', 'Labels like Christmas or VIP on orders and pieces', '<path d="M3 12V4h8l10 10-7 7z"/><path d="M7.5 8v.5"/>'],
   set: ['Settings and approvals', 'Store %, invoice details, bonus. A second admin approves.', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><path d="M14 5v4M8 15v4"/>'],
+  people: ['People and passwords', 'User names, reset a password, add a person', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.5-6s5.9 2 6.5 6M16 5a3.2 3.2 0 0 1 0 6M18 14.500c2 .7 3.200 2.500 3.500 5.500"/>'],
   probs: ['Technical problems', 'Errors the app noticed', '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>']
 };
-const MO_SET = { admin: ['cases', 'visit', 'sales', 'prods', 'tags', 'set', 'probs'], factory: ['cases'], team: ['cases', 'visit'] };
+const MO_SET = { admin: ['cases', 'visit', 'sales', 'prods', 'tags', 'people', 'set', 'probs'], factory: ['cases'], team: ['cases', 'visit'] };
 const NEW_SRV = 'This works after the next app update. Ask the admin.';
 function srvErr(e) { return /Unknown request/.test(e.message) ? NEW_SRV : e.message; }
 const rp = n => 'Rp' + Math.round(+n || 0).toLocaleString('en-US');
 const nm5 = s => String(s || '').replace(/^the\s+/i, '');
-function moBadge(k) { return { cases: BADGE.cases, visit: BADGE.visits, set: BADGE.approvals, probs: BADGE.problems }[k] || 0; }
+function moBadge(k) { return { cases: BADGE.cases, visit: BADGE.visits, set: BADGE.approvals, probs: BADGE.problems, people: BADGE.resets }[k] || 0; }
 function loadMore() {
   if (MORE && (MO_SET[ROLE] || MO_SET.team).indexOf(MORE) < 0) MORE = '';
   if (MORE) { openMore(MORE); return; }
@@ -4213,11 +4284,11 @@ function moPaint(html) { $('more').innerHTML = html; }
 function openMore(k) {
   if (k === 'probs') { tab('probs'); return; }
   camHome(); MORE = k; if (TAB !== 'more') { tab('more'); return; }
-  const fn = { cases: ['cases', renderCases], visit: ['visits', renderVisits], sales: ['sales', renderSales, () => ({ month: SMONTH })], prods: ['allProducts', renderProds], tags: ['tags', renderTags], set: ['settings', renderSet] }[k];
+  const fn = { cases: ['cases', renderCases], visit: ['visits', renderVisits], sales: ['sales', renderSales, () => ({ month: SMONTH })], prods: ['allProducts', renderProds], tags: ['tags', renderTags], set: ['settings', renderSet], people: ['users', renderPeople] }[k];
   moPaint(moHead(k) + '<div class="msg ok">Loading…</div>');
   call(fn[0], fn[2] ? fn[2]() : undefined).then(d => { if (MORE !== k || TAB !== 'more') return; MD[k] = d; fn[1](); }).catch(e => { if (MORE === k) moPaint(moHead(k) + '<div class="msg err">' + esc(srvErr(e)) + '</div>'); });
 }
-function moReload(msg) { const k = MORE; const fn = { cases: 'cases', visit: 'visits', sales: 'sales', prods: 'allProducts', tags: 'tags', set: 'settings' }[k], R = { cases: renderCases, visit: renderVisits, sales: renderSales, prods: renderProds, tags: renderTags, set: renderSet }[k];
+function moReload(msg) { const k = MORE; const fn = { cases: 'cases', visit: 'visits', sales: 'sales', prods: 'allProducts', tags: 'tags', set: 'settings', people: 'users' }[k], R = { cases: renderCases, visit: renderVisits, sales: renderSales, prods: renderProds, tags: renderTags, set: renderSet, people: renderPeople }[k];
   return call(fn, k === 'sales' ? { month: SMONTH } : undefined).then(d => { if (MORE !== k) return; MD[k] = d; R(); if (msg) show($('moMsg'), msg, 'ok'); loadBadges(); }); }
 function opts5(list, v) { return list.map(o => { o = Array.isArray(o) ? o : [o, o]; return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
 function busy5(btn, el, p) { if (btn) btn.disabled = true; show(el, 'Saving…', 'ok'); return p.catch(e => { if (btn) btn.disabled = false; show(el, srvErr(e), 'err'); throw e; }); }
@@ -4877,6 +4948,116 @@ function heroHtml(name, moves) {
     '</div><div class="himg"><img src="' + brandUrl(new Date().getDate(), 700) + '" alt="" onerror="this.parentNode.remove()"></div></section>';
 }
 
+
+// ===================== V7 (25 Dec 2026): user name + own password, forgot password, people page for admins =====================
+const isTok = p => /^T[0-9a-f]{48}$/.test(p || '');
+const ENDED = /sign-in has ended|Wrong PIN|used by two people|Choose your own password first/;
+/** This device is not signed in any more: back to the sign-in page. The scan list on this device is kept. */
+function backToLogin(msg) { if (LEAVING) return; LEAVING = true; store('indah_pin'); if (msg) try { sessionStorage.setItem('indah_msg', msg); } catch (e) {} dropData().then(() => location.reload()); }
+function loginNote() { let m = ''; try { m = sessionStorage.getItem('indah_msg') || ''; sessionStorage.removeItem('indah_msg'); } catch (e) {} if (m) show($('loginMsg'), m, 'ok'); }
+function signOut() {
+  const p = isTok(PIN) ? rawCall('logout').catch(() => {}) : Promise.resolve(); store('indah_pin'); LEAVING = true;
+  const w = Promise.all([dropData(), Promise.race([p, new Promise(r => setTimeout(r, 1800))])]);
+  w.then(() => { location.href = location.pathname; });
+}
+const pwBox = (id, label, auto) => '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="password" autocomplete="' + auto + '" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64">';
+const pwShow = ids => '<label class="ck"><input type="checkbox" onchange="' + esc(JSON.stringify(ids)) + '.forEach(i=>$(i).type=this.checked?\'text\':\'password\')"> <span>Show password</span></label>';
+const PW_RULE = '8 characters or more. Not your name, not 12345678. Only you should know it.';
+function pwBad(a, b) { return a.length < 8 ? 'Use 8 to 64 characters.' : a !== b ? 'The two new passwords are not the same.' : ''; }
+
+// ----- sign-in page: other steps in the same card -----
+function loginStep(html) { $('pinStep').classList.add('hidden'); let x = $('step7'); if (!x) { x = document.createElement('div'); x.id = 'step7'; $('pinStep').after(x); } x.innerHTML = html; x.classList.remove('hidden'); show($('loginMsg'), '', ''); const i = x.querySelector('input'); if (i) setTimeout(() => i.focus(), 50); }
+function step7Off() { const x = $('step7'); if (x) { x.classList.add('hidden'); x.innerHTML = ''; } }
+/** First sign-in or a temporary password: choose an own one before anything opens */
+function askNewPw(r, done) {
+  NEW7 = done;
+  loginStep('<h2 class="ttl">Choose your password</h2><p><span>Hello</span> <b>' + esc(r.name) + '</b>. <span>From now on you sign in with your own password.</span></p>' +
+    '<form onsubmit="saveNew7(this);return false"><input type="text" name="username" autocomplete="username" value="' + esc(r.user) + '" class="hidden" tabindex="-1" aria-hidden="true"><p class="hint"><span>Your user name:</span> <b>' + esc(r.user) + '</b></p>' +
+    pwBox('n7a', 'New password', 'new-password') + pwBox('n7b', 'New password again', 'new-password') + pwShow(['n7a', 'n7b']) + '<p class="hint">' + PW_RULE + '</p><button type="submit" class="primary big">Save and sign in</button></form>');
+}
+let NEW7 = null;
+function saveNew7(f) {
+  const a = $('n7a').value, b = $('n7b').value, bad = pwBad(a, b), m = $('loginMsg'), btn = f.querySelector('button'); if (bad) { show(m, bad, 'err'); return; }
+  btn.disabled = true; show(m, 'Saving…', 'ok');
+  rawCall('setPassword', { data: { next: a } }).then(r => { step7Off(); PIN = r.token; NEW7(r.setup); }).catch(e => { btn.disabled = false; show(m, noNet(e.message), 'err'); });
+}
+const noNet = m => m === 'Failed to fetch' ? 'No internet connection. Try again.' : m;
+function forgot7() {
+  loginStep('<a href="#" class="back" onclick="step7Off();$(\'pinStep\').classList.remove(\'hidden\');show($(\'loginMsg\'),\'\',\'\');return false">‹ Back to sign in</a><h2 class="ttl">Forgot password?</h2><p>Your request goes to the INDAH admins (Mayank and Jay). They see it in the app and give you a temporary password.</p>' +
+    '<form onsubmit="sendForgot7(this);return false"><label for="f7">Your user name</label><input id="f7" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" value="' + esc($('usr').value.trim()) + '"><button type="submit" class="primary big" style="margin-top:14px">Ask for a new password</button></form>');
+}
+function sendForgot7(f) {
+  const u = $('f7').value.trim(), m = $('loginMsg'), b = f.querySelector('button'); if (!u) { show(m, 'Enter your user name.', 'err'); return; }
+  b.disabled = true; show(m, 'Sending…', 'ok');
+  rawCall('askReset', { data: { user: u } }).then(() => { f.remove(); show(m, 'Request sent. If the user name is right, an admin sees it now. No email or message is sent, so tell them yourself too.', 'ok'); })
+    .catch(e => { b.disabled = false; show(m, /Unknown request/.test(e.message) ? NEW_SRV : noNet(e.message), 'err'); });
+}
+
+// ----- my account -----
+function openAccount() {
+  if (!SRV.login) return openAccountOld();
+  let me = {}; try { me = JSON.parse(DATA.setup.s); } catch (e) {}
+  modal('<h2 id="histTitle">My account</h2><p class="hd"><b>' + esc(NAME) + '</b><br>' + esc($('team').textContent) + '</p>' +
+    '<h4 class="sdt">User name</h4><label for="u7" class="sr">User name</label><div class="u7row"><input id="u7" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" value="' + esc(me.user || '') + '"><button onclick="saveUser7(this)">Save</button></div><p class="hint">Every user name exists only once.</p><div id="uMsg"></div>' +
+    '<h4 class="sdt">Change my password</h4>' + pwBox('pCur', 'Current password', 'current-password') + pwBox('pNew', 'New password', 'new-password') + pwBox('pNew2', 'New password again', 'new-password') + pwShow(['pCur', 'pNew', 'pNew2']) + '<p class="hint">' + PW_RULE + '</p>' +
+    '<div id="pMsg"></div><button class="primary big" id="pBtn" onclick="savePw7()">Change password</button>' +
+    '<label class="ck"><input type="checkbox"' + (load('indah_sync') === '0' ? '' : ' checked') + ' onchange="sySwitch(this.checked)"> <span>Share my scan list with my other devices (same login)</span></label>' +
+    '<label class="ck"><input type="checkbox"' + (load('indah_anim') === '0' ? '' : ' checked') + ' onchange="animSwitch(this.checked)"> <span>Animations</span></label>' +
+    '<div class="row acts"><button onclick="closeHist();openHelp()">Help</button><button onclick="signOut()">Sign out</button></div>');
+}
+function saveUser7(b) {
+  const u = $('u7').value.trim().toLowerCase(), m = $('uMsg'); b.disabled = true; show(m, 'Saving…', 'ok');
+  call('setUser', { data: { user: u } }).then(r => { b.disabled = false; $('u7').value = r.user; try { const s = JSON.parse(DATA.setup.s); s.user = r.user; putData('setup', null, s); } catch (e) {} Object.keys(TEAM_PICK).forEach(t => { if (TEAM_PICK[t].indexOf(ROLE) >= 0) store('indah_user_' + t, r.user); }); show(m, 'Saved. Sign in with this user name next time.', 'ok'); })
+    .catch(e => { b.disabled = false; show(m, e.message, 'err'); });
+}
+function savePw7() {
+  const a = $('pCur').value, b = $('pNew').value, m = $('pMsg'), bad = !a ? 'Enter your current password.' : pwBad(b, $('pNew2').value); if (bad) { show(m, bad, 'err'); return; }
+  $('pBtn').disabled = true; show(m, 'Saving…', 'ok');
+  rawCall('setPassword', { data: { cur: a, next: b } }).then(r => { PIN = r.token; store('indah_pin', PIN); pinKey(PIN).then(k => { DATA_KEY = k; keepData(); });
+    modal('<h2 id="histTitle">Password changed</h2><p class="calm">This device stays signed in. All your other devices ask for the new password.</p>'); loadBadges(); })
+    .catch(e => { $('pBtn').disabled = false; show(m, noNet(e.message), 'err'); });
+}
+
+// ----- admin: people and passwords -----
+const ST7 = { own: ['Own password', 'ok'], temp: ['Temporary password', 'wait'], old: ['Temporary password expired', 'bad'], first: ['Has not chosen a password yet', 'wait'], none: ['No password yet', 'bad'] };
+function renderPeople() {
+  const d = MD.people, T = [], ask = d.users.filter(u => u.asked && u.on);
+  d.users.forEach(u => { if (T.indexOf(u.team) < 0) T.push(u.team); });
+  const row = u => '<button class="spc lst" onclick="editPerson(' + d.users.indexOf(u) + ')"><span><b>' + esc(u.name) + '</b><small><span>user name</span> <b class="un7">' + esc(u.user) + '</b></small></span><span class="spr">' +
+    (!u.on ? '<span class="p7 off">Switched off</span>' : u.asked ? '<span class="p7 bad">Asks for a new password</span>' : '<span class="p7 ' + ST7[u.state][1] + '">' + ST7[u.state][0] + '</span>') + '<small>' + (u.last ? '<span>last sign-in</span> ' + esc(fmtWhen(u.last)) : 'not signed in yet') + '</small></span></button>';
+  moPaint(moHead('people', '<button class="primary" onclick="addPerson()">+ Add person</button>') +
+    (ask.length ? '<h4 class="sdt">Asks for a new password</h4><div class="orows">' + ask.map(row).join('') + '</div>' : '') +
+    T.map(t => '<h4 class="sdt">' + esc(t) + '</h4><div class="orows">' + d.users.filter(u => u.team === t).map(row).join('') + '</div>').join('') +
+    '<p class="hint">Passwords are stored scrambled. Nobody can read them, also not in the Google Sheet. A new admin is added only in the People tab.</p>');
+}
+function editPerson(i) {
+  const d = MD.people, u = d.users[i], self = u.name === d.me;
+  openSide('<div class="sdh"><h2 id="sideTitle">' + esc(u.name) + '</h2><p>' + esc(u.team) + '</p></div>' +
+    '<table class="sum5"><tr><td>Password</td><td>' + ST7[u.state][0] + (u.until ? ', <span>valid until</span> ' + esc(fmtWhen(u.until)) : '') + '</td></tr>' + (u.changed ? '<tr><td>Last change</td><td>' + esc(u.changed.replace(/\d{4}-\d\d-\d\d \d\d:\d\d/, m => fmtWhen(m))) + '</td></tr>' : '') + (u.asked ? '<tr><td>Asked for a new password</td><td>' + esc(fmtWhen(u.asked)) + '</td></tr>' : '') + '<tr><td>Last sign-in</td><td>' + (u.last ? esc(fmtWhen(u.last)) : '–') + '</td></tr></table>' +
+    '<label for="e7u">User name</label><div class="u7row"><input id="e7u" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" value="' + esc(u.user) + '"><button onclick="do7(this,{op:\'rename\',user:$(\'e7u\').value},' + i + ')">Save</button></div><div id="sdMsg"></div>' +
+    (self ? '<p class="hint">Change your own password in My account.</p><button class="big" onclick="hideSide();openAccount()">My account</button>'
+      : (u.on ? '<h4 class="sdt">Reset password</h4><p class="hint">Makes a temporary password. This person is signed out everywhere and chooses an own password at the next sign-in.</p><button class="primary big" onclick="if(twice5(this,\'Tap again to reset the password\'))do7(this,{op:\'reset\'},' + i + ')">Reset password</button>' + (u.asked ? '<button class="big" onclick="do7(this,{op:\'dismiss\'},' + i + ')">Not needed, remove the request</button>' : '') : '') +
+        (u.role === 'admin' ? '' : '<h4 class="sdt">Access</h4><p class="hint">Switched off: this person cannot sign in and is signed out at once. The scans stay.</p><button class="big" onclick="' + (u.on ? 'if(twice5(this,\'Tap again to switch off\'))' : '') + 'do7(this,{op:\'' + (u.on ? 'off' : 'on') + '\'},' + i + ')">' + (u.on ? 'Switch off' : 'Switch on') + '</button>')));
+}
+function do7(b, q, i) {
+  const u = MD.people.users[i], m = $('sdMsg'); q.name = u.name; b.disabled = true; show(m, 'Saving…', 'ok');
+  call('userAdmin', { data: q }).then(r => call('users').then(d => { MD.people = d; if (MORE === 'people') renderPeople(); loadBadges(); const n = d.users.findIndex(x => x.name === u.name);
+    if (r.temp) showTemp7(r); else { editPerson(n < 0 ? i : n); show($('sdMsg'), 'Saved.', 'ok'); } })).catch(e => { b.disabled = false; show(m, srvErr(e), 'err'); });
+}
+function showTemp7(r) {
+  openSide('<div class="sdh"><h2 id="sideTitle">' + esc(r.name) + '</h2><p>Temporary password</p></div><div class="temp7"><small>User name</small><b>' + esc(r.user) + '</b><small>Temporary password</small><b id="t7">' + esc(r.temp) + '</b><small><span>Valid until</span> ' + esc(fmtWhen(r.until)) + '</small></div>' +
+    '<button class="primary big" onclick="copy7(this)">Copy password</button><p class="hint">Shown only now. Give it to this person yourself, best by phone or in person. The app sends nothing.</p><button class="big" onclick="hideSide()">Done</button>');
+}
+function copy7(b) { const t = $('t7').textContent, ok = () => { b.textContent = 'Copied'; }; const old = () => { const r = document.createRange(); r.selectNodeContents($('t7')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, old); else old(); }
+function addPerson() {
+  openSide('<div class="sdh"><h2 id="sideTitle">New person</h2></div><label for="a7n">Name</label><input id="a7n" maxlength="40" autocorrect="off" oninput="if(!$(\'a7u\').dataset.x)$(\'a7u\').value=this.value.trim().split(\' \')[0].toLowerCase().replace(/[^a-z0-9]/g,\'\')">' +
+    '<label for="a7u">User name</label><input id="a7u" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" oninput="this.dataset.x=1"><label for="a7t">Team</label><select id="a7t">' + opts5([['', '– choose –']].concat(MD.people.teams), '') + '</select><div id="sdMsg"></div><button class="primary big" onclick="saveAdd7(this)">Add and make a password</button>');
+}
+function saveAdd7(b) {
+  const m = $('sdMsg'); b.disabled = true; show(m, 'Saving…', 'ok');
+  call('userAdmin', { data: { op: 'add', name: $('a7n').value, user: $('a7u').value, team: $('a7t').value } }).then(r => call('users').then(d => { MD.people = d; if (MORE === 'people') renderPeople(); showTemp7(r); })).catch(e => { b.disabled = false; show(m, srvErr(e), 'err'); });
+}
+
 // read ?id= from the link, then auto sign-in on this phone
 
 // ===================== V2 (21 Dec 2026): photos, typed = view only, production orders, technical problems =====================
@@ -4937,7 +5118,7 @@ window.addEventListener('online', sendErrs);
 // every request goes through here: a connection or Google problem is logged (a person's own mistake is not)
 const TECH = /Failed to fetch|NetworkError|Load failed|network|timed? ?out|ScriptError|quota|Service invoked|Exceeded|We're sorry|Internal error|Unexpected token/i;
 // Requests that only read data are tried again (after 1 and 3 seconds) before they count as a problem. Saves are never repeated by themselves.
-const READS = ['setup', 'badges', 'pieces', 'lookup', 'stock', 'dash', 'orders', 'history', 'moves', 'products', 'porders', 'orderPieces', 'labels', 'cases', 'photo', 'visits', 'sales', 'settings', 'allProducts', 'tags', 'problems'];
+const READS = ['setup', 'badges', 'pieces', 'lookup', 'stock', 'dash', 'orders', 'history', 'moves', 'products', 'porders', 'orderPieces', 'labels', 'cases', 'photo', 'visits', 'sales', 'settings', 'allProducts', 'tags', 'problems', 'users'];
 const WRITES6 = { save: 1, poSave: 1, poQuote: 1, poDecide: 1, markLabels: 1, saveCase: 1, saveVisit: 1, checkVisit: 1, setTag: 1 };      // after these, answers asked for earlier are not shown
 let LEAVING = false;
 window.addEventListener('pagehide', () => { LEAVING = true; });
@@ -4952,6 +5133,7 @@ function wakeUp(ms) {                                   // waits ms, and until t
 function call(fn, extra, n) {
   n = n || 0; const pin = PIN;
   return send1(fn, extra).then(r => { if (WRITES6[fn]) SAVES++; if (ERRQ.length) setTimeout(sendErrs, 50); return r; }, e => {
+    if (ENDED.test(e.message) && PIN === pin && BEGUN) { backToLogin('Please sign in again.'); throw e; }
     const tech = TECH.test(e.message);
     if (tech && n < 2 && READS.indexOf(fn) >= 0 && !LEAVING) return wakeUp(n ? 3000 : 1000).then(() => { if (PIN !== pin) throw e; return call(fn, extra, n + 1); });
     if (tech && !LEAVING) reportErr('request ' + fn + ' (' + TAB + ')', e.message, '');
@@ -4965,7 +5147,7 @@ let BADGE = { orders: 0, problems: 0 }, BADGE_T = 0;
 function loadBadges() {
   clearTimeout(BADGE_T); BADGE_T = setTimeout(loadBadges, SRV.multi ? 45000 : 180000);
   if (document.hidden && BADGE.seen) return;               // nobody is looking: asked again when the page is back
-  send1('badges').then(b => { BADGE = b; BADGE.seen = 1; putData('badges', null, b); paintBadges(); paintNews(); newVer(b.ver); }).catch(() => {});
+  send1('badges').then(b => { BADGE = b; BADGE.seen = 1; putData('badges', null, b); paintBadges(); paintNews(); newVer(b.ver); }).catch(e => { if (ENDED.test(e.message) && BEGUN) backToLogin('Please sign in again.'); });
 }
 function paintBadges() {
   paintHeader();
@@ -5270,7 +5452,7 @@ function refreshProds(btn) {
 }
 
 function start() {
-  $('langTop').innerHTML = langSwitch(); startI18n(); loginShow();
+  $('langTop').innerHTML = langSwitch(); startI18n(); loginShow(); loginNote();
   const p = load('indah_pin');
   if (p) { $('pin').value = p; signIn(); }
 }
