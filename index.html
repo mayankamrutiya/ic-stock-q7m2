@@ -830,6 +830,92 @@
   @media (max-width: 900px) { .ofil, .wideStock .ofil { grid-template-columns:1fr 1fr; } .qts.four .qt:first-child { grid-column:auto; } }
   @media (max-width: 760px) { .ofil.two { grid-template-columns:1fr; } body.hasnav #app .tabs button { font-size:9.5px; letter-spacing:-.1px; padding-left:0; padding-right:0; } }
   @media print { .side { display:none !important; } }
+
+  /* ===== V6 (25 Dec 2026): INDAH look, motion, timeline, stage table ===== */
+  :root { --lagoon:#1F9A92; --lagoon-l:#E2F4F1; --blush:#FBE9E1; --coral:#D9745A; --amethyst:#8A6FC0; --amethyst-l:#F0EBF9; }
+  body { background:linear-gradient(180deg, #fff 0, #FFFDF8 40%, #FDF8F1 100%) fixed; }
+  .topbar { background:linear-gradient(100deg, #C8A868, #D9BD86 35%, #7FC4BC 75%, #C8A868); background-size:260% 100%; animation:flow6 16s ease-in-out infinite alternate; }
+  @keyframes flow6 { to { background-position:100% 0; } }
+  body.in main { max-width:none; } body.in header { padding:8px 16px; } body.in header .logo { max-height:64px; width:auto; }
+  body.net::after { content:''; position:fixed; left:0; right:0; top:0; height:3px; z-index:90; background:linear-gradient(90deg, transparent, var(--lagoon), var(--gold), transparent); background-size:45% 100%; background-repeat:no-repeat; animation:net6 1.1s linear infinite; }
+  @keyframes net6 { from { background-position:-60% 0; } to { background-position:160% 0; } }
+  .skel { padding:14px 0; } .skel i { display:block; height:46px; border-radius:12px; margin-bottom:10px; background:linear-gradient(100deg, #F8F1E4 30%, #FFFDF8 48%, #E9F5F2 60%, #F8F1E4 78%); background-size:300% 100%; animation:sk6 1.3s linear infinite; } .skel i:first-child { width:46%; height:26px; }
+  @keyframes sk6 { from { background-position:120% 0; } to { background-position:-60% 0; } }
+  /* sign-in */
+  #login { max-width:1020px; } .split { border-radius:24px; overflow:hidden; border-color:#F0E4CF; box-shadow:0 18px 60px rgba(156,123,63,.16); grid-template-columns:1.05fr 1fr; }
+  .intro { background:linear-gradient(150deg, #FFF8EC 0%, var(--blush) 48%, var(--lagoon-l) 100%); border-right:0; padding:34px 34px 30px; text-align:center; overflow:hidden; } .intro::before { display:none; }
+  .intro h2 { min-height:2.7em; margin:20px auto 6px; max-width:17em; font-size:24px; transition:opacity .35s, transform .35s; position:relative; } .intro h2.off { opacity:0; transform:translateY(8px); } .intro p { margin:0; position:relative; font-size:13px; }
+  .archw { position:relative; width:min(270px, 70%); aspect-ratio:3/4; margin:0 auto; } .arch6 { position:absolute; inset:0; border-radius:999px 999px 18px 18px; overflow:hidden; background:linear-gradient(160deg, #F3E3C6, #CDE9E4); box-shadow:0 14px 34px rgba(120,90,40,.22); }
+  .arch6 img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.02); transition:opacity 1.2s ease, transform 5.6s linear; } .arch6 img.on { opacity:1; transform:scale(1.1); }
+  .archw .ar1, .archw .ar2 { position:absolute; inset:-9px; border:1.5px solid var(--gold); border-radius:999px 999px 24px 24px; pointer-events:none; } .archw .ar2 { inset:-18px; border-color:rgba(31,154,146,.4); border-style:dashed; animation:breathe6 5s ease-in-out infinite; }
+  @keyframes breathe6 { 50% { transform:scale(1.018); opacity:.55; } }
+  .wave6 { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke-width:1.5; } .wave6 path { stroke:var(--gold); opacity:.5; stroke-dasharray:14 10; animation:dash6 14s linear infinite; } .wave6 path:nth-child(2) { stroke:var(--lagoon); animation-duration:19s; } .wave6 path:nth-child(3) { stroke:var(--coral); animation-duration:24s; animation-direction:reverse; }
+  @keyframes dash6 { to { stroke-dashoffset:-240; } }
+  .signin { background:#fff; display:flex; flex-direction:column; justify-content:center; } .team { border-radius:16px; transition:transform .18s, box-shadow .18s, border-color .18s; } .team:hover { transform:translateY(-3px); }
+  .teams .team:nth-child(1) .ico { background:#FBF0DA; } .teams .team:nth-child(2) .ico { background:var(--lagoon-l); } .teams .team:nth-child(3) .ico { background:var(--blush); } .teams .team:nth-child(4) .ico { background:var(--amethyst-l); }
+  .chosen { border-radius:16px; border-color:#EBDCBC; } .signin input { border-radius:12px; } .signin .big, #splash .big { border-radius:999px; background:linear-gradient(100deg, #B98F45, #D3AE66); border:0; box-shadow:0 8px 20px rgba(185,143,69,.32); width:100%; min-height:48px; }
+  .pw6 { position:relative; } .pw6 input { padding-right:52px; } .pw6 button { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:44px; height:42px; padding:0; border:0; background:none; } .pw6 svg { width:21px; height:21px; fill:none; stroke:#8a8275; stroke-width:1.6; } .pw6 button[aria-pressed=true] svg { stroke:var(--lagoon); }
+  #pickStep, #pinStep { animation:rise6 .38s ease both; }
+  @keyframes rise6 { from { opacity:0; transform:translateY(10px); } }
+  /* loading + welcome */
+  .splash { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; background:radial-gradient(90% 70% at 18% 12%, #FBE9E1 0, transparent 60%), radial-gradient(90% 70% at 88% 88%, #D9F0EC 0, transparent 62%), radial-gradient(70% 60% at 85% 12%, #F0EBF9 0, transparent 60%), #FFFBF4; transition:opacity .4s, transform .4s; }
+  .splash.bye { opacity:0; transform:scale(1.03); pointer-events:none; } .spl { position:relative; width:190px; height:190px; display:flex; align-items:center; justify-content:center; } .spl img { max-width:104px; max-height:128px; animation:logo6 .8s cubic-bezier(.2,.8,.3,1) both; }
+  @keyframes logo6 { from { opacity:0; transform:scale(.82); } }
+  .spr6 { position:absolute; inset:0; fill:none; stroke-width:2; } .spr6 circle { stroke:#F0E3C8; } .spr6 .b { stroke:var(--gold); stroke-linecap:round; stroke-dasharray:150 430; transform-origin:50% 50%; animation:spin6 1.4s linear infinite; } .splash.hi .spr6 .b { animation:ring6 .8s ease both; }
+  @keyframes spin6 { to { transform:rotate(360deg); } } @keyframes ring6 { from { stroke-dasharray:0 580; } to { stroke-dasharray:580 0; } }
+  .splash h2 { font-family:var(--serif); font-weight:400; font-size:32px; margin:22px 0 6px; color:var(--ink); letter-spacing:0; animation:rise6 .5s .12s ease both; } .splash p { margin:16px 0 0; color:#6b6458; font-size:15px; animation:rise6 .5s .2s ease both; } .splash.hi p { margin-top:0; }
+  .spb { width:170px; height:4px; border-radius:9px; background:#F3E9D6; overflow:hidden; margin-top:18px; } .spb i { display:block; height:100%; width:40%; border-radius:9px; background:linear-gradient(90deg, var(--gold), var(--lagoon)); animation:bar6 1.2s ease-in-out infinite; }
+  @keyframes bar6 { from { transform:translateX(-110%); } to { transform:translateX(270%); } }
+  /* the logo between two pages: passes over, never blocks a tap */
+  #veil6 { position:fixed; inset:0; z-index:55; pointer-events:none; opacity:0; display:flex; align-items:center; justify-content:center; overflow:hidden; } #veil6 img { height:104px; opacity:0; position:relative; } #veil6 i { position:absolute; top:-10%; bottom:-10%; width:75%; transform:skewX(-9deg) translateX(-190%); } #veil6 i:nth-child(1) { background:linear-gradient(90deg, rgba(251,233,225,.94), rgba(255,250,240,.98)); left:0; } #veil6 i:nth-child(2) { background:linear-gradient(90deg, rgba(255,250,240,.98), rgba(217,240,236,.94)); left:40%; }
+  #veil6.go { opacity:1; } #veil6.go i { animation:veil6 .6s cubic-bezier(.6,0,.3,1) both; } #veil6.go img { animation:vlogo6 .6s ease both; }
+  @keyframes veil6 { 0% { transform:skewX(-9deg) translateX(-190%); } 38%, 55% { transform:skewX(-9deg) translateX(0); } 100% { transform:skewX(-9deg) translateX(200%); } } @keyframes vlogo6 { 0%, 18% { opacity:0; transform:scale(.86); } 42%, 58% { opacity:1; transform:none; } 100% { opacity:0; transform:scale(1.08); } }
+  body.in6 .tabs button.on { animation:tab6 .4s ease; } @keyframes tab6 { 50% { transform:translateY(-3px); } }
+  body.in6 .orow, body.in6 .mrow, body.in6 .loc, body.in6 .s6, body.in6 .hn, body.in6 .hl, body.in6 .mo, body.in6 .labg, body.in6 .gr6 { animation:rise6 .42s ease both; } body.in6 :is(.orow,.loc,.s6,.hn,.hl,.mo,.labg,.gr6):nth-child(2) { animation-delay:.05s; } body.in6 :is(.orow,.loc,.s6,.hn,.hl,.mo,.labg,.gr6):nth-child(3) { animation-delay:.1s; } body.in6 :is(.orow,.loc,.s6,.hn,.hl,.mo,.labg,.gr6):nth-child(4) { animation-delay:.15s; } body.in6 :is(.orow,.loc,.s6,.hn,.hl,.mo,.labg,.gr6):nth-child(n+5) { animation-delay:.2s; }
+  .side:not(.hidden) .sideIn { animation:side6 .26s cubic-bezier(.2,.8,.3,1); } @keyframes side6 { from { transform:translateX(40px); opacity:0; } } .hist:not(.hidden) .histIn { animation:rise6 .24s ease; }
+  button { transition:background .15s, border-color .15s, box-shadow .15s, transform .1s; } button:active { transform:scale(.985); }
+  /* home banner */
+  .hero6 { display:grid; grid-template-columns:1fr 250px; border-radius:22px; overflow:hidden; background:linear-gradient(110deg, #FFF6E6 0, var(--blush) 45%, var(--lagoon-l) 100%); margin:18px 0; text-align:left; } .hx { padding:24px 26px; min-width:0; } .hx h2 { font-family:var(--serif); font-weight:400; font-size:26px; margin:0 0 4px; letter-spacing:0; } .hx p { margin:0; color:#5f574a; font-size:14.5px; }
+  .himg { position:relative; min-height:170px; } .himg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 25%; border-radius:120px 0 0 120px; animation:pan6 14s ease-in-out infinite alternate; } @keyframes pan6 { to { object-position:50% 45%; } }
+  .hbest { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px; } .hbest > span { font-size:13px; font-weight:600; color:var(--lagoon); filter:brightness(.75); flex-basis:100%; } .hbest figure { margin:0; position:relative; } .hbest .ph { width:64px; height:64px; border-radius:50%; border:3px solid #fff; box-shadow:0 5px 14px rgba(120,90,40,.18); overflow:hidden; display:block; background:#fff; } .hbest .ph img { width:100%; height:100%; object-fit:cover; } .hbest figure { animation:rise6 .5s ease both; } .hbest figure:nth-of-type(2) { animation-delay:.08s; } .hbest figure:nth-of-type(3) { animation-delay:.16s; } .hbest figure:nth-of-type(4) { animation-delay:.24s; } .hbest figure:nth-of-type(5) { animation-delay:.32s; }
+  .hbest figcaption { position:absolute; right:-4px; bottom:-2px; background:var(--coral); color:#fff; border-radius:99px; font-size:11px; font-weight:600; padding:2px 7px; }
+  /* pop-up cards + saving */
+  .pops { position:fixed; right:18px; top:18px; z-index:95; display:flex; flex-direction:column; gap:10px; width:min(390px, calc(100vw - 28px)); } .popc { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #EBDCBC; border-left:5px solid var(--gold); border-radius:16px; padding:13px 12px 13px 14px; box-shadow:0 14px 40px rgba(80,60,20,.2); animation:pop6 .42s cubic-bezier(.2,1.3,.4,1) both; text-align:left; } .popc.bye { opacity:0; transform:translateX(40px); transition:.25s; }
+  @keyframes pop6 { from { opacity:0; transform:translateY(-22px) scale(.95); } }
+  .popc.good { border-left-color:#2E7D5B; } .popc.bad { border-left-color:var(--red); } .popc.news { border-left-color:var(--lagoon); background:linear-gradient(100deg, #fff 55%, var(--lagoon-l)); } .popc.urg { border-left-color:var(--coral); } .popc > div { flex:1; min-width:0; } .popc b { display:block; font-size:14.5px; } .popc span { font-size:13px; color:#5d564a; overflow-wrap:anywhere; } .popi { width:12px; height:12px; border-radius:50%; background:var(--gold); flex:none; } .news .popi { background:var(--lagoon); animation:ping6 1.6s ease-out infinite; } .good .popi { background:#2E7D5B; } .bad .popi { background:var(--red); }
+  @keyframes ping6 { 0% { box-shadow:0 0 0 0 rgba(31,154,146,.5); } 100% { box-shadow:0 0 0 13px rgba(31,154,146,0); } }
+  .popc .popo { padding:9px 16px; min-height:0; border-radius:999px; letter-spacing:.2px; text-transform:none; } .popx { border:0; background:none; font-size:20px; color:#8a8275; padding:4px 8px; min-height:36px; } .tabs .badge { animation:pop6 .4s ease both; }
+  .sqbox { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 30px); opacity:0; pointer-events:none; z-index:58; background:#fff; border:1px solid #EBDCBC; border-radius:999px; padding:9px 18px; font-size:13.5px; box-shadow:0 8px 24px rgba(80,60,20,.16); display:flex; gap:10px; align-items:center; transition:.25s; white-space:nowrap; } .sqbox.on { opacity:1; transform:translate(-50%, 0); } .sqbox i { width:14px; height:14px; border-radius:50%; border:2px solid #EFE2C6; border-top-color:var(--lagoon); animation:spin6 .8s linear infinite; }
+  /* order: one list */
+  .ol6s { border:1px solid var(--line); border-radius:14px; overflow:hidden; } .ol6 + .ol6 { border-top:1px solid var(--line); } .side .olb { display:grid; grid-template-columns:auto 1fr auto 14px; gap:4px 12px; align-items:center; width:100%; border:0; background:#fff; text-align:left; padding:11px 12px; border-radius:0; font-weight:400; text-transform:none; letter-spacing:0; font-size:13.5px; } .olb:hover, .ol6.open .olb { background:#FFFBF2; } .olb > .ph { grid-row:1 / 3; } .oln small, .olp small, .olg small { display:block; color:#776f62; font-size:12px; } .olp { text-align:right; } .olp b { font-weight:600; } .olg { grid-column:2 / 4; } .olg .obar { height:7px; margin:2px 0 4px; } .olb .car { grid-row:1 / 3; grid-column:4; color:var(--gold-d); } .olpcs { background:#FDFBF6; padding:0 12px 4px; } .olpcs .opc:first-child { border-top:0; } .olpcs .opc .jr { margin-left:0; } .oln2 { margin:0; padding:0 12px 10px 76px; } .ol6s .pototal { margin:0; border-radius:0; border-width:1px 0 0; }
+  .orow .or2 small { display:block; } .tp6 { display:inline-block; font-size:11px; font-weight:600; border-radius:99px; padding:1px 8px; background:#FBF0DA; color:#7A5A1E; } .tp6.wholesale { background:var(--lagoon-l); color:#12645E; } .psp .tp6 { display:block; text-align:center; margin-top:2px; }
+  /* timeline */
+  .g-quo { background:var(--amethyst); } .g-make { background:#C98A1B; } .g-wait { background:var(--lagoon); } .g-due { background:repeating-linear-gradient(45deg, #A3203A 0 5px, #C25068 5px 8px); } .olegend i.g-duemark { background:none; border-left:2px dashed #A3203A; border-radius:0; width:4px; }
+  .gt { position:relative; height:16px; border-radius:6px; background:#F8F3E8; } .gt i { position:absolute; top:0; bottom:0; border-radius:4px; box-shadow:0 0 0 1px #fff; transform-origin:0 50%; } .gt i.on { background-image:linear-gradient(90deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); background-size:220% 100%; animation:sk6 2.4s linear infinite; } .gt u { position:absolute; top:-4px; bottom:-4px; border-left:2px dashed #A3203A; } .gt em { position:absolute; top:-9px; bottom:-9px; border-left:1px solid #EFE7D7; } .gt em.now { border-left:2px solid #2B2B2B; opacity:.35; z-index:2; }
+  body.in6 .gt i, .side .gt i { animation:grow6 .7s cubic-bezier(.2,.8,.3,1) both; } @keyframes grow6 { from { transform:scaleX(0); } }
+  .gantt.one { display:grid; gap:12px; } .gl { display:grid; grid-template-columns:104px 1fr 62px; gap:2px 10px; align-items:center; font-size:13px; } .gl b { text-align:right; font-weight:600; font-size:12.5px; } .gl small { grid-column:2 / 4; color:#776f62; font-size:12px; } .glate { color:#A3203A; font-weight:600; font-size:13.5px; margin:10px 0 0; } .gok { color:#12645E; font-weight:600; font-size:13.5px; margin:10px 0 0; }
+  .gev { list-style:none; padding:0; margin:14px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:0 18px; } .gev li { font-size:12.5px; padding:6px 0; } .gev span { color:#776f62; } .gev b { font-weight:600; white-space:nowrap; }
+  .gantt.all { border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:10px; background:#fff; } .gax, .gr6 { display:grid; grid-template-columns:230px 1fr 92px; gap:16px; align-items:center; padding:12px 16px; } .gax { padding:10px 16px 4px; } .gax div { position:relative; height:16px; } .gax small { position:absolute; transform:translateX(-50%); font-size:11px; color:#776f62; white-space:nowrap; } .gax small.now { font-weight:700; color:var(--ink); background:#fff; padding:0 4px; z-index:1; } .gr6 { width:100%; border:0; border-top:1px solid #F3EEE4; border-radius:0; background:#fff; text-align:left; font-weight:400; text-transform:none; letter-spacing:0; font-size:13.5px; } .gr6:hover { background:#FFFBF2; } .gr6 > span > b { font-family:var(--serif); font-weight:400; color:var(--gold-d); font-size:15px; } .gr6 small { display:block; color:#776f62; font-size:12px; } .gn { text-align:right; font-weight:600; font-size:13px; } .gn .wr { font-style:normal; color:#A3203A; }
+  body.hasside .gax, body.hasside .gr6 { grid-template-columns:150px 1fr 74px; }
+  /* stock by stage */
+  .stg6 { display:grid; grid-template-columns:repeat(auto-fit, minmax(112px, 1fr)); gap:10px; margin:16px 0; } .s6 { border:1px solid var(--line); border-top:4px solid var(--c, var(--gold)); border-radius:14px; background:#fff; padding:11px 10px; text-align:center; text-transform:none; letter-spacing:0; } .s6 b { display:block; font-family:var(--serif); font-weight:400; font-size:24px; } .s6 span { font-size:12px; font-weight:500; color:#5d564a; line-height:1.25; display:block; } .s6:hover, .s6.on { box-shadow:0 6px 18px rgba(120,90,40,.14); } .s6.on { background:#FFFBF2; border-color:var(--c, var(--gold)); }
+  .s-ord { --c:#BBAF98; } .s-make, .s-move { --c:#C98A1B; } .s-mine { --c:#C8A868; } .s-ret { --c:#C2566B; } .s-bali, .s-shop { --c:var(--lagoon); } .s-usa, .s-sold { --c:var(--amethyst); } .s-can, .s-smp { --c:var(--coral); } .s-chk { --c:#D9745A; } .s-oth, .s-sent { --c:#8E9BB0; }
+  .stot td { position:sticky; bottom:0; background:#FBF3DF; font-weight:700; padding:10px 6px !important; } .stot td:first-child { text-align:left; padding-left:14px !important; }
+  .st6 { border:0; background:none; padding:2px 4px 2px 0; min-height:30px; text-transform:none; letter-spacing:0; display:inline-flex; align-items:center; gap:3px; vertical-align:middle; } .st6 i { font-style:normal; color:var(--gold-d); font-size:16px; } .st6:hover .pill { box-shadow:0 0 0 2px rgba(200,168,104,.4); }
+  .tabs button.on { background:linear-gradient(180deg, transparent, rgba(200,168,104,.12)); }
+  .inv5 .ivc { display:block; font-size:9.5px; color:#7a7264; } .inv5 .ivsn { white-space:nowrap; font-size:9.5px; font-family:var(--sans); }
+  @media (max-width: 760px) {
+    .split { grid-template-columns:1fr; border-radius:20px; } .intro { padding:20px 18px 18px; display:grid; grid-template-columns:104px 1fr; column-gap:22px; text-align:left; align-items:center; border-bottom:0; } .archw { width:104px; margin:12px 0 12px 12px; } .archw .ar2 { inset:-12px; } .archw .ar1 { inset:-6px; } .intro h2 { font-size:18px; margin:0; min-height:4em; display:flex; align-items:center; } .intro p { display:none; }
+    .hero6 { grid-template-columns:1fr 112px; margin:12px 0; } .hx { padding:18px 14px 18px 18px; } .hx h2 { font-size:21px; } .himg img { border-radius:70px 0 0 70px; } .hbest .ph { width:46px; height:46px; } .hbest { gap:7px; } .hbest figure:nth-of-type(n+5) { display:none; }
+    .pops { left:14px; right:14px; top:calc(10px + env(safe-area-inset-top)); width:auto; } .gax { display:none; } .gr6, body.hasside .gr6 { grid-template-columns:1fr auto; gap:6px 12px; } .gr6 .gt { grid-column:1 / -1; grid-row:2; } .gr6 .gt em:not(.now) { display:none; } .gl { grid-template-columns:92px 1fr 56px; }
+    .stg6 { grid-template-columns:repeat(4, 1fr); gap:7px; } .s6 { padding:8px 3px; } .s6 b { font-size:19px; } .s6 span { font-size:10.5px; } .stot { display:none !important; } .olb { gap:4px 10px; } #veil6 img { height:84px; } .splash h2 { font-size:27px; }
+  }
+  .ostate.urg { background:#FBE3DA; color:#A4401F; font-weight:600; } .dsecs button.on, .dsecs button.on:hover { background:linear-gradient(100deg, #B98F45, #D3AE66); color:#fff; } .tag5 { background:var(--lagoon-l); color:#12645E; } .hist { background:rgba(120,98,58,.34); }
+  .signin input { letter-spacing:.3px; text-align:left; } .ol6s .pototal { padding:11px 14px; } .stg6 { grid-template-columns:repeat(auto-fit, minmax(98px, 1fr)); }
+  @media (max-width: 760px) { .intro { grid-template-columns:128px 1fr; column-gap:14px; } }
+  body.calm6 *, body.calm6 *::before, body.calm6 *::after, .calm6, .calm6 * { animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } .calm6 .spb i { width:100%; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+  @media print { .splash, #veil6, .pops, .sqbox { display:none !important; } body { background:#fff; } }
 </style>
 </head>
 <body>
@@ -840,15 +926,10 @@
   <section id="login">
     <div class="split">
       <div class="intro">
-        <div class="eyebrow">Piece-by-piece tracking</div>
-        <h2>Every piece,<br>from factory to shop.</h2>
-        <p>One sticker on each handmade piece. One scan at every step.</p>
-        <ol class="steps">
-          <li><span>1</span>Made &amp; checked at the factory</li>
-          <li><span>2</span>Sent to Bali, USA or Canada</li>
-          <li><span>3</span>Placed in shops, sold or returned</li>
-        </ol>
-        <div class="fine">Each team sees only its own stock. Every scan is saved with who and when.</div>
+        <svg class="wave6" viewBox="0 0 600 700" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 560C120 470 180 640 320 540S520 420 640 500"/><path d="M-20 600C140 500 200 690 340 580S540 460 640 540"/><path d="M-20 640C160 540 220 730 360 620S560 500 640 580"/></svg>
+        <div class="archw"><div class="arch6" id="arch6"></div><i class="ar1"></i><i class="ar2"></i></div>
+        <h2 id="line6">Adorn yourself with meaning, not just beauty.</h2>
+        <p>Handmade in Indonesia. One sticker on each piece, one scan at every step.</p>
       </div>
       <div class="signin">
         <div class="langtop" id="langTop"></div>
@@ -866,10 +947,14 @@
         <div id="pinStep" class="hidden">
           <a href="#" class="back" onclick="pickTeam('');return false">‹ Choose another team</a>
           <div class="chosen"><span class="ico" id="pickIco"></span><div><b id="pickName"></b><small id="pickSub"></small></div></div>
-          <label for="pin">Password (PIN)</label>
-          <input id="pin" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Enter your PIN" onkeydown="if(event.key==='Enter'){signIn();}">
+          <form id="logF" onsubmit="signIn(true);return false">
+          <label for="usr">User name</label>
+          <input id="usr" name="username" type="text" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" placeholder="Your name">
+          <label for="pin">Password</label>
+          <div class="pw6"><input id="pin" name="password" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Enter your PIN">
+          <button type="button" id="eye6" onclick="eye6()" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
           <a href="#" id="kbdLink" class="kbd" onclick="toggleKbd();return false">Use letter keyboard (ABC)</a>
-          <button class="primary big" style="margin-top:14px" onclick="signIn()">Sign in</button>
+          <button type="submit" class="primary big" style="margin-top:14px">Sign in</button></form>
         </div>
         <div id="loginMsg"></div>
       </div>
@@ -901,7 +986,7 @@
     <div id="ordersView" class="hidden"><div id="orders"></div></div>
     <div id="stockView" class="hidden">
       <div id="stockList">
-        <button style="width:100%" class="sref" onclick="loadStock()">Refresh</button>
+        <button style="width:100%" class="sref" onclick="loadStock(true)">Refresh</button>
         <div id="stock"></div>
       </div>
       <div id="stockDetail" class="hidden">
@@ -984,6 +1069,94 @@ function show(el, text, cls) { el.innerHTML = text ? '<div class="msg ' + cls + 
 let LANG = (function () { try { const v = localStorage.getItem('indah_lang'); if (v) return v; } catch (e) {} return /^id/i.test(navigator.language || '') ? 'id' : 'en'; })();
 const ID_MON = { Jan: 'Jan', Feb: 'Feb', Mar: 'Mar', Apr: 'Apr', May: 'Mei', Jun: 'Jun', Jul: 'Jul', Aug: 'Agu', Sep: 'Sep', Oct: 'Okt', Nov: 'Nov', Dec: 'Des' };
 const T_ID = {
+  // V6 (25 Dec 2026)
+  'View': 'Lihat', 'ordered': 'dipesan', 'approved by': 'disetujui oleh', 'Price agreement': 'Persetujuan harga',
+  'User name': 'Nama pengguna',
+  'Your name': 'Nama Anda',
+  'Password': 'Kata sandi',
+  'Enter your user name.': 'Masukkan nama pengguna Anda.',
+  'Wrong user name or password': 'Nama pengguna atau kata sandi salah',
+  'Show password': 'Tampilkan kata sandi',
+  'Adorn yourself with meaning, not just beauty.': 'Hiasi diri dengan makna, bukan hanya keindahan.',
+  'Jewelry with purpose.': 'Perhiasan dengan makna.',
+  'Handcrafted in Indonesia by skilled artisans.': 'Dibuat tangan di Indonesia oleh pengrajin ahli.',
+  'Sustainable gold and silver, made to last.': 'Emas dan perak berkelanjutan, dibuat agar tahan lama.',
+  'Align with your inner energy.': 'Selaras dengan energi batin Anda.',
+  'Caring for the energy you carry.': 'Merawat energi yang Anda bawa.',
+  'Handmade in Indonesia. One sticker on each piece, one scan at every step.': 'Buatan tangan Indonesia. Satu stiker di setiap perhiasan, satu scan di setiap langkah.',
+  'Welcome': 'Selamat datang',
+  'Best sellers': 'Paling laku',
+  'Just made': 'Baru dibuat',
+  'From the collection': 'Dari koleksi',
+  'Animations': 'Animasi',
+  'Timeline': 'Linimasa',
+  'Order timeline': 'Linimasa pesanan',
+  'How long each order takes, from the order to the last piece sent.': 'Berapa lama setiap pesanan, dari pemesanan sampai perhiasan terakhir dikirim.',
+  'Also show finished orders': 'Tampilkan juga pesanan selesai',
+  'Price agreed': 'Harga disetujui',
+  'Production': 'Produksi',
+  'Late': 'Terlambat',
+  'Today': 'Hari ini',
+  'Quotation': 'Penawaran',
+  'Approved': 'Disetujui',
+  'Production started': 'Produksi dimulai',
+  'First piece made': 'Perhiasan pertama jadi',
+  'All made': 'Semua jadi',
+  'First sent': 'Pertama dikirim',
+  'All sent': 'Semua dikirim',
+  'Tap an order to open it. Days are counted from the order date.': 'Tekan pesanan untuk membukanya. Hari dihitung dari tanggal pesanan.',
+  '{n} day': '{n} hari',
+  '{n} days late': 'terlambat {n} hari',
+  '{n} day late': 'terlambat {n} hari',
+  '{n} days left': 'sisa {n} hari',
+  '{n} day left': 'sisa {n} hari',
+  'Needed today': 'Dibutuhkan hari ini',
+  'same day': 'hari yang sama',
+  'today': 'hari ini',
+  'Finished {n} days late': 'Selesai terlambat {n} hari',
+  'Finished orders': 'Pesanan selesai',
+  'No open orders right now.': 'Belum ada pesanan terbuka.',
+  'Approved order': 'Pesanan disetujui',
+  'Designs': 'Desain',
+  'Tap a design to see its pieces.': 'Tekan desain untuk melihat perhiasannya.',
+  'failed QC': 'gagal QC',
+  'wholesale': 'grosir',
+  'retail': 'eceran',
+  'Prices are filled in by quantity:': 'Harga diisi menurut jumlah:',
+  'Change any price if needed, then send.': 'Ubah harga jika perlu, lalu kirim.',
+  '{n} or more of one design (gold + silver) = wholesale price, less = retail price.': '{n} atau lebih dari satu desain (emas + perak) = harga grosir, kurang = harga eceran.',
+  'Factory warehouse': 'Gudang pabrik',
+  'Returned / rejected': 'Retur / ditolak',
+  'Sent to Bali': 'Dikirim ke Bali',
+  'Sent to USA': 'Dikirim ke USA',
+  'Sent to Canada': 'Dikirim ke Kanada',
+  'Sent elsewhere': 'Dikirim ke tempat lain',
+  'Coming to me': 'Dalam perjalanan ke saya',
+  'To check': 'Perlu dicek',
+  'My warehouse': 'Gudang saya',
+  'Samples': 'Sampel',
+  'Rejected / back to factory': 'Ditolak / kembali ke pabrik',
+  'Sent to other teams': 'Dikirim ke tim lain',
+  'In warehouse': 'Di gudang',
+  'Every piece from the order until it is sent.': 'Setiap perhiasan dari pesanan sampai dikirim.',
+  'Every piece from the factory until it is sold.': 'Setiap perhiasan dari pabrik sampai terjual.',
+  'Tap a number to see those pieces. A single piece opens its own history. Sent = the last 12 months.': 'Tekan angka untuk melihat perhiasannya. Satu perhiasan langsung membuka riwayatnya. Dikirim = 12 bulan terakhir.',
+  'Tap a number to see those pieces. A single piece opens its own history. Sold = the last 12 months.': 'Tekan angka untuk melihat perhiasannya. Satu perhiasan langsung membuka riwayatnya. Terjual = 12 bulan terakhir.',
+  'New order from INDAH': 'Pesanan baru dari INDAH',
+  'New order from INDAH (urgent)': 'Pesanan baru dari INDAH (mendesak)',
+  'Enter your prices and send the quotation.': 'Isi harga Anda dan kirim penawaran.',
+  'Quotation sent back': 'Penawaran dikembalikan',
+  'Order approved': 'Pesanan disetujui',
+  'You can start production.': 'Anda bisa mulai produksi.',
+  'Quotation from the factory': 'Penawaran dari pabrik',
+  'Saving {n} piece(s)…': 'Menyimpan {n} pcs…',
+  'Saved {n} piece(s)': '{n} pcs tersimpan',
+  '{n} piece(s) not saved': '{n} pcs tidak tersimpan',
+  'Saving {n} piece(s). You can scan the next ones.': 'Menyimpan {n} pcs. Anda bisa scan yang berikutnya.',
+  'Waiting for the connection: {n} piece(s) not saved yet': 'Menunggu koneksi: {n} pcs belum tersimpan',
+  'No internet connection': 'Tidak ada internet',
+  'You see the last data of this device.': 'Anda melihat data terakhir di perangkat ini.',
+  'Could not update': 'Tidak bisa memperbarui',
   // sign-in
   'Stock tracking': 'Pelacakan stok', 'Barcode stock tracking': 'Pelacakan stok dengan barcode', 'Piece-by-piece tracking': 'Pelacakan per perhiasan',
   'Every piece,': 'Setiap perhiasan,', 'from factory to shop.': 'dari pabrik sampai toko.',
@@ -1724,7 +1897,7 @@ function tr(t) {
   return t;
 }
 // translate a piece of the page in place (text, placeholders, labels); option values are kept in English
-const ATTRS = ['placeholder', 'aria-label', 'title', 'label'];
+const ATTRS = ['data-l', 'placeholder', 'aria-label', 'title', 'label'];
 function trNode(root) {
   if (LANG !== 'id' || !root) return;
   if (root.nodeType === 3) { trText(root); return; }
@@ -2119,7 +2292,7 @@ function pickTeam(k) {
   const t = document.querySelector('.team[onclick*="\'' + k + '\'"] .ico');
   $('pickIco').innerHTML = t ? t.innerHTML : '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>';
   $('pickName').textContent = TEAM_NAME[k][0]; $('pickSub').textContent = TEAM_NAME[k][1];
-  $('pin').value = ''; setKbd(k === 'admin' ? 'text' : 'numeric'); setTimeout(() => $('pin').focus(), 50);
+  $('pin').value = ''; $('usr').value = load('indah_user_' + k); setKbd(k === 'admin' ? 'text' : 'numeric'); setTimeout(() => $($('usr').value ? 'pin' : 'usr').focus(), 50);
 }
 // PIN keyboard: numbers by default, letters for Admin; the link switches (for PINs with letters)
 function setKbd(m) {
@@ -2130,36 +2303,66 @@ function toggleKbd() {
   const p = $('pin'); setKbd(p.getAttribute('inputmode') === 'numeric' ? 'text' : 'numeric');
   p.blur(); p.focus();                               // the phone opens the new keyboard
 }
-function signIn() {
-  PIN = $('pin').value.trim();
+function eye6() { const p = $('pin'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('eye6').setAttribute('aria-pressed', on); p.focus(); }
+const nm6 = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+/** hand = typed on the sign-in page (user name + password); otherwise this device is still signed in */
+function signIn(hand) {
+  PIN = $('pin').value.trim(); const usr = $('usr').value.trim();
+  if (hand && !usr) { show($('loginMsg'), 'Enter your user name.', 'err'); $('usr').focus(); return; }
   if (!PIN) { show($('loginMsg'), 'Enter your PIN.', 'err'); return; }
-  show($('loginMsg'), 'Checking…', 'ok');
-  call('setup').then(setup => {
-    if (PICK && TEAM_PICK[PICK].indexOf(setup.role) < 0) {
-      PIN = ''; show($('loginMsg'), 'This PIN is not for ' + TEAM_NAME[PICK][0] + '. Choose your own team, or check the PIN.', 'err'); return;
+  show($('loginMsg'), 'Checking…', 'ok'); splash('load'); const t0 = Date.now(), team = PICK;
+  const fail = m => { splashOff(); PIN = ''; dropData(); show($('loginMsg'), m, 'err'); };
+  const check = s => hand && nm6(usr) !== nm6(s.name) && nm6(usr) !== nm6(s.name).split(' ')[0] ? 'Wrong user name or password'
+    : team && TEAM_PICK[team].indexOf(s.role) < 0 ? 'This PIN is not for ' + TEAM_NAME[team][0] + '. Choose your own team, or check the PIN.' : '';
+  const go = s => { if (hand && team) store('indah_user_' + team, usr); store('indah_pin', PIN); const link = !!LINK_ID; enter(s); if (link) { splashOff(); return; }      // a scanned sticker opens at once
+    setTimeout(() => { splash('hi', NAME); setTimeout(splashOff, CALM() || !hand ? 900 : 1500); }, CALM() || !hand ? 0 : Math.max(0, 700 - (Date.now() - t0))); };
+  openData().then(have => {
+    if (have && !hand) {                 // this device was signed in: the last data shows at once, the PIN is checked meanwhile
+      const s = JSON.parse(DATA.setup.s); go(s);
+      call('setup').then(n => { if (n.role !== s.role) { putData('setup', null, n); setTimeout(() => location.reload(), 1200); return; } SRV = n.srv || {}; SRV_VER = SRV_VER || n.ver || ''; if (putData('setup', null, n)) useSetup(n); begin(); })
+        .catch(e => { if (/Wrong PIN|used by two people/.test(e.message)) { store('indah_pin'); dropData().then(() => location.reload()); return; } show6(e.message); begin(); });
+      return;
     }
-    NAME = setup.name; ROLE = setup.role; store('indah_pin', PIN);
-    ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS; HUBWHO = setup.hubWho || {};
-    AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
-    PH = setup.photos || {}; TYPE_NAMES = setup.typeNames || {};
-    $('manual').placeholder = viewOnlyHint();
-    $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
-    refreshNames(); $('langApp').innerHTML = langSwitch();
-    setTabs();
-    $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
-    show($('loginMsg'), '', '');
-    let pend = []; try { pend = JSON.parse(load('indah_pending2') || '[]'); } catch (e) {}
-    pend.forEach(p => { if (p && p.id && !items.has(p.id)) addId(p.id, { quiet: true, preset: p, via: p.via }); });
-    loadPieces(); loadBadges(); sendErrs();
-    if (LINK_ID && !items.has(normId(LINK_ID))) addId(LINK_ID, { via: 'scan' }); else if (LINK_ID) show($('msg'), normId(LINK_ID) + ' is already in the list.', 'ok');
-    const toScan = !!LINK_ID || items.size > 0;
-    LINK_ID = '';
-    render(); syStart(); loadTags();
-    tab(toScan ? 'scan' : ROLE === 'admin' ? 'dash' : 'stock');
-    if (!toScan && !load('indah_tour_' + ROLE)) setTimeout(startTour, 700);      // first time on this phone: the 1-minute tour
-  }).catch(e => { if (!PICK) pickTeam(''); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : e.message, 'err'); });
+    return call('setup', hand ? { user: usr } : undefined).then(s => { const bad = check(s); if (bad) { fail(bad); return; } SRV = s.srv || {}; SRV_VER = s.ver || ''; putData('setup', null, s); go(s); begin(); });
+  }).catch(e => { const tech = TECH.test(e.message); if (!hand && !tech) store('indah_pin'); if (!PICK) pickTeam(''); splashOff(); show($('loginMsg'), e.message === 'Failed to fetch' ? 'No internet connection. Try again.' : hand && e.message === 'Wrong PIN' ? 'Wrong user name or password' : e.message, 'err'); });
 }
-function signOut() { store('indah_pin'); location.href = location.pathname; }
+function useSetup(setup) {
+  NAME = setup.name; ROLE = setup.role;
+  ACTIONS = setup.actions; TEAMS_LIST = setup.teams || []; MISSED_WORDS = setup.missedWords || MISSED_WORDS; HUBWHO = setup.hubWho || {};
+  AMAP = {}; ACTIONS.forEach(a => AMAP[a.key] = a);
+  PH = setup.photos || {}; TYPE_NAMES = setup.typeNames || {};
+  $('manual').placeholder = viewOnlyHint();
+  $('who').textContent = NAME; $('team').textContent = setup.roleName; $('sub').textContent = setup.roleName;
+}
+let BEGUN = false, FIRST6 = '';
+/** Draws the app for this person (from the server or from the last visit) */
+function enter(setup) {
+  useSetup(setup); refreshNames(); $('langApp').innerHTML = langSwitch();
+  if (DATA.badges) try { BADGE = Object.assign(JSON.parse(DATA.badges.s), { news: [] }); } catch (e) {}
+  setTabs(); document.body.classList.add('in'); document.body.classList.toggle('calm6', CALM());
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('bar').classList.remove('hidden');
+  show($('loginMsg'), '', '');
+  if (DATA.pieces) try { fillCache(JSON.parse(DATA.pieces.s)); } catch (e) {}
+  let pend = []; try { pend = JSON.parse(load('indah_pending2') || '[]'); } catch (e) {}
+  pend.forEach(p => { if (p && p.id && !items.has(p.id)) addId(p.id, { quiet: true, preset: p, via: p.via }); });
+  const f = ROLE === 'admin' ? 'dash' : 'stock';
+  if (!LINK_ID && !items.size && DATA[f]) {             // the page of the last visit, while the server is asked
+    FIRST6 = TAB = f; $('scanView').classList.add('hidden'); $('bar').classList.add('hidden'); $(f + 'View').classList.remove('hidden'); $('tabScan').classList.remove('on'); $(TAB_ID[f]).classList.add('on');
+    try { const d = JSON.parse(DATA[f].s); if (f === 'dash') { DASH = prepDash(d); renderDash(); } else renderStock(d); } catch (e) {}
+  }
+}
+/** Once the server answered: the first page, the pieces and the badges are asked for together */
+function begin() {
+  if (BEGUN) return; BEGUN = true;
+  const toScan = !!LINK_ID || items.size > 0, link = LINK_ID; LINK_ID = '';
+  loadPieces(); loadBadges(); setTimeout(sendErrs, 4000);
+  if (link && !items.has(normId(link))) addId(link, { via: 'scan' }); else if (link) show($('msg'), normId(link) + ' is already in the list.', 'ok');
+  render(); syStart(); loadTags(); sqResume();
+  if (TAB === FIRST6) refreshTab(); else if (!FIRST6 && TAB === 'scan') tab(toScan ? 'scan' : ROLE === 'admin' ? 'dash' : 'stock');
+  setTimeout(prefetch, 1200);
+  if (!toScan && !load('indah_tour_' + ROLE)) setTimeout(startTour, 2600);      // first time on this phone: the 1-minute tour
+}
+function signOut() { store('indah_pin'); dropData().then(() => { location.href = location.pathname; }); }
 
 // Live camera: keeps scanning until stopped
 // corners flash: green = INDAH sticker read, gold = already in the list, red = not an INDAH sticker
@@ -2297,7 +2500,7 @@ function setTabs() {
   paintBadges();
 }
 function tab(t) {
-  if (t !== TAB) { FIND = ''; OPEN_ROW = ''; }
+  if (t !== TAB) { FIND = ''; OPEN_ROW = ''; pass6(t); }
   hideSide();
   TAB = t;
   const v = { stock: 'stockView', dash: 'dashView', orders: 'ordersView', moves: 'movesView', shops: 'stockView', probs: 'probsView', more: 'moreView' };
@@ -2327,10 +2530,10 @@ function orderState(o) {
   if (o.stock + o.repair > 0) return ['Ready at factory', 'ok'];
   return ['Complete – all sent', 'done'];
 }
-function loadStock() {
-  closeStock();
-  $('stock').innerHTML = '<div class="msg ok">Loading…</div>';
-  call('stock').then(d => { STOCK_FRESH = Date.now(); renderStock(d); }).catch(e => { $('stock').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+/** fresh = read the sheet again (Refresh button); quiet = in the background, an open page stays open */
+function loadStock(fresh, quiet) {
+  if (!quiet) closeStock();
+  return quick(['stock', 'shops'], 'stock', [['stock']], (r, old) => { if (old && quiet && STOCK) return; renderStock(r[0]); }, fresh).then(() => { STOCK_FRESH = Date.now(); });
 }
 
 // ----- My stock: one line per stock type at each place; tap opens it as its own page -----
@@ -2400,7 +2603,7 @@ function renderStock(d) {
   STOCK = d; refreshNames();
   const note = STOCK_MSG ? '<div class="msg ok">' + esc(STOCK_MSG) + '</div>' : ''; STOCK_MSG = '';
   const admin = d.role === 'admin';
-  document.body.classList.toggle('wideStock', admin && STOCK_VIEW === 'product');
+  document.body.classList.toggle('wideStock', admin ? STOCK_VIEW === 'product' : TAB !== 'shops');
   if (FLAG_GO) { FLAG_GO = false; const li = d.locations.findIndex(L => L.missedBox); if (li >= 0) setTimeout(() => openStock(li, 0), 0); }
   if (admin && STOCK_VIEW === 'product') { $('stock').innerHTML = note + stockPicker() + productHtml(d); return; }
   if (admin && STOCK_VIEW === 'combined') { $('stock').innerHTML = note + stockPicker() + combinedHtml(d); return; }
@@ -2422,9 +2625,8 @@ function renderStock(d) {
   const shops = admin ? [] : (d.shops || []).slice().sort((a, b) => a.localeCompare(b));
   // My stock / Factory stock: the home place as a table like the Google Sheet (design × Gold / Silver), then the status boxes
   if (!admin && TAB !== 'shops') {
-    const homeL = shown.find(x => !x[0].missedBox && !x[0].sentBox && shops.indexOf(x[0].location) < 0);
     const rest = shown.filter(x => shops.indexOf(x[0].location) < 0);
-    $('stock').innerHTML = head + (homeL ? gridHtml(homeL[0], d.role === 'factory') : '<div class="msg ok">No stock here yet.</div>') +
+    $('stock').innerHTML = head + stageHtml(d) +
       (rest.length ? '<h3 class="gsub">By status</h3>' + rest.map(box).join('') : '');
     return;
   }
@@ -2487,10 +2689,10 @@ function soldInfo(p) { return 'sales month ' + esc(p.soldMonth || '–') + ' · 
 // a new piece that failed factory QC stays "In production"; show its last QC reason
 function qcNote(p) { return p.status === 'In production' && p.reason ? '<div class="why">QC failed – back in production: ' + esc(p.reason) + '</div>' : ''; }
 function pieceLine(p, S) {
-  if (p.sentTo) return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<div class="when">' + sentInfo(p) + '</div>' +
+  if (p.sentTo) return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + ' ' + stBtn(p) + '<div class="when">' + sentInfo(p) + '</div>' +
     (p.flag ? '<div class="why">⚠ ' + esc(p.flag.split('\n').join(' · ')) + '</div>' : '') + '</div>';
-  if (p.status === 'Sold') return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + '<span class="when"> · ' + soldInfo(p) + '</span></div>';
-  return '<div class="pc"><button class="pid" data-pid="' + esc(p.id) + '">' + esc(p.id) + '</button> ' + chip(p.colour) +
+  if (p.status === 'Sold') return '<div class="pc"><b>' + esc(p.id) + '</b> ' + chip(p.colour) + ' ' + stBtn(p) + '<span class="when"> · ' + soldInfo(p) + '</span></div>';
+  return '<div class="pc"><button class="pid" data-pid="' + esc(p.id) + '">' + esc(p.id) + '</button> ' + chip(p.colour) + ' ' + stBtn(p) +
     '<span class="when"> · ' + (p.made ? 'made ' + esc(fmtDay(p.made)) : 'not made yet') + ' · ordered ' + (esc(fmtDay(p.ordered)) || '–') +
     (p.orderNo ? ' (order ' + esc(p.orderNo) + ')' : '') +
     (p.when ? ' · last scan ' + esc(fmtWhen(p.when)) + (p.by ? ' ' + esc(p.by) : '') : '') + '</span>' +
@@ -2538,10 +2740,10 @@ function openStock(li, si, fromHistory, swap) {
     rows.forEach((r, n) => {
       rid++;
       const pcs = r.pcs.slice().sort(byFifo), many = pcs.length > 1;
-      const one = many ? '' : pcs[0].sentTo ? '<div class="when">' + esc(pcs[0].id) + ' · ' + sentInfo(pcs[0]) + '</div>' +
+      const one = many ? '' : pcs[0].sentTo ? '<div class="when">' + stBtn(pcs[0]) + esc(pcs[0].id) + ' · ' + sentInfo(pcs[0]) + '</div>' +
         (pcs[0].flag ? '<div class="why">⚠ ' + esc(pcs[0].flag.split('\n').join(' · ')) + '</div>' : '') :
-        pcs[0].status === 'Sold' ? '<div class="when">' + esc(pcs[0].id) + ' · ' + soldInfo(pcs[0]) + '</div>' :
-        '<div class="when">' + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
+        pcs[0].status === 'Sold' ? '<div class="when">' + stBtn(pcs[0]) + esc(pcs[0].id) + ' · ' + soldInfo(pcs[0]) + '</div>' :
+        '<div class="when">' + stBtn(pcs[0]) + esc(pcs[0].id) + (pcs[0].when ? ' · ' + esc(fmtWhen(pcs[0].when)) + (pcs[0].by ? ' ' + esc(pcs[0].by) : '') : '') + '</div>' +
         ((S.problem && pcs[0].reason) || pcs[0].flag ? '<div class="why">' + esc(S.problem && pcs[0].reason ? pcs[0].reason : '⚠ ' + pcs[0].flag) + '</div>' : '') + qcNote(pcs[0]);
       html += '<tr class="r' + (many ? ' many' : '') + '"' + (many ? ' onclick="togglePcs(' + rid + ')"' : '') + '><td class="n">' + (n + 1) + '</td><td>' +
         esc(r.name) + ' ' + chip(r.colour) + one + '</td><td>' + esc(r.sku) + '</td><td class="md">' + dateCell(pcs) + '</td><td class="n q">' +
@@ -2656,7 +2858,7 @@ function lookupOne(id, quiet) {
 // Pieces this team may see, loaded at sign-in and after each save: scans are checked here without waiting for the internet
 const CACHE = new Map(); let CACHE_READY = false;
 function loadPieces() {
-  call('pieces').then(fillCache).catch(() => { CACHE_READY = true; recheck(); });
+  const seq = SAVES; call('pieces').then(d => { if (seq !== SAVES || SAVEQ.length) return; putData('pieces', null, d); fillCache(d); }).catch(() => { CACHE_READY = true; recheck(); });
 }
 function fillCache(d) {
   CACHE.clear();
@@ -2936,6 +3138,7 @@ function save() {
     const a = AMAP[i.choice];
     return { id: i.id, action: i.choice, dest: a.fromDest ? i.location : (a.dest.length ? i.dest : ''), reason: i.reason || '', detail: (i.detail || '').trim(), via: i.via || 'typed' };
   });
+  if (SRV.bid) { saveLater(rows, $('note').value); return; }
   SAVING = true; $('saveBtn').disabled = true; show($('msg'), 'Saving ' + rows.length + '…', 'ok');
   call('save', { data: { note: $('note').value, rows: rows } }).then(r => {
     SAVING = false;
@@ -3029,9 +3232,8 @@ function closeHist() { $('histBox').classList.add('hidden'); document.body.class
 
 // ----- Movements: every scan in / out of my places, newest first -----
 let MV = null, MV_DAYS = 30, MV_FIND = '';
-function loadMoves() {
-  $('moves').innerHTML = '<div class="msg ok">Loading…</div>';
-  call('moves', { days: MV_DAYS }).then(d => { MV = d; renderMoves(); }).catch(e => { $('moves').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+function loadMoves(fresh, quiet) {
+  return quick(['moves'], 'moves', [['moves', { days: MV_DAYS }]], (r, old) => { if (old && quiet && MV) return; MV = r[0]; renderMoves(); }, fresh);
 }
 function renderMoves() {
   const q = MV_FIND.trim().toLowerCase();
@@ -3099,10 +3301,8 @@ function setSec(k) { DF.sec = k; renderDash(); const t = $('dsecs'); if (t && t.
 const DAY = 864e5;
 const dms = s => Date.parse(String(s).replace(' ', 'T').replace(/T(\d):/, 'T0$1:'));   // also old "9:10" times
 const days = (a, b) => (dms(b) - dms(a)) / DAY;
-function loadDash() {
-  $('dash').innerHTML = '<div class="msg ok">Loading…</div>';
-  call('dash').then(d => { DASH = prepDash(d); renderDash(); })
-    .catch(e => { $('dash').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+function loadDash(fresh, quiet) {
+  return quick(['dash'], 'dash', [['dash']], (r, old) => { if (old && quiet && DASH) return; DASH = prepDash(r[0]); renderDash(); }, fresh);
 }
 function prepDash(d) {
   const place = l => d.places[l] || ['', ''];
@@ -3227,7 +3427,7 @@ function renderDash() {
   const SX = {};
   let h = '<div class="dhead"><div><h2>' + hello + ', ' + esc(D.name || NAME) + '</h2><p>' + (D.admin ? 'All teams' : esc(D.roleName)) + ', updated ' + esc(fmtWhen(now)) + '</p>' +
     (D.demo ? '<p class="demo">Demo data for pieces IND-000001 – 000051</p>' : '') + '</div>' +
-    '<button class="dref" onclick="loadDash()" title="Refresh">' + ico('scan') + 'Refresh</button></div>' +
+    '<button class="dref" onclick="loadDash(true)" title="Refresh">' + ico('scan') + 'Refresh</button></div>' +
     '<div class="dfil"><label><span>Period</span>' + sel('range', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days'], ['year', 'This year'], ['all', 'All time']]) + '</label>' +
     (D.admin ? '<label><span>Team</span>' + sel('team', [['', 'All teams']].concat(Object.keys(D.teams).map(t => [t, D.teams[t].name]))) + '</label>' : '') +
     '<label><span>Jewellery</span>' + sel('type', [['', 'All types']].concat(types.map(t => [t, t.charAt(0) + t.slice(1).toLowerCase()]))) + '</label></div>';
@@ -3478,7 +3678,7 @@ function pieceListSide(title, list) {
 
 // ===================== Orders: one list with filters, details in the side panel =====================
 const OF0 = { show: 'open', q: '', quo: '', pri: '', tag: '', sort: 'first' };
-let OF = Object.assign({}, OF0), OVIEW = 'orders', OPCS = {}, OF_T = 0;
+let OF = Object.assign({}, OF0), OVIEW = 'orders', OPCS = {}, OF_T = 0, OFIN = false;
 const QUO = { 'Draft': 'Not sent yet', 'Sent to factory': 'No prices yet', 'Quotation sent': 'Waiting for approval', 'Quotation rejected – please re-quote': 'Rejected', 'Approved – in production': 'Approved', 'Cancelled': 'Cancelled' };
 function mergedOrders() {
   const m = {}, today = stamp();
@@ -3498,11 +3698,14 @@ function mergedOrders() {
 function findOrders(v) { OF.q = v; clearTimeout(OF_T); OF_T = setTimeout(() => { renderOrders(); const f = $('ofind'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 200); }
 function orderSeg() {
   return '<div class="vseg" role="tablist"><button role="tab" aria-selected="' + (OVIEW === 'orders') + '" class="' + (OVIEW === 'orders' ? 'on' : '') + '" onclick="OVIEW=\'orders\';renderOrders()">Orders</button>' +
+    '<button role="tab" aria-selected="' + (OVIEW === 'time') + '" class="' + (OVIEW === 'time' ? 'on' : '') + '" onclick="showGantt()">Timeline</button>' +
     '<button role="tab" aria-selected="' + (OVIEW === 'labels') + '" class="' + (OVIEW === 'labels' ? 'on' : '') + '" onclick="showLabels()"><span>Labels to print</span>' + (BADGE.labels ? '<em>' + BADGE.labels + '</em>' : '') + '</button></div>';
 }
 function renderOrders() {
   if (PO_EDIT) { hideSide(); renderPOForm(); return; }
   if (OVIEW === 'labels') { renderLabels(); return; }
+  if (OVIEW === 'time') { renderGantt(); return; }
+  if (PO.role === 'factory') OF = Object.assign({}, OF0, { show: 'all' });      // the factory has one plain list, no filters
   const admin = PO.role === 'admin', all = mergedOrders(), q = OF.q.trim().toLowerCase();
   let list = all.filter(x => (OF.show === 'all' || (OF.show === 'done' ? x.done : !x.done)) && (!OF.quo || x.quo === OF.quo) && (!OF.pri || (OF.pri === 'Urgent') === x.urgent) && (!OF.tag || !TG || (TG.order[x.no] || []).indexOf(OF.tag) >= 0) &&
     (!q || (x.no + ' ' + x.title + ' ' + (x.po ? x.po.lines.map(l => l.name + ' ' + l.sku).join(' ') : '') + ' ' + (x.st ? x.st.lines.map(l => l.design + ' ' + l.sku).join(' ') : '')).toLowerCase().indexOf(q) >= 0));
@@ -3515,23 +3718,25 @@ function renderOrders() {
   const wait = all.filter(x => x.wait).length, any = OF.q || OF.quo || OF.pri || OF.tag || OF.show !== 'open' || OF.sort !== 'first';
   let h = orderSeg() + '<div class="ohead"><div><h3>Production orders</h3><p>' + (wait ? '<b class="wr">' + (admin ? 'Waiting for your approval' : 'Waiting for your quotation') + ': ' + wait + '</b>' :
       admin ? 'Make an order, the factory sends its price, you approve, labels are made.' : 'New orders from INDAH: enter your price per piece and send the quotation.') + '</p></div>' +
-      '<div class="oacts"><button onclick="loadOrders()">Refresh</button>' + (admin ? '<button class="primary" onclick="newPO()">+ New order</button>' : '') + '</div></div>' +
-    '<div class="ofil"><input id="ofind" type="search" placeholder="Search order, design or code" aria-label="Search orders" value="' + esc(OF.q) + '" oninput="findOrders(this.value)">' +
+      '<div class="oacts"><button onclick="loadOrders(true)">Refresh</button>' + (admin ? '<button class="primary" onclick="newPO()">+ New order</button>' : '') + '</div></div>' +
+    (!admin ? '' : '<div class="ofil"><input id="ofind" type="search" placeholder="Search order, design or code" aria-label="Search orders" value="' + esc(OF.q) + '" oninput="findOrders(this.value)">' +
       sel('show', 'Show', [['open', 'Open'], ['done', 'Finished'], ['all', 'All']]) +
       sel('quo', 'Quotation', [['', 'All'], ['No prices yet', 'No prices yet'], ['Waiting for approval', 'Waiting for approval'], ['Approved', 'Approved'], ['Rejected', 'Rejected']].concat(admin ? [['Not sent yet', 'Not sent yet']] : [])) +
       sel('pri', 'Priority', [['', 'All'], ['Urgent', 'Urgent'], ['Normal', 'Normal']]) +
       (admin && TG && Object.keys(TG.order).length ? sel('tag', 'Tag', [['', 'All']].concat([...new Set([].concat.apply([], Object.values(TG.order)))].sort().map(t => [t, t]))) : '') +
-      sel('sort', 'Sort', [['first', 'Needs action first'], ['due', 'Due date'], ['new', 'Newest first'], ['old', 'Oldest first']]) + '</div>' +
-    '<div class="oline"><span>' + list.length + (list.length === 1 ? ' order' : ' orders') + '</span>' + (any ? '<button class="lnk" onclick="OF=Object.assign({},OF0);renderOrders()">Clear filters</button>' : '') + (list.length ? expBar('orders') : '') + '</div>';
-  if (!list.length) h += '<div class="dnone">' + (any ? 'No order matches these filters.' : admin ? 'No open production orders. Tap <b>+ New order</b> to make one.' : 'No new orders right now.') + '</div>';
-  h += '<div class="orows">' + list.map(x => {
+      sel('sort', 'Sort', [['first', 'Needs action first'], ['due', 'Due date'], ['new', 'Newest first'], ['old', 'Oldest first']]) + '</div>') +
+    '<div class="oline"><span>' + (admin ? list : list.filter(x => !x.done)).length + ((admin ? list : list.filter(x => !x.done)).length === 1 ? ' order' : ' orders') + '</span>' + (any && admin ? '<button class="lnk" onclick="OF=Object.assign({},OF0);renderOrders()">Clear filters</button>' : '') + (list.length ? expBar('orders') : '') + '</div>';
+  if (!list.length && admin) h += '<div class="dnone">' + (any ? 'No order matches these filters.' : admin ? 'No open production orders. Tap <b>+ New order</b> to make one.' : 'No new orders right now.') + '</div>';
+  const rowH = x => {
     const s = x.st, ready = s ? s.n - s.placed - s.prod : 0;
     return '<button class="orow' + (x.wait ? ' wait' : '') + (x.no === PO_OPEN ? ' sel' : '') + '" onclick="openPO(\'' + esc(x.no) + '\')">' +
       '<span class="or1"><b>#' + esc(x.no) + '</b><span>' + esc(x.title || 'Production order') + (admin && TG && TG.order[x.no] ? ' ' + TG.order[x.no].map(t => '<span class="tag5">' + esc(t) + '</span>').join('') : '') + '</span></span>' +
-      '<span class="or2"><b>' + x.n + ' pcs</b><small>' + (x.late ? '<em class="wr">late, due ' + esc(fmtDay(x.due)) + '</em>' : x.due ? 'due ' + esc(fmtDay(x.due)) : 'ordered ' + esc(x.date ? fmtDay(x.date) : '–')) + '</small></span>' +
+      '<span class="or2"><b>' + x.n + ' pcs</b><small>ordered ' + esc(x.date ? fmtDay(x.date) : '–') + '</small>' + (x.due ? '<small>' + (x.late ? '<em class="wr">late, due ' + esc(fmtDay(x.due)) + '</em>' : 'due ' + esc(fmtDay(x.due))) + '</small>' : '') + '</span>' +
       '<span class="or3">' + (s ? '<span class="obar">' + OSTAGE.filter(k => s[k[0]]).map(k => '<i class="ob-' + k[0] + '" style="flex:' + s[k[0]] + '"></i>').join('') + '</span><small>' + ready + ' of ' + s.n + ' passed QC</small>' : '<small>Not in production yet</small>') + '</span>' +
       '<span class="or4">' + (x.urgent && !x.done ? '<span class="ostate urg">Urgent</span>' : '') + '<span class="ostate ' + x.state[1] + '">' + esc(x.state[0]) + '</span>' +
-        (x.quo && x.st == null && x.quo !== x.state[0] && x.quo !== 'Cancelled' ? '<small>' + esc(x.quo) + '</small>' : '') + '</span></button>'; }).join('') + '</div>' +
+        (x.quo && x.st == null && x.quo !== x.state[0] && x.quo !== 'Cancelled' ? '<small>' + esc(x.quo) + '</small>' : '') + '</span></button>'; };
+  const open = admin ? list : list.filter(x => !x.done), fin = admin ? [] : list.filter(x => x.done);
+  h += (open.length ? '<div class="orows">' + open.map(rowH).join('') + '</div>' : admin ? '' : '<div class="dnone">No open orders right now.</div>') + (fin.length ? '<details class="more ofin"' + (OFIN ? ' open' : '') + ' ontoggle="OFIN=this.open"><summary>Finished orders <span>' + fin.length + '</span></summary><div class="orows">' + fin.map(rowH).join('') + '</div></details>' : '') +
     '<div class="olegend">' + OSTAGE.map(x => '<span><i class="ob-' + x[0] + '"></i>' + x[1] + '</span>').join('') + '</div>';
   $('orders').innerHTML = h;
   if (PO_OPEN) renderPO();
@@ -3541,24 +3746,8 @@ function closePO() { if (!$('sideBox').classList.contains('hidden')) closeSide()
 let PCS_WAIT = {};
 function loadPcs(no) {
   if (PCS_WAIT[no]) return; PCS_WAIT[no] = 1;
-  call('orderPieces', { no: no }).then(d => { delete PCS_WAIT[no]; OPCS[no] = d.pieces; const b = $('opcs'); if (b && PO_OPEN === no) b.innerHTML = orderPcsHtml(no); })
+  call('orderPieces', { no: no }).then(d => { delete PCS_WAIT[no]; OPCS[no] = d.pieces; const b = $('opcs'); if (b && PO_OPEN === no && !busy6()) renderPO(); })
     .catch(e => { delete PCS_WAIT[no]; const b = $('opcs'); if (b && PO_OPEN === no) b.innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
-}
-function orderPcsHtml(no) {
-  const list = OPCS[no]; if (!list) return '<div class="msg ok">Loading…</div>';
-  if (!list.length) return '';
-  const g = {}; list.forEach(p => { const k = p.status || 'Pieces'; (g[k] = g[k] || []).push(p); });
-  const keys = Object.keys(g).sort((a, b) => (BAD_ST.indexOf(b) >= 0) - (BAD_ST.indexOf(a) >= 0) || stepOf(a, g[a][0].location) - stepOf(b, g[b][0].location));
-  return '<h4 class="sdt">Every piece</h4>' + keys.map((k, i) => '<details class="ogr"' + (list.length <= 14 || (keys.length > 1 && i === 0) ? ' open' : '') + '><summary><span>' + esc(k) + '</span><b>' + g[k].length + '</b></summary>' +
-    g[k].map(p => '<div class="opc">' + thumb(p.sku, p.colour, 'sm') + '<div><b>' + esc(String(p.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(p.colour) + ' <button class="pid" data-pid="' + esc(p.id) + '">' + esc(p.id) + '</button>' +
-      (p.moves ? stepLine(p, true) : '') + (p.reason && p.status === 'In production' ? '<div class="why">QC failed: ' + esc(p.reason) + '</div>' : '') + '</div></div>').join('') + '</details>').join('');
-}
-// progress of the whole order + its labels (inside the panel)
-function orderProgressHtml(x) {
-  const o = x.st; if (!o) return '';
-  return '<h4 class="sdt">Progress</h4><div class="obar" role="img" aria-label="' + OSTAGE.map(k => k[1] + ' ' + o[k[0]]).join(', ') + '">' + OSTAGE.filter(k => o[k[0]]).map(k => '<i class="ob-' + k[0] + '" style="flex:' + o[k[0]] + '"></i>').join('') + '</div>' +
-    '<div class="osum">' + OSTAGE.filter(k => o[k[0]]).map(k => '<span><i class="ob-' + k[0] + '"></i>' + k[1] + ' <b>' + o[k[0]] + '</b></span>').join('') + '</div>' +
-    (o.redo ? '<div class="warn">⚠ ' + o.redo + ' piece' + (o.redo === 1 ? '' : 's') + ' failed QC and ' + (o.redo === 1 ? 'is' : 'are') + ' back in production.</div>' : '');
 }
 
 // ===================== Labels to print =====================
@@ -3622,7 +3811,7 @@ function printOrderLabels(no, mode) {
 }
 
 // ===================== Stock by product (admin): one line per design + metal, a number for every stage =====================
-const PCOL = [['ord', 'Ordered'], ['make', 'Making'], ['fac', 'Factory stock'], ['move', 'Travelling'], ['chk', 'To check'], ['team', 'Team stock'], ['shop', 'In shops']];
+const PCOL = [['ord', 'Ordered'], ['make', 'In production'], ['fac', 'Factory stock'], ['move', 'Travelling'], ['chk', 'To check'], ['team', 'Team stock'], ['shop', 'In shops']];
 let PT = { quick: '', type: '', metal: '', team: '' };
 function pcol(st, loc) {
   if (st === 'Order placed') return 'ord';
@@ -3710,7 +3899,7 @@ function goTodo(k) {
   closeHist(); if (!$('sideBox').classList.contains('hidden')) hideSide();
   if (k === 'account') openAccount();
   else if (k === 'speed') { DF.sec = 'speed'; tab('dash'); }
-  else if (k === 'labels') { tab('orders'); OVIEW = 'labels'; }
+  else if (k === 'labels') { OVIEW = 'labels'; tab('orders'); }
   else if (k === 'flags') { FLAG_GO = true; STOCK_FRESH = 0; tab('stock'); }
   else if (k.slice(0, 2) === 'm:') { MORE = k.slice(2); tab('more'); }
   else tab(k);
@@ -3723,6 +3912,7 @@ function openAccount(msg) {
     '<label class="ck"><input type="checkbox" onchange="[\'pCur\',\'pNew\',\'pNew2\'].forEach(i=>$(i).type=this.checked?\'text\':\'password\')"> <span>Show PIN</span></label>' +
     '<div id="pMsg"></div><button class="primary big" id="pBtn" onclick="savePin()">Change PIN</button>' +
     '<label class="ck"><input type="checkbox"' + (load('indah_sync') === '0' ? '' : ' checked') + ' onchange="sySwitch(this.checked)"> <span>Share my scan list with my other devices (same login)</span></label>' +
+    '<label class="ck"><input type="checkbox"' + (load('indah_anim') === '0' ? '' : ' checked') + ' onchange="animSwitch(this.checked)"> <span>Animations</span></label>' +
     '<div class="row acts"><button onclick="closeHist();openHelp()">Help</button><button onclick="signOut()">Sign out</button></div>');
 }
 function savePin() {
@@ -3731,7 +3921,7 @@ function savePin() {
   if (b !== c) return show(m, 'The two new PINs are not the same.', 'err');
   if (!/^[A-Za-z0-9]{6,20}$/.test(b)) return show(m, 'Use 6 to 20 letters or numbers.', 'err');
   $('pBtn').disabled = true; show(m, 'Saving…', 'ok');
-  call('changePin', { data: { cur: a, next: b } }).then(() => { PIN = b; store('indah_pin', b); modal('<h2 id="histTitle">PIN changed</h2><p class="calm">Use your new PIN next time. This phone stays signed in; other phones ask for the new PIN.</p>'); loadBadges(); })
+  call('changePin', { data: { cur: a, next: b } }).then(() => { PIN = b; store('indah_pin', b); pinKey(b).then(k => { DATA_KEY = k; keepData(); }); modal('<h2 id="histTitle">PIN changed</h2><p class="calm">Use your new PIN next time. This phone stays signed in; other phones ask for the new PIN.</p>'); loadBadges(); })
     .catch(e => { $('pBtn').disabled = false; show(m, /Unknown request/.test(e.message) ? 'This works after the next app update. Ask the admin.' : e.message, 'err'); });
 }
 
@@ -3801,7 +3991,7 @@ function homeHtml(x) {
   if (BADGE.problems) add(bad, '<span>Open technical problems</span>', BADGE.problems, 'tab(\'probs\')'.replace(/'/g, '&#39;'));
   x.todo.forEach(t => add(bad, '<span>' + esc(t[1]) + '</span>', t[0], t[2]));
   const col = (c, t, l, empty) => '<section class="hl ' + c + '"><h3>' + t + '</h3>' + (l.length ? '<ul>' + l.slice(0, 6).join('') + '</ul>' : '<p class="calm">' + empty + '</p>') + '</section>';
-  return '<section class="home">' + neck + nums + '<div class="hls">' + col('h3bad', 'Fix now', bad, 'Nothing is late, flagged or waiting for a check.') + col('h3mid', 'Needs polish', mid, 'Nothing got worse in this period.') + col('h3good', 'Shining', good, 'Best sellers and improvements show here once there are scans in this period.') + '</div></section>';
+  return '<section class="home">' + heroHtml(D.name || NAME, D.moves) + neck + nums + '<div class="hls">' + col('h3bad', 'Fix now', bad, 'Nothing is late, flagged or waiting for a check.') + col('h3mid', 'Needs polish', mid, 'Nothing got worse in this period.') + col('h3good', 'Shining', good, 'Best sellers and improvements show here once there are scans in this period.') + '</div></section>';
 }
 function openStage(s) {
   const t = { 'Order placed': 'Ordered', 'In production': 'Being made', 'Factory stock': 'At the factory', 'In transit': 'Travelling', 'Sold / shipped': 'Sold' }[s] || s;
@@ -4245,11 +4435,11 @@ function docBlock(title, rows) { return '<div><h5>' + title + '</h5><table>' + r
 function payRows(pay) { return String(pay || '').split(/\n/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map(x => { const m = x.match(/^([^:]{2,30}):\s*(.+)$/); return m ? [m[1].replace(/^Account Holder Name$/i, 'Account holder').replace(/^Account Number$/i, 'Account number').replace(/^Bank Name$/i, 'Bank'), '<b>' + esc(m[2]) + '</b>'] : ['', esc(x)]; }); }
 function shopRows(s) { const c = s.cfg; return [['', '<b class="ivn">' + esc(c.name || s.shop) + '</b>'], ['Address', esc(c.address)], ['WhatsApp', esc(c.wa)], ['Email', esc(c.email)]]; }
 function pdfInv(no) {
-  const s = MD.sales.shops.find(x => x.inv.some(i => i.no === no)), i = s.inv.find(x => x.no === no), L = []; i.lines.forEach(l => { for (let k = 0; k < l.qty; k++) L.push(l); });
+  const s = MD.sales.shops.find(x => x.inv.some(i => i.no === no)), i = s.inv.find(x => x.no === no), L = []; i.lines.forEach(l => { for (let k = 0; k < l.qty; k++) L.push(Object.assign({ sn: (l.ids || [])[k] || '' }, l)); });
   printDoc('<div class="inv5">' + docHead('INVOICE', i.no, docBlock('Bill to', shopRows(s)),
       docBlock('Invoice details', [['Sales month', esc(i.month)], ['Invoice date', dayL(i.date)], ['Due date', '<b>' + dayL(i.due) + '</b>'], ['Consignment', i.share + '% store']])) +
-    '<table class="ivl"><thead><tr><th class="c">#</th><th>Item description</th><th>Code</th><th class="c">Colour</th><th class="c">Qty</th><th class="r">Retail price</th><th class="r">Store ' + i.share + '%</th><th class="r">INDAH balance</th></tr></thead><tbody>' +
-    L.map((l, k) => '<tr><td class="c">' + (k + 1) + '</td><td>' + esc(l.name) + '</td><td>' + esc(l.sku) + '</td><td class="c"><span class="' + (l.metal === 'SILVER' ? 'sv' : 'gd') + '">' + l.metal + '</span></td><td class="c">1</td><td class="r">' + rp(l.price) + '</td><td class="r">' + rp(l.store) + '</td><td class="r">' + rp(l.price - l.store) + '</td></tr>').join('') +
+    '<table class="ivl"><thead><tr><th class="c">#</th><th>Item description</th><th>QR serial no.</th><th class="c">Colour</th><th class="c">Qty</th><th class="r">Retail price</th><th class="r">Store ' + i.share + '%</th><th class="r">INDAH balance</th></tr></thead><tbody>' +
+    L.map((l, k) => '<tr><td class="c">' + (k + 1) + '</td><td>' + esc(l.name) + '<small class="ivc">' + esc(l.sku) + '</small></td><td class="ivsn">' + esc(l.sn || '–') + '</td><td class="c"><span class="' + (l.metal === 'SILVER' ? 'sv' : 'gd') + '">' + l.metal + '</span></td><td class="c">1</td><td class="r">' + rp(l.price) + '</td><td class="r">' + rp(l.store) + '</td><td class="r">' + rp(l.price - l.store) + '</td></tr>').join('') +
     '<tr class="tot"><td></td><td colspan="3">TOTAL</td><td class="c">' + i.pcs + '</td><td class="r">' + rp(i.retail) + '</td><td class="r">' + rp(i.store) + '</td><td class="r">' + rp(i.indah) + '</td></tr></tbody></table>' +
     '<div class="ivb">' + (MD.sales.app.payment ? docBlock('Payment to', payRows(MD.sales.app.payment)) : '<div></div>') + '<div class="due5"><span>Total due</span><b>' + rp(i.indah) + '</b><small>by ' + dayL(i.due) + '</small></div></div>' +
     '<div class="ivf"><p>Please share a payment confirmation with us after the transfer.<br>Thank you for your valued partnership.</p><p><b>Account Team, INDAH Couture</b></p></div></div>', 'A4', s.shop + ' Invoice ' + i.month);
@@ -4314,7 +4504,7 @@ function tagScan(inp) {
 }
 
 // ===================== Settings and approvals (admin) =====================
-const SF = { share: 'Store %', prefix: 'Invoice prefix', name: 'Name on the invoice', wa: 'WhatsApp', email: 'Email', address: 'Address', joined: 'Invoiced together with', bonus: 'Bonus steps', payment: 'Payment details on invoices', dueDays: 'Days to pay', usdG: 'Wholesale gold (USD)', usdS: 'Wholesale silver (USD)', retail: 'Retail price (IDR)' };
+const SF = { share: 'Store %', prefix: 'Invoice prefix', name: 'Name on the invoice', wa: 'WhatsApp', email: 'Email', address: 'Address', joined: 'Invoiced together with', bonus: 'Bonus steps', payment: 'Payment details on invoices', dueDays: 'Days to pay', facMin: 'Pieces for wholesale (factory)', facExtra: 'Mark-up % on retail (factory)', usdG: 'Wholesale gold (USD)', usdS: 'Wholesale silver (USD)', retail: 'Retail price (IDR)' };
 function val5(f, v) { if (v === '') return '–'; if (f === 'bonus') return v.split(',').map(x => x.split(':')).map(x => 'from ' + rp(x[0]) + ': ' + x[1] + '%').join('; '); if (f === 'share') return v + '%'; if (f === 'retail') return rp(v); return v; }
 function renderSet() {
   const d = MD.set, W = d.reqs.filter(r => r.state === 'Waiting'), O = d.reqs.filter(r => r.state !== 'Waiting'), bs = d.app.bonus.split(',').map(x => x.split(':'));
@@ -4323,7 +4513,7 @@ function renderSet() {
     '<p class="hint">Store %, prices, bonus, payment details and days to pay change only after the other admin says yes (' + d.admins.map(esc).join(', ') + ').</p>' +
     '<h4 class="sdt">Shops</h4><div class="orows">' + d.shops.map(s => '<button class="spc lst" onclick="editShop(\'' + esc(s.shop).replace(/'/g, "\\'") + '\')"><span><b>' + esc(s.shop) + '</b><small>' + (s.joined ? '<span>together with</span> ' + esc(s.joined) : s.prefix || '<em class="wr">no invoice prefix</em>') + '</small></span><span class="spr"><small>' + (s.joined ? '' : s.share === '' ? '<em class="wr">store % missing</em>' : 'store ' + s.share + '%') + '</small></span></button>').join('') + '</div>' +
     '<h4 class="sdt">Bonus for the shop’s sales team</h4><p class="hint">Percent of the INDAH part, from this amount on.</p><div id="bns">' + [0, 1, 2, 3, 4].map(i => '<div class="two5"><div><input inputmode="numeric" aria-label="From rupiah" class="bA" value="' + (bs[i] ? bs[i][0] : '') + '" placeholder="from Rp"></div><div><input inputmode="decimal" aria-label="Percent" class="bP" value="' + (bs[i] ? bs[i][1] : '') + '" placeholder="%"></div></div>').join('') + '</div>' +
-    '<label for="sPay">Payment details on invoices</label><textarea id="sPay" rows="5" maxlength="600" placeholder="Bank name, account number, account holder, contact">' + esc(d.app.payment) + '</textarea><label for="sDue">Days to pay</label><input id="sDue" inputmode="numeric" value="' + esc(d.app.dueDays) + '"><div id="setMsg"></div><button class="primary big" onclick="saveApp(this)">Save</button>' +
+    '<label for="sPay">Payment details on invoices</label><textarea id="sPay" rows="5" maxlength="600" placeholder="Bank name, account number, account holder, contact">' + esc(d.app.payment) + '</textarea><label for="sDue">Days to pay</label><input id="sDue" inputmode="numeric" value="' + esc(d.app.dueDays) + '">' + (d.app.facMin === undefined ? '' : '<h4 class="sdt">Factory price by quantity</h4><p class="hint">A design with this many pieces in one order (gold + silver) gets the wholesale price. Fewer pieces get the retail price: wholesale plus the mark-up. The factory can still change each price.</p><div class="two5"><div><label for="sFM">Pieces for wholesale</label><input id="sFM" inputmode="numeric" value="' + esc(d.app.facMin) + '"></div><div><label for="sFX">Mark-up % on retail</label><input id="sFX" inputmode="decimal" value="' + esc(d.app.facExtra) + '"></div></div>') + '<div id="setMsg"></div><button class="primary big" onclick="saveApp(this)">Save</button>' +
     (O.length ? '<h4 class="sdt">Decided</h4><ul class="log5">' + O.slice(0, 20).map(r => '<li>' + esc(fmtWhen(r.decAt)) + ': ' + esc((r.target ? r.target + ' ' : '') + (SF[r.field] || r.field) + ' ' + val5(r.field, r.from) + ' → ' + val5(r.field, r.to) + ', ' + r.state + ' by ' + r.decBy) + '</li>').join('') + '</ul>' : ''));
 }
 function editShop(n) {
@@ -4332,8 +4522,332 @@ function editShop(n) {
 }
 function done5(r) { return r.asked ? r.asked + ' change(s) wait for the other admin.' + (r.saved ? ' The rest is saved.' : '') : r.saved ? 'Saved.' : 'Nothing changed.'; }
 function saveShop(n, b) { const s = MD.set.shops.find(x => x.shop === n), v = {}; ['share', 'prefix', 'name', 'wa', 'email', 'address', 'joined'].forEach(k => { const x = $('s_' + k).value.trim().replace(k === 'share' ? /%/g : /$^/, ''); if (x !== String(s[k])) v[k] = x; }); busy5(b, $('sdMsg'), call('saveSettings', { data: { kind: 'shop', target: n, values: v } })).then(r => moReload().then(() => { editShop(n); show($('sdMsg'), done5(r), 'ok'); })).catch(() => {}); }
-function saveApp(b) { const P = [...document.querySelectorAll('.bP')], bonus = [...document.querySelectorAll('.bA')].map((a, i) => [a.value.replace(/\D/g, ''), P[i].value.trim()]).filter(x => x[0]).map(x => x[0] + ':' + (x[1] || 0)).join(','); busy5(b, $('setMsg'), call('saveSettings', { data: { kind: 'app', values: { bonus: bonus, payment: $('sPay').value, dueDays: $('sDue').value } } })).then(r => moReload(done5(r)).then(() => window.scrollTo(0, 0))).catch(() => {}); }
+function saveApp(b) { const P = [...document.querySelectorAll('.bP')], bonus = [...document.querySelectorAll('.bA')].map((a, i) => [a.value.replace(/\D/g, ''), P[i].value.trim()]).filter(x => x[0]).map(x => x[0] + ':' + (x[1] || 0)).join(','); busy5(b, $('setMsg'), call('saveSettings', { data: { kind: 'app', values: Object.assign({ bonus: bonus, payment: $('sPay').value, dueDays: $('sDue').value }, $('sFM') ? { facMin: $('sFM').value, facExtra: $('sFX').value } : {}) } })).then(r => moReload(done5(r)).then(() => window.scrollTo(0, 0))).catch(() => {}); }
 function dec5(no, ok, b) { if (!twice5(b, ok ? 'Tap again to approve' : 'Tap again')) return; busy5(b, $('moMsg'), call('decideRequest', { data: { no: no, ok: ok } })).then(r => moReload('Request ' + no + ': ' + r.state + '.')).catch(() => window.scrollTo(0, 0)); }
+
+
+// ===================== V6 (25 Dec 2026): speed, order timeline, order news, stock by stage, INDAH look =====================
+
+// ---------- 1. speed: the last data shows at once, the new data follows quietly ----------
+// Kept on this device (IndexedDB) for at most 3 days, only for the signed-in person; removed at sign-out or when the PIN is refused.
+// Sales, invoices, bank details, products with prices and settings are never kept.
+const KEEP = ['setup', 'pieces', 'stock', 'dash', 'moves', 'orders', 'porders', 'badges'], KEEP_MS = 3 * 864e5;
+let DATA = {}, DATA_KEY = '', SRV = {}, SRV_VER = '';
+const dkey = (fn, x) => fn + (x && Object.keys(x).length ? JSON.stringify(x) : '');
+async function pinKey(p) {
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('indah|' + p)); return [...new Uint8Array(b)].slice(0, 10).map(x => ('0' + x.toString(16)).slice(-2)).join(''); } catch (e) { return ''; }
+}
+function idb(mode, f) {
+  return new Promise(res => { try {
+    const o = indexedDB.open('indah', 1); o.onupgradeneeded = () => o.result.createObjectStore('d'); o.onerror = () => res(null);
+    o.onsuccess = () => { try { const t = o.result.transaction('d', mode), r = f(t.objectStore('d')); t.oncomplete = () => { res(r && r.result); o.result.close(); }; t.onerror = t.onabort = () => { res(null); o.result.close(); }; } catch (e) { res(null); } };
+  } catch (e) { res(null); } });
+}
+let KEEP_T = 0;
+function keepData() {
+  clearTimeout(KEEP_T);
+  KEEP_T = setTimeout(() => { if (!DATA_KEY) return; const d = {}; Object.keys(DATA).forEach(k => { if (KEEP.indexOf(k.replace(/\{.*$/, '')) >= 0) d[k] = DATA[k]; }); const k = DATA_KEY; idb('readwrite', s => { s.clear(); return s.put({ k: k, t: Date.now(), d: d }, 'last'); }); }, 900);
+}
+function dropData() { clearTimeout(KEEP_T); DATA = {}; DATA_KEY = ''; return idb('readwrite', s => s.clear()); }
+async function openData() {            // true when this person's last data is on the device
+  const k = await pinKey(PIN), x = k ? await idb('readonly', s => s.get('last')) : null; DATA_KEY = k;
+  if (!x || x.k !== k || Date.now() - x.t > KEEP_MS || !x.d.setup) { DATA = {}; return false; }
+  DATA = x.d; return true;
+}
+const plain = s => s.replace(/"now":"[^"]*",?/, '').replace(/"ver":"[^"]*",?/, '');
+function putData(fn, x, r) { const k = dkey(fn, x), s = JSON.stringify(r), o = DATA[k]; DATA[k] = { s: s, t: Date.now() }; keepData(); return !o || plain(o.s) !== plain(s); }
+
+// Reads asked for at the same moment travel together in one request
+let RQ = [], RQ_T = 0, NET = 0;
+function netLine(d) { NET = Math.max(0, NET + d); document.body.classList.toggle('net', NET > 0); }
+function send1(fn, extra) {
+  if (!SRV.multi || READS.indexOf(fn) < 0 || fn === 'photo' || fn === 'setup') return rawCall(fn, extra);
+  return new Promise((ok, no) => { const k = dkey(fn, extra), same = RQ.find(q => q.k === k); if (same) { same.w.push([ok, no]); return; }
+    RQ.push({ k: k, fn: fn, x: extra, w: [[ok, no]] }); if (!RQ_T) RQ_T = setTimeout(sendRQ, 15); });
+}
+function sendRQ() {
+  RQ_T = 0; const q = RQ; RQ = []; if (!q.length) return;
+  const back = (x, how, v) => x.w.forEach(w => w[how](v));
+  if (q.length === 1) { rawCall(q[0].fn, q[0].x).then(r => back(q[0], 0, r), e => back(q[0], 1, e)); return; }
+  rawCall('multi', { fresh: q.some(x => x.x && x.x.fresh) || undefined, calls: q.map(x => Object.assign({}, x.x, { fn: x.fn })) }).then(r => q.forEach((x, i) => {
+    const a = r.list[i]; if (a && a.ok) back(x, 0, a.result); else back(x, 1, new Error(a ? a.error : 'No answer')); }), e => q.forEach(x => back(x, 1, e)));
+}
+
+/** Is the person in the middle of something in this screen? Then new data waits. */
+function busy6() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest('#app') && !a.closest('#scanView')) return true;
+  if (TAB === 'orders' && PO_EDIT) return true;
+  if ((TAB === 'stock' || TAB === 'shops') && (SELL || !$('stockDetail').classList.contains('hidden'))) return true;
+  return !$('sideBox').classList.contains('hidden') && [...$('side').querySelectorAll('input,textarea')].some(i => i.type !== 'checkbox' && i.value !== i.defaultValue);
+}
+let LATER = {};
+function paintLater(key, fn) { LATER[key] = fn; }
+setInterval(() => { const k = Object.keys(LATER); if (!k.length || busy6()) return; const l = LATER; LATER = {}; k.forEach(x => l[x]()); }, 700);
+/** Shows the last data of `list` at once, then the new data when it is different. paint(results, first) */
+function quick(tabs, el, list, paint, fresh) {
+  const old = list.map(q => DATA[dkey(q[0], q[1])]), here = () => tabs.indexOf(TAB) >= 0, key = tabs[0] + list.map(q => q[0]).join();
+  delete LATER[key];
+  const had = old.every(Boolean);
+  if (had) { try { paint(old.map(o => JSON.parse(o.s)), true); } catch (e) { $(el).innerHTML = wait6(); } } else $(el).innerHTML = wait6();
+  netLine(1); const seq = SAVES;
+  return Promise.all(list.map(q => call(q[0], fresh ? Object.assign({}, q[1], { fresh: true }) : q[1]))).then(r => {
+    netLine(-1); if (seq !== SAVES) return;                                   // asked before a save finished: the save asks again
+    const diff = r.map((x, i) => putData(list[i][0], list[i][1], x)).some(Boolean);
+    if (!here() || (had && !diff)) return;
+    const go = () => { if (here()) paint(r, false); };
+    if (had && busy6()) paintLater(key, go); else go();
+  }).catch(e => { netLine(-1); if (!here()) return; if (had) show6(e.message); else $(el).innerHTML = '<div class="msg err">' + esc(srvErr(e)) + '</div>'; });
+}
+function wait6() { return '<div class="skel" role="status" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></div>'; }
+function show6(t) { pop({ k: 'net', cls: 'bad', h: /Failed to fetch/.test(t) ? 'No internet connection' : 'Could not update', t: /Failed to fetch/.test(t) ? 'You see the last data of this device.' : t, ms: 6000 }); }
+/** After sign-in: the other screens are fetched while the person looks at the first one. */
+function prefetch() {
+  const L = { admin: [['dash'], ['stock'], ['moves', { days: 30 }], ['orders'], ['porders']], factory: [['stock'], ['moves', { days: 30 }], ['orders'], ['porders'], ['dash']], team: [['stock'], ['moves', { days: 30 }], ['dash']] }[ROLE] || 0;
+  const l = (L || [['stock'], ['moves', { days: 30 }], ['dash']]).filter(q => !DATA[dkey(q[0], q[1])] || Date.now() - DATA[dkey(q[0], q[1])].t > 60000);
+  if (!SRV.multi) return; const seq = SAVES;
+  l.forEach(q => call(q[0], q[1]).then(r => { if (seq === SAVES) putData(q[0], q[1], r); }).catch(() => {}));
+}
+/** Someone else changed something (or this device saved): the open screen is updated quietly. */
+function refreshTab() {
+  if (document.hidden) return;
+  if (TAB === 'stock' || TAB === 'shops') loadStock(false, true); else if (TAB === 'dash') loadDash(false, true); else if (TAB === 'orders' && OVIEW !== 'labels' && !PO_EDIT) loadOrders(false, true); else if (TAB === 'moves') loadMoves(false, true);
+}
+function newVer(v) { if (!v || v === SRV_VER) return; const first = !SRV_VER; SRV_VER = v; if (first || SAVEQ.length) return; STOCK_FRESH = 0; loadPieces(); refreshTab(); }
+
+// ---------- 2. saving in the background ----------
+let SAVEQ = [], SAVES = 0, SQ_BUSY = false, SQ_TRY = 0;
+function sqKeep() { store('indah_saveq', SAVEQ.length ? JSON.stringify({ k: DATA_KEY, q: SAVEQ }) : undefined); }
+function sqResume() {                 // a save that was still on its way when the page closed
+  let x = null; try { x = JSON.parse(load('indah_saveq') || 'null'); } catch (e) {}
+  if (!x || !x.q || !x.q.length) return; if (x.k !== DATA_KEY) return;
+  SAVEQ = x.q; sqPaint(); sqRun();
+}
+function sqPaint() {
+  const n = SAVEQ.reduce((t, s) => t + s.rows.length, 0); let b = $('sqBox');
+  if (!b) { b = document.createElement('div'); b.id = 'sqBox'; b.className = 'sqbox'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  b.classList.toggle('on', n > 0); if (n) b.innerHTML = '<i></i><span>' + (SQ_TRY > 1 ? 'Waiting for the connection: ' + n + ' piece(s) not saved yet' : 'Saving ' + n + ' piece(s)…') + '</span>';
+}
+function saveLater(rows, note) {
+  const back = [...items.values()].map(i => ({ id: i.id, via: i.via, choice: i.choice, dest: i.dest, reason: i.reason, detail: i.detail }));
+  const bid = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => ('0' + b.toString(16)).slice(-2)).join('');
+  SAVEQ.push({ bid: bid, rows: rows, note: note, back: back.filter(b => rows.some(r => r.id === b.id)) }); sqKeep();
+  rows.forEach(r => { const c = CACHE.get(r.id), a = AMAP[r.action], st = a && a.after && a.after[a.dest.length ? r.dest : '']; if (c && st) { c.status = st; c.location = a.dest.length ? r.dest : a.to || c.location; } });     // scanned again before the answer: the right steps show
+  SY.saved = true; rows.forEach(x => items.delete(x.id)); render(); SY.saved = false; $('note').value = '';
+  show($('msg'), 'Saving ' + rows.length + ' piece(s). You can scan the next ones.', 'ok'); sqPaint(); sqRun();
+}
+function sqRun() {
+  if (SQ_BUSY || !SAVEQ.length) return; SQ_BUSY = true; const s = SAVEQ[0];
+  rawCall('save', { data: { note: s.note, rows: s.rows, bid: s.bid } }).then(r => {
+    SAVEQ.shift(); SQ_BUSY = false; SQ_TRY = 0; SAVES++; sqKeep(); sqPaint();
+    if (r.blocked && r.blocked.length) sqBack(s, r.blocked);
+    else {
+      const t = savedText(r); if (!items.size || TAB !== 'scan') { show($('msg'), t, 'ok'); } 
+      pop({ k: 'saved', cls: 'good', h: 'Saved ' + r.saved + ' piece(s)', t: (r.summary || []).map(x => x.n + ' → ' + x.to).join(', '), ms: 4500 });
+      if ((r.notScanned && r.notScanned.length) || r.flagged) show($('msg'), t, 'ok');
+    }
+    if (SAVEQ.length) sqRun(); else { STOCK_FRESH = 0; Object.keys(DATA).forEach(k => { if (!/^setup/.test(k)) DATA[k].t = 0; }); loadPieces(); loadBadges(); refreshTab(); }
+  }, e => {
+    SQ_BUSY = false;
+    if (TECH.test(e.message) && !/^Technical problem/.test(e.message)) { SQ_TRY++; sqPaint(); setTimeout(sqRun, Math.min(30000, 1500 * Math.pow(2, SQ_TRY - 1))); return; }     // connection: the same save goes again, the server never does it twice
+    SAVEQ.shift(); SQ_TRY = 0; sqKeep(); sqPaint(); sqBack(s, [], e.message); if (SAVEQ.length) sqRun();
+  });
+}
+function sqBack(s, blocked, msg) {    // not saved: the pieces come back to the list with the reason
+  beep('err');
+  s.back.forEach(b => { if (!items.has(b.id)) addId(b.id, { quiet: true, preset: b, via: b.via }); });
+  loadPieces(); const why = blocked.map(b => b.id + ' – ' + b.why).join('\n');
+  setTimeout(() => { blocked.forEach(b => { const i = items.get(b.id); if (i) i.blocked = b.why; }); render(); }, 600);
+  show($('msg'), 'Nothing saved. ' + (blocked.length ? blocked.length + ' piece(s) need attention:\n' + why : msg), 'err');
+  pop({ k: 'back', cls: 'bad', h: s.rows.length + ' piece(s) not saved', t: blocked.length ? blocked[0].id + ': ' + blocked[0].why : msg, go: () => tab('scan'), ms: 0 });
+}
+function savedText(r) {
+  let t = 'Saved ' + r.saved + ' piece(s) at ' + r.when + ':\n' + (r.summary || []).map(s => '• ' + s.n + ' → ' + s.to + ' (' + s.status + ')').join('\n');
+  if (r.flagged) t += '\n' + r.flagged + ' piece(s) flagged for the sender to confirm (not scanned out, or sent to another place).';
+  if (r.fixed) t += '\n' + r.fixed + ' flag(s) confirmed.';
+  if (r.notScanned && r.notScanned.length) t += '\n\nExpected here but NOT scanned (' + r.notScanned.length + '):\n' + r.notScanned.join('\n');
+  return t;
+}
+window.addEventListener('online', () => { if (SAVEQ.length) { SQ_TRY = 0; sqRun(); } });
+
+// ---------- 3. pop-up cards: order news and messages (in the app only, nobody gets an email) ----------
+/** o = { k (one card per k), cls, h, t, go (what Open does), ms (0 = stays) } */
+function pop(o) {
+  let w = $('pops'); if (!w) { w = document.createElement('div'); w.id = 'pops'; w.className = 'pops'; w.setAttribute('role', 'status'); w.setAttribute('aria-live', 'polite'); document.body.appendChild(w); }
+  const old = [...w.children].find(c => c.dataset.k === o.k); if (old) old.remove();
+  const c = document.createElement('div'); c.className = 'popc ' + (o.cls || ''); c.dataset.k = o.k;
+  c.innerHTML = '<i class="popi" aria-hidden="true"></i><div><b>' + esc(o.h) + '</b>' + (o.t ? '<span>' + esc(o.t) + '</span>' : '') + '</div>' + (o.go ? '<button class="primary popo">View</button>' : '') + '<button class="popx" aria-label="Close">×</button>';
+  const off = () => { c.classList.add('bye'); setTimeout(() => c.remove(), 260); };
+  c.querySelector('.popx').onclick = off; if (o.go) c.querySelector('.popo').onclick = () => { off(); o.go(); };
+  w.prepend(c); while (w.children.length > 4) w.lastChild.remove();
+  if (o.ms) setTimeout(off, o.ms);
+}
+const NEWS = { new: ['New order from INDAH', 'Enter your prices and send the quotation.'], rejected: ['Quotation sent back', ''], approved: ['Order approved', 'You can start production.'], quoted: ['Quotation from the factory', ''] };
+function paintNews() {
+  const l = BADGE.news || [], key = 'indah_news_' + ROLE; let seen = []; try { seen = JSON.parse(load(key) || '[]'); } catch (e) {}
+  const fresh = l.filter(n => NEWS[n.kind] && seen.indexOf(n.k) < 0); if (!fresh.length || TOUR) return;
+  store(key, JSON.stringify(l.map(n => n.k)));
+  fresh.slice(0, 3).reverse().forEach(n => { const N = NEWS[n.kind];
+    pop({ k: n.k, cls: 'news' + (n.urgent ? ' urg' : ''), h: N[0] + (n.urgent ? ' (urgent)' : ''), t: '#' + n.no + (n.title ? ' ' + n.title : '') + ', ' + n.n + ' pcs' + (n.total ? ', ' + usd(n.total) : '') + (n.why ? ': ' + n.why : N[1] ? '. ' + tr(N[1]) : ''), go: () => openNews(n.no), ms: 20000 }); });
+  chime(); if (TAB === 'orders' && !PO_EDIT) loadOrders(false, true); else { delete DATA.orders; delete DATA.porders; }
+}
+function chime() { try { const a = audio(); if (a && a.state === 'running') { const t = a.currentTime + 0.02; [784, 988, 1319].forEach((f, i) => tone(a, t + i * 0.13, f, 0.24, 'sine', 0.28)); } } catch (e) {} }
+function openNews(no) { closeHist(); PO_OPEN = no; PO_EDIT = null; OVIEW = 'orders'; if (!OPCS[no]) loadPcs(no); tab('orders'); }
+
+// ---------- 4. factory price by quantity ----------
+function tier6(qty) { const T = PO && PO.tier; return T ? (qty >= T.min ? 'wholesale' : 'retail') : ''; }
+function price6(base, qty) { const T = PO && PO.tier, b = num2x(base); return !b ? 0 : !T || qty >= T.min ? num2(b) : Math.round(b * (100 + T.extra)) / 100; }
+function num2x(v) { return +String(v == null ? '' : v).replace(/[^\d.]/g, '') || 0; }
+function skuQty(lines) { const q = {}; lines.forEach(l => q[l.sku] = (q[l.sku] || 0) + (+l.qty || 0)); return q; }
+
+// ---------- 5. order timeline ----------
+const PHASE = [['quo', 'Price agreement', 'Order sent to approval'], ['make', 'Production', 'Approved to the last piece made'], ['wait', 'At the factory', 'Made, not sent yet'], ['due', 'Late', 'After the date it was needed']];
+const dn = d => Math.round(Date.parse(String(d).slice(0, 10) + 'T00:00:00Z') / 864e5), dd = n => new Date(n * 864e5).toISOString().slice(0, 10), plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+/** Phases of one order: [key, first day, last day (or today), still going] */
+function phases(x) {
+  const today = dn(stamp()), o = x.st, p = x.po, d0 = x.date ? dn(x.date) : null; if (d0 == null) return null;
+  const cancelled = p && p.status === PO_ST.CANCELLED; if (cancelled) return null;
+  const ok = p ? (p.status === PO_ST.APPROVED && p.decidedAt ? dn(p.decidedAt) : null) : d0, L = [], made = o && o.placed + o.prod === 0, gone = o && o.sent >= o.n;
+  if (p) L.push(['quo', d0, ok == null ? today : ok, ok == null]);
+  if (ok != null) {
+    const m = made && o.lastMade ? Math.max(ok, dn(o.lastMade)) : null, s = gone && o.lastSent ? Math.max(m || ok, dn(o.lastSent)) : null;
+    L.push(['make', ok, m == null ? (gone && s ? s : today) : m, m == null && !gone]);
+    if (m != null) L.push(['wait', m, s == null ? (gone ? m : today) : s, !gone]);
+  }
+  const end = Math.max.apply(null, L.map(a => a[2])), due = x.due ? dn(x.due) : null;
+  return { l: L, a: d0, b: Math.max(end, due || 0), end: end, due: due, late: due != null && end > due && (!x.done || end > due) ? end - due : 0, today: today };
+}
+/** Bars of one order inside its panel */
+function lineHtml(x) {
+  const P = phases(x); if (!P) return '';
+  const a = P.a, span = Math.max(1, P.b - a), pc = v => ((v - a) / span * 100).toFixed(2), o = x.st, p = x.po || {};
+  const row = f => { const t = PHASE.find(z => z[0] === f[0]), n = f[2] - f[1]; return '<div class="gl"><span>' + t[1] + '</span><div class="gt"><i class="g-' + f[0] + (f[3] ? ' on' : '') + '" style="left:' + pc(f[1]) + '%;width:' + Math.max(1.5, (n / span * 100)).toFixed(2) + '%"></i>' + (P.due != null ? '<u style="left:' + pc(P.due) + '%"></u>' : '') + '</div><b>' + (n ? plural(n, 'day') : f[3] ? 'today' : 'same day') + '</b><small>' + esc(fmtDay(dd(f[1]))) + ' – ' + (f[3] ? 'now' : esc(fmtDay(dd(f[2])))) + '</small></div>'; };
+  const ev = [['Ordered', x.date], ['Quotation', p.quotedAt], ['Approved', p.status === PO_ST.APPROVED ? p.decidedAt : ''], ['Production started', o && o.start], ['First piece made', o && o.firstMade], ['All made', o && o.placed + o.prod === 0 ? o.lastMade : ''], ['First sent', o && o.firstSent], ['All sent', o && o.sent >= o.n ? o.lastSent : ''], ['Needed by', x.due]].filter(e => e[1]);
+  return '<h4 class="sdt">Timeline</h4><div class="gantt one">' + P.l.map(row).join('') + '</div>' +
+    (P.late ? '<p class="glate">' + (x.done ? 'Finished ' + plural(P.late, 'day') + ' late' : plural(P.late, 'day') + ' late') + '</p>' : P.due != null && !x.done ? '<p class="gok">' + (P.due === P.today ? 'Needed today' : plural(P.due - P.today, 'day') + ' left') + '</p>' : '') +
+    '<ul class="gev">' + ev.map(e => '<li><span>' + e[0] + '</span><b>' + esc(fmtDay(isoDay(String(e[1]).slice(0, 10)) || e[1])) + '</b></li>').join('') + '</ul>';
+}
+let GANTT_ALL = false;
+function showGantt() { hideSide(); OVIEW = 'time'; renderOrders(); }
+function renderGantt() {
+  const all = mergedOrders().filter(x => GANTT_ALL || !x.done), L = all.map(x => [x, phases(x)]).filter(z => z[1]).sort((a, b) => String(b[0].no).localeCompare(String(a[0].no), undefined, { numeric: true }));
+  let h = orderSeg() + '<div class="ohead"><div><h3>Order timeline</h3><p>How long each order takes, from the order to the last piece sent.</p></div><label class="ck"><input type="checkbox"' + (GANTT_ALL ? ' checked' : '') + ' onchange="GANTT_ALL=this.checked;renderOrders()"> <span>Also show finished orders</span></label></div>';
+  if (!L.length) { $('orders').innerHTML = h + '<div class="dnone">No open production orders.</div>'; return; }
+  const today = L[0][1].today, a = Math.min.apply(null, L.map(z => z[1].a)), b = Math.max(today, Math.max.apply(null, L.map(z => z[1].b))), pad = Math.max(1, Math.round((b - a) * 0.02)), A = a - pad, span = b + pad - A, pc = v => ((v - A) / span * 100).toFixed(2) + '%';
+  const step = [7, 14, 28, 56, 91, 182].find(s => span / s <= (innerWidth < 760 ? 4 : 9)) || 365, tk = []; for (let v = A + pad; v <= b; v += step) tk.push(v);
+  const grid = tk.map(v => '<em style="left:' + pc(v) + '"></em>').join('') + '<em class="now" style="left:' + pc(today) + '"></em>';
+  h += '<div class="olegend">' + PHASE.map(p => '<span><i class="g-' + p[0] + '"></i>' + p[1] + '</span>').join('') + '<span><i class="g-duemark"></i>Needed by</span></div>' +
+    '<div class="gantt all"><div class="gax"><span></span><div>' + tk.map(v => '<small style="left:' + pc(v) + '">' + esc(fmtDay(dd(v)).replace(/ \d\d$/, '')) + '</small>').join('') + '<small class="now" style="left:' + pc(today) + '">Today</small></div><span></span></div>' +
+    L.map(z => { const x = z[0], P = z[1], days_ = P.end - P.a, s = P.l.map(f => tr(PHASE.find(q => q[0] === f[0])[1]) + ' ' + (f[2] - f[1]) + ' d').join(', ') + (P.late ? ', ' + tr('Late') + ' ' + P.late + ' d' : '');
+      return '<button class="gr6" onclick="openPO(\'' + esc(x.no) + '\')" title="' + esc('#' + x.no + ': ' + s) + '"><span><b>#' + esc(x.no) + '</b> ' + esc(x.title || '') + '<small>' + x.n + ' pcs, <span>ordered</span> ' + esc(fmtDay(x.date)) + '</small></span><div class="gt">' + grid +
+        P.l.map(f => '<i class="g-' + f[0] + (f[3] ? ' on' : '') + '" style="left:' + pc(f[1]) + ';width:' + (Math.max(0.35, f[2] - f[1]) / span * 100).toFixed(2) + '%"></i>').join('') +
+        (P.late ? '<i class="g-due" style="left:' + pc(P.due) + ';width:' + (P.late / span * 100).toFixed(2) + '%"></i>' : '') + (P.due != null ? '<u style="left:' + pc(P.due) + '"></u>' : '') + '</div><b class="gn">' + (P.late ? '<em class="wr">' + plural(P.late, 'day') + ' late</em>' : plural(days_, 'day')) + '</b></button>'; }).join('') + '</div><p class="hint">Tap an order to open it. Days are counted from the order date.</p>';
+  EXP.gantt = { title: 'Order timeline', sub: L.length + ' orders', wide: true, sheets: [{ name: 'Timeline', rows: [['Order no.', 'Title', 'Qty', 'Ordered', 'Needed by', 'Days to agree the price', 'Days in production', 'Days at the factory', 'Days late']].concat(L.map(z => { const g = k => { const f = z[1].l.find(q => q[0] === k); return f ? f[2] - f[1] : ''; }; return [z[0].no, z[0].title, z[0].n, fmtDay(z[0].date), z[0].due ? fmtDay(z[0].due) : '', g('quo'), g('make'), g('wait'), z[1].late || '']; })) }] };
+  $('orders').innerHTML = h.replace('<div class="gantt all">', expBar('gantt') + '<div class="gantt all">');
+  if (PO_OPEN) renderPO();
+}
+
+// ---------- 6. an approved order = one list: design, agreed price, progress; tap for its pieces ----------
+let OL_OPEN = {};
+function orderOneHtml(X) {
+  const o = X.po, s = X.st, pcs = OPCS[X.no], K = (sku, m) => String(sku).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(\d)S$/, '$1') + '|' + (/silver/i.test(m) ? 'S' : 'G'), P = {}; if (o) o.lines.forEach(l => P[K(l.sku, l.metal)] = l);
+  let sum = 0;
+  const rows = s.lines.map((l, i) => {
+    const q = P[K(l.sku, l.colour)], pr = q && q.price !== '' && q.price != null ? num2(q.price) : 0, k = X.no + '|' + K(l.sku, l.colour), open = OL_OPEN[k], ready = l.n - l.placed - l.prod; sum += pr * l.n;
+    const mine = pcs && pcs.filter(p => K(p.sku, p.colour) === K(l.sku, l.colour));
+    const state = OSTAGE.filter(z => l[z[0]]).map(z => l[z[0]] === l.n ? z[1] : l[z[0]] + ' ' + tr(z[1]).toLowerCase());
+    return '<div class="ol6' + (open ? ' open' : '') + '"><button class="olb" aria-expanded="' + !!open + '" onclick="OL_OPEN[\'' + esc(k) + '\']=' + !open + ';renderPO()">' + thumb(l.sku, l.colour, 'md') + '<span class="oln"><b>' + esc(nm5(l.design)) + '</b> ' + chip(l.colour) + '<small>' + esc(l.sku) + '</small></span>' +
+      '<span class="olp">' + (pr ? '<b>' + usd(pr * l.n) + '</b><small>' + l.n + ' × ' + usd(pr) + '</small>' : '<b>' + l.n + ' pcs</b>') + '</span>' +
+      '<span class="olg"><span class="obar">' + OSTAGE.filter(z => l[z[0]]).map(z => '<i class="ob-' + z[0] + '" style="flex:' + l[z[0]] + '"></i>').join('') + '</span><small>' + state.map(t => '<span>' + esc(t) + '</span>').join(', ') + (l.redo ? ' <em class="wr">' + l.redo + ' <span>failed QC</span></em>' : '') + '</small></span><span class="car">' + (open ? '▴' : '▾') + '</span></button>' +
+      (q && q.facNote ? '<p class="sub oln2">' + esc(q.facNote) + '</p>' : '') +
+      (open ? '<div class="olpcs">' + (mine ? mine.map(p => '<div class="opc"><div><button class="pid" data-pid="' + esc(p.id) + '">' + esc(p.id) + '</button> ' + pill(p.status) + (p.moves ? stepLine(p, true) : '') + (p.reason && p.status === 'In production' ? '<div class="why">QC failed: ' + esc(p.reason) + '</div>' : '') + '</div></div>').join('') : wait6()) + '</div>' : '') + '</div>';
+  }).join('');
+  return '<div class="ol6s" id="opcs">' + rows + '<div class="pototal"><span>Total: ' + X.n + ' pcs</span><b>' + (sum ? usd(sum) : '') + '</b></div></div><p class="hint">Tap a design to see its pieces.</p>' + (o && o.quotedBy ? '<p class="sub">Quoted by ' + esc(o.quotedBy) + ' · ' + esc(fmtWhen(o.quotedAt)) + (o.decidedBy ? ' · <span>approved by</span> ' + esc(o.decidedBy) : '') + '</p>' : '');
+}
+
+// ---------- 7. stock table: one column per stage, for every team ----------
+const facTo = i => /nyoman|anne|bali/i.test(i.sentTo) ? 'bali' : /usa/i.test(i.sentTo) ? 'usa' : /canada/i.test(i.sentTo) ? 'can' : 'oth';
+const RET_ST = ['Repair (factory)', 'Returned – needs QC', 'Returning to factory', 'QC hold'];
+const SCOL = {
+  factory: [['ord', 'Ordered'], ['make', 'In production'], ['mine', 'Factory warehouse'], ['ret', 'Returned / rejected'], ['bali', 'Sent to Bali'], ['usa', 'Sent to USA'], ['can', 'Sent to Canada'], ['oth', 'Sent elsewhere']],
+  team: [['move', 'Coming to me'], ['chk', 'To check'], ['mine', 'My warehouse'], ['shop', 'In shops'], ['smp', 'Samples'], ['ret', 'Rejected / back to factory'], ['sent', 'Sent to other teams'], ['sold', 'Sold']]
+};
+function scol(st, L, i, fac) {
+  if (L.sentBox) return fac ? facTo(i) : st !== 'Received' && /Factory/i.test(i.sentTo) ? 'ret' : /Factory/i.test(i.sentTo) ? '' : 'sent';
+  if (fac) return st === 'Order placed' ? 'ord' : st === 'In production' ? 'make' : st === 'In stock' ? 'mine' : RET_ST.indexOf(st) >= 0 ? 'ret' : '';
+  if (st === 'Sold') return 'sold'; if (st === 'In transit') return 'move'; if (st === 'Sample / display') return 'smp'; if (st === 'QC failed – held for factory') return 'ret';
+  if (st === 'Received – QC pending' || st === 'Shop return – needs check') return 'chk';
+  return st === 'In stock' ? (HUBWHO[L.location] ? 'mine' : 'shop') : '';
+}
+let SROWS = [], SQ = '';
+function stageHtml(d) {
+  const fac = d.role === 'factory', R = {}, C0 = SCOL[fac ? 'factory' : 'team'], q = FIND.trim().toLowerCase();
+  d.locations.forEach(L => { if (L.missedBox) return; L.statuses.forEach(S => S.items.forEach(i => { const c = scol(S.status, L, i, fac); if (!c) return; const m = /silver/i.test(i.colour) ? 'SILVER' : 'GOLD', k = i.sku + '|' + m, r = R[k] = R[k] || { k: k, sku: i.sku, colour: m, name: i.name, type: i.type, c: {} };
+    (r.c[c] = r.c[c] || []).push(Object.assign({}, i, { loc: L.sentBox ? (/^On the way/.test(S.status) ? 'On the way to ' : 'With ') + i.sentTo : L.location, st: L.sentBox ? i.nowSt : S.status })); })); });
+  const all = SROWS = Object.values(R), cnt = (r, c) => (r.c[c] || []).length, sum = c => all.reduce((n, r) => n + cnt(r, c), 0);
+  const C = C0.filter(c => sum(c[0]) || ['oth', 'can', 'smp', 'sent'].indexOf(c[0]) < 0);
+  if (SQ && !C.some(c => c[0] === SQ)) SQ = '';
+  const list = all.filter(r => (!SQ || cnt(r, SQ)) && (!q || (r.name + ' ' + r.sku + ' ' + (q.length > 5 ? [].concat.apply([], Object.values(r.c)).map(i => i.id).join(' ') : '')).toLowerCase().indexOf(q) >= 0))
+    .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.sku.localeCompare(b.sku) || a.colour.localeCompare(b.colour));
+  const tot = ['', 'TOTAL', '', ''].concat(C.map(c => list.reduce((n, r) => n + cnt(r, c[0]), 0))); tot._cls = 'tot';
+  const g = all.reduce((n, r) => n + (r.colour === 'GOLD' ? cnt(r, 'mine') : 0), 0), sv = sum('mine') - g;
+  EXP.grid = { title: fac ? 'Factory stock' : 'My stock', sub: list.length + ' lines', wide: true, sheets: [{ name: 'By design', rows: [['Type', 'Design', 'SKU', 'Metal'].concat(C.map(c => c[1]))].concat(list.map(r => [tcase(r.type), r.name, r.sku, metal(r.colour)].concat(C.map(c => cnt(r, c[0])))), [tot]) }] };
+  let h = '<div class="ghead"><div><h2>' + (fac ? 'Factory stock' : 'My stock') + '</h2><p>' + (fac ? 'Every piece from the order until it is sent.' : 'Every piece from the factory until it is sold.') + '</p></div><div class="gtot"><span><b>' + g + '</b>Gold</span><span><b>' + sv + '</b>Silver</span><span><b>' + (g + sv) + '</b>In warehouse</span></div></div>' +
+    '<div class="stg6">' + C.map(c => '<button class="s6 s-' + c[0] + (SQ === c[0] ? ' on' : '') + '" aria-pressed="' + (SQ === c[0]) + '" onclick="SQ=SQ===\'' + c[0] + '\'?\'\':\'' + c[0] + '\';renderStock(STOCK)"><b>' + sum(c[0]) + '</b><span>' + c[1] + '</span></button>').join('') + '</div>' +
+    '<div class="gfind"><input id="gfind" type="search" placeholder="Search design, code or piece ID" value="' + esc(FIND) + '" oninput="findStock(this.value)" aria-label="Search stock"></div>' + (list.length ? expBar('grid') : '');
+  if (!list.length) return h + '<div class="dnone">' + (q || SQ ? 'Nothing matches.' : 'No stock here yet.') + '</div>';
+  h += '<div class="ptab s6t"><table><thead><tr><th>Design</th>' + C.map(c => '<th>' + c[1] + '</th>').join('') + '</tr></thead><tbody>'; let last = '';
+  list.forEach(r => { if (r.type !== last) { last = r.type; h += '<tr class="pty"><td colspan="' + (C.length + 1) + '">' + esc(tcase(r.type)) + '</td></tr>'; }
+    h += '<tr><td class="pn">' + thumb(r.sku, r.colour, 'sm') + '<span><b>' + esc(r.name) + '</b><small>' + chip(r.colour) + ' ' + esc(r.sku) + '</small></span></td>' + C.map(c => { const v = cnt(r, c[0]); return '<td class="' + (v ? 'v' : 'z') + '" data-l="' + c[1] + '">' + (v ? '<button data-sc="' + c[0] + '" data-k="' + esc(r.k) + '">' + v + '</button>' : '') + '</td>'; }).join('') + '</tr>'; });
+  return h + '<tr class="stot"><td>Total</td>' + C.map((c, i) => '<td data-l="' + c[1] + '">' + tot[4 + i] + '</td>').join('') + '</tr></tbody></table></div><p class="hint">Tap a number to see those pieces. A single piece opens its own history.' + (fac ? ' Sent = the last 12 months.' : ' Sold = the last 12 months.') + '</p>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-sc]'); if (!b) return;
+  const r = SROWS.find(x => x.k === b.dataset.k), l = r && r.c[b.dataset.sc]; if (!l) return;
+  if (l.length === 1) openHist(l[0].id); else pieceListSide(r.name + ' (' + metal(r.colour) + ') – ' + b.closest('td').dataset.l, l);
+});
+/** status of one piece as a button: opens its history */
+function stBtn(p) { return '<button class="st6" data-pid="' + esc(p.id) + '" aria-label="Open the history of ' + esc(p.id) + '">' + pill(p.sentTo ? p.nowSt : p.status) + '<i aria-hidden="true">›</i></button>'; }
+
+// ---------- 8. the INDAH look: loading, welcome, page changes, brand photos ----------
+const CALM = () => load('indah_anim') === '0' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const BRAND = ['files/bDG2f5H8_1_34ff7522-1e2b-4c4a-be12-bcc29e32f6f5.webp', 'files/hompage_1.png', 'files/cc_left.png', 'files/ba9i8798_34c6acd2-b97a-4d8f-9873-1c3c244fa1a8.jpg', 'files/black_image_1_1.png', 'files/hp_three_two_1.jpg', 'files/IMG_5924_3_1_1_1.jpg'];
+const brandUrl = (i, w) => IMG_BASE + BRAND[i % BRAND.length] + '?width=' + w;
+const LINES = ['Adorn yourself with meaning, not just beauty.', 'Jewelry with purpose.', 'Handcrafted in Indonesia by skilled artisans.', 'Sustainable gold and silver, made to last.', 'Align with your inner energy.', 'Caring for the energy you carry.'];
+const HELLO = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
+const logoSrc = () => (document.querySelector('header .logo') || {}).src || '';
+function splash(mode, name) {          // 'load' while the data comes, 'hi' = welcome; closes by itself, a tap closes it at once
+  let s = $('splash');
+  if (!s) { s = document.createElement('div'); s.id = 'splash'; s.setAttribute('role', 'status'); s.onclick = () => { if (s.dataset.m === 'hi') splashOff(); }; document.body.appendChild(s); }
+  s.dataset.m = mode; s.className = 'splash ' + mode + (CALM() ? ' calm6' : '');
+  s.innerHTML = '<div class="spl"><svg class="spr6" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle class="b" cx="100" cy="100" r="92"/></svg><img src="' + logoSrc() + '" alt="INDAH Couture"></div>' +
+    (mode === 'hi' ? '<h2><span>Welcome</span> ' + esc(name) + '</h2><p>' + HELLO() + '. <span>' + LINES[new Date().getDate() % LINES.length] + '</span></p>' : '<p>' + LINES[Math.floor(Date.now() / 1000) % LINES.length] + '</p><div class="spb"><i></i></div>');
+}
+function splashOff() { const s = $('splash'); if (!s || s.classList.contains('bye')) return; s.classList.add('bye'); setTimeout(() => { if (s.classList.contains('bye')) s.remove(); }, 420); }
+/** The logo passes while the next page is drawn underneath: it never makes the person wait. */
+function pass6(t) {
+  document.body.classList.remove('in6'); void document.body.offsetWidth; document.body.classList.add('in6'); clearTimeout(pass6.t); pass6.t = setTimeout(() => document.body.classList.remove('in6'), 900);
+  if (CALM() || $('splash')) return;
+  let v = $('veil6'); if (!v) { v = document.createElement('div'); v.id = 'veil6'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<i></i><i></i><img src="' + logoSrc() + '" alt="">'; document.body.appendChild(v); }
+  v.className = ''; void v.offsetWidth; v.className = 'go'; clearTimeout(pass6.v); pass6.v = setTimeout(() => { v.className = ''; }, 620);
+}
+function animSwitch(on) { store('indah_anim', on ? undefined : '0'); document.body.classList.toggle('calm6', CALM()); }
+let SHOW_T = 0;
+function loginShow() {                 // photos and lines on the sign-in page
+  const a = $('arch6'); if (!a) return; document.body.classList.toggle('calm6', CALM());
+  a.innerHTML = [0, 1, 2, 3, 4].map(i => '<img src="' + brandUrl(i, 700) + '" alt="" class="' + (i ? '' : 'on') + '" onerror="this.remove()"' + (i ? ' loading="lazy"' : '') + '>').join('');
+  let n = 0; clearInterval(SHOW_T); if (CALM()) return;
+  SHOW_T = setInterval(() => { if (document.hidden || $('login').classList.contains('hidden')) return; const p = a.querySelectorAll('img'); if (p.length < 2) return; n++; p.forEach((x, i) => x.classList.toggle('on', i === n % p.length)); const l = $('line6'); l.classList.add('off'); setTimeout(() => { l.textContent = tr(LINES[n % LINES.length]); l.classList.remove('off'); }, 380); }, 4600);
+}
+/** Banner of the first screen: greeting, brand line, a model photo and best-selling pieces (the factory sees the newest ones: it has no sales) */
+function heroHtml(name, moves) {
+  const sold = ROLE === 'factory' ? [] : (moves || []).filter(m => m.sold), c = count(sold, m => m.sku + '|' + m.colour + '|' + m.name);
+  let top = Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => k.split('|').concat(c[k])).filter(x => photoUrl(x[0], x[1], 100)).slice(0, 5), t = 'Best sellers';
+  if (top.length < 3) { const m = {}; (moves || []).slice().reverse().forEach(x => { if (x.qcPass && x.sku && Object.keys(m).length < 5 && photoUrl(x.sku, x.colour, 100)) m[x.sku + '|' + x.colour] = [x.sku, x.colour, x.name, '']; }); const l = Object.values(m);
+    if (l.length >= 3) { top = l; t = 'Just made'; } else { t = 'From the collection'; const K = Object.keys(PH).filter(k => PH[k][0]); top = K.length ? [0, 1, 2, 3, 4].map(i => [K[(new Date().getDate() * 7 + i * 31) % K.length], 'GOLD', '', '']) : []; } }
+  return '<section class="hero6"><div class="hx"><h2>' + LINES[(new Date().getDate() + 1) % LINES.length] + '</h2>' + (top.length ? '<div class="hbest"><span>' + t + '</span>' + top.map(x => '<figure title="' + esc(x[2]) + '">' + thumb(x[0], x[1], '') + (x[3] ? '<figcaption>' + x[3] + '</figcaption>' : '') + '</figure>').join('') + '</div>' : '') +
+    '</div><div class="himg"><img src="' + brandUrl(new Date().getDate(), 700) + '" alt="" onerror="this.parentNode.remove()"></div></section>';
+}
 
 // read ?id= from the link, then auto sign-in on this phone
 
@@ -4395,7 +4909,8 @@ window.addEventListener('online', sendErrs);
 // every request goes through here: a connection or Google problem is logged (a person's own mistake is not)
 const TECH = /Failed to fetch|NetworkError|Load failed|network|timed? ?out|ScriptError|quota|Service invoked|Exceeded|We're sorry|Internal error|Unexpected token/i;
 // Requests that only read data are tried again (after 1 and 3 seconds) before they count as a problem. Saves are never repeated by themselves.
-const READS = ['setup', 'pieces', 'lookup', 'stock', 'dash', 'orders', 'history', 'moves', 'products', 'porders', 'orderPieces', 'labels', 'cases', 'photo', 'visits', 'sales', 'settings', 'allProducts', 'tags', 'problems'];
+const READS = ['setup', 'badges', 'pieces', 'lookup', 'stock', 'dash', 'orders', 'history', 'moves', 'products', 'porders', 'orderPieces', 'labels', 'cases', 'photo', 'visits', 'sales', 'settings', 'allProducts', 'tags', 'problems'];
+const WRITES6 = { save: 1, poSave: 1, poQuote: 1, poDecide: 1, markLabels: 1, saveCase: 1, saveVisit: 1, checkVisit: 1, setTag: 1 };      // after these, answers asked for earlier are not shown
 let LEAVING = false;
 window.addEventListener('pagehide', () => { LEAVING = true; });
 window.addEventListener('pageshow', () => { LEAVING = false; });
@@ -4408,7 +4923,7 @@ function wakeUp(ms) {                                   // waits ms, and until t
 }
 function call(fn, extra, n) {
   n = n || 0; const pin = PIN;
-  return rawCall(fn, extra).then(r => { if (ERRQ.length) setTimeout(sendErrs, 50); return r; }, e => {
+  return send1(fn, extra).then(r => { if (WRITES6[fn]) SAVES++; if (ERRQ.length) setTimeout(sendErrs, 50); return r; }, e => {
     const tech = TECH.test(e.message);
     if (tech && n < 2 && READS.indexOf(fn) >= 0 && !LEAVING) return wakeUp(n ? 3000 : 1000).then(() => { if (PIN !== pin) throw e; return call(fn, extra, n + 1); });
     if (tech && !LEAVING) reportErr('request ' + fn + ' (' + TAB + ')', e.message, '');
@@ -4417,10 +4932,12 @@ function call(fn, extra, n) {
 }
 
 // ----- badges (red numbers on Orders / Problems) -----
+document.addEventListener('visibilitychange', () => { if (!document.hidden && NAME && BEGUN) loadBadges(); });
 let BADGE = { orders: 0, problems: 0 }, BADGE_T = 0;
 function loadBadges() {
-  rawCall('badges').then(b => { BADGE = b; paintBadges(); }).catch(() => {});
-  clearTimeout(BADGE_T); BADGE_T = setTimeout(loadBadges, 180000);
+  clearTimeout(BADGE_T); BADGE_T = setTimeout(loadBadges, SRV.multi ? 45000 : 180000);
+  if (document.hidden && BADGE.seen) return;               // nobody is looking: asked again when the page is back
+  send1('badges').then(b => { BADGE = b; BADGE.seen = 1; putData('badges', null, b); paintBadges(); paintNews(); newVer(b.ver); }).catch(() => {});
 }
 function paintBadges() {
   paintHeader();
@@ -4446,21 +4963,20 @@ function poPill(o) {
 }
 function loadPOrders(then) {
   OPCS = {};
-  Promise.all([call('orders'), call('porders')]).then(r => { ORD = r[0]; PO = r[1]; if (then) then(); else renderOrders(); })
+  Promise.all([call('orders'), call('porders')]).then(r => { ORD = r[0]; PO = r[1]; putData('orders', null, r[0]); putData('porders', null, r[1]); if (then) then(); else renderOrders(); })
     .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
 }
-function loadOrders() {
-  $('orders').innerHTML = '<div class="msg ok">Loading…</div>';
-  OPCS = {};
-  Promise.all([call('orders'), call('porders')]).then(r => { ORD = r[0]; PO = r[1]; if (OVIEW === 'labels') showLabels(); else renderOrders(); loadBadges(); })
-    .catch(e => { $('orders').innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; });
+function loadOrders(fresh, quiet) {
+  if (OVIEW === 'labels' && ORD) { showLabels(); return; }
+  if (fresh) loadBadges();
+  return quick(['orders'], 'orders', [['orders'], ['porders']], (r, old) => { if (old && quiet && ORD) return; ORD = r[0]; PO = r[1]; if (!old) { OPCS = {}; if (PO_OPEN) loadPcs(PO_OPEN); } if (OVIEW === 'labels') showLabels(); else renderOrders(); }, fresh);
 }
 function poLineRow(o, l, i, mode) {
   const name = String(l.name || l.sku).replace(/^the\s+/i, '');
   let price = '';
   if (mode === 'quote') { const v = l.price !== '' && l.price != null ? l.price : l.def;
     price = '<label class="sr">Price per piece (USD)</label><span class="usdin"><span>$</span><input type="text" inputmode="decimal" class="poPrice" data-line="' + l.line + '" value="' +
-    (v ? num2(v).toFixed(2) : '') + '" placeholder="0.00" oninput="poTotal()"></span><small class="sub">per piece' + (l.def ? ' · last order ' + usd(l.def) : '') + '</small>' + 
+    (v ? num2(v).toFixed(2) : '') + '" placeholder="0.00" oninput="poTotal()"></span><small class="sub">per piece' + (l.def && tier6(1) ? ' <span class="tp6 ' + tier6(skuQty(o.lines)[l.sku]) + '">' + tier6(skuQty(o.lines)[l.sku]) + '</span>' : l.def ? ' · last order ' + usd(l.def) : '') + '</small>' + 
     '<input type="text" class="poNote" data-line="' + l.line + '" value="' + esc(l.facNote || '') + '" placeholder="Note (optional)">'; }
   else if (l.price !== '' && l.price != null) price = '<span class="pop">' + usd(l.price) + ' / pc<br><b>' + usd(l.price * l.qty) + '</b></span>' +
     (l.facNote ? '<div class="sub">' + esc(l.facNote) + '</div>' : '');
@@ -4473,8 +4989,7 @@ function renderPO() {
   const done = () => { PO_OPEN = ''; if (TAB === 'orders' && ORD && !PO_EDIT && OVIEW === 'orders') renderOrders(); };
   if (!o) {      // an order from before the app: progress, labels and pieces only
     openSide('<div class="sdh"><h2 id="sideTitle">Order #' + esc(X.no) + '</h2><p>' + esc(X.title) + '</p><p>' + X.n + ' pieces · ordered ' + esc(X.date ? fmtDay(X.date) : '–') + '</p><span class="ostate ' + X.state[1] + '">' + esc(X.state[0]) + '</span></div>' +
-      orderProgressHtml(X) + '<div class="row lbs"><button onclick="printOrderLabels(\'' + esc(X.no) + '\',\'roll\')">Labels: label printer</button><button onclick="printOrderLabels(\'' + esc(X.no) + '\',\'a4\')">Labels: A4 sheet</button></div><div id="poMsg"></div>' +
-      '<div id="opcs">' + orderPcsHtml(X.no) + '</div>', done);
+      '<h4 class="sdt">Designs</h4>' + orderOneHtml(X) + lineHtml(X) + '<div class="row lbs"><button onclick="printOrderLabels(\'' + esc(X.no) + '\',\'roll\')">Labels: label printer</button><button onclick="printOrderLabels(\'' + esc(X.no) + '\',\'a4\')">Labels: A4 sheet</button></div><div id="poMsg"></div>', done);
     if (!OPCS[X.no]) loadPcs(X.no);
     return;
   }
@@ -4493,14 +5008,13 @@ function renderPO() {
     EXP.po = { title: 'Production order ' + o.no + (o.title ? ' ' + o.title : ''), sheets: [{ name: 'Order ' + o.no, rows: xr }] }; }
   h += tagRow('order', o.no);
   const lines = '<div class="polines">' + o.lines.map((l, i) => poLineRow(o, l, i, quote ? 'quote' : '')).join('') + '</div>';
-  if (X.st) h += orderProgressHtml(X);
-  h += '<h4 class="sdt">' + (quote ? 'Your quotation' : 'Quotation') + '</h4>' + lines;
+  h += X.st ? '<h4 class="sdt">Approved order</h4>' + orderOneHtml(X) : '<h4 class="sdt">' + (quote ? 'Your quotation' : 'Quotation') + '</h4>' + lines;
   if (quote) {
     h += '<div class="pototal"><span>Total</span><b id="poTot">' + usd(o.lines.reduce((n, l) => n + num2(l.price !== '' && l.price != null ? l.price : l.def) * l.qty, 0)) + '</b></div>' +
-      '<p class="sub">Prices are filled in from INDAH\'s last order. Change any price if needed, then send.</p>' +
+      '<p class="sub">' + (PO.tier ? '<span>Prices are filled in by quantity:</span> <span>' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</span> ' : '') + '<span>Change any price if needed, then send.</span></p>' +
       '<label>Note for INDAH (optional)</label><input id="poFacNote" type="text" value="' + esc(o.facNote || '') + '" placeholder="e.g. ready in 3 weeks">' +
       '<button class="primary big" style="margin-top:12px" onclick="sendQuote(\'' + esc(o.no) + '\')">Send quotation</button>';
-  } else if (o.total) {
+  } else if (o.total && !X.st) {
     h += '<div class="pototal"><span>Quotation total</span><b>' + usd(o.total) + '</b></div>' +
       (o.quotedBy ? '<p class="sub">Quoted by ' + esc(o.quotedBy) + ' · ' + esc(fmtWhen(o.quotedAt)) + '</p>' : '');
   }
@@ -4518,7 +5032,7 @@ function renderPO() {
     (admin && [PO_ST.DRAFT, PO_ST.SENT, PO_ST.QUOTED, PO_ST.REJECTED].indexOf(o.status) >= 0 ? '<button onclick="decidePO(\'' + esc(o.no) + '\',\'cancel\')">Cancel order</button>' : '') + '</div>' +
     '<div id="poMsg"></div>';      // every message about this order shows here (never over the page)
   if (admin && o.log) h += more('Order log', o.log.split('\n').length, '<pre class="polog">' + esc(o.log) + '</pre>');
-  if (X.st) h += '<div id="opcs">' + orderPcsHtml(o.no) + '</div>';
+  h += lineHtml(X);
   if (X.st && !OPCS[o.no]) loadPcs(o.no);
   const keep = $('sideBox').querySelector('.sideIn').scrollTop;
   openSide(h, done); $('sideBox').querySelector('.sideIn').scrollTop = keep;
@@ -4581,8 +5095,8 @@ function renderPOForm() {
   const list = PRODS.filter(p => (!PF.t || p.type === PF.t) && (!q || (p.name + ' ' + p.sku).toLowerCase().indexOf(q) >= 0))
     .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
   const sel = Object.keys(E.qty).filter(k => E.qty[k] > 0);
-  const total = sel.reduce((n, k) => n + E.qty[k], 0);
-  const priceOf = k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || {}; return metal === 'SILVER' ? p.defS : p.defG; };
+  const total = sel.reduce((n, k) => n + E.qty[k], 0), SQT = skuQty(sel.map(k => ({ sku: k.split('|')[0], qty: E.qty[k] })));
+  const priceOf = k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || {}; return price6(metal === 'SILVER' ? p.defS : p.defG, SQT[sku] || 0); };
   const est = sel.reduce((n, k) => n + num2(priceOf(k)) * E.qty[k], 0);
   const no = E.no || PO.nextNo || '';
   const step = (sku, metal) => { const k = sku + '|' + metal, n = E.qty[k] || 0;
@@ -4601,14 +5115,14 @@ function renderPOForm() {
     types.map(t => '<option' + (PF.t === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></div>' +
     '<div class="pgrid">' + (list.length ? list.slice(0, 120).map(p => '<div class="pcard' + ((E.qty[p.sku + '|GOLD'] || 0) + (E.qty[p.sku + '|SILVER'] || 0) ? ' on' : '') + '">' +
       thumb(p.sku, p.gold ? 'GOLD' : 'SILVER', 'card') + '<b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b><small>' + esc(p.sku) +
-      (p.defG || p.defS ? ' · ' + usd(p.defG || p.defS) : '') + '</small>' +
+      (p.defG || p.defS ? ' · ' + usd(price6(p.defG || p.defS, SQT[p.sku] || 0)) : '') + '</small>' +
       (p.gold ? step(p.sku, 'GOLD') : '') + (p.silver ? step(p.sku, 'SILVER') : '') + '</div>').join('') : '<div class="dnone">No product matches.</div>') + '</div>' +
     (list.length > 120 ? '<p class="hint">Showing 120 of ' + list.length + ' – search to narrow down.</p>' : '');
-  h += '<div class="posel" id="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + (est ? ' · about ' + usd(est) + ' at last order prices' : '') + '</h4>' +
+  h += '<div class="posel" id="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + (est ? ' · about ' + usd(est) + (PO.tier ? '' : ' at last order prices') : '') + '</h4>' +
     (sel.length ? sel.map(k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || { name: sku };
       return '<div class="psrow">' + thumb(sku, metal, 'xs') + '<span class="psn"><b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b> ' + chip(metal) + '<small>' + esc(sku) + '</small></span>' +
-        (priceOf(k) ? '<span class="psp">' + usd(priceOf(k)) + '</span>' : '') + '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
-      : '<p class="sub">Nothing yet – use + on the designs above.</p>') + '</div>' +
+        (priceOf(k) ? '<span class="psp">' + usd(priceOf(k)) + (PO.tier ? '<small class="tp6 ' + tier6(SQT[sku]) + '">' + tier6(SQT[sku]) + '</small>' : '') + '</span>' : '') + '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
+      : '<p class="sub">Nothing yet – use + on the designs above.</p>') + (PO.tier && sel.length ? '<p class="hint">' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</p>' : '') + '</div>' +
     '<div class="pobar"><a href="#posel" class="pocount" onclick="$(\'posel\').scrollIntoView({behavior:\'smooth\'});return false">' + total + ' pc' + (total === 1 ? '' : 's') + ' ›</a>' +
     '<button onclick="savePO(false)"' + (total ? '' : ' disabled') + '>Save draft</button>' +
     '<button class="primary" onclick="savePO(true)"' + (total ? '' : ' disabled') + '>Send to factory</button></div><div id="poMsg"></div>';
@@ -4628,7 +5142,7 @@ function savePO(send) {
   show($('poMsg'), send ? 'Sending to the factory…' : 'Saving…', 'ok');
   call('poSave', { data: { no: E.no, title: E.title, due: E.due, priority: E.priority, priv: E.priv, toFac: E.toFac, lines: lines, send: send } }).then(r => {
     PO_EDIT = null; PO_OPEN = r.no;
-    loadPOrders(() => { renderOrders(); show($('poMsg') || $('ordMsg') || document.createElement('div'), send ? 'Order ' + r.no + ' sent. The factory gets an email and sees it in Orders.' : 'Draft ' + r.no + ' saved.', 'ok'); });
+    loadPOrders(() => { renderOrders(); show($('poMsg') || $('ordMsg') || document.createElement('div'), send ? 'Order ' + r.no + ' sent. The factory sees it in Orders.' : 'Draft ' + r.no + ' saved.', 'ok'); });
   }).catch(e => show($('poMsg'), e.message, 'err'));
 }
 // ----- printing: labels of an order, and the order sheet for the factory -----
@@ -4725,7 +5239,7 @@ function refreshProds(btn) {
 }
 
 function start() {
-  $('langTop').innerHTML = langSwitch(); startI18n();
+  $('langTop').innerHTML = langSwitch(); startI18n(); loginShow();
   const p = load('indah_pin');
   if (p) { $('pin').value = p; signIn(); }
 }
