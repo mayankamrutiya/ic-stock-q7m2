@@ -939,7 +939,7 @@
           <div class="teams">
         <button class="team" onclick="pickTeam('factory')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/></svg></span><b>Factory</b><small>Rino · Logam</small></button>
         <button class="team" onclick="pickTeam('bali')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c-1-4-4-6-8-6 1 3 3 5 8 6zM12 11c1-4 4-6 8-6-1 3-3 5-8 6zM12 11c0-3 0-5 0-8"/><path d="M6 21h12"/></svg></span><b>Bali</b><small>Nyoman · Anne</small></button>
-        <button class="team" onclick="pickTeam('usa')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>USA</b><small>Coco · Miami</small></button>
+        <button class="team" onclick="pickTeam('usa')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>USA</b><small>Coco</small></button>
         <button class="team" onclick="pickTeam('canada')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 3.6 2.4-1-1 4.4 3-1.5-.6 2.5 3.1.9-3.5 3 .7 2.1-4.7-.9.4 4.9h-2.8l.4-4.9-4.7.9.7-2.1-3.5-3 3.1-.9-.6-2.5 3 1.5-1-4.4 2.4 1z"/></svg></span><b>Canada</b><small>Christa · Hannah</small></button>
           </div>
           <a href="#" class="adminlink" onclick="pickTeam('admin');return false">Admin sign-in</a>
@@ -2283,7 +2283,7 @@ function beep(kind) {
 
 // Sign-in: choose a team, then the PIN. The PIN decides the person; it must belong to the chosen team.
 const TEAM_PICK = { factory: ['factory'], bali: ['nyoman', 'anne'], usa: ['usa'], canada: ['canada'], admin: ['admin'] };
-const TEAM_NAME = { factory: ['Factory', 'Rino · Logam'], bali: ['Bali', 'Nyoman · Anne'], usa: ['USA', 'Coco · Miami'], canada: ['Canada', 'Christa · Hannah'], admin: ['Admin', 'Full access'] };
+const TEAM_NAME = { factory: ['Factory', 'Rino · Logam'], bali: ['Bali', 'Nyoman · Anne'], usa: ['USA', 'Coco'], canada: ['Canada', 'Christa · Hannah'], admin: ['Admin', 'Full access'] };
 let PICK = '';
 function pickTeam(k) {
   PICK = k; show($('loginMsg'), '', '');
@@ -4504,7 +4504,7 @@ function tagScan(inp) {
 }
 
 // ===================== Settings and approvals (admin) =====================
-const SF = { share: 'Store %', prefix: 'Invoice prefix', name: 'Name on the invoice', wa: 'WhatsApp', email: 'Email', address: 'Address', joined: 'Invoiced together with', bonus: 'Bonus steps', payment: 'Payment details on invoices', dueDays: 'Days to pay', facMin: 'Pieces for wholesale (factory)', facExtra: 'Mark-up % on retail (factory)', usdG: 'Wholesale gold (USD)', usdS: 'Wholesale silver (USD)', retail: 'Retail price (IDR)' };
+const SF = { share: 'Store %', prefix: 'Invoice prefix', name: 'Name on the invoice', wa: 'WhatsApp', email: 'Email', address: 'Address', joined: 'Invoiced together with', bonus: 'Bonus steps', payment: 'Payment details on invoices', dueDays: 'Days to pay', facMin: 'Pieces for wholesale (factory)', facExtra: 'Retail extra % (factory)', usdG: 'Wholesale gold (USD)', usdS: 'Wholesale silver (USD)', retail: 'Retail price (IDR)' };
 function val5(f, v) { if (v === '') return '–'; if (f === 'bonus') return v.split(',').map(x => x.split(':')).map(x => 'from ' + rp(x[0]) + ': ' + x[1] + '%').join('; '); if (f === 'share') return v + '%'; if (f === 'retail') return rp(v); return v; }
 function renderSet() {
   const d = MD.set, W = d.reqs.filter(r => r.state === 'Waiting'), O = d.reqs.filter(r => r.state !== 'Waiting'), bs = d.app.bonus.split(',').map(x => x.split(':'));
@@ -4513,7 +4513,7 @@ function renderSet() {
     '<p class="hint">Store %, prices, bonus, payment details and days to pay change only after the other admin says yes (' + d.admins.map(esc).join(', ') + ').</p>' +
     '<h4 class="sdt">Shops</h4><div class="orows">' + d.shops.map(s => '<button class="spc lst" onclick="editShop(\'' + esc(s.shop).replace(/'/g, "\\'") + '\')"><span><b>' + esc(s.shop) + '</b><small>' + (s.joined ? '<span>together with</span> ' + esc(s.joined) : s.prefix || '<em class="wr">no invoice prefix</em>') + '</small></span><span class="spr"><small>' + (s.joined ? '' : s.share === '' ? '<em class="wr">store % missing</em>' : 'store ' + s.share + '%') + '</small></span></button>').join('') + '</div>' +
     '<h4 class="sdt">Bonus for the shop’s sales team</h4><p class="hint">Percent of the INDAH part, from this amount on.</p><div id="bns">' + [0, 1, 2, 3, 4].map(i => '<div class="two5"><div><input inputmode="numeric" aria-label="From rupiah" class="bA" value="' + (bs[i] ? bs[i][0] : '') + '" placeholder="from Rp"></div><div><input inputmode="decimal" aria-label="Percent" class="bP" value="' + (bs[i] ? bs[i][1] : '') + '" placeholder="%"></div></div>').join('') + '</div>' +
-    '<label for="sPay">Payment details on invoices</label><textarea id="sPay" rows="5" maxlength="600" placeholder="Bank name, account number, account holder, contact">' + esc(d.app.payment) + '</textarea><label for="sDue">Days to pay</label><input id="sDue" inputmode="numeric" value="' + esc(d.app.dueDays) + '">' + (d.app.facMin === undefined ? '' : '<h4 class="sdt">Factory price by quantity</h4><p class="hint">A design with this many pieces in one order (gold + silver) gets the wholesale price. Fewer pieces get the retail price: wholesale plus the mark-up. The factory can still change each price.</p><div class="two5"><div><label for="sFM">Pieces for wholesale</label><input id="sFM" inputmode="numeric" value="' + esc(d.app.facMin) + '"></div><div><label for="sFX">Mark-up % on retail</label><input id="sFX" inputmode="decimal" value="' + esc(d.app.facExtra) + '"></div></div>') + '<div id="setMsg"></div><button class="primary big" onclick="saveApp(this)">Save</button>' +
+    '<label for="sPay">Payment details on invoices</label><textarea id="sPay" rows="5" maxlength="600" placeholder="Bank name, account number, account holder, contact">' + esc(d.app.payment) + '</textarea><label for="sDue">Days to pay</label><input id="sDue" inputmode="numeric" value="' + esc(d.app.dueDays) + '">' + (d.app.facMin === undefined ? '' : '<h4 class="sdt">Factory price by quantity</h4><p class="hint">A design with this many pieces in one order (gold + silver) gets the wholesale price. Fewer pieces get the retail price: wholesale plus this extra %. With 0 both are the same. Prices always include the factory’s 20% mark-up, and the factory can still change each price.</p><div class="two5"><div><label for="sFM">Pieces for wholesale</label><input id="sFM" inputmode="numeric" value="' + esc(d.app.facMin) + '"></div><div><label for="sFX">Retail extra %</label><input id="sFX" inputmode="decimal" value="' + esc(d.app.facExtra) + '"></div></div>') + '<div id="setMsg"></div><button class="primary big" onclick="saveApp(this)">Save</button>' +
     (O.length ? '<h4 class="sdt">Decided</h4><ul class="log5">' + O.slice(0, 20).map(r => '<li>' + esc(fmtWhen(r.decAt)) + ': ' + esc((r.target ? r.target + ' ' : '') + (SF[r.field] || r.field) + ' ' + val5(r.field, r.from) + ' → ' + val5(r.field, r.to) + ', ' + r.state + ' by ' + r.decBy) + '</li>').join('') + '</ul>' : ''));
 }
 function editShop(n) {
@@ -4689,13 +4689,13 @@ function paintNews() {
   store(key, JSON.stringify(l.map(n => n.k)));
   fresh.slice(0, 3).reverse().forEach(n => { const N = NEWS[n.kind];
     pop({ k: n.k, cls: 'news' + (n.urgent ? ' urg' : ''), h: N[0] + (n.urgent ? ' (urgent)' : ''), t: '#' + n.no + (n.title ? ' ' + n.title : '') + ', ' + n.n + ' pcs' + (n.total ? ', ' + usd(n.total) : '') + (n.why ? ': ' + n.why : N[1] ? '. ' + tr(N[1]) : ''), go: () => openNews(n.no), ms: 20000 }); });
-  chime(); if (TAB === 'orders' && !PO_EDIT) loadOrders(false, true); else { delete DATA.orders; delete DATA.porders; }
+  chime(); if (TAB === 'orders' && !PO_EDIT) loadOrders(false, true); else ['orders', 'porders'].forEach(f => { const seq = SAVES; call(f).then(r => { if (seq === SAVES) putData(f, null, r); }).catch(() => {}); });
 }
 function chime() { try { const a = audio(); if (a && a.state === 'running') { const t = a.currentTime + 0.02; [784, 988, 1319].forEach((f, i) => tone(a, t + i * 0.13, f, 0.24, 'sine', 0.28)); } } catch (e) {} }
 function openNews(no) { closeHist(); PO_OPEN = no; PO_EDIT = null; OVIEW = 'orders'; if (!OPCS[no]) loadPcs(no); tab('orders'); }
 
 // ---------- 4. factory price by quantity ----------
-function tier6(qty) { const T = PO && PO.tier; return T ? (qty >= T.min ? 'wholesale' : 'retail') : ''; }
+function tier6(qty) { const T = PO && PO.tier; return T && T.extra ? (qty >= T.min ? 'wholesale' : 'retail') : ''; }
 function price6(base, qty) { const T = PO && PO.tier, b = num2x(base); return !b ? 0 : !T || qty >= T.min ? num2(b) : Math.round(b * (100 + T.extra)) / 100; }
 function num2x(v) { return +String(v == null ? '' : v).replace(/[^\d.]/g, '') || 0; }
 function skuQty(lines) { const q = {}; lines.forEach(l => q[l.sku] = (q[l.sku] || 0) + (+l.qty || 0)); return q; }
@@ -5011,7 +5011,7 @@ function renderPO() {
   h += X.st ? '<h4 class="sdt">Approved order</h4>' + orderOneHtml(X) : '<h4 class="sdt">' + (quote ? 'Your quotation' : 'Quotation') + '</h4>' + lines;
   if (quote) {
     h += '<div class="pototal"><span>Total</span><b id="poTot">' + usd(o.lines.reduce((n, l) => n + num2(l.price !== '' && l.price != null ? l.price : l.def) * l.qty, 0)) + '</b></div>' +
-      '<p class="sub">' + (PO.tier ? '<span>Prices are filled in by quantity:</span> <span>' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</span> ' : '') + '<span>Change any price if needed, then send.</span></p>' +
+      '<p class="sub">' + (PO.tier && PO.tier.extra ? '<span>Prices are filled in by quantity:</span> <span>' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</span> ' : '') + '<span>Change any price if needed, then send.</span></p>' +
       '<label>Note for INDAH (optional)</label><input id="poFacNote" type="text" value="' + esc(o.facNote || '') + '" placeholder="e.g. ready in 3 weeks">' +
       '<button class="primary big" style="margin-top:12px" onclick="sendQuote(\'' + esc(o.no) + '\')">Send quotation</button>';
   } else if (o.total && !X.st) {
@@ -5121,8 +5121,8 @@ function renderPOForm() {
   h += '<div class="posel" id="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + (est ? ' · about ' + usd(est) + (PO.tier ? '' : ' at last order prices') : '') + '</h4>' +
     (sel.length ? sel.map(k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || { name: sku };
       return '<div class="psrow">' + thumb(sku, metal, 'xs') + '<span class="psn"><b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b> ' + chip(metal) + '<small>' + esc(sku) + '</small></span>' +
-        (priceOf(k) ? '<span class="psp">' + usd(priceOf(k)) + (PO.tier ? '<small class="tp6 ' + tier6(SQT[sku]) + '">' + tier6(SQT[sku]) + '</small>' : '') + '</span>' : '') + '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
-      : '<p class="sub">Nothing yet – use + on the designs above.</p>') + (PO.tier && sel.length ? '<p class="hint">' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</p>' : '') + '</div>' +
+        (priceOf(k) ? '<span class="psp">' + usd(priceOf(k)) + (PO.tier && PO.tier.extra ? '<small class="tp6 ' + tier6(SQT[sku]) + '">' + tier6(SQT[sku]) + '</small>' : '') + '</span>' : '') + '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
+      : '<p class="sub">Nothing yet – use + on the designs above.</p>') + (PO.tier && PO.tier.extra && sel.length ? '<p class="hint">' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</p>' : '') + '</div>' +
     '<div class="pobar"><a href="#posel" class="pocount" onclick="$(\'posel\').scrollIntoView({behavior:\'smooth\'});return false">' + total + ' pc' + (total === 1 ? '' : 's') + ' ›</a>' +
     '<button onclick="savePO(false)"' + (total ? '' : ' disabled') + '>Save draft</button>' +
     '<button class="primary" onclick="savePO(true)"' + (total ? '' : ' disabled') + '>Send to factory</button></div><div id="poMsg"></div>';
