@@ -1251,7 +1251,7 @@ const T_ID = {
   'Start production': 'Mulai produksi', 'Received back (returned from Bali / USA / Canada)': 'Diterima kembali (retur dari Bali / USA / Kanada)',
   'Confirm flagged piece (late scan / OK)': 'Konfirmasi perhiasan bertanda (scan terlambat / OK)', 'Correct location (received at…)': 'Koreksi lokasi (diterima di…)',
   'Correct location (received at) {p}': 'Koreksi lokasi (diterima di) {p}', 'Mark missing at…': 'Tandai hilang di…', 'Clear missed-scan flag': 'Hapus tanda lupa scan',
-  'Order approved – piece and label made': 'Pesanan disetujui – perhiasan dan label dibuat', 'Flag cleared (admin)': 'Tanda dihapus (admin)',
+  'Order approved – piece number and label created': 'Pesanan disetujui – nomor perhiasan dan label dibuat', 'Flag cleared (admin)': 'Tanda dihapus (admin)',
   // statuses
   'In stock': 'Ada di stok', 'Current stock': 'Stok sekarang', 'In production': 'Sedang diproduksi', 'Order placed': 'Pesanan dibuat', 'In transit': 'Dalam perjalanan',
   'Returning to factory': 'Kembali ke pabrik', 'Returned – needs QC': 'Dikembalikan – perlu QC', 'Repair (factory)': 'Perbaikan (pabrik)',
@@ -1293,7 +1293,7 @@ const T_ID = {
   'In and out of your places, last {n} days': 'Masuk dan keluar tempat Anda, {n} hari terakhir', 'In and out of the factory, last {n} days': 'Masuk dan keluar pabrik, {n} hari terakhir',
   'All places, last {n} days': 'Semua tempat, {n} hari terakhir', '{n} days': '{n} hari', 'Last {n} days': '{n} hari terakhir',
   'Search piece, design, step, place or person': 'Cari perhiasan, desain, langkah, tempat atau orang', 'Search movements': 'Cari pergerakan',
-  'Nothing in this period.': 'Tidak ada di periode ini.', 'Made (factory QC)': 'Dibuat (QC pabrik)', 'before tracking': 'sebelum pelacakan',
+  'Nothing in this period.': 'Tidak ada di periode ini.', 'Made (factory QC)': 'Selesai dibuat (QC pabrik)', 'before tracking': 'sebelum pelacakan',
   '(existing stock)': '(stok lama)', 'order {n}': 'pesanan {n}', 'No scans yet': 'Belum ada scan', 'Not scanned yet.': 'Belum di-scan.',
   'Registered from the inventory sheet; its first scan will show here.': 'Didaftarkan dari sheet inventaris; scan pertamanya akan tampil di sini.',
   'Add to the scan list (admin correction)': 'Tambah ke daftar scan (koreksi admin)',
@@ -1305,7 +1305,7 @@ const T_ID = {
   'Draft': 'Draf', 'Sent to factory': 'Dikirim ke pabrik', 'Quotation sent': 'Penawaran dikirim', 'Quotation rejected – please re-quote': 'Penawaran ditolak – mohon kirim harga baru',
   'Approved – in production': 'Disetujui – diproduksi', 'Cancelled': 'Dibatalkan', '{n} lines': '{n} baris', '{n} line': '{n} baris', 'due {d}': 'perlu {d}',
   'urgent': 'mendesak', 'URGENT': 'MENDESAK', 'Urgent': 'Mendesak', 'Normal': 'Normal', 'No new orders right now.': 'Belum ada pesanan baru.',
-  '‹ All orders': '‹ Semua pesanan', 'Order #{n}': 'Pesanan #{n}', 'made {d} {n}:{n} by {p}': 'dibuat {d} {n}:{n} oleh {p}', 'Factory note': 'Catatan pabrik',
+  '‹ All orders': '‹ Semua pesanan', 'Order #{n}': 'Pesanan #{n}', 'made {d} {n}:{n} by {p}': 'dibuat {d} {n}:{n} oleh {p}', 'order created {d} {n}:{n} by {p}': 'pesanan dibuat {d} {n}:{n} oleh {p}', 'Factory note': 'Catatan pabrik',
   'qty': 'jml', 'Price per piece (USD)': 'Harga per perhiasan (USD)', 'per piece': 'per perhiasan', 'last order ${n}': 'pesanan terakhir ${n}',
   'Prices are filled in from INDAH\'s last order. Change any price if needed, then send.': 'Harga diisi dari pesanan INDAH terakhir. Ubah harga jika perlu, lalu kirim.',
   'Note for INDAH (optional)': 'Catatan untuk INDAH (opsional)', 'e.g. ready in 3 weeks': 'mis. siap dalam 3 minggu', 'Send quotation': 'Kirim penawaran',
@@ -1521,7 +1521,7 @@ const T_ID3 = {
  "In shops": "Di toko",
  "Labels to print": "Label untuk dicetak",
  "Main reason": "Alasan utama",
- "Making": "Dibuat",
+ "Making": 'Diproduksi',
  "Being made": "Sedang dibuat",
  "Most QC fails": "Paling sering gagal QC",
  "My account": "Akun saya",
@@ -3237,7 +3237,7 @@ function openHist(id) {
       (h.flag ? '<div class="why">⚠ ' + esc(h.flag.split('\n').join(' · ')) + '</div>' : '') +
       (h.note ? '<p class="hint">' + esc(h.note) + '</p>' : '') +
       '<ol class="hline">' + (h.moves.length ? h.moves.map(m => '<li><span class="hw">' + esc(fmtWhen(m.when)) + (m.by ? ' · ' + esc(m.by) : '') + '</span>' +
-        '<b>' + esc(m.action) + '</b><span class="hp">' + (m.from && m.from !== m.to ? esc(m.from) + ' → ' : '') + esc(m.to) + ' · ' + esc(m.status) + '</span>' +
+        '<b>' + esc(actT(m.action)) + '</b><span class="hp">' + (m.from && m.from !== m.to ? esc(m.from) + ' → ' : '') + esc(m.to) + ' · ' + esc(m.status) + '</span>' +
         (m.reason ? '<span class="why">' + esc(m.reason) + '</span>' : '') + '</li>').join('')
         : '<li><b>No scans yet</b><span class="hp">' + (h.orderNo === '000' ? 'Registered from the inventory sheet; its first scan will show here.' : 'Not scanned yet.') + '</span></li>') + '</ol>';
     $('histBox').querySelector('.histX').focus();
@@ -3261,14 +3261,14 @@ function renderMoves() {
   EXP.moves = { title: 'Movements last ' + MV.days + ' days' + (q ? ' – ' + MV_FIND : ''), sub: list.length + ' scans', wide: true,
     sheets: [{ name: 'Movements', rows: [['Date', 'Time', 'Piece no.', 'Design', 'SKU', 'Metal', 'Step', 'From', 'To', 'Status', 'By', 'Reason']].concat(
       list.map(m => [fmtDay(String(m.when).slice(0, 10)), String(m.when).slice(11, 16), m.id, String(m.design || '').replace(/^the\s+/i, ''), m.sku || '', metal(m.colour),
-        m.action, m.from && m.from !== m.to ? m.from : '', m.to, m.status, m.by || '', m.reason || ''])) }] };
+        actT(m.action), m.from && m.from !== m.to ? m.from : '', m.to, m.status, m.by || '', m.reason || ''])) }] };
   if (list.length) h += expBar('moves');
   if (!list.length) return $('moves').innerHTML = h + '<div class="msg ok">No movements' + (q ? ' match “' + esc(MV_FIND) + '”' : ' in this period') + '.</div>';
   Object.keys(days).sort().reverse().forEach(d => {
     h += '<h3 class="mday">' + esc(fmtWhen(d, true)) + ' <span>' + days[d].length + '</span></h3><div class="mlist">' + days[d].map(m =>
       '<div class="mrow"><span class="mt">' + esc(String(m.when).slice(11, 16)) + '</span><div><button class="pid" data-pid="' + esc(m.id) + '">' + esc(m.id) + '</button> ' +
       '<b>' + esc(String(m.design || '').replace(/^the\s+/i, '')) + '</b> ' + chip(m.colour) +
-      '<div class="ma">' + esc(m.action) + '</div><div class="mp">' + (m.from && m.from !== m.to ? esc(m.from) + ' → ' : '') + esc(m.to) + ' · ' + esc(m.status) + (m.by ? ' · ' + esc(m.by) : '') + '</div>' +
+      '<div class="ma">' + esc(actT(m.action)) + '</div><div class="mp">' + (m.from && m.from !== m.to ? esc(m.from) + ' → ' : '') + esc(m.to) + ' · ' + esc(m.status) + (m.by ? ' · ' + esc(m.by) : '') + '</div>' +
       (m.reason ? '<div class="why">' + esc(m.reason) + '</div>' : '') + '</div></div>').join('') + '</div>';
   });
   $('moves').innerHTML = h;
@@ -4999,6 +4999,8 @@ function loadOrders(fresh, quiet) {
   if (fresh) loadBadges();
   return quick(['orders'], 'orders', [['orders'], ['porders']], (r, old) => { if (old && quiet && ORD) return; ORD = r[0]; PO = r[1]; if (!old) { OPCS = {}; if (PO_OPEN) loadPcs(PO_OPEN); } if (OVIEW === 'labels') showLabels(); else renderOrders(); }, fresh);
 }
+/** "made" means only: finished and passed factory QC. Older saved lines used it for creating a number or a draft; they are shown in the new words, the sheet is not changed. */
+const actT = t => String(t || '').replace('Order approved – piece and label made', 'Order approved – piece number and label created').replace(/(approved – \d+) pieces made:/g, '$1 piece numbers and labels created:').replace(/draft made/g, 'draft created');
 function poLineRow(o, l, i, mode) {
   const name = String(l.name || l.sku).replace(/^the\s+/i, '');
   let price = '';
@@ -5024,7 +5026,7 @@ function renderPO() {
   const admin = PO.role === 'admin', fac = PO.role === 'factory';
   const quote = fac && (o.status === PO_ST.SENT || o.status === PO_ST.REJECTED);
   let h = '<div class="sdh"><h2 id="sideTitle">Order #' + esc(o.no) + '</h2>' + (o.title ? '<p>' + esc(o.title) + '</p>' : '') +
-    '<p>' + o.pieces + ' pieces · made ' + esc(fmtWhen(o.created)) + ' by ' + esc(o.by) +
+    '<p>' + o.pieces + ' pieces · order created ' + esc(fmtWhen(o.created)) + ' by ' + esc(o.by) +
     (o.due ? ' · due ' + esc(fmtDay(o.due)) : '') + (o.priority === 'Urgent' ? ' · <b class="wr">URGENT</b>' : '') + '</p>' + (X.st ? '<span class="ostate ' + X.state[1] + '">' + esc(X.state[0]) + '</span>' : poPill(o)) + '</div>';
   if (admin && o.priv) h += '<div class="card"><span class="dk">Private note (admin only)</span> ' + esc(o.priv) + '</div>';
   if (o.toFac) h += '<div class="warn">' + (o.status === PO_ST.REJECTED ? 'Quotation rejected: ' : 'Note to factory: ') + esc(o.toFac) + '</div>';
@@ -5059,7 +5061,7 @@ function renderPO() {
     '<button onclick="dlXlsx(\'po\')">' + ICO_DL + 'Excel</button>' +
     (admin && [PO_ST.DRAFT, PO_ST.SENT, PO_ST.QUOTED, PO_ST.REJECTED].indexOf(o.status) >= 0 ? '<button onclick="decidePO(\'' + esc(o.no) + '\',\'cancel\')">Cancel order</button>' : '') + '</div>' +
     '<div id="poMsg"></div>';      // every message about this order shows here (never over the page)
-  if (admin && o.log) h += more('Order log', o.log.split('\n').length, '<pre class="polog">' + esc(o.log) + '</pre>');
+  if (admin && o.log) h += more('Order log', o.log.split('\n').length, '<pre class="polog">' + esc(actT(o.log)) + '</pre>');
   h += lineHtml(X);
   if (X.st && !OPCS[o.no]) loadPcs(o.no);
   const keep = $('sideBox').querySelector('.sideIn').scrollTop;
@@ -5087,7 +5089,7 @@ function decidePO(no, decision) {
   show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? 'Approving and making the pieces…' : 'Saving…', 'ok');
   call('poDecide', { data: { no: no, decision: decision, note: why } }).then(r => {
     loadPOrders(() => { renderOrders(); loadBadges();
-      show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? r.pieces + ' pieces made (' + r.first + ' … ' + r.last + '). Print the labels in this panel.'
+      show($('poMsg') || $('ordMsg') || document.createElement('div'), decision === 'approve' ? r.pieces + ' piece numbers and labels created (' + r.first + ' … ' + r.last + '). Print the labels in this panel.'
         : decision === 'reject' ? 'Quotation sent back to the factory.' : 'Order cancelled.', 'ok'); });
   }).catch(e => show($('poMsg') || $('ordMsg') || document.createElement('div'), e.message, 'err'));
 }
