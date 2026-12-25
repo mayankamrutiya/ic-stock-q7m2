@@ -791,7 +791,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .chain .c2 { animation:none; } .nb .gem { transition:none; } }
   .ofil input[type=search] { border:1px solid #DDD0B8; background:#fff; font-family:inherit; -webkit-appearance:none; appearance:none; }
-  .orow { grid-template-columns:minmax(0, 1.4fr) 130px minmax(0, 1fr) 270px; } .or4 { align-items:center; }
+  .orow { grid-template-columns:minmax(0, 1.4fr) 150px minmax(0, 1fr) 270px; } .or4 { align-items:center; }
   .hl li > * > span::first-letter { text-transform:uppercase; } .hn { overflow:hidden; } .hn .dl { line-height:1.35; }
   @media (max-width: 760px) { .orow { grid-template-columns:1fr auto; } }
   .systate { display:flex; align-items:center; gap:8px; margin:14px 0 0; font-size:12.5px; color:#776f62; } .systate i { width:9px; height:9px; border-radius:50%; background:#CFC6B4; flex:none; } .systate.near i { background:#D9A441; } .systate.live i { background:#3F8F55; box-shadow:0 0 0 4px rgba(63,143,85,.18); } .systate.live span, .systate.near span { color:var(--ink); font-weight:600; }
@@ -888,7 +888,10 @@
   .sqbox { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 30px); opacity:0; pointer-events:none; z-index:58; background:#fff; border:1px solid #EBDCBC; border-radius:999px; padding:9px 18px; font-size:13.5px; box-shadow:0 8px 24px rgba(80,60,20,.16); display:flex; gap:10px; align-items:center; transition:.25s; white-space:nowrap; } .sqbox.on { opacity:1; transform:translate(-50%, 0); } .sqbox i { width:14px; height:14px; border-radius:50%; border:2px solid #EFE2C6; border-top-color:var(--lagoon); animation:spin6 .8s linear infinite; }
   /* order: one list */
   .ol6s { border:1px solid var(--line); border-radius:14px; overflow:hidden; } .ol6 + .ol6 { border-top:1px solid var(--line); } .side .olb { display:grid; grid-template-columns:auto 1fr auto 14px; gap:4px 12px; align-items:center; width:100%; border:0; background:#fff; text-align:left; padding:11px 12px; border-radius:0; font-weight:400; text-transform:none; letter-spacing:0; font-size:13.5px; } .olb:hover, .ol6.open .olb { background:#FFFBF2; } .olb > .ph { grid-row:1 / 3; } .oln small, .olp small, .olg small { display:block; color:#776f62; font-size:12px; } .olp { text-align:right; } .olp b { font-weight:600; } .olg { grid-column:2 / 4; } .olg .obar { height:7px; margin:2px 0 4px; } .olb .car { grid-row:1 / 3; grid-column:4; color:var(--gold-d); } .olpcs { background:#FDFBF6; padding:0 12px 4px; } .olpcs .opc:first-child { border-top:0; } .olpcs .opc .jr { margin-left:0; } .oln2 { margin:0; padding:0 12px 10px 76px; } .ol6s .pototal { margin:0; border-radius:0; border-width:1px 0 0; }
-  .orow .or2 small { display:block; } .tp6 { display:inline-block; font-size:11px; font-weight:600; border-radius:99px; padding:1px 8px; background:#FBF0DA; color:#7A5A1E; } .tp6.wholesale { background:var(--lagoon-l); color:#12645E; } .psp .tp6 { display:block; text-align:center; margin-top:2px; }
+  .dbar { display:block; height:7px; width:100%; max-width:150px; border-radius:99px; background:#E8E3D7; overflow:hidden; margin:4px 0 3px; } .dbar i { display:block; height:100%; border-radius:99px; background:#3E9C8F; transform-origin:left; animation:dgrow .7s ease both; } .dbar.d-soon i { background:#D9A441; } .dbar.d-late i { background:#B4472A; } .dbar.none { background:none; border:1px dashed #CFC6B4; box-sizing:border-box; }
+  @keyframes dgrow { from { transform:scaleX(0); } } .orow small.dtx { font-weight:600; color:#12645E; } .orow small.dtx.d-soon { color:#7A5A1E; } .orow small.dtx.d-late { color:#A4401F; }
+  @media (max-width: 760px) { .or2 .dbar { width:120px; margin-left:auto; } }
+  .orow .or2 small { display:block; } .por .tp6 { display:table; margin:3px 0 0 auto; } .tp6 { display:inline-block; font-size:11px; font-weight:600; border-radius:99px; padding:1px 8px; background:#FBF0DA; color:#7A5A1E; } .tp6.wholesale { background:var(--lagoon-l); color:#12645E; } .psp .tp6 { display:block; text-align:center; margin-top:2px; }
   /* timeline */
   .g-quo { background:var(--amethyst); } .g-make { background:#C98A1B; } .g-wait { background:var(--lagoon); } .g-due { background:repeating-linear-gradient(45deg, #A3203A 0 5px, #C25068 5px 8px); } .olegend i.g-duemark { background:none; border-left:2px dashed #A3203A; border-radius:0; width:4px; }
   .gt { position:relative; height:16px; border-radius:6px; background:#F8F3E8; } .gt i { position:absolute; top:0; bottom:0; border-radius:4px; box-shadow:0 0 0 1px #fff; transform-origin:0 50%; } .gt i.on { background-image:linear-gradient(90deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); background-size:220% 100%; animation:sk6 2.4s linear infinite; } .gt u { position:absolute; top:-4px; bottom:-4px; border-left:2px dashed #A3203A; } .gt em { position:absolute; top:-9px; bottom:-9px; border-left:1px solid #EFE7D7; } .gt em.now { border-left:2px solid #2B2B2B; opacity:.35; z-index:2; }
@@ -1115,6 +1118,9 @@ const T_ID = {
   'today': 'hari ini',
   'Finished {n} days late': 'Selesai terlambat {n} hari',
   'Finished orders': 'Pesanan selesai',
+  'Finished {n} day late': 'Selesai terlambat {n} hari',
+  'Finished on time': 'Selesai tepat waktu',
+  'no due date': 'tanpa tanggal',
   'No open orders right now.': 'Belum ada pesanan terbuka.',
   'Approved order': 'Pesanan disetujui',
   'Designs': 'Desain',
@@ -1125,6 +1131,13 @@ const T_ID = {
   'Prices are filled in by quantity:': 'Harga diisi menurut jumlah:',
   'Change any price if needed, then send.': 'Ubah harga jika perlu, lalu kirim.',
   '{n} or more of one design (gold + silver) = wholesale price, less = retail price.': '{n} atau lebih dari satu desain (emas + perak) = harga grosir, kurang = harga eceran.',
+  'Designs without a retail price yet: {n}. They use the wholesale price.': 'Desain yang belum punya harga eceran: {n}. Dipakai harga grosir.',
+  'Price before 20%, gold (USD)': 'Harga sebelum 20%, emas (USD)',
+  'Price before 20%, silver (USD)': 'Harga sebelum 20%, perak (USD)',
+  'Factory retail, gold (USD)': 'Eceran pabrik, emas (USD)',
+  'Factory retail, silver (USD)': 'Eceran pabrik, perak (USD)',
+  'Wholesale price in orders (with 20%):': 'Harga grosir di pesanan (dengan 20%):',
+  'For small orders of this design. Empty: the wholesale price is used.': 'Untuk pesanan kecil desain ini. Kosong: dipakai harga grosir.',
   'Factory warehouse': 'Gudang pabrik',
   'Returned / rejected': 'Retur / ditolak',
   'Sent to Bali': 'Dikirim ke Bali',
@@ -3731,7 +3744,7 @@ function renderOrders() {
     const s = x.st, ready = s ? s.n - s.placed - s.prod : 0;
     return '<button class="orow' + (x.wait ? ' wait' : '') + (x.no === PO_OPEN ? ' sel' : '') + '" onclick="openPO(\'' + esc(x.no) + '\')">' +
       '<span class="or1"><b>#' + esc(x.no) + '</b><span>' + esc(x.title || 'Production order') + (admin && TG && TG.order[x.no] ? ' ' + TG.order[x.no].map(t => '<span class="tag5">' + esc(t) + '</span>').join('') : '') + '</span></span>' +
-      '<span class="or2"><b>' + x.n + ' pcs</b><small>ordered ' + esc(x.date ? fmtDay(x.date) : '–') + '</small>' + (x.due ? '<small>' + (x.late ? '<em class="wr">late, due ' + esc(fmtDay(x.due)) + '</em>' : 'due ' + esc(fmtDay(x.due))) + '</small>' : '') + '</span>' +
+      '<span class="or2"><b>' + x.n + ' pcs</b><small>ordered ' + esc(x.date ? fmtDay(x.date) : '–') + '</small>' + dueBar(x) + '</span>' +
       '<span class="or3">' + (s ? '<span class="obar">' + OSTAGE.filter(k => s[k[0]]).map(k => '<i class="ob-' + k[0] + '" style="flex:' + s[k[0]] + '"></i>').join('') + '</span><small>' + ready + ' of ' + s.n + ' passed QC</small>' : '<small>Not in production yet</small>') + '</span>' +
       '<span class="or4">' + (x.urgent && !x.done ? '<span class="ostate urg">Urgent</span>' : '') + '<span class="ostate ' + x.state[1] + '">' + esc(x.state[0]) + '</span>' +
         (x.quo && x.st == null && x.quo !== x.state[0] && x.quo !== 'Cancelled' ? '<small>' + esc(x.quo) + '</small>' : '') + '</span></button>'; };
@@ -4467,14 +4480,16 @@ function editProd(sku) {
   openSide('<div class="sdh"><h2 id="sideTitle">' + (sku ? esc(p.name) : 'New product') + '</h2>' + (sku ? '<p>' + sku + (p.by ? ', changed by ' + esc(p.by.replace(/(\d{4}-\d\d-\d\d \d\d:\d\d).*/, (m, a) => fmtWhen(a))) : '') + '</p>' : '') + '</div>' + (sku ? '' : '<label for="eSku">Code</label><input id="eSku" autocapitalize="characters" placeholder="BB118" maxlength="14">') +
     '<label for="eName">Name</label><input id="eName" maxlength="200" value="' + esc(p.name) + '"><label for="eType">Type</label><select id="eType">' + opts5([['', '– choose –']].concat(T.map(t => [t, tcase(t)])), p.type.toUpperCase()) + '</select>' +
     '<div class="cks">' + ck('eGold', 'Gold', p.gold) + ck('eSilver', 'Silver', p.silver) + ck('eAct', 'Active', p.active) + '</div><p class="hint">Switched off: not in new orders any more. Its pieces stay in stock.</p>' +
-    '<div class="two5"><div><label for="eUG">Wholesale gold (USD)</label><input id="eUG" inputmode="decimal" value="' + esc(p.usdG) + '">' + w('usdG') + '</div><div><label for="eUS">Wholesale silver (USD)</label><input id="eUS" inputmode="decimal" value="' + esc(p.usdS) + '">' + w('usdS') + '</div></div><label for="eRet">Retail price in rupiah</label><input id="eRet" inputmode="numeric" value="' + (p.retail || '') + '">' + w('retail') +
+    '<div class="two5"><div><label for="eUG">Price before 20%, gold (USD)</label><input id="eUG" inputmode="decimal" value="' + esc(p.usdG) + '">' + w('usdG') + '</div><div><label for="eUS">Price before 20%, silver (USD)</label><input id="eUS" inputmode="decimal" value="' + esc(p.usdS) + '">' + w('usdS') + '</div></div>' + (p.defG || p.defS ? '<p class="hint">Wholesale price in orders (with 20%): <b>' + [p.gold && p.defG ? 'Gold ' + usd(p.defG) : '', p.silver && p.defS ? 'Silver ' + usd(p.defS) : ''].filter(String).join(', ') + '</b></p>' : '') +
+    (sku && p.facRG === undefined ? '' : '<div class="two5"><div><label for="eFG">Factory retail, gold (USD)</label><input id="eFG" inputmode="decimal" value="' + esc(p.facRG || '') + '">' + w('facRG') + '</div><div><label for="eFS">Factory retail, silver (USD)</label><input id="eFS" inputmode="decimal" value="' + esc(p.facRS || '') + '">' + w('facRS') + '</div></div><p class="hint">For small orders of this design. Empty: the wholesale price is used.</p>') + '<label for="eRet">Retail price in rupiah</label><input id="eRet" inputmode="numeric" value="' + (p.retail || '') + '">' + w('retail') +
     '<label for="ePG">Photo link, gold</label><input id="ePG" type="url" value="' + esc(p.phG) + '" placeholder="https://"><label for="ePS">Photo link, silver</label><input id="ePS" type="url" value="' + esc(p.phS) + '" placeholder="https://">' +
     '<div id="sdMsg"></div><button class="primary big" id="eBtn" onclick="saveProd(\'' + sku + '\')">Save</button><p class="hint">Changing a price needs the other admin’s approval. The SKUs Master sheet is not changed.</p>');
 }
 function saveProd(sku) {
   const g = i => $(i).value.trim(), y = i => $(i).checked ? 'Yes' : 'No', o = MD.prods.products.find(x => x.sku === sku), yn = b => b ? 'Yes' : 'No';
   const v = { name: g('eName'), type: g('eType'), gold: y('eGold'), silver: y('eSilver'), active: y('eAct'), usdG: g('eUG'), usdS: g('eUS'), retail: g('eRet'), phG: g('ePG'), phS: g('ePS') };
-  if (o) { const b = { name: o.name, type: o.type.toUpperCase(), gold: yn(o.gold), silver: yn(o.silver), active: yn(o.active), usdG: o.usdG, usdS: o.usdS, retail: String(o.retail || ''), phG: o.phG, phS: o.phS }; Object.keys(v).forEach(k => { if (v[k] === b[k]) delete v[k]; }); if (!Object.keys(v).length) { show($('sdMsg'), 'Nothing changed.', 'ok'); return; } }
+  if ($('eFG')) { v.facRG = g('eFG'); v.facRS = g('eFS'); }
+  if (o) { const b = { name: o.name, type: o.type.toUpperCase(), gold: yn(o.gold), silver: yn(o.silver), active: yn(o.active), usdG: o.usdG, usdS: o.usdS, retail: String(o.retail || ''), phG: o.phG, phS: o.phS, facRG: o.facRG || '', facRS: o.facRS || '' }; Object.keys(v).forEach(k => { if (v[k] === b[k]) delete v[k]; }); if (!Object.keys(v).length) { show($('sdMsg'), 'Nothing changed.', 'ok'); return; } }
   busy5($('eBtn'), $('sdMsg'), call('saveProduct', { data: { sku: o ? sku : g('eSku'), isNew: !o, values: v } })).then(r => { PRODS = null; return moReload().then(() => { editProd(r.sku); show($('sdMsg'), r.asked ? 'Saved. ' + r.asked + ' price change(s) wait for the other admin.' : 'Saved.', 'ok'); }); }).catch(() => {});
 }
 
@@ -4504,7 +4519,7 @@ function tagScan(inp) {
 }
 
 // ===================== Settings and approvals (admin) =====================
-const SF = { share: 'Store %', prefix: 'Invoice prefix', name: 'Name on the invoice', wa: 'WhatsApp', email: 'Email', address: 'Address', joined: 'Invoiced together with', bonus: 'Bonus steps', payment: 'Payment details on invoices', dueDays: 'Days to pay', facMin: 'Pieces for wholesale (factory)', facExtra: 'Retail extra % (factory)', usdG: 'Wholesale gold (USD)', usdS: 'Wholesale silver (USD)', retail: 'Retail price (IDR)' };
+const SF = { share: 'Store %', prefix: 'Invoice prefix', name: 'Name on the invoice', wa: 'WhatsApp', email: 'Email', address: 'Address', joined: 'Invoiced together with', bonus: 'Bonus steps', payment: 'Payment details on invoices', dueDays: 'Days to pay', facMin: 'Pieces for wholesale (factory)', facExtra: 'Retail extra % (factory)', usdG: 'Price before 20%, gold (USD)', usdS: 'Price before 20%, silver (USD)', facRG: 'Factory retail, gold (USD)', facRS: 'Factory retail, silver (USD)', retail: 'Retail price (IDR)' };
 function val5(f, v) { if (v === '') return '–'; if (f === 'bonus') return v.split(',').map(x => x.split(':')).map(x => 'from ' + rp(x[0]) + ': ' + x[1] + '%').join('; '); if (f === 'share') return v + '%'; if (f === 'retail') return rp(v); return v; }
 function renderSet() {
   const d = MD.set, W = d.reqs.filter(r => r.state === 'Waiting'), O = d.reqs.filter(r => r.state !== 'Waiting'), bs = d.app.bonus.split(',').map(x => x.split(':'));
@@ -4513,7 +4528,7 @@ function renderSet() {
     '<p class="hint">Store %, prices, bonus, payment details and days to pay change only after the other admin says yes (' + d.admins.map(esc).join(', ') + ').</p>' +
     '<h4 class="sdt">Shops</h4><div class="orows">' + d.shops.map(s => '<button class="spc lst" onclick="editShop(\'' + esc(s.shop).replace(/'/g, "\\'") + '\')"><span><b>' + esc(s.shop) + '</b><small>' + (s.joined ? '<span>together with</span> ' + esc(s.joined) : s.prefix || '<em class="wr">no invoice prefix</em>') + '</small></span><span class="spr"><small>' + (s.joined ? '' : s.share === '' ? '<em class="wr">store % missing</em>' : 'store ' + s.share + '%') + '</small></span></button>').join('') + '</div>' +
     '<h4 class="sdt">Bonus for the shop’s sales team</h4><p class="hint">Percent of the INDAH part, from this amount on.</p><div id="bns">' + [0, 1, 2, 3, 4].map(i => '<div class="two5"><div><input inputmode="numeric" aria-label="From rupiah" class="bA" value="' + (bs[i] ? bs[i][0] : '') + '" placeholder="from Rp"></div><div><input inputmode="decimal" aria-label="Percent" class="bP" value="' + (bs[i] ? bs[i][1] : '') + '" placeholder="%"></div></div>').join('') + '</div>' +
-    '<label for="sPay">Payment details on invoices</label><textarea id="sPay" rows="5" maxlength="600" placeholder="Bank name, account number, account holder, contact">' + esc(d.app.payment) + '</textarea><label for="sDue">Days to pay</label><input id="sDue" inputmode="numeric" value="' + esc(d.app.dueDays) + '">' + (d.app.facMin === undefined ? '' : '<h4 class="sdt">Factory price by quantity</h4><p class="hint">A design with this many pieces in one order (gold + silver) gets the wholesale price. Fewer pieces get the retail price: wholesale plus this extra %. With 0 both are the same. Prices always include the factory’s 20% mark-up, and the factory can still change each price.</p><div class="two5"><div><label for="sFM">Pieces for wholesale</label><input id="sFM" inputmode="numeric" value="' + esc(d.app.facMin) + '"></div><div><label for="sFX">Retail extra %</label><input id="sFX" inputmode="decimal" value="' + esc(d.app.facExtra) + '"></div></div>') + '<div id="setMsg"></div><button class="primary big" onclick="saveApp(this)">Save</button>' +
+    '<label for="sPay">Payment details on invoices</label><textarea id="sPay" rows="5" maxlength="600" placeholder="Bank name, account number, account holder, contact">' + esc(d.app.payment) + '</textarea><label for="sDue">Days to pay</label><input id="sDue" inputmode="numeric" value="' + esc(d.app.dueDays) + '">' + (d.app.facMin === undefined ? '' : '<h4 class="sdt">Factory price by quantity</h4><p class="hint">A design with this many pieces in one order (gold + silver) gets the wholesale price. Wholesale is the factory price with its 20% mark-up. Fewer pieces get the retail price written on the product. If a product has none, the extra % below is added to wholesale; with 0 it stays the wholesale price. The factory can still change each price.</p><div class="two5"><div><label for="sFM">Pieces for wholesale</label><input id="sFM" inputmode="numeric" value="' + esc(d.app.facMin) + '"></div><div><label for="sFX">Retail extra %</label><input id="sFX" inputmode="decimal" value="' + esc(d.app.facExtra) + '"></div></div>') + '<div id="setMsg"></div><button class="primary big" onclick="saveApp(this)">Save</button>' +
     (O.length ? '<h4 class="sdt">Decided</h4><ul class="log5">' + O.slice(0, 20).map(r => '<li>' + esc(fmtWhen(r.decAt)) + ': ' + esc((r.target ? r.target + ' ' : '') + (SF[r.field] || r.field) + ' ' + val5(r.field, r.from) + ' → ' + val5(r.field, r.to) + ', ' + r.state + ' by ' + r.decBy) + '</li>').join('') + '</ul>' : ''));
 }
 function editShop(n) {
@@ -4695,8 +4710,10 @@ function chime() { try { const a = audio(); if (a && a.state === 'running') { co
 function openNews(no) { closeHist(); PO_OPEN = no; PO_EDIT = null; OVIEW = 'orders'; if (!OPCS[no]) loadPcs(no); tab('orders'); }
 
 // ---------- 4. factory price by quantity ----------
-function tier6(qty) { const T = PO && PO.tier; return T && T.extra ? (qty >= T.min ? 'wholesale' : 'retail') : ''; }
-function price6(base, qty) { const T = PO && PO.tier, b = num2x(base); return !b ? 0 : !T || qty >= T.min ? num2(b) : Math.round(b * (100 + T.extra)) / 100; }
+// p = product, qty = pieces of the design in this order, gold + silver together
+const own6 = (p, metal) => num2x((metal === 'SILVER' ? p.retS || p.retG : p.retG || p.retS) || 0) || 0;
+function tier6(p, metal, qty) { const T = PO && PO.tier; return !T ? '' : qty >= T.min || !(own6(p, metal) || T.extra) ? 'wholesale' : 'retail'; }
+function price6(p, metal, qty) { const T = PO && PO.tier, b = num2x(metal === 'SILVER' ? p.defS : p.defG) || 0; return !T || qty >= T.min ? num2(b) : own6(p, metal) || (b ? Math.round(b * (100 + T.extra)) / 100 : 0); }
 function num2x(v) { return +String(v == null ? '' : v).replace(/[^\d.]/g, '') || 0; }
 function skuQty(lines) { const q = {}; lines.forEach(l => q[l.sku] = (q[l.sku] || 0) + (+l.qty || 0)); return q; }
 
@@ -4716,6 +4733,15 @@ function phases(x) {
   }
   const end = Math.max.apply(null, L.map(a => a[2])), due = x.due ? dn(x.due) : null;
   return { l: L, a: d0, b: Math.max(end, due || 0), end: end, due: due, late: due != null && end > due && (!x.done || end > due) ? end - due : 0, today: today };
+}
+/** Time used from the order date to the date it is needed: green, gold for the last quarter, red when late */
+function dueBar(x) {
+  if (!x.due || !x.date) return x.done ? '' : '<span class="dbar none"></span><small>no due date</small>';
+  if (x.po && x.po.status === PO_ST.CANCELLED) return '<small>due ' + esc(fmtDay(x.due)) + '</small>';
+  const P = phases(x), a = dn(x.date), d = dn(x.due), now = x.done && P ? P.end : dn(stamp()), late = Math.max(0, now - d), left = d - now;
+  const pc = late ? 100 : Math.min(100, Math.max(4, Math.round((now - a) / Math.max(1, d - a) * 100))), c = late ? 'd-late' : x.done || pc < 75 ? 'd-ok' : 'd-soon';
+  const t = x.done ? (late ? 'Finished ' + plural(late, 'day') + ' late' : 'Finished on time') : late ? plural(late, 'day') + ' late' : left ? plural(left, 'day') + ' left' : 'Needed today';
+  return '<small>due ' + esc(fmtDay(x.due)) + '</small><span class="dbar ' + c + '"><i style="width:' + pc + '%"></i></span><small class="dtx ' + c + '">' + t + '</small>';
 }
 /** Bars of one order inside its panel */
 function lineHtml(x) {
@@ -4976,7 +5002,7 @@ function poLineRow(o, l, i, mode) {
   let price = '';
   if (mode === 'quote') { const v = l.price !== '' && l.price != null ? l.price : l.def;
     price = '<label class="sr">Price per piece (USD)</label><span class="usdin"><span>$</span><input type="text" inputmode="decimal" class="poPrice" data-line="' + l.line + '" value="' +
-    (v ? num2(v).toFixed(2) : '') + '" placeholder="0.00" oninput="poTotal()"></span><small class="sub">per piece' + (l.def && tier6(1) ? ' <span class="tp6 ' + tier6(skuQty(o.lines)[l.sku]) + '">' + tier6(skuQty(o.lines)[l.sku]) + '</span>' : l.def ? ' · last order ' + usd(l.def) : '') + '</small>' + 
+    (v ? num2(v).toFixed(2) : '') + '" placeholder="0.00" oninput="poTotal()"></span><small class="sub">per piece' + (l.def && l.tp ? ' <span class="tp6 ' + l.tp + '">' + l.tp + '</span>' : l.def ? ' · last order ' + usd(l.def) : '') + '</small>' + 
     '<input type="text" class="poNote" data-line="' + l.line + '" value="' + esc(l.facNote || '') + '" placeholder="Note (optional)">'; }
   else if (l.price !== '' && l.price != null) price = '<span class="pop">' + usd(l.price) + ' / pc<br><b>' + usd(l.price * l.qty) + '</b></span>' +
     (l.facNote ? '<div class="sub">' + esc(l.facNote) + '</div>' : '');
@@ -5096,7 +5122,8 @@ function renderPOForm() {
     .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
   const sel = Object.keys(E.qty).filter(k => E.qty[k] > 0);
   const total = sel.reduce((n, k) => n + E.qty[k], 0), SQT = skuQty(sel.map(k => ({ sku: k.split('|')[0], qty: E.qty[k] })));
-  const priceOf = k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || {}; return price6(metal === 'SILVER' ? p.defS : p.defG, SQT[sku] || 0); };
+  const priceOf = k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || {}; return price6(p, metal, SQT[sku] || 0); };
+  const noRet = PO.tier && !PO.tier.extra ? Object.keys(SQT).filter(s => SQT[s] < PO.tier.min && !own6(PRODS.find(x => x.sku === s) || {}, 'GOLD')).length : 0;
   const est = sel.reduce((n, k) => n + num2(priceOf(k)) * E.qty[k], 0);
   const no = E.no || PO.nextNo || '';
   const step = (sku, metal) => { const k = sku + '|' + metal, n = E.qty[k] || 0;
@@ -5115,14 +5142,14 @@ function renderPOForm() {
     types.map(t => '<option' + (PF.t === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></div>' +
     '<div class="pgrid">' + (list.length ? list.slice(0, 120).map(p => '<div class="pcard' + ((E.qty[p.sku + '|GOLD'] || 0) + (E.qty[p.sku + '|SILVER'] || 0) ? ' on' : '') + '">' +
       thumb(p.sku, p.gold ? 'GOLD' : 'SILVER', 'card') + '<b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b><small>' + esc(p.sku) +
-      (p.defG || p.defS ? ' · ' + usd(price6(p.defG || p.defS, SQT[p.sku] || 0)) : '') + '</small>' +
+      (p.defG || p.defS ? ' · ' + usd(price6(p, p.gold ? 'GOLD' : 'SILVER', SQT[p.sku] || (PO.tier ? PO.tier.min : 0))) : '') + '</small>' +
       (p.gold ? step(p.sku, 'GOLD') : '') + (p.silver ? step(p.sku, 'SILVER') : '') + '</div>').join('') : '<div class="dnone">No product matches.</div>') + '</div>' +
     (list.length > 120 ? '<p class="hint">Showing 120 of ' + list.length + ' – search to narrow down.</p>' : '');
   h += '<div class="posel" id="posel"><h4>In this order: ' + total + ' piece' + (total === 1 ? '' : 's') + (est ? ' · about ' + usd(est) + (PO.tier ? '' : ' at last order prices') : '') + '</h4>' +
     (sel.length ? sel.map(k => { const [sku, metal] = k.split('|'), p = PRODS.find(x => x.sku === sku) || { name: sku };
       return '<div class="psrow">' + thumb(sku, metal, 'xs') + '<span class="psn"><b>' + esc(String(p.name).replace(/^the\s+/i, '')) + '</b> ' + chip(metal) + '<small>' + esc(sku) + '</small></span>' +
-        (priceOf(k) ? '<span class="psp">' + usd(priceOf(k)) + (PO.tier && PO.tier.extra ? '<small class="tp6 ' + tier6(SQT[sku]) + '">' + tier6(SQT[sku]) + '</small>' : '') + '</span>' : '') + '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
-      : '<p class="sub">Nothing yet – use + on the designs above.</p>') + (PO.tier && PO.tier.extra && sel.length ? '<p class="hint">' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</p>' : '') + '</div>' +
+        (priceOf(k) ? '<span class="psp">' + usd(priceOf(k)) + (PO.tier ? '<small class="tp6 ' + tier6(p, metal, SQT[sku]) + '">' + tier6(p, metal, SQT[sku]) + '</small>' : '') + '</span>' : '') + '<b class="psq">× ' + E.qty[k] + '</b><button class="lnk" onclick="poQty(\'' + k + '\',0,0)" aria-label="Remove ' + esc(p.name) + ' ' + metal.toLowerCase() + '">✕</button></div>'; }).join('')
+      : '<p class="sub">Nothing yet – use + on the designs above.</p>') + (PO.tier && sel.length ? '<p class="hint">' + PO.tier.min + ' or more of one design (gold + silver) = wholesale price, less = retail price.</p>' + (noRet ? '<p class="hint">Designs without a retail price yet: ' + noRet + '. They use the wholesale price.</p>' : '') : '') + '</div>' +
     '<div class="pobar"><a href="#posel" class="pocount" onclick="$(\'posel\').scrollIntoView({behavior:\'smooth\'});return false">' + total + ' pc' + (total === 1 ? '' : 's') + ' ›</a>' +
     '<button onclick="savePO(false)"' + (total ? '' : ' disabled') + '>Save draft</button>' +
     '<button class="primary" onclick="savePO(true)"' + (total ? '' : ' disabled') + '>Send to factory</button></div><div id="poMsg"></div>';
