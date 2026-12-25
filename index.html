@@ -844,12 +844,12 @@
   /* sign-in */
   #login { max-width:1020px; } .split { border-radius:24px; overflow:hidden; border-color:#F0E4CF; box-shadow:0 18px 60px rgba(156,123,63,.16); grid-template-columns:1.05fr 1fr; }
   .intro { background:linear-gradient(150deg, #FFF8EC 0%, var(--blush) 48%, var(--lagoon-l) 100%); border-right:0; padding:34px 34px 30px; text-align:center; overflow:hidden; } .intro::before { display:none; }
-  .intro h2 { min-height:2.7em; margin:20px auto 6px; max-width:17em; font-size:24px; transition:opacity .35s, transform .35s; position:relative; } .intro h2.off { opacity:0; transform:translateY(8px); } .intro p { margin:0; position:relative; font-size:13px; }
+  .intro h2 { min-height:2.7em; margin:20px auto 6px; max-width:17em; font-size:24px; transition:opacity .35s, transform .35s; position:relative; } .intro h2.off { opacity:0; transform:translateY(8px); } .intro p { margin:0 auto; max-width:30em; text-wrap:balance; position:relative; font-size:13px; }
   .archw { position:relative; width:min(270px, 70%); aspect-ratio:3/4; margin:0 auto; } .arch6 { position:absolute; inset:0; border-radius:999px 999px 18px 18px; overflow:hidden; background:linear-gradient(160deg, #F3E3C6, #CDE9E4); box-shadow:0 14px 34px rgba(120,90,40,.22); }
   .arch6 img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.02); transition:opacity 1.2s ease, transform 5.6s linear; } .arch6 img.on { opacity:1; transform:scale(1.1); }
   .archw .ar1, .archw .ar2 { position:absolute; inset:-9px; border:1.5px solid var(--gold); border-radius:999px 999px 24px 24px; pointer-events:none; } .archw .ar2 { inset:-18px; border-color:rgba(31,154,146,.4); border-style:dashed; animation:breathe6 5s ease-in-out infinite; }
   @keyframes breathe6 { 50% { transform:scale(1.018); opacity:.55; } }
-  .wave6 { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke-width:1.5; } .wave6 path { stroke:var(--gold); opacity:.5; stroke-dasharray:14 10; animation:dash6 14s linear infinite; } .wave6 path:nth-child(2) { stroke:var(--lagoon); animation-duration:19s; } .wave6 path:nth-child(3) { stroke:var(--coral); animation-duration:24s; animation-direction:reverse; }
+  .wave6 { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke-width:1.5; } .wave6 path { stroke:var(--gold); opacity:.24; stroke-dasharray:14 10; animation:dash6 14s linear infinite; } .wave6 path:nth-child(2) { stroke:var(--lagoon); animation-duration:19s; } .wave6 path:nth-child(3) { stroke:var(--coral); animation-duration:24s; animation-direction:reverse; }
   @keyframes dash6 { to { stroke-dashoffset:-240; } }
   .signin { background:#fff; display:flex; flex-direction:column; justify-content:center; } .team { border-radius:16px; transition:transform .18s, box-shadow .18s, border-color .18s; } .team:hover { transform:translateY(-3px); }
   .teams .team:nth-child(1) .ico { background:#FBF0DA; } .teams .team:nth-child(2) .ico { background:var(--lagoon-l); } .teams .team:nth-child(3) .ico { background:var(--blush); } .teams .team:nth-child(4) .ico { background:var(--amethyst-l); }
@@ -4811,7 +4811,7 @@ function stBtn(p) { return '<button class="st6" data-pid="' + esc(p.id) + '" ari
 
 // ---------- 8. the INDAH look: loading, welcome, page changes, brand photos ----------
 const CALM = () => load('indah_anim') === '0' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const BRAND = ['files/bDG2f5H8_1_34ff7522-1e2b-4c4a-be12-bcc29e32f6f5.webp', 'files/hompage_1.png', 'files/cc_left.png', 'files/ba9i8798_34c6acd2-b97a-4d8f-9873-1c3c244fa1a8.jpg', 'files/black_image_1_1.png', 'files/hp_three_two_1.jpg', 'files/IMG_5924_3_1_1_1.jpg'];
+const BRAND = ['files/bDG2f5H8_1_34ff7522-1e2b-4c4a-be12-bcc29e32f6f5.webp', 'files/ba9i0442_5b740030-ad64-4cfd-8142-39f7bfa58b8c.jpg', 'files/cc_left.png', 'files/ba9i8798_34c6acd2-b97a-4d8f-9873-1c3c244fa1a8.jpg', 'files/black_image_1_1.png', 'files/hp_three_two_1.jpg', 'files/IMG_5924_3_1_1_1.jpg'];
 const brandUrl = (i, w) => IMG_BASE + BRAND[i % BRAND.length] + '?width=' + w;
 const LINES = ['Adorn yourself with meaning, not just beauty.', 'Jewelry with purpose.', 'Handcrafted in Indonesia by skilled artisans.', 'Sustainable gold and silver, made to last.', 'Align with your inner energy.', 'Caring for the energy you carry.'];
 const HELLO = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
